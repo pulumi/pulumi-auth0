@@ -48,8 +48,7 @@ namespace Pulumi.Auth0
         ///     {
         ///         ["totalVersions"] = myModuleVersions.Apply(getActionModuleVersionsResult =&gt; getActionModuleVersionsResult.Versions).Length,
         ///         ["latestVersionNumber"] = myModuleVersions.Apply(getActionModuleVersionsResult =&gt; getActionModuleVersionsResult.Versions[0]?.VersionNumber),
-        ///         ["versionIds"] = .Select(v =&gt; 
-        ///         {
+        ///         ["versionIds"] = .Select(v =&gt; {
         ///             return v.Id;
         ///         }).ToList(),
         ///     };
@@ -96,8 +95,7 @@ namespace Pulumi.Auth0
         ///     {
         ///         ["totalVersions"] = myModuleVersions.Apply(getActionModuleVersionsResult =&gt; getActionModuleVersionsResult.Versions).Length,
         ///         ["latestVersionNumber"] = myModuleVersions.Apply(getActionModuleVersionsResult =&gt; getActionModuleVersionsResult.Versions[0]?.VersionNumber),
-        ///         ["versionIds"] = .Select(v =&gt; 
-        ///         {
+        ///         ["versionIds"] = .Select(v =&gt; {
         ///             return v.Id;
         ///         }).ToList(),
         ///     };
@@ -144,8 +142,7 @@ namespace Pulumi.Auth0
         ///     {
         ///         ["totalVersions"] = myModuleVersions.Apply(getActionModuleVersionsResult =&gt; getActionModuleVersionsResult.Versions).Length,
         ///         ["latestVersionNumber"] = myModuleVersions.Apply(getActionModuleVersionsResult =&gt; getActionModuleVersionsResult.Versions[0]?.VersionNumber),
-        ///         ["versionIds"] = .Select(v =&gt; 
-        ///         {
+        ///         ["versionIds"] = .Select(v =&gt; {
         ///             return v.Id;
         ///         }).ToList(),
         ///     };

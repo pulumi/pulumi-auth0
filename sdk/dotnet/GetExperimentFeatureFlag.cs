@@ -32,7 +32,7 @@ namespace Pulumi.Auth0
         /// 
         ///     return new Dictionary&lt;string, object?&gt;
         ///     {
-        ///         ["treatmentVariationId"] = myFlag.Apply(getExperimentFeatureFlagResult =&gt; getExperimentFeatureFlagResult.VariationIds?.Treatment),
+        ///         ["treatmentVariationId"] = myFlag.Apply(getExperimentFeatureFlagResult =&gt; getExperimentFeatureFlagResult.VariationIds["treatment"]),
         ///     };
         /// });
         /// ```
@@ -61,7 +61,7 @@ namespace Pulumi.Auth0
         /// 
         ///     return new Dictionary&lt;string, object?&gt;
         ///     {
-        ///         ["treatmentVariationId"] = myFlag.Apply(getExperimentFeatureFlagResult =&gt; getExperimentFeatureFlagResult.VariationIds?.Treatment),
+        ///         ["treatmentVariationId"] = myFlag.Apply(getExperimentFeatureFlagResult =&gt; getExperimentFeatureFlagResult.VariationIds["treatment"]),
         ///     };
         /// });
         /// ```
@@ -90,7 +90,7 @@ namespace Pulumi.Auth0
         /// 
         ///     return new Dictionary&lt;string, object?&gt;
         ///     {
-        ///         ["treatmentVariationId"] = myFlag.Apply(getExperimentFeatureFlagResult =&gt; getExperimentFeatureFlagResult.VariationIds?.Treatment),
+        ///         ["treatmentVariationId"] = myFlag.Apply(getExperimentFeatureFlagResult =&gt; getExperimentFeatureFlagResult.VariationIds["treatment"]),
         ///     };
         /// });
         /// ```

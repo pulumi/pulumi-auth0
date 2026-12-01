@@ -104,6 +104,7 @@ namespace Pulumi.Auth0.Outputs
         /// <summary>
         /// This Flag is not supported by the Auth0 Management API and will be removed in the next major release.
         /// </summary>
+        [Obsolete(@"This Flag is not supported by the Auth0 Management API and will be removed in the next major release.")]
         public readonly bool? RequirePushedAuthorizationRequests;
         /// <summary>
         /// Delete underlying grant when a refresh token is revoked via the Authentication API.
@@ -188,7 +189,9 @@ namespace Pulumi.Auth0.Outputs
             MfaShowFactorListOnEnrollment = mfaShowFactorListOnEnrollment;
             NoDiscloseEnterpriseConnections = noDiscloseEnterpriseConnections;
             RemoveAlgFromJwks = removeAlgFromJwks;
+#pragma warning disable CS0618
             RequirePushedAuthorizationRequests = requirePushedAuthorizationRequests;
+#pragma warning restore CS0618
             RevokeRefreshTokenGrant = revokeRefreshTokenGrant;
             UseScopeDescriptionsForConsent = useScopeDescriptionsForConsent;
         }

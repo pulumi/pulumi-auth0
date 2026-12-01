@@ -98,8 +98,7 @@ namespace Pulumi.Auth0
         ///     return new Dictionary&lt;string, object?&gt;
         ///     {
         ///         ["actionsUsingModule"] = myModuleActions.Apply(getActionModuleActionsResult =&gt; getActionModuleActionsResult.Total),
-        ///         ["actionNames"] = .Select(action =&gt; 
-        ///         {
+        ///         ["actionNames"] = .Select(action =&gt; {
         ///             return action.ActionName;
         ///         }).ToList(),
         ///     };
@@ -196,8 +195,7 @@ namespace Pulumi.Auth0
         ///     return new Dictionary&lt;string, object?&gt;
         ///     {
         ///         ["actionsUsingModule"] = myModuleActions.Apply(getActionModuleActionsResult =&gt; getActionModuleActionsResult.Total),
-        ///         ["actionNames"] = .Select(action =&gt; 
-        ///         {
+        ///         ["actionNames"] = .Select(action =&gt; {
         ///             return action.ActionName;
         ///         }).ToList(),
         ///     };
@@ -294,8 +292,7 @@ namespace Pulumi.Auth0
         ///     return new Dictionary&lt;string, object?&gt;
         ///     {
         ///         ["actionsUsingModule"] = myModuleActions.Apply(getActionModuleActionsResult =&gt; getActionModuleActionsResult.Total),
-        ///         ["actionNames"] = .Select(action =&gt; 
-        ///         {
+        ///         ["actionNames"] = .Select(action =&gt; {
         ///             return action.ActionName;
         ///         }).ToList(),
         ///     };

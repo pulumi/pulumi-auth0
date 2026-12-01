@@ -56,42 +56,49 @@ namespace Pulumi.Auth0
         /// Content that goes at the end of the form.
         /// </summary>
         [Output("formContentEnd")]
+        [Obsolete(@"This resource is deprecated and will be removed in the next major version. Please use `auth0.PromptScreenPartials` for managing multiple prompt screens or `auth0.PromptScreenPartial` for managing a single prompt screen, depending on your use case.")]
         public Output<string?> FormContentEnd { get; private set; } = null!;
 
         /// <summary>
         /// Content that goes at the start of the form.
         /// </summary>
         [Output("formContentStart")]
+        [Obsolete(@"This resource is deprecated and will be removed in the next major version. Please use `auth0.PromptScreenPartials` for managing multiple prompt screens or `auth0.PromptScreenPartial` for managing a single prompt screen, depending on your use case.")]
         public Output<string?> FormContentStart { get; private set; } = null!;
 
         /// <summary>
         /// Footer content for the end of the footer.
         /// </summary>
         [Output("formFooterEnd")]
+        [Obsolete(@"This resource is deprecated and will be removed in the next major version. Please use `auth0.PromptScreenPartials` for managing multiple prompt screens or `auth0.PromptScreenPartial` for managing a single prompt screen, depending on your use case.")]
         public Output<string?> FormFooterEnd { get; private set; } = null!;
 
         /// <summary>
         /// Footer content for the start of the footer.
         /// </summary>
         [Output("formFooterStart")]
+        [Obsolete(@"This resource is deprecated and will be removed in the next major version. Please use `auth0.PromptScreenPartials` for managing multiple prompt screens or `auth0.PromptScreenPartial` for managing a single prompt screen, depending on your use case.")]
         public Output<string?> FormFooterStart { get; private set; } = null!;
 
         /// <summary>
         /// The prompt that you are adding partials for. Options are: `login-id`, `Login`, `login-password`, `Signup`, `signup-id`, `signup-password`, `login-passwordless`, `customized-consent`, `Passkeys`, `Confirmation`.
         /// </summary>
         [Output("prompt")]
+        [Obsolete(@"This resource is deprecated and will be removed in the next major version. Please use `auth0.PromptScreenPartials` for managing multiple prompt screens or `auth0.PromptScreenPartial` for managing a single prompt screen, depending on your use case.")]
         public Output<string> Prompt { get; private set; } = null!;
 
         /// <summary>
         /// Actions that go at the end of secondary actions.
         /// </summary>
         [Output("secondaryActionsEnd")]
+        [Obsolete(@"This resource is deprecated and will be removed in the next major version. Please use `auth0.PromptScreenPartials` for managing multiple prompt screens or `auth0.PromptScreenPartial` for managing a single prompt screen, depending on your use case.")]
         public Output<string?> SecondaryActionsEnd { get; private set; } = null!;
 
         /// <summary>
         /// Actions that go at the start of secondary actions.
         /// </summary>
         [Output("secondaryActionsStart")]
+        [Obsolete(@"This resource is deprecated and will be removed in the next major version. Please use `auth0.PromptScreenPartials` for managing multiple prompt screens or `auth0.PromptScreenPartial` for managing a single prompt screen, depending on your use case.")]
         public Output<string?> SecondaryActionsStart { get; private set; } = null!;
 
 
@@ -144,42 +151,49 @@ namespace Pulumi.Auth0
         /// Content that goes at the end of the form.
         /// </summary>
         [Input("formContentEnd")]
+        [Obsolete(@"This resource is deprecated and will be removed in the next major version. Please use `auth0.PromptScreenPartials` for managing multiple prompt screens or `auth0.PromptScreenPartial` for managing a single prompt screen, depending on your use case.")]
         public Input<string>? FormContentEnd { get; set; }
 
         /// <summary>
         /// Content that goes at the start of the form.
         /// </summary>
         [Input("formContentStart")]
+        [Obsolete(@"This resource is deprecated and will be removed in the next major version. Please use `auth0.PromptScreenPartials` for managing multiple prompt screens or `auth0.PromptScreenPartial` for managing a single prompt screen, depending on your use case.")]
         public Input<string>? FormContentStart { get; set; }
 
         /// <summary>
         /// Footer content for the end of the footer.
         /// </summary>
         [Input("formFooterEnd")]
+        [Obsolete(@"This resource is deprecated and will be removed in the next major version. Please use `auth0.PromptScreenPartials` for managing multiple prompt screens or `auth0.PromptScreenPartial` for managing a single prompt screen, depending on your use case.")]
         public Input<string>? FormFooterEnd { get; set; }
 
         /// <summary>
         /// Footer content for the start of the footer.
         /// </summary>
         [Input("formFooterStart")]
+        [Obsolete(@"This resource is deprecated and will be removed in the next major version. Please use `auth0.PromptScreenPartials` for managing multiple prompt screens or `auth0.PromptScreenPartial` for managing a single prompt screen, depending on your use case.")]
         public Input<string>? FormFooterStart { get; set; }
 
         /// <summary>
         /// The prompt that you are adding partials for. Options are: `login-id`, `Login`, `login-password`, `Signup`, `signup-id`, `signup-password`, `login-passwordless`, `customized-consent`, `Passkeys`, `Confirmation`.
         /// </summary>
         [Input("prompt", required: true)]
+        [Obsolete(@"This resource is deprecated and will be removed in the next major version. Please use `auth0.PromptScreenPartials` for managing multiple prompt screens or `auth0.PromptScreenPartial` for managing a single prompt screen, depending on your use case.")]
         public Input<string> Prompt { get; set; } = null!;
 
         /// <summary>
         /// Actions that go at the end of secondary actions.
         /// </summary>
         [Input("secondaryActionsEnd")]
+        [Obsolete(@"This resource is deprecated and will be removed in the next major version. Please use `auth0.PromptScreenPartials` for managing multiple prompt screens or `auth0.PromptScreenPartial` for managing a single prompt screen, depending on your use case.")]
         public Input<string>? SecondaryActionsEnd { get; set; }
 
         /// <summary>
         /// Actions that go at the start of secondary actions.
         /// </summary>
         [Input("secondaryActionsStart")]
+        [Obsolete(@"This resource is deprecated and will be removed in the next major version. Please use `auth0.PromptScreenPartials` for managing multiple prompt screens or `auth0.PromptScreenPartial` for managing a single prompt screen, depending on your use case.")]
         public Input<string>? SecondaryActionsStart { get; set; }
 
         public PromptPartialsArgs()
@@ -194,42 +208,49 @@ namespace Pulumi.Auth0
         /// Content that goes at the end of the form.
         /// </summary>
         [Input("formContentEnd")]
+        [Obsolete(@"This resource is deprecated and will be removed in the next major version. Please use `auth0.PromptScreenPartials` for managing multiple prompt screens or `auth0.PromptScreenPartial` for managing a single prompt screen, depending on your use case.")]
         public Input<string>? FormContentEnd { get; set; }
 
         /// <summary>
         /// Content that goes at the start of the form.
         /// </summary>
         [Input("formContentStart")]
+        [Obsolete(@"This resource is deprecated and will be removed in the next major version. Please use `auth0.PromptScreenPartials` for managing multiple prompt screens or `auth0.PromptScreenPartial` for managing a single prompt screen, depending on your use case.")]
         public Input<string>? FormContentStart { get; set; }
 
         /// <summary>
         /// Footer content for the end of the footer.
         /// </summary>
         [Input("formFooterEnd")]
+        [Obsolete(@"This resource is deprecated and will be removed in the next major version. Please use `auth0.PromptScreenPartials` for managing multiple prompt screens or `auth0.PromptScreenPartial` for managing a single prompt screen, depending on your use case.")]
         public Input<string>? FormFooterEnd { get; set; }
 
         /// <summary>
         /// Footer content for the start of the footer.
         /// </summary>
         [Input("formFooterStart")]
+        [Obsolete(@"This resource is deprecated and will be removed in the next major version. Please use `auth0.PromptScreenPartials` for managing multiple prompt screens or `auth0.PromptScreenPartial` for managing a single prompt screen, depending on your use case.")]
         public Input<string>? FormFooterStart { get; set; }
 
         /// <summary>
         /// The prompt that you are adding partials for. Options are: `login-id`, `Login`, `login-password`, `Signup`, `signup-id`, `signup-password`, `login-passwordless`, `customized-consent`, `Passkeys`, `Confirmation`.
         /// </summary>
         [Input("prompt")]
+        [Obsolete(@"This resource is deprecated and will be removed in the next major version. Please use `auth0.PromptScreenPartials` for managing multiple prompt screens or `auth0.PromptScreenPartial` for managing a single prompt screen, depending on your use case.")]
         public Input<string>? Prompt { get; set; }
 
         /// <summary>
         /// Actions that go at the end of secondary actions.
         /// </summary>
         [Input("secondaryActionsEnd")]
+        [Obsolete(@"This resource is deprecated and will be removed in the next major version. Please use `auth0.PromptScreenPartials` for managing multiple prompt screens or `auth0.PromptScreenPartial` for managing a single prompt screen, depending on your use case.")]
         public Input<string>? SecondaryActionsEnd { get; set; }
 
         /// <summary>
         /// Actions that go at the start of secondary actions.
         /// </summary>
         [Input("secondaryActionsStart")]
+        [Obsolete(@"This resource is deprecated and will be removed in the next major version. Please use `auth0.PromptScreenPartials` for managing multiple prompt screens or `auth0.PromptScreenPartial` for managing a single prompt screen, depending on your use case.")]
         public Input<string>? SecondaryActionsStart { get; set; }
 
         public PromptPartialsState()
