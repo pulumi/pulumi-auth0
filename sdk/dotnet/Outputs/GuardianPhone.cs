@@ -24,10 +24,12 @@ namespace Pulumi.Auth0.Outputs
         /// <summary>
         /// Options for the various providers. This block requires `PhoneConsolidatedExperience` to be `False` on the `auth0.Tenant`.
         /// </summary>
+        [Obsolete(@"This field is deprecated in favor of the Unified Phone Experience. Use`auth0.PhoneProvider` resource instead. See the migration guide: https://auth0.com/docs/customize/phone-messages/unified-phone/migrate-to-unified-phone-experience-with-terraform.")]
         public readonly Outputs.GuardianPhoneOptions? Options;
         /// <summary>
         /// Provider to use, one of `Auth0`, `Twilio` or `phone-message-hook`. Selecting `phone-message-hook` will require a Phone Message Action to be created before. [Learn how](https://auth0.com/docs/customize/actions/flows-and-triggers/send-phone-message-flow). This field requires `PhoneConsolidatedExperience` to be `False` on the `auth0.Tenant`.
         /// </summary>
+        [Obsolete(@"This field is deprecated in favor of the Unified Phone Experience. Use`auth0.PhoneProvider` resource instead. See the migration guide: https://auth0.com/docs/customize/phone-messages/unified-phone/migrate-to-unified-phone-experience-with-terraform.")]
         public readonly string? Provider;
 
         [OutputConstructor]
@@ -42,8 +44,12 @@ namespace Pulumi.Auth0.Outputs
         {
             Enabled = enabled;
             MessageTypes = messageTypes;
+#pragma warning disable CS0618
             Options = options;
+#pragma warning restore CS0618
+#pragma warning disable CS0618
             Provider = provider;
+#pragma warning restore CS0618
         }
     }
 }

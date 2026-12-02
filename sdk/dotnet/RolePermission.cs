@@ -62,17 +62,14 @@ namespace Pulumi.Auth0
     ///         Name = "My Role",
     ///     });
     /// 
-    ///     var scopesList = resourceServerScopes.Scopes.Apply(scopes =&gt; scopes.Select(scope =&gt; 
-    ///     {
+    ///     var scopesList = resourceServerScopes.Scopes.Apply(scopes =&gt; scopes.Select(scope =&gt; {
     ///         return scope.Name;
     ///     }).ToList());
     /// 
     ///     var myRolePerm = new List&lt;Auth0.RolePermission&gt;();
-    ///     foreach (var range in scopesList.ToDictionary(item =&gt; {
-    ///         var entry = item.Value;
+    ///     foreach (var range in scopesList.ToDictionary(entry =&gt; {
     ///         return entry;
-    ///     }, item =&gt; {
-    ///         var entry = item.Value;
+    ///     }, entry =&gt; {
     ///         return entry;
     ///     }).Select(pair =&gt; new { pair.Key, pair.Value }))
     ///     {

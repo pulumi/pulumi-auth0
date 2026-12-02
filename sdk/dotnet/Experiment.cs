@@ -65,13 +65,13 @@ namespace Pulumi.Auth0
     ///         {
     ///             new Auth0.Inputs.ExperimentAllocationArgs
     ///             {
-    ///                 VariationId = loginUi.VariationIds.Apply(variationIds =&gt; variationIds.Control),
+    ///                 VariationId = loginUi.VariationIds.Apply(variationIds =&gt; variationIds["control"]),
     ///                 IsControl = true,
     ///                 Weight = 50,
     ///             },
     ///             new Auth0.Inputs.ExperimentAllocationArgs
     ///             {
-    ///                 VariationId = loginUi.VariationIds.Apply(variationIds =&gt; variationIds.New_login),
+    ///                 VariationId = loginUi.VariationIds.Apply(variationIds =&gt; variationIds["new-login"]),
     ///                 IsControl = false,
     ///                 Weight = 50,
     ///             },
@@ -113,14 +113,14 @@ namespace Pulumi.Auth0
     ///         {
     ///             new Auth0.Inputs.ExperimentAllocationArgs
     ///             {
-    ///                 VariationId = loginUi.VariationIds.Apply(variationIds =&gt; variationIds.Control),
+    ///                 VariationId = loginUi.VariationIds.Apply(variationIds =&gt; variationIds["control"]),
     ///                 IsControl = true,
     ///                 SegmentId = usTraffic.Id,
     ///                 Priority = 1,
     ///             },
     ///             new Auth0.Inputs.ExperimentAllocationArgs
     ///             {
-    ///                 VariationId = loginUi.VariationIds.Apply(variationIds =&gt; variationIds.New_login),
+    ///                 VariationId = loginUi.VariationIds.Apply(variationIds =&gt; variationIds["new-login"]),
     ///                 IsControl = false,
     ///                 IsFallback = true,
     ///             },

@@ -68,8 +68,7 @@ namespace Pulumi.Auth0
     ///         {
     ///             var scopes = values.Item1;
     ///             var identifier = values.Item2;
-    ///             return scopes.Select(entry =&gt; 
-    ///             {
+    ///             return scopes.Select(entry =&gt; {
     ///                 return 
     ///                 {
     ///                     { "name", entry.Name },

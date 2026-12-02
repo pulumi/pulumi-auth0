@@ -106,7 +106,7 @@ namespace Pulumi.Auth0
     /// 
     ///     return new Dictionary&lt;string, object?&gt;
     ///     {
-    ///         ["treatmentVariationId"] = myFlag.VariationIds.Apply(variationIds =&gt; variationIds.Treatment),
+    ///         ["treatmentVariationId"] = myFlag.VariationIds.Apply(variationIds =&gt; variationIds["treatment"]),
     ///     };
     /// });
     /// ```

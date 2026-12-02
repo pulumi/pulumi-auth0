@@ -269,6 +269,7 @@ namespace Pulumi.Auth0
         /// Set of URLs that are valid to call back from Auth0 for OIDC backchannel logout. Currently only one URL is allowed.
         /// </summary>
         [Output("oidcBackchannelLogoutUrls")]
+        [Obsolete(@"This resource is deprecated and will be removed in the next major version. Please use `OidcLogout` for managing OIDC backchannel logout URLs.")]
         public Output<ImmutableArray<string>> OidcBackchannelLogoutUrls { get; private set; } = null!;
 
         /// <summary>

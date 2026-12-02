@@ -148,6 +148,7 @@ namespace Pulumi.Auth0.Inputs
         /// This Flag is not supported by the Auth0 Management API and will be removed in the next major release.
         /// </summary>
         [Input("requirePushedAuthorizationRequests")]
+        [Obsolete(@"This Flag is not supported by the Auth0 Management API and will be removed in the next major release.")]
         public Input<bool>? RequirePushedAuthorizationRequests { get; set; }
 
         /// <summary>

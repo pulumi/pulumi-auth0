@@ -93,6 +93,7 @@ namespace Pulumi.Auth0
         /// Indicates whether this is a primary domain.
         /// </summary>
         [Output("primary")]
+        [Obsolete(@"Primary field is no longer used and will be removed in a future release.")]
         public Output<bool> Primary { get; private set; } = null!;
 
         /// <summary>
@@ -273,6 +274,7 @@ namespace Pulumi.Auth0
         /// Indicates whether this is a primary domain.
         /// </summary>
         [Input("primary")]
+        [Obsolete(@"Primary field is no longer used and will be removed in a future release.")]
         public Input<bool>? Primary { get; set; }
 
         /// <summary>

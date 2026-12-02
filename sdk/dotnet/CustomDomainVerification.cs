@@ -55,6 +55,7 @@ namespace Pulumi.Auth0
     ///         {
     ///             myDomainNameRecord,
     ///         },
+    ///         CustomTimeouts = CustomTimeouts.FromStrings(create: "15m"),
     ///     });
     /// 
     /// });

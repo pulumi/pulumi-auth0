@@ -90,6 +90,7 @@ namespace Pulumi.Auth0
         /// IDs of the Google Workspace Directory groups to synchronize.
         /// </summary>
         [Output("groupIds")]
+        [Obsolete(@"Use `Groups` instead, which exposes each group's name, email and member count alongside its ID.")]
         public Output<ImmutableArray<string>> GroupIds { get; private set; } = null!;
 
         /// <summary>
