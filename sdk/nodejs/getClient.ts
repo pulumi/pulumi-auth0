@@ -178,6 +178,10 @@ export interface GetClientResult {
      */
     readonly formTemplate: string;
     /**
+     * Configures Google account linking for this client (EA only).
+     */
+    readonly googleAccountLinkings: outputs.GetClientGoogleAccountLinking[];
+    /**
      * Types of grants that this client is authorized to use.
      */
     readonly grantTypes: string[];

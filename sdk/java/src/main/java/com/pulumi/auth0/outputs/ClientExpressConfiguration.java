@@ -55,6 +55,11 @@ public final class ClientExpressConfiguration {
      */
     private @Nullable String oktaOinClientId;
     /**
+     * @return HTTPS URL of the application&#39;s listing in the Okta Integration Network (OIN) catalog.
+     * 
+     */
+    private @Nullable String oktaOinListingUrl;
+    /**
      * @return The ID of the user attribute profile to use for this application.
      * 
      */
@@ -118,6 +123,13 @@ public final class ClientExpressConfiguration {
         return Optional.ofNullable(this.oktaOinClientId);
     }
     /**
+     * @return HTTPS URL of the application&#39;s listing in the Okta Integration Network (OIN) catalog.
+     * 
+     */
+    public Optional<String> oktaOinListingUrl() {
+        return Optional.ofNullable(this.oktaOinListingUrl);
+    }
+    /**
      * @return The ID of the user attribute profile to use for this application.
      * 
      */
@@ -142,6 +154,7 @@ public final class ClientExpressConfiguration {
         private @Nullable List<ClientExpressConfigurationLinkedClient> linkedClients;
         private @Nullable String oinSubmissionId;
         private @Nullable String oktaOinClientId;
+        private @Nullable String oktaOinListingUrl;
         private @Nullable String userAttributeProfileId;
         public Builder() {}
         public Builder(ClientExpressConfiguration defaults) {
@@ -154,6 +167,7 @@ public final class ClientExpressConfiguration {
     	      this.linkedClients = defaults.linkedClients;
     	      this.oinSubmissionId = defaults.oinSubmissionId;
     	      this.oktaOinClientId = defaults.oktaOinClientId;
+    	      this.oktaOinListingUrl = defaults.oktaOinListingUrl;
     	      this.userAttributeProfileId = defaults.userAttributeProfileId;
         }
 
@@ -209,6 +223,12 @@ public final class ClientExpressConfiguration {
             return this;
         }
         @CustomType.Setter
+        public Builder oktaOinListingUrl(@Nullable String oktaOinListingUrl) {
+
+            this.oktaOinListingUrl = oktaOinListingUrl;
+            return this;
+        }
+        @CustomType.Setter
         public Builder userAttributeProfileId(@Nullable String userAttributeProfileId) {
 
             this.userAttributeProfileId = userAttributeProfileId;
@@ -224,6 +244,7 @@ public final class ClientExpressConfiguration {
             _resultValue.linkedClients = linkedClients;
             _resultValue.oinSubmissionId = oinSubmissionId;
             _resultValue.oktaOinClientId = oktaOinClientId;
+            _resultValue.oktaOinListingUrl = oktaOinListingUrl;
             _resultValue.userAttributeProfileId = userAttributeProfileId;
             return _resultValue;
         }

@@ -31,6 +31,9 @@ import javax.annotation.Nullable;
  * &gt; Creating tenants through the Management API is not currently supported. Therefore, this resource can only
  * manage an existing tenant created through the Auth0 dashboard.
  * 
+ * &gt; The `errorPage` block in this resource and the `error` block in the `auth0.Pages` resource manage the same
+ * tenant error page setting. To avoid conflicts, configure the error page in only one of the two resources, never in both.
+ * 
  * ## Example Usage
  * 
  * <pre>
@@ -338,14 +341,14 @@ public class Tenant extends com.pulumi.resources.CustomResource {
      * 
      */
     @Export(name="errorPage", refs={TenantErrorPage.class}, tree="[0]")
-    private Output</* @Nullable */ TenantErrorPage> errorPage;
+    private Output<TenantErrorPage> errorPage;
 
     /**
      * @return Configuration for the error page
      * 
      */
-    public Output<Optional<TenantErrorPage>> errorPage() {
-        return Codegen.optional(this.errorPage);
+    public Output<TenantErrorPage> errorPage() {
+        return this.errorPage;
     }
     /**
      * Configuration settings for tenant flags.

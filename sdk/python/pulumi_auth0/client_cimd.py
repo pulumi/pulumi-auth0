@@ -22,15 +22,19 @@ __all__ = ['ClientCimdArgs', 'ClientCimd']
 class ClientCimdArgs:
     def __init__(__self__, *,
                  external_client_id: pulumi.Input[_builtins.str],
+                 agent_id: pulumi.Input[Optional[_builtins.str]] = None,
                  allowed_origins: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  app_type: pulumi.Input[Optional[_builtins.str]] = None,
                  client_metadata: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                  default_organization: pulumi.Input[Optional['ClientCimdDefaultOrganizationArgs']] = None,
                  description: pulumi.Input[Optional[_builtins.str]] = None,
                  external_client_id_version: pulumi.Input[Optional[_builtins.int]] = None,
+                 fedcm_login: pulumi.Input[Optional['ClientCimdFedcmLoginArgs']] = None,
                  grant_types: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 identity_assertion_authorization_grant: pulumi.Input[Optional['ClientCimdIdentityAssertionAuthorizationGrantArgs']] = None,
                  jwt_configuration: pulumi.Input[Optional['ClientCimdJwtConfigurationArgs']] = None,
                  oidc_conformant: pulumi.Input[Optional[_builtins.bool]] = None,
+                 oidc_support: pulumi.Input[Optional['ClientCimdOidcSupportArgs']] = None,
                  organization_discovery_methods: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  organization_require_behavior: pulumi.Input[Optional[_builtins.str]] = None,
                  organization_usage: pulumi.Input[Optional[_builtins.str]] = None,
@@ -44,15 +48,19 @@ class ClientCimdArgs:
         The set of arguments for constructing a ClientCimd resource.
 
         :param pulumi.Input[_builtins.str] external_client_id: The HTTPS URL of the Client ID Metadata Document. Must include a path component (e.g. `https://app.example.com/client.json`). This value is immutable after creation.
+        :param pulumi.Input[_builtins.str] agent_id: The ID of the agent (`Agent`) this client is linked to (EA Only). Reference it as `auth0_agent.<name>.id` so that the client is unlinked before the agent is deleted. Removing the attribute unlinks the client, including a link made outside Terraform. Requires the `update:clients` and `update:agents` scopes.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] allowed_origins: URLs that represent valid origins for cross-origin resource sharing. By default, all your callback URLs will be allowed.
         :param pulumi.Input[_builtins.str] app_type: Type of application the client represents. CIMD clients only support `native`, `spa`, and `regular_web`. Do not update this field for dynamically registered clients where `external_metadata_created_by` is set to `client`. Auth0 rejects the update.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] client_metadata: Metadata associated with the client, in the form of an object with string values (max 255 chars). Maximum of 10 metadata properties allowed. Field names (max 255 chars) are alphanumeric and may only include the following special characters: `:,-+=_*?"/\\()<>@ [Tab] [Space]`.
         :param pulumi.Input['ClientCimdDefaultOrganizationArgs'] default_organization: Configure and associate an organization with the Client
         :param pulumi.Input[_builtins.str] description: Description of the purpose of the client. Once set, removing this argument from configuration does not clear it. For admin-registered clients, set `description = ""` to clear it. Do not update this field for dynamically registered clients where `external_metadata_created_by` is set to `client`. Auth0 rejects the update.
         :param pulumi.Input[_builtins.int] external_client_id_version: Version number for external*client*id metadata document changes. Update this value to sync the client with the latest values of the json metadata document. Only applies to clients with `external_metadata_created_by` set to `admin`.
+        :param pulumi.Input['ClientCimdFedcmLoginArgs'] fedcm_login: Federated Credential Management (FedCM) configuration. (EA only)
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] grant_types: Types of grants that this client is authorized to use. CIMD clients support `authorization_code` and `refresh_token`. Do not update this field for dynamically registered clients where `external_metadata_created_by` is set to `client`. Auth0 rejects the update.
+        :param pulumi.Input['ClientCimdIdentityAssertionAuthorizationGrantArgs'] identity_assertion_authorization_grant: Configures the client to participate in the Identity Assertion Authorization Grant (ID-JAG) exchange, used for Cross App Access (XAA). (EA only)
         :param pulumi.Input['ClientCimdJwtConfigurationArgs'] jwt_configuration: Configuration settings for the JWTs issued for this client.
         :param pulumi.Input[_builtins.bool] oidc_conformant: Whether this client conforms to strict OIDC specifications. Must be `true` for CIMD clients.
+        :param pulumi.Input['ClientCimdOidcSupportArgs'] oidc_support: Controls which optional OIDC scopes the client may request. Auth0 replaces the whole object on every write and cannot clear a stored value on an OIDC conformant client, so removing this block stops Terraform from managing it and does not reset the setting on the API.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] organization_discovery_methods: Methods for discovering organizations during the pre*login*prompt. Can include `email` (allows users to find their organization by entering their email address) and/or `organization_name` (requires users to enter the organization name directly). These methods can be combined. Setting this property requires that `organization_require_behavior` is set to `pre_login_prompt`.
         :param pulumi.Input[_builtins.str] organization_require_behavior: Defines how to proceed during an authentication transaction when `organization_usage = "require"`. Can be `no_prompt` (default), `pre_login_prompt` or `post_login_prompt`.
         :param pulumi.Input[_builtins.str] organization_usage: Defines how to proceed during an authentication transaction with regards to an organization. Can be `deny` (default), `allow` or `require`.
@@ -64,6 +72,8 @@ class ClientCimdArgs:
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] web_origins: URLs that represent valid web origins for use with web message response mode.
         """
         pulumi.set(__self__, "external_client_id", external_client_id)
+        if agent_id is not None:
+            pulumi.set(__self__, "agent_id", agent_id)
         if allowed_origins is not None:
             pulumi.set(__self__, "allowed_origins", allowed_origins)
         if app_type is not None:
@@ -76,12 +86,18 @@ class ClientCimdArgs:
             pulumi.set(__self__, "description", description)
         if external_client_id_version is not None:
             pulumi.set(__self__, "external_client_id_version", external_client_id_version)
+        if fedcm_login is not None:
+            pulumi.set(__self__, "fedcm_login", fedcm_login)
         if grant_types is not None:
             pulumi.set(__self__, "grant_types", grant_types)
+        if identity_assertion_authorization_grant is not None:
+            pulumi.set(__self__, "identity_assertion_authorization_grant", identity_assertion_authorization_grant)
         if jwt_configuration is not None:
             pulumi.set(__self__, "jwt_configuration", jwt_configuration)
         if oidc_conformant is not None:
             pulumi.set(__self__, "oidc_conformant", oidc_conformant)
+        if oidc_support is not None:
+            pulumi.set(__self__, "oidc_support", oidc_support)
         if organization_discovery_methods is not None:
             pulumi.set(__self__, "organization_discovery_methods", organization_discovery_methods)
         if organization_require_behavior is not None:
@@ -112,6 +128,18 @@ class ClientCimdArgs:
     @external_client_id.setter
     def external_client_id(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "external_client_id", value)
+
+    @_builtins.property
+    @pulumi.getter(name="agentId")
+    def agent_id(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The ID of the agent (`Agent`) this client is linked to (EA Only). Reference it as `auth0_agent.<name>.id` so that the client is unlinked before the agent is deleted. Removing the attribute unlinks the client, including a link made outside Terraform. Requires the `update:clients` and `update:agents` scopes.
+        """
+        return pulumi.get(self, "agent_id")
+
+    @agent_id.setter
+    def agent_id(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "agent_id", value)
 
     @_builtins.property
     @pulumi.getter(name="allowedOrigins")
@@ -186,6 +214,18 @@ class ClientCimdArgs:
         pulumi.set(self, "external_client_id_version", value)
 
     @_builtins.property
+    @pulumi.getter(name="fedcmLogin")
+    def fedcm_login(self) -> pulumi.Input[Optional['ClientCimdFedcmLoginArgs']]:
+        """
+        Federated Credential Management (FedCM) configuration. (EA only)
+        """
+        return pulumi.get(self, "fedcm_login")
+
+    @fedcm_login.setter
+    def fedcm_login(self, value: pulumi.Input[Optional['ClientCimdFedcmLoginArgs']]):
+        pulumi.set(self, "fedcm_login", value)
+
+    @_builtins.property
     @pulumi.getter(name="grantTypes")
     def grant_types(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
@@ -196,6 +236,18 @@ class ClientCimdArgs:
     @grant_types.setter
     def grant_types(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "grant_types", value)
+
+    @_builtins.property
+    @pulumi.getter(name="identityAssertionAuthorizationGrant")
+    def identity_assertion_authorization_grant(self) -> pulumi.Input[Optional['ClientCimdIdentityAssertionAuthorizationGrantArgs']]:
+        """
+        Configures the client to participate in the Identity Assertion Authorization Grant (ID-JAG) exchange, used for Cross App Access (XAA). (EA only)
+        """
+        return pulumi.get(self, "identity_assertion_authorization_grant")
+
+    @identity_assertion_authorization_grant.setter
+    def identity_assertion_authorization_grant(self, value: pulumi.Input[Optional['ClientCimdIdentityAssertionAuthorizationGrantArgs']]):
+        pulumi.set(self, "identity_assertion_authorization_grant", value)
 
     @_builtins.property
     @pulumi.getter(name="jwtConfiguration")
@@ -220,6 +272,18 @@ class ClientCimdArgs:
     @oidc_conformant.setter
     def oidc_conformant(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "oidc_conformant", value)
+
+    @_builtins.property
+    @pulumi.getter(name="oidcSupport")
+    def oidc_support(self) -> pulumi.Input[Optional['ClientCimdOidcSupportArgs']]:
+        """
+        Controls which optional OIDC scopes the client may request. Auth0 replaces the whole object on every write and cannot clear a stored value on an OIDC conformant client, so removing this block stops Terraform from managing it and does not reset the setting on the API.
+        """
+        return pulumi.get(self, "oidc_support")
+
+    @oidc_support.setter
+    def oidc_support(self, value: pulumi.Input[Optional['ClientCimdOidcSupportArgs']]):
+        pulumi.set(self, "oidc_support", value)
 
     @_builtins.property
     @pulumi.getter(name="organizationDiscoveryMethods")
@@ -333,6 +397,7 @@ class ClientCimdArgs:
 @pulumi.input_type
 class _ClientCimdState:
     def __init__(__self__, *,
+                 agent_id: pulumi.Input[Optional[_builtins.str]] = None,
                  allowed_origins: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  app_type: pulumi.Input[Optional[_builtins.str]] = None,
                  callbacks: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
@@ -345,13 +410,16 @@ class _ClientCimdState:
                  external_metadata_created_by: pulumi.Input[Optional[_builtins.str]] = None,
                  external_metadata_status: pulumi.Input[Optional[_builtins.str]] = None,
                  external_metadata_type: pulumi.Input[Optional[_builtins.str]] = None,
+                 fedcm_login: pulumi.Input[Optional['ClientCimdFedcmLoginArgs']] = None,
                  grant_types: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 identity_assertion_authorization_grant: pulumi.Input[Optional['ClientCimdIdentityAssertionAuthorizationGrantArgs']] = None,
                  is_first_party: pulumi.Input[Optional[_builtins.bool]] = None,
                  jwks_uri: pulumi.Input[Optional[_builtins.str]] = None,
                  jwt_configuration: pulumi.Input[Optional['ClientCimdJwtConfigurationArgs']] = None,
                  logo_uri: pulumi.Input[Optional[_builtins.str]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  oidc_conformant: pulumi.Input[Optional[_builtins.bool]] = None,
+                 oidc_support: pulumi.Input[Optional['ClientCimdOidcSupportArgs']] = None,
                  organization_discovery_methods: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  organization_require_behavior: pulumi.Input[Optional[_builtins.str]] = None,
                  organization_usage: pulumi.Input[Optional[_builtins.str]] = None,
@@ -367,6 +435,7 @@ class _ClientCimdState:
         """
         Input properties used for looking up and filtering ClientCimd resources.
 
+        :param pulumi.Input[_builtins.str] agent_id: The ID of the agent (`Agent`) this client is linked to (EA Only). Reference it as `auth0_agent.<name>.id` so that the client is unlinked before the agent is deleted. Removing the attribute unlinks the client, including a link made outside Terraform. Requires the `update:clients` and `update:agents` scopes.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] allowed_origins: URLs that represent valid origins for cross-origin resource sharing. By default, all your callback URLs will be allowed.
         :param pulumi.Input[_builtins.str] app_type: Type of application the client represents. CIMD clients only support `native`, `spa`, and `regular_web`. Do not update this field for dynamically registered clients where `external_metadata_created_by` is set to `client`. Auth0 rejects the update.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] callbacks: URLs that Auth0 may call back after authentication. Derived from the CIMD metadata document.
@@ -379,13 +448,16 @@ class _ClientCimdState:
         :param pulumi.Input[_builtins.str] external_metadata_created_by: Who created the external metadata client: `admin` (via Management API) or `client` (dynamically self-registered). Read-only; available in Terraform state after import, not in generated configuration.
         :param pulumi.Input[_builtins.str] external_metadata_status: Whether Auth0 can resolve the Client ID Metadata Document from its cache or the document URL: `available` or `unavailable` (EA only).
         :param pulumi.Input[_builtins.str] external_metadata_type: Type of external metadata. Always `cimd` for CIMD-registered clients.
+        :param pulumi.Input['ClientCimdFedcmLoginArgs'] fedcm_login: Federated Credential Management (FedCM) configuration. (EA only)
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] grant_types: Types of grants that this client is authorized to use. CIMD clients support `authorization_code` and `refresh_token`. Do not update this field for dynamically registered clients where `external_metadata_created_by` is set to `client`. Auth0 rejects the update.
+        :param pulumi.Input['ClientCimdIdentityAssertionAuthorizationGrantArgs'] identity_assertion_authorization_grant: Configures the client to participate in the Identity Assertion Authorization Grant (ID-JAG) exchange, used for Cross App Access (XAA). (EA only)
         :param pulumi.Input[_builtins.bool] is_first_party: Whether this is a first-party client. Always `false` for CIMD clients.
         :param pulumi.Input[_builtins.str] jwks_uri: URL for the JSON Web Key Set (JWKS) containing the public keys used for `private_key_jwt` authentication.
         :param pulumi.Input['ClientCimdJwtConfigurationArgs'] jwt_configuration: Configuration settings for the JWTs issued for this client.
         :param pulumi.Input[_builtins.str] logo_uri: URL of the logo for this client, derived from the CIMD metadata document.
         :param pulumi.Input[_builtins.str] name: Name of the client, derived from the CIMD metadata document.
         :param pulumi.Input[_builtins.bool] oidc_conformant: Whether this client conforms to strict OIDC specifications. Must be `true` for CIMD clients.
+        :param pulumi.Input['ClientCimdOidcSupportArgs'] oidc_support: Controls which optional OIDC scopes the client may request. Auth0 replaces the whole object on every write and cannot clear a stored value on an OIDC conformant client, so removing this block stops Terraform from managing it and does not reset the setting on the API.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] organization_discovery_methods: Methods for discovering organizations during the pre*login*prompt. Can include `email` (allows users to find their organization by entering their email address) and/or `organization_name` (requires users to enter the organization name directly). These methods can be combined. Setting this property requires that `organization_require_behavior` is set to `pre_login_prompt`.
         :param pulumi.Input[_builtins.str] organization_require_behavior: Defines how to proceed during an authentication transaction when `organization_usage = "require"`. Can be `no_prompt` (default), `pre_login_prompt` or `post_login_prompt`.
         :param pulumi.Input[_builtins.str] organization_usage: Defines how to proceed during an authentication transaction with regards to an organization. Can be `deny` (default), `allow` or `require`.
@@ -399,6 +471,8 @@ class _ClientCimdState:
         :param pulumi.Input[Sequence[pulumi.Input['ClientCimdValidationArgs']]] validations: Validation result of the CIMD metadata document.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] web_origins: URLs that represent valid web origins for use with web message response mode.
         """
+        if agent_id is not None:
+            pulumi.set(__self__, "agent_id", agent_id)
         if allowed_origins is not None:
             pulumi.set(__self__, "allowed_origins", allowed_origins)
         if app_type is not None:
@@ -423,8 +497,12 @@ class _ClientCimdState:
             pulumi.set(__self__, "external_metadata_status", external_metadata_status)
         if external_metadata_type is not None:
             pulumi.set(__self__, "external_metadata_type", external_metadata_type)
+        if fedcm_login is not None:
+            pulumi.set(__self__, "fedcm_login", fedcm_login)
         if grant_types is not None:
             pulumi.set(__self__, "grant_types", grant_types)
+        if identity_assertion_authorization_grant is not None:
+            pulumi.set(__self__, "identity_assertion_authorization_grant", identity_assertion_authorization_grant)
         if is_first_party is not None:
             pulumi.set(__self__, "is_first_party", is_first_party)
         if jwks_uri is not None:
@@ -437,6 +515,8 @@ class _ClientCimdState:
             pulumi.set(__self__, "name", name)
         if oidc_conformant is not None:
             pulumi.set(__self__, "oidc_conformant", oidc_conformant)
+        if oidc_support is not None:
+            pulumi.set(__self__, "oidc_support", oidc_support)
         if organization_discovery_methods is not None:
             pulumi.set(__self__, "organization_discovery_methods", organization_discovery_methods)
         if organization_require_behavior is not None:
@@ -461,6 +541,18 @@ class _ClientCimdState:
             pulumi.set(__self__, "validations", validations)
         if web_origins is not None:
             pulumi.set(__self__, "web_origins", web_origins)
+
+    @_builtins.property
+    @pulumi.getter(name="agentId")
+    def agent_id(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The ID of the agent (`Agent`) this client is linked to (EA Only). Reference it as `auth0_agent.<name>.id` so that the client is unlinked before the agent is deleted. Removing the attribute unlinks the client, including a link made outside Terraform. Requires the `update:clients` and `update:agents` scopes.
+        """
+        return pulumi.get(self, "agent_id")
+
+    @agent_id.setter
+    def agent_id(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "agent_id", value)
 
     @_builtins.property
     @pulumi.getter(name="allowedOrigins")
@@ -607,6 +699,18 @@ class _ClientCimdState:
         pulumi.set(self, "external_metadata_type", value)
 
     @_builtins.property
+    @pulumi.getter(name="fedcmLogin")
+    def fedcm_login(self) -> pulumi.Input[Optional['ClientCimdFedcmLoginArgs']]:
+        """
+        Federated Credential Management (FedCM) configuration. (EA only)
+        """
+        return pulumi.get(self, "fedcm_login")
+
+    @fedcm_login.setter
+    def fedcm_login(self, value: pulumi.Input[Optional['ClientCimdFedcmLoginArgs']]):
+        pulumi.set(self, "fedcm_login", value)
+
+    @_builtins.property
     @pulumi.getter(name="grantTypes")
     def grant_types(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
@@ -617,6 +721,18 @@ class _ClientCimdState:
     @grant_types.setter
     def grant_types(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "grant_types", value)
+
+    @_builtins.property
+    @pulumi.getter(name="identityAssertionAuthorizationGrant")
+    def identity_assertion_authorization_grant(self) -> pulumi.Input[Optional['ClientCimdIdentityAssertionAuthorizationGrantArgs']]:
+        """
+        Configures the client to participate in the Identity Assertion Authorization Grant (ID-JAG) exchange, used for Cross App Access (XAA). (EA only)
+        """
+        return pulumi.get(self, "identity_assertion_authorization_grant")
+
+    @identity_assertion_authorization_grant.setter
+    def identity_assertion_authorization_grant(self, value: pulumi.Input[Optional['ClientCimdIdentityAssertionAuthorizationGrantArgs']]):
+        pulumi.set(self, "identity_assertion_authorization_grant", value)
 
     @_builtins.property
     @pulumi.getter(name="isFirstParty")
@@ -689,6 +805,18 @@ class _ClientCimdState:
     @oidc_conformant.setter
     def oidc_conformant(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "oidc_conformant", value)
+
+    @_builtins.property
+    @pulumi.getter(name="oidcSupport")
+    def oidc_support(self) -> pulumi.Input[Optional['ClientCimdOidcSupportArgs']]:
+        """
+        Controls which optional OIDC scopes the client may request. Auth0 replaces the whole object on every write and cannot clear a stored value on an OIDC conformant client, so removing this block stops Terraform from managing it and does not reset the setting on the API.
+        """
+        return pulumi.get(self, "oidc_support")
+
+    @oidc_support.setter
+    def oidc_support(self, value: pulumi.Input[Optional['ClientCimdOidcSupportArgs']]):
+        pulumi.set(self, "oidc_support", value)
 
     @_builtins.property
     @pulumi.getter(name="organizationDiscoveryMethods")
@@ -841,6 +969,7 @@ class ClientCimd(pulumi.CustomResource):
     def __init__(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
+                 agent_id: pulumi.Input[Optional[_builtins.str]] = None,
                  allowed_origins: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  app_type: pulumi.Input[Optional[_builtins.str]] = None,
                  client_metadata: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
@@ -848,9 +977,12 @@ class ClientCimd(pulumi.CustomResource):
                  description: pulumi.Input[Optional[_builtins.str]] = None,
                  external_client_id: pulumi.Input[Optional[_builtins.str]] = None,
                  external_client_id_version: pulumi.Input[Optional[_builtins.int]] = None,
+                 fedcm_login: pulumi.Input[Optional[Union['ClientCimdFedcmLoginArgs', 'ClientCimdFedcmLoginArgsDict', 'outputs.ClientCimdFedcmLogin']]] = None,
                  grant_types: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 identity_assertion_authorization_grant: pulumi.Input[Optional[Union['ClientCimdIdentityAssertionAuthorizationGrantArgs', 'ClientCimdIdentityAssertionAuthorizationGrantArgsDict', 'outputs.ClientCimdIdentityAssertionAuthorizationGrant']]] = None,
                  jwt_configuration: pulumi.Input[Optional[Union['ClientCimdJwtConfigurationArgs', 'ClientCimdJwtConfigurationArgsDict', 'outputs.ClientCimdJwtConfiguration']]] = None,
                  oidc_conformant: pulumi.Input[Optional[_builtins.bool]] = None,
+                 oidc_support: pulumi.Input[Optional[Union['ClientCimdOidcSupportArgs', 'ClientCimdOidcSupportArgsDict', 'outputs.ClientCimdOidcSupport']]] = None,
                  organization_discovery_methods: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  organization_require_behavior: pulumi.Input[Optional[_builtins.str]] = None,
                  organization_usage: pulumi.Input[Optional[_builtins.str]] = None,
@@ -873,6 +1005,10 @@ class ClientCimd(pulumi.CustomResource):
         import pulumi_auth0 as auth0
 
         minimal_client = auth0.ClientCimd("minimal_client", external_client_id="https://mcp-agent1.example.com/oauth/metadata.json")
+        # Available in Early Access (EA). Referenced by `agent_id` below.
+        my_agent = auth0.Agent("my_agent",
+            name="My Agent",
+            external_agent_id="my-agent-001")
         my_mcp_agent = auth0.ClientCimd("my_mcp_agent",
             jwt_configuration={
                 "lifetime_in_seconds": 300,
@@ -887,11 +1023,27 @@ class ClientCimd(pulumi.CustomResource):
                 "infinite_idle_token_lifetime": False,
                 "leeway": 0,
             },
+            fedcm_login={
+                "google": {
+                    "is_enabled": True,
+                },
+            },
+            identity_assertion_authorization_grant={
+                "active": True,
+            },
+            oidc_support={
+                "is_allowed": True,
+                "allowed_scopes": [
+                    "profile",
+                    "email",
+                ],
+            },
             external_client_id="https://mcp-agent2.example.com/.well-known/client.json",
             external_client_id_version=1,
             description="MCP Agent - Production",
             app_type="spa",
             oidc_conformant=True,
+            agent_id=my_agent.id,
             allowed_origins=["https://mcp-agent2.example.com"],
             web_origins=["https://mcp-agent2.example.com"],
             grant_types=[
@@ -918,6 +1070,7 @@ class ClientCimd(pulumi.CustomResource):
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
+        :param pulumi.Input[_builtins.str] agent_id: The ID of the agent (`Agent`) this client is linked to (EA Only). Reference it as `auth0_agent.<name>.id` so that the client is unlinked before the agent is deleted. Removing the attribute unlinks the client, including a link made outside Terraform. Requires the `update:clients` and `update:agents` scopes.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] allowed_origins: URLs that represent valid origins for cross-origin resource sharing. By default, all your callback URLs will be allowed.
         :param pulumi.Input[_builtins.str] app_type: Type of application the client represents. CIMD clients only support `native`, `spa`, and `regular_web`. Do not update this field for dynamically registered clients where `external_metadata_created_by` is set to `client`. Auth0 rejects the update.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] client_metadata: Metadata associated with the client, in the form of an object with string values (max 255 chars). Maximum of 10 metadata properties allowed. Field names (max 255 chars) are alphanumeric and may only include the following special characters: `:,-+=_*?"/\\()<>@ [Tab] [Space]`.
@@ -925,9 +1078,12 @@ class ClientCimd(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] description: Description of the purpose of the client. Once set, removing this argument from configuration does not clear it. For admin-registered clients, set `description = ""` to clear it. Do not update this field for dynamically registered clients where `external_metadata_created_by` is set to `client`. Auth0 rejects the update.
         :param pulumi.Input[_builtins.str] external_client_id: The HTTPS URL of the Client ID Metadata Document. Must include a path component (e.g. `https://app.example.com/client.json`). This value is immutable after creation.
         :param pulumi.Input[_builtins.int] external_client_id_version: Version number for external*client*id metadata document changes. Update this value to sync the client with the latest values of the json metadata document. Only applies to clients with `external_metadata_created_by` set to `admin`.
+        :param pulumi.Input[Union['ClientCimdFedcmLoginArgs', 'ClientCimdFedcmLoginArgsDict', 'outputs.ClientCimdFedcmLogin']] fedcm_login: Federated Credential Management (FedCM) configuration. (EA only)
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] grant_types: Types of grants that this client is authorized to use. CIMD clients support `authorization_code` and `refresh_token`. Do not update this field for dynamically registered clients where `external_metadata_created_by` is set to `client`. Auth0 rejects the update.
+        :param pulumi.Input[Union['ClientCimdIdentityAssertionAuthorizationGrantArgs', 'ClientCimdIdentityAssertionAuthorizationGrantArgsDict', 'outputs.ClientCimdIdentityAssertionAuthorizationGrant']] identity_assertion_authorization_grant: Configures the client to participate in the Identity Assertion Authorization Grant (ID-JAG) exchange, used for Cross App Access (XAA). (EA only)
         :param pulumi.Input[Union['ClientCimdJwtConfigurationArgs', 'ClientCimdJwtConfigurationArgsDict', 'outputs.ClientCimdJwtConfiguration']] jwt_configuration: Configuration settings for the JWTs issued for this client.
         :param pulumi.Input[_builtins.bool] oidc_conformant: Whether this client conforms to strict OIDC specifications. Must be `true` for CIMD clients.
+        :param pulumi.Input[Union['ClientCimdOidcSupportArgs', 'ClientCimdOidcSupportArgsDict', 'outputs.ClientCimdOidcSupport']] oidc_support: Controls which optional OIDC scopes the client may request. Auth0 replaces the whole object on every write and cannot clear a stored value on an OIDC conformant client, so removing this block stops Terraform from managing it and does not reset the setting on the API.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] organization_discovery_methods: Methods for discovering organizations during the pre*login*prompt. Can include `email` (allows users to find their organization by entering their email address) and/or `organization_name` (requires users to enter the organization name directly). These methods can be combined. Setting this property requires that `organization_require_behavior` is set to `pre_login_prompt`.
         :param pulumi.Input[_builtins.str] organization_require_behavior: Defines how to proceed during an authentication transaction when `organization_usage = "require"`. Can be `no_prompt` (default), `pre_login_prompt` or `post_login_prompt`.
         :param pulumi.Input[_builtins.str] organization_usage: Defines how to proceed during an authentication transaction with regards to an organization. Can be `deny` (default), `allow` or `require`.
@@ -956,6 +1112,10 @@ class ClientCimd(pulumi.CustomResource):
         import pulumi_auth0 as auth0
 
         minimal_client = auth0.ClientCimd("minimal_client", external_client_id="https://mcp-agent1.example.com/oauth/metadata.json")
+        # Available in Early Access (EA). Referenced by `agent_id` below.
+        my_agent = auth0.Agent("my_agent",
+            name="My Agent",
+            external_agent_id="my-agent-001")
         my_mcp_agent = auth0.ClientCimd("my_mcp_agent",
             jwt_configuration={
                 "lifetime_in_seconds": 300,
@@ -970,11 +1130,27 @@ class ClientCimd(pulumi.CustomResource):
                 "infinite_idle_token_lifetime": False,
                 "leeway": 0,
             },
+            fedcm_login={
+                "google": {
+                    "is_enabled": True,
+                },
+            },
+            identity_assertion_authorization_grant={
+                "active": True,
+            },
+            oidc_support={
+                "is_allowed": True,
+                "allowed_scopes": [
+                    "profile",
+                    "email",
+                ],
+            },
             external_client_id="https://mcp-agent2.example.com/.well-known/client.json",
             external_client_id_version=1,
             description="MCP Agent - Production",
             app_type="spa",
             oidc_conformant=True,
+            agent_id=my_agent.id,
             allowed_origins=["https://mcp-agent2.example.com"],
             web_origins=["https://mcp-agent2.example.com"],
             grant_types=[
@@ -1014,6 +1190,7 @@ class ClientCimd(pulumi.CustomResource):
     def _internal_init(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
+                 agent_id: pulumi.Input[Optional[_builtins.str]] = None,
                  allowed_origins: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  app_type: pulumi.Input[Optional[_builtins.str]] = None,
                  client_metadata: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
@@ -1021,9 +1198,12 @@ class ClientCimd(pulumi.CustomResource):
                  description: pulumi.Input[Optional[_builtins.str]] = None,
                  external_client_id: pulumi.Input[Optional[_builtins.str]] = None,
                  external_client_id_version: pulumi.Input[Optional[_builtins.int]] = None,
+                 fedcm_login: pulumi.Input[Optional[Union['ClientCimdFedcmLoginArgs', 'ClientCimdFedcmLoginArgsDict', 'outputs.ClientCimdFedcmLogin']]] = None,
                  grant_types: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 identity_assertion_authorization_grant: pulumi.Input[Optional[Union['ClientCimdIdentityAssertionAuthorizationGrantArgs', 'ClientCimdIdentityAssertionAuthorizationGrantArgsDict', 'outputs.ClientCimdIdentityAssertionAuthorizationGrant']]] = None,
                  jwt_configuration: pulumi.Input[Optional[Union['ClientCimdJwtConfigurationArgs', 'ClientCimdJwtConfigurationArgsDict', 'outputs.ClientCimdJwtConfiguration']]] = None,
                  oidc_conformant: pulumi.Input[Optional[_builtins.bool]] = None,
+                 oidc_support: pulumi.Input[Optional[Union['ClientCimdOidcSupportArgs', 'ClientCimdOidcSupportArgsDict', 'outputs.ClientCimdOidcSupport']]] = None,
                  organization_discovery_methods: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  organization_require_behavior: pulumi.Input[Optional[_builtins.str]] = None,
                  organization_usage: pulumi.Input[Optional[_builtins.str]] = None,
@@ -1042,6 +1222,7 @@ class ClientCimd(pulumi.CustomResource):
                 raise TypeError('__props__ is only valid when passed in combination with a valid opts.id to get an existing resource')
             __props__ = ClientCimdArgs.__new__(ClientCimdArgs)
 
+            __props__.__dict__["agent_id"] = agent_id
             __props__.__dict__["allowed_origins"] = allowed_origins
             __props__.__dict__["app_type"] = app_type
             __props__.__dict__["client_metadata"] = client_metadata
@@ -1051,9 +1232,12 @@ class ClientCimd(pulumi.CustomResource):
                 raise TypeError("Missing required property 'external_client_id'")
             __props__.__dict__["external_client_id"] = external_client_id
             __props__.__dict__["external_client_id_version"] = external_client_id_version
+            __props__.__dict__["fedcm_login"] = fedcm_login
             __props__.__dict__["grant_types"] = grant_types
+            __props__.__dict__["identity_assertion_authorization_grant"] = identity_assertion_authorization_grant
             __props__.__dict__["jwt_configuration"] = jwt_configuration
             __props__.__dict__["oidc_conformant"] = oidc_conformant
+            __props__.__dict__["oidc_support"] = oidc_support
             __props__.__dict__["organization_discovery_methods"] = organization_discovery_methods
             __props__.__dict__["organization_require_behavior"] = organization_require_behavior
             __props__.__dict__["organization_usage"] = organization_usage
@@ -1087,6 +1271,7 @@ class ClientCimd(pulumi.CustomResource):
     def get(resource_name: str,
             id: pulumi.Input[str],
             opts: Optional[pulumi.ResourceOptions] = None,
+            agent_id: pulumi.Input[Optional[_builtins.str]] = None,
             allowed_origins: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
             app_type: pulumi.Input[Optional[_builtins.str]] = None,
             callbacks: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
@@ -1099,13 +1284,16 @@ class ClientCimd(pulumi.CustomResource):
             external_metadata_created_by: pulumi.Input[Optional[_builtins.str]] = None,
             external_metadata_status: pulumi.Input[Optional[_builtins.str]] = None,
             external_metadata_type: pulumi.Input[Optional[_builtins.str]] = None,
+            fedcm_login: pulumi.Input[Optional[Union['ClientCimdFedcmLoginArgs', 'ClientCimdFedcmLoginArgsDict', 'outputs.ClientCimdFedcmLogin']]] = None,
             grant_types: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+            identity_assertion_authorization_grant: pulumi.Input[Optional[Union['ClientCimdIdentityAssertionAuthorizationGrantArgs', 'ClientCimdIdentityAssertionAuthorizationGrantArgsDict', 'outputs.ClientCimdIdentityAssertionAuthorizationGrant']]] = None,
             is_first_party: pulumi.Input[Optional[_builtins.bool]] = None,
             jwks_uri: pulumi.Input[Optional[_builtins.str]] = None,
             jwt_configuration: pulumi.Input[Optional[Union['ClientCimdJwtConfigurationArgs', 'ClientCimdJwtConfigurationArgsDict', 'outputs.ClientCimdJwtConfiguration']]] = None,
             logo_uri: pulumi.Input[Optional[_builtins.str]] = None,
             name: pulumi.Input[Optional[_builtins.str]] = None,
             oidc_conformant: pulumi.Input[Optional[_builtins.bool]] = None,
+            oidc_support: pulumi.Input[Optional[Union['ClientCimdOidcSupportArgs', 'ClientCimdOidcSupportArgsDict', 'outputs.ClientCimdOidcSupport']]] = None,
             organization_discovery_methods: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
             organization_require_behavior: pulumi.Input[Optional[_builtins.str]] = None,
             organization_usage: pulumi.Input[Optional[_builtins.str]] = None,
@@ -1125,6 +1313,7 @@ class ClientCimd(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
+        :param pulumi.Input[_builtins.str] agent_id: The ID of the agent (`Agent`) this client is linked to (EA Only). Reference it as `auth0_agent.<name>.id` so that the client is unlinked before the agent is deleted. Removing the attribute unlinks the client, including a link made outside Terraform. Requires the `update:clients` and `update:agents` scopes.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] allowed_origins: URLs that represent valid origins for cross-origin resource sharing. By default, all your callback URLs will be allowed.
         :param pulumi.Input[_builtins.str] app_type: Type of application the client represents. CIMD clients only support `native`, `spa`, and `regular_web`. Do not update this field for dynamically registered clients where `external_metadata_created_by` is set to `client`. Auth0 rejects the update.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] callbacks: URLs that Auth0 may call back after authentication. Derived from the CIMD metadata document.
@@ -1137,13 +1326,16 @@ class ClientCimd(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] external_metadata_created_by: Who created the external metadata client: `admin` (via Management API) or `client` (dynamically self-registered). Read-only; available in Terraform state after import, not in generated configuration.
         :param pulumi.Input[_builtins.str] external_metadata_status: Whether Auth0 can resolve the Client ID Metadata Document from its cache or the document URL: `available` or `unavailable` (EA only).
         :param pulumi.Input[_builtins.str] external_metadata_type: Type of external metadata. Always `cimd` for CIMD-registered clients.
+        :param pulumi.Input[Union['ClientCimdFedcmLoginArgs', 'ClientCimdFedcmLoginArgsDict', 'outputs.ClientCimdFedcmLogin']] fedcm_login: Federated Credential Management (FedCM) configuration. (EA only)
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] grant_types: Types of grants that this client is authorized to use. CIMD clients support `authorization_code` and `refresh_token`. Do not update this field for dynamically registered clients where `external_metadata_created_by` is set to `client`. Auth0 rejects the update.
+        :param pulumi.Input[Union['ClientCimdIdentityAssertionAuthorizationGrantArgs', 'ClientCimdIdentityAssertionAuthorizationGrantArgsDict', 'outputs.ClientCimdIdentityAssertionAuthorizationGrant']] identity_assertion_authorization_grant: Configures the client to participate in the Identity Assertion Authorization Grant (ID-JAG) exchange, used for Cross App Access (XAA). (EA only)
         :param pulumi.Input[_builtins.bool] is_first_party: Whether this is a first-party client. Always `false` for CIMD clients.
         :param pulumi.Input[_builtins.str] jwks_uri: URL for the JSON Web Key Set (JWKS) containing the public keys used for `private_key_jwt` authentication.
         :param pulumi.Input[Union['ClientCimdJwtConfigurationArgs', 'ClientCimdJwtConfigurationArgsDict', 'outputs.ClientCimdJwtConfiguration']] jwt_configuration: Configuration settings for the JWTs issued for this client.
         :param pulumi.Input[_builtins.str] logo_uri: URL of the logo for this client, derived from the CIMD metadata document.
         :param pulumi.Input[_builtins.str] name: Name of the client, derived from the CIMD metadata document.
         :param pulumi.Input[_builtins.bool] oidc_conformant: Whether this client conforms to strict OIDC specifications. Must be `true` for CIMD clients.
+        :param pulumi.Input[Union['ClientCimdOidcSupportArgs', 'ClientCimdOidcSupportArgsDict', 'outputs.ClientCimdOidcSupport']] oidc_support: Controls which optional OIDC scopes the client may request. Auth0 replaces the whole object on every write and cannot clear a stored value on an OIDC conformant client, so removing this block stops Terraform from managing it and does not reset the setting on the API.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] organization_discovery_methods: Methods for discovering organizations during the pre*login*prompt. Can include `email` (allows users to find their organization by entering their email address) and/or `organization_name` (requires users to enter the organization name directly). These methods can be combined. Setting this property requires that `organization_require_behavior` is set to `pre_login_prompt`.
         :param pulumi.Input[_builtins.str] organization_require_behavior: Defines how to proceed during an authentication transaction when `organization_usage = "require"`. Can be `no_prompt` (default), `pre_login_prompt` or `post_login_prompt`.
         :param pulumi.Input[_builtins.str] organization_usage: Defines how to proceed during an authentication transaction with regards to an organization. Can be `deny` (default), `allow` or `require`.
@@ -1161,6 +1353,7 @@ class ClientCimd(pulumi.CustomResource):
 
         __props__ = _ClientCimdState.__new__(_ClientCimdState)
 
+        __props__.__dict__["agent_id"] = agent_id
         __props__.__dict__["allowed_origins"] = allowed_origins
         __props__.__dict__["app_type"] = app_type
         __props__.__dict__["callbacks"] = callbacks
@@ -1173,13 +1366,16 @@ class ClientCimd(pulumi.CustomResource):
         __props__.__dict__["external_metadata_created_by"] = external_metadata_created_by
         __props__.__dict__["external_metadata_status"] = external_metadata_status
         __props__.__dict__["external_metadata_type"] = external_metadata_type
+        __props__.__dict__["fedcm_login"] = fedcm_login
         __props__.__dict__["grant_types"] = grant_types
+        __props__.__dict__["identity_assertion_authorization_grant"] = identity_assertion_authorization_grant
         __props__.__dict__["is_first_party"] = is_first_party
         __props__.__dict__["jwks_uri"] = jwks_uri
         __props__.__dict__["jwt_configuration"] = jwt_configuration
         __props__.__dict__["logo_uri"] = logo_uri
         __props__.__dict__["name"] = name
         __props__.__dict__["oidc_conformant"] = oidc_conformant
+        __props__.__dict__["oidc_support"] = oidc_support
         __props__.__dict__["organization_discovery_methods"] = organization_discovery_methods
         __props__.__dict__["organization_require_behavior"] = organization_require_behavior
         __props__.__dict__["organization_usage"] = organization_usage
@@ -1197,6 +1393,7 @@ class ClientCimd(pulumi.CustomResource):
     @staticmethod
     def exists(id: pulumi.Input[str],
             opts: Optional[pulumi.ResourceOptions] = None,
+            agent_id: pulumi.Input[Optional[_builtins.str]] = None,
             allowed_origins: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
             app_type: pulumi.Input[Optional[_builtins.str]] = None,
             callbacks: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
@@ -1209,13 +1406,16 @@ class ClientCimd(pulumi.CustomResource):
             external_metadata_created_by: pulumi.Input[Optional[_builtins.str]] = None,
             external_metadata_status: pulumi.Input[Optional[_builtins.str]] = None,
             external_metadata_type: pulumi.Input[Optional[_builtins.str]] = None,
+            fedcm_login: pulumi.Input[Optional[Union['ClientCimdFedcmLoginArgs', 'ClientCimdFedcmLoginArgsDict', 'outputs.ClientCimdFedcmLogin']]] = None,
             grant_types: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+            identity_assertion_authorization_grant: pulumi.Input[Optional[Union['ClientCimdIdentityAssertionAuthorizationGrantArgs', 'ClientCimdIdentityAssertionAuthorizationGrantArgsDict', 'outputs.ClientCimdIdentityAssertionAuthorizationGrant']]] = None,
             is_first_party: pulumi.Input[Optional[_builtins.bool]] = None,
             jwks_uri: pulumi.Input[Optional[_builtins.str]] = None,
             jwt_configuration: pulumi.Input[Optional[Union['ClientCimdJwtConfigurationArgs', 'ClientCimdJwtConfigurationArgsDict', 'outputs.ClientCimdJwtConfiguration']]] = None,
             logo_uri: pulumi.Input[Optional[_builtins.str]] = None,
             name: pulumi.Input[Optional[_builtins.str]] = None,
             oidc_conformant: pulumi.Input[Optional[_builtins.bool]] = None,
+            oidc_support: pulumi.Input[Optional[Union['ClientCimdOidcSupportArgs', 'ClientCimdOidcSupportArgsDict', 'outputs.ClientCimdOidcSupport']]] = None,
             organization_discovery_methods: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
             organization_require_behavior: pulumi.Input[Optional[_builtins.str]] = None,
             organization_usage: pulumi.Input[Optional[_builtins.str]] = None,
@@ -1229,6 +1429,7 @@ class ClientCimd(pulumi.CustomResource):
             validations: pulumi.Input[Optional[Sequence[pulumi.Input[Union['ClientCimdValidationArgs', 'ClientCimdValidationArgsDict', 'outputs.ClientCimdValidation']]]]] = None,
             web_origins: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None) -> pulumi.Output[bool]:
         __props__: dict = {}
+        __props__["agentId"] = agent_id
         __props__["allowedOrigins"] = allowed_origins
         __props__["appType"] = app_type
         __props__["callbacks"] = callbacks
@@ -1241,13 +1442,16 @@ class ClientCimd(pulumi.CustomResource):
         __props__["externalMetadataCreatedBy"] = external_metadata_created_by
         __props__["externalMetadataStatus"] = external_metadata_status
         __props__["externalMetadataType"] = external_metadata_type
+        __props__["fedcmLogin"] = fedcm_login
         __props__["grantTypes"] = grant_types
+        __props__["identityAssertionAuthorizationGrant"] = identity_assertion_authorization_grant
         __props__["isFirstParty"] = is_first_party
         __props__["jwksUri"] = jwks_uri
         __props__["jwtConfiguration"] = jwt_configuration
         __props__["logoUri"] = logo_uri
         __props__["name"] = name
         __props__["oidcConformant"] = oidc_conformant
+        __props__["oidcSupport"] = oidc_support
         __props__["organizationDiscoveryMethods"] = organization_discovery_methods
         __props__["organizationRequireBehavior"] = organization_require_behavior
         __props__["organizationUsage"] = organization_usage
@@ -1261,6 +1465,14 @@ class ClientCimd(pulumi.CustomResource):
         __props__["validations"] = validations
         __props__["webOrigins"] = web_origins
         return pulumi.runtime.exists_resource(None, 'auth0:index/clientCimd:ClientCimd', id, __props__, opts or pulumi.ResourceOptions())
+
+    @_builtins.property
+    @pulumi.getter(name="agentId")
+    def agent_id(self) -> pulumi.Output[Optional[_builtins.str]]:
+        """
+        The ID of the agent (`Agent`) this client is linked to (EA Only). Reference it as `auth0_agent.<name>.id` so that the client is unlinked before the agent is deleted. Removing the attribute unlinks the client, including a link made outside Terraform. Requires the `update:clients` and `update:agents` scopes.
+        """
+        return pulumi.get(self, "agent_id")
 
     @_builtins.property
     @pulumi.getter(name="allowedOrigins")
@@ -1359,12 +1571,28 @@ class ClientCimd(pulumi.CustomResource):
         return pulumi.get(self, "external_metadata_type")
 
     @_builtins.property
+    @pulumi.getter(name="fedcmLogin")
+    def fedcm_login(self) -> pulumi.Output[Optional['outputs.ClientCimdFedcmLogin']]:
+        """
+        Federated Credential Management (FedCM) configuration. (EA only)
+        """
+        return pulumi.get(self, "fedcm_login")
+
+    @_builtins.property
     @pulumi.getter(name="grantTypes")
     def grant_types(self) -> pulumi.Output[Sequence[_builtins.str]]:
         """
         Types of grants that this client is authorized to use. CIMD clients support `authorization_code` and `refresh_token`. Do not update this field for dynamically registered clients where `external_metadata_created_by` is set to `client`. Auth0 rejects the update.
         """
         return pulumi.get(self, "grant_types")
+
+    @_builtins.property
+    @pulumi.getter(name="identityAssertionAuthorizationGrant")
+    def identity_assertion_authorization_grant(self) -> pulumi.Output[Optional['outputs.ClientCimdIdentityAssertionAuthorizationGrant']]:
+        """
+        Configures the client to participate in the Identity Assertion Authorization Grant (ID-JAG) exchange, used for Cross App Access (XAA). (EA only)
+        """
+        return pulumi.get(self, "identity_assertion_authorization_grant")
 
     @_builtins.property
     @pulumi.getter(name="isFirstParty")
@@ -1413,6 +1641,14 @@ class ClientCimd(pulumi.CustomResource):
         Whether this client conforms to strict OIDC specifications. Must be `true` for CIMD clients.
         """
         return pulumi.get(self, "oidc_conformant")
+
+    @_builtins.property
+    @pulumi.getter(name="oidcSupport")
+    def oidc_support(self) -> pulumi.Output['outputs.ClientCimdOidcSupport']:
+        """
+        Controls which optional OIDC scopes the client may request. Auth0 replaces the whole object on every write and cannot clear a stored value on an OIDC conformant client, so removing this block stops Terraform from managing it and does not reset the setting on the API.
+        """
+        return pulumi.get(self, "oidc_support")
 
     @_builtins.property
     @pulumi.getter(name="organizationDiscoveryMethods")

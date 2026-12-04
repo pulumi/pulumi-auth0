@@ -139,6 +139,21 @@ public final class ClientExpressConfigurationArgs extends com.pulumi.resources.R
     }
 
     /**
+     * HTTPS URL of the application&#39;s listing in the Okta Integration Network (OIN) catalog.
+     * 
+     */
+    @Import(name="oktaOinListingUrl")
+    private @Nullable Output<String> oktaOinListingUrl;
+
+    /**
+     * @return HTTPS URL of the application&#39;s listing in the Okta Integration Network (OIN) catalog.
+     * 
+     */
+    public Optional<Output<String>> oktaOinListingUrl() {
+        return Optional.ofNullable(this.oktaOinListingUrl);
+    }
+
+    /**
      * The ID of the user attribute profile to use for this application.
      * 
      */
@@ -164,6 +179,7 @@ public final class ClientExpressConfigurationArgs extends com.pulumi.resources.R
         this.linkedClients = $.linkedClients;
         this.oinSubmissionId = $.oinSubmissionId;
         this.oktaOinClientId = $.oktaOinClientId;
+        this.oktaOinListingUrl = $.oktaOinListingUrl;
         this.userAttributeProfileId = $.userAttributeProfileId;
     }
 
@@ -361,6 +377,27 @@ public final class ClientExpressConfigurationArgs extends com.pulumi.resources.R
          */
         public Builder oktaOinClientId(String oktaOinClientId) {
             return oktaOinClientId(Output.of(oktaOinClientId));
+        }
+
+        /**
+         * @param oktaOinListingUrl HTTPS URL of the application&#39;s listing in the Okta Integration Network (OIN) catalog.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder oktaOinListingUrl(@Nullable Output<String> oktaOinListingUrl) {
+            $.oktaOinListingUrl = oktaOinListingUrl;
+            return this;
+        }
+
+        /**
+         * @param oktaOinListingUrl HTTPS URL of the application&#39;s listing in the Okta Integration Network (OIN) catalog.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder oktaOinListingUrl(String oktaOinListingUrl) {
+            return oktaOinListingUrl(Output.of(oktaOinListingUrl));
         }
 
         /**

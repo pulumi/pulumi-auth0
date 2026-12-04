@@ -1332,6 +1332,27 @@ export interface ClientCimdDefaultOrganization {
     organizationId: string;
 }
 
+export interface ClientCimdFedcmLogin {
+    /**
+     * Google FedCM configuration. (EA only)
+     */
+    google: outputs.ClientCimdFedcmLoginGoogle;
+}
+
+export interface ClientCimdFedcmLoginGoogle {
+    /**
+     * Whether to show the Google FedCM prompt on Login. (EA only)
+     */
+    isEnabled: boolean;
+}
+
+export interface ClientCimdIdentityAssertionAuthorizationGrant {
+    /**
+     * Whether the client can exchange ID-JAGs for access tokens. (EA only)
+     */
+    active: boolean;
+}
+
 export interface ClientCimdJwtConfiguration {
     /**
      * Algorithm used to sign JWTs. CIMD clients support `RS256`, `RS512`, and `PS256` (asymmetric only).
@@ -1345,6 +1366,21 @@ export interface ClientCimdJwtConfiguration {
      * Indicates whether the client secret is Base64-encoded.
      */
     secretEncoded: boolean;
+}
+
+export interface ClientCimdOidcSupport {
+    /**
+     * Indicates whether the client may request all optional OIDC scopes. Conflicts with `allowedScopes`.
+     */
+    allowAllScopes?: boolean;
+    /**
+     * Optional OIDC scopes the client may request. Possible values: [profile email address phone]. The `openid` scope is implied and must not be listed. Conflicts with `allowAllScopes`.
+     */
+    allowedScopes?: string[];
+    /**
+     * Indicates whether the client may request optional OIDC scopes. When `false`, `allowedScopes` and `allowAllScopes` cannot be set.
+     */
+    isAllowed: boolean;
 }
 
 export interface ClientCimdRefreshToken {
@@ -1717,6 +1753,10 @@ export interface ClientExpressConfiguration {
      */
     oktaOinClientId: string;
     /**
+     * HTTPS URL of the application's listing in the Okta Integration Network (OIN) catalog.
+     */
+    oktaOinListingUrl?: string;
+    /**
      * The ID of the user attribute profile to use for this application.
      */
     userAttributeProfileId?: string;
@@ -1741,6 +1781,13 @@ export interface ClientFedcmLoginGoogle {
      * Whether to show the Google FedCM prompt on Login. (EA only)
      */
     isEnabled: boolean;
+}
+
+export interface ClientGoogleAccountLinking {
+    /**
+     * Allow Google streamlined account linking for this client (EA only).
+     */
+    allowStreamlinedLinking: boolean;
 }
 
 export interface ClientIdentityAssertionAuthorizationGrant {
@@ -6042,6 +6089,10 @@ export interface GetClientExpressConfiguration {
      */
     oktaOinClientId: string;
     /**
+     * HTTPS URL of the application's listing in the Okta Integration Network (OIN) catalog.
+     */
+    oktaOinListingUrl: string;
+    /**
      * The ID of the user attribute profile to use for this application.
      */
     userAttributeProfileId: string;
@@ -6066,6 +6117,13 @@ export interface GetClientFedcmLoginGoogle {
      * Whether to show the Google FedCM prompt on Login. (EA only)
      */
     isEnabled: boolean;
+}
+
+export interface GetClientGoogleAccountLinking {
+    /**
+     * Allow Google streamlined account linking for this client (EA only).
+     */
+    allowStreamlinedLinking: boolean;
 }
 
 export interface GetClientGrantOrganizationsOrganization {
@@ -6688,6 +6746,10 @@ export interface GetClientsClient {
      */
     fedcmLogins: outputs.GetClientsClientFedcmLogin[];
     /**
+     * Configures Google account linking for this client (EA only).
+     */
+    googleAccountLinkings: outputs.GetClientsClientGoogleAccountLinking[];
+    /**
      * Types of grants that this client is authorized to use.
      */
     grantTypes: string[];
@@ -6810,6 +6872,10 @@ export interface GetClientsClientExpressConfiguration {
      */
     oktaOinClientId: string;
     /**
+     * HTTPS URL of the application's listing in the Okta Integration Network (OIN) catalog.
+     */
+    oktaOinListingUrl: string;
+    /**
      * The ID of the user attribute profile to use for this application.
      */
     userAttributeProfileId: string;
@@ -6834,6 +6900,13 @@ export interface GetClientsClientFedcmLoginGoogle {
      * Whether to show the Google FedCM prompt on Login. (EA only)
      */
     isEnabled: boolean;
+}
+
+export interface GetClientsClientGoogleAccountLinking {
+    /**
+     * Allow Google streamlined account linking for this client (EA only).
+     */
+    allowStreamlinedLinking: boolean;
 }
 
 export interface GetClientsClientIdentityAssertionAuthorizationGrant {

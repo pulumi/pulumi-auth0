@@ -54,6 +54,11 @@ public final class GetClientExpressConfiguration {
      */
     private String oktaOinClientId;
     /**
+     * @return HTTPS URL of the application&#39;s listing in the Okta Integration Network (OIN) catalog.
+     * 
+     */
+    private String oktaOinListingUrl;
+    /**
      * @return The ID of the user attribute profile to use for this application.
      * 
      */
@@ -117,6 +122,13 @@ public final class GetClientExpressConfiguration {
         return this.oktaOinClientId;
     }
     /**
+     * @return HTTPS URL of the application&#39;s listing in the Okta Integration Network (OIN) catalog.
+     * 
+     */
+    public String oktaOinListingUrl() {
+        return this.oktaOinListingUrl;
+    }
+    /**
      * @return The ID of the user attribute profile to use for this application.
      * 
      */
@@ -141,6 +153,7 @@ public final class GetClientExpressConfiguration {
         private List<GetClientExpressConfigurationLinkedClient> linkedClients;
         private String oinSubmissionId;
         private String oktaOinClientId;
+        private String oktaOinListingUrl;
         private String userAttributeProfileId;
         public Builder() {}
         public Builder(GetClientExpressConfiguration defaults) {
@@ -153,6 +166,7 @@ public final class GetClientExpressConfiguration {
     	      this.linkedClients = defaults.linkedClients;
     	      this.oinSubmissionId = defaults.oinSubmissionId;
     	      this.oktaOinClientId = defaults.oktaOinClientId;
+    	      this.oktaOinListingUrl = defaults.oktaOinListingUrl;
     	      this.userAttributeProfileId = defaults.userAttributeProfileId;
         }
 
@@ -224,6 +238,14 @@ public final class GetClientExpressConfiguration {
             return this;
         }
         @CustomType.Setter
+        public Builder oktaOinListingUrl(String oktaOinListingUrl) {
+            if (oktaOinListingUrl == null) {
+              throw new MissingRequiredPropertyException("GetClientExpressConfiguration", "oktaOinListingUrl");
+            }
+            this.oktaOinListingUrl = oktaOinListingUrl;
+            return this;
+        }
+        @CustomType.Setter
         public Builder userAttributeProfileId(String userAttributeProfileId) {
             if (userAttributeProfileId == null) {
               throw new MissingRequiredPropertyException("GetClientExpressConfiguration", "userAttributeProfileId");
@@ -241,6 +263,7 @@ public final class GetClientExpressConfiguration {
             _resultValue.linkedClients = linkedClients;
             _resultValue.oinSubmissionId = oinSubmissionId;
             _resultValue.oktaOinClientId = oktaOinClientId;
+            _resultValue.oktaOinListingUrl = oktaOinListingUrl;
             _resultValue.userAttributeProfileId = userAttributeProfileId;
             return _resultValue;
         }

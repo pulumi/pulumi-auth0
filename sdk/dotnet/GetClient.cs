@@ -283,6 +283,10 @@ namespace Pulumi.Auth0
         /// </summary>
         public readonly string FormTemplate;
         /// <summary>
+        /// Configures Google account linking for this client (EA only).
+        /// </summary>
+        public readonly ImmutableArray<Outputs.GetClientGoogleAccountLinkingResult> GoogleAccountLinkings;
+        /// <summary>
         /// Types of grants that this client is authorized to use.
         /// </summary>
         public readonly ImmutableArray<string> GrantTypes;
@@ -490,6 +494,8 @@ namespace Pulumi.Auth0
 
             string formTemplate,
 
+            ImmutableArray<Outputs.GetClientGoogleAccountLinkingResult> googleAccountLinkings,
+
             ImmutableArray<string> grantTypes,
 
             bool? hideClientSecret,
@@ -594,6 +600,7 @@ namespace Pulumi.Auth0
             ExternalMetadataType = externalMetadataType;
             FedcmLogins = fedcmLogins;
             FormTemplate = formTemplate;
+            GoogleAccountLinkings = googleAccountLinkings;
             GrantTypes = grantTypes;
             HideClientSecret = hideClientSecret;
             Id = id;

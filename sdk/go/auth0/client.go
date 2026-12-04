@@ -81,6 +81,8 @@ type Client struct {
 	FedcmLogin ClientFedcmLoginPtrOutput `pulumi:"fedcmLogin"`
 	// HTML form template to be used for WS-Federation.
 	FormTemplate pulumi.StringPtrOutput `pulumi:"formTemplate"`
+	// Configures Google account linking for this client (EA only).
+	GoogleAccountLinking ClientGoogleAccountLinkingPtrOutput `pulumi:"googleAccountLinking"`
 	// Types of grants that this client is authorized to use.
 	GrantTypes pulumi.StringArrayOutput `pulumi:"grantTypes"`
 	// Configures the client to participate in the Identity Assertion Authorization Grant (ID-JAG) exchange, used for Cross App Access (XAA). (EA only)
@@ -243,6 +245,8 @@ type clientState struct {
 	FedcmLogin *ClientFedcmLogin `pulumi:"fedcmLogin"`
 	// HTML form template to be used for WS-Federation.
 	FormTemplate *string `pulumi:"formTemplate"`
+	// Configures Google account linking for this client (EA only).
+	GoogleAccountLinking *ClientGoogleAccountLinking `pulumi:"googleAccountLinking"`
 	// Types of grants that this client is authorized to use.
 	GrantTypes []string `pulumi:"grantTypes"`
 	// Configures the client to participate in the Identity Assertion Authorization Grant (ID-JAG) exchange, used for Cross App Access (XAA). (EA only)
@@ -369,6 +373,8 @@ type ClientState struct {
 	FedcmLogin ClientFedcmLoginPtrInput
 	// HTML form template to be used for WS-Federation.
 	FormTemplate pulumi.StringPtrInput
+	// Configures Google account linking for this client (EA only).
+	GoogleAccountLinking ClientGoogleAccountLinkingPtrInput
 	// Types of grants that this client is authorized to use.
 	GrantTypes pulumi.StringArrayInput
 	// Configures the client to participate in the Identity Assertion Authorization Grant (ID-JAG) exchange, used for Cross App Access (XAA). (EA only)
@@ -497,6 +503,8 @@ type clientArgs struct {
 	FedcmLogin *ClientFedcmLogin `pulumi:"fedcmLogin"`
 	// HTML form template to be used for WS-Federation.
 	FormTemplate *string `pulumi:"formTemplate"`
+	// Configures Google account linking for this client (EA only).
+	GoogleAccountLinking *ClientGoogleAccountLinking `pulumi:"googleAccountLinking"`
 	// Types of grants that this client is authorized to use.
 	GrantTypes []string `pulumi:"grantTypes"`
 	// Configures the client to participate in the Identity Assertion Authorization Grant (ID-JAG) exchange, used for Cross App Access (XAA). (EA only)
@@ -612,6 +620,8 @@ type ClientArgs struct {
 	FedcmLogin ClientFedcmLoginPtrInput
 	// HTML form template to be used for WS-Federation.
 	FormTemplate pulumi.StringPtrInput
+	// Configures Google account linking for this client (EA only).
+	GoogleAccountLinking ClientGoogleAccountLinkingPtrInput
 	// Types of grants that this client is authorized to use.
 	GrantTypes pulumi.StringArrayInput
 	// Configures the client to participate in the Identity Assertion Authorization Grant (ID-JAG) exchange, used for Cross App Access (XAA). (EA only)
@@ -902,6 +912,11 @@ func (o ClientOutput) FedcmLogin() ClientFedcmLoginPtrOutput {
 // HTML form template to be used for WS-Federation.
 func (o ClientOutput) FormTemplate() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Client) pulumi.StringPtrOutput { return v.FormTemplate }).(pulumi.StringPtrOutput)
+}
+
+// Configures Google account linking for this client (EA only).
+func (o ClientOutput) GoogleAccountLinking() ClientGoogleAccountLinkingPtrOutput {
+	return o.ApplyT(func(v *Client) ClientGoogleAccountLinkingPtrOutput { return v.GoogleAccountLinking }).(ClientGoogleAccountLinkingPtrOutput)
 }
 
 // Types of grants that this client is authorized to use.

@@ -16,6 +16,9 @@ import (
 // > Creating tenants through the Management API is not currently supported. Therefore, this resource can only
 // manage an existing tenant created through the Auth0 dashboard.
 //
+// > The `errorPage` block in this resource and the `error` block in the `Pages` resource manage the same
+// tenant error page setting. To avoid conflicts, configure the error page in only one of the two resources, never in both.
+//
 // ## Example Usage
 //
 // ```go
@@ -130,7 +133,7 @@ type Tenant struct {
 	// Number of hours an ephemeral (non-persistent) session will stay valid.
 	EphemeralSessionLifetime pulumi.Float64Output `pulumi:"ephemeralSessionLifetime"`
 	// Configuration for the error page
-	ErrorPage TenantErrorPagePtrOutput `pulumi:"errorPage"`
+	ErrorPage TenantErrorPageOutput `pulumi:"errorPage"`
 	// Configuration settings for tenant flags.
 	Flags TenantFlagsOutput `pulumi:"flags"`
 	// Friendly name for the tenant.
@@ -646,8 +649,8 @@ func (o TenantOutput) EphemeralSessionLifetime() pulumi.Float64Output {
 }
 
 // Configuration for the error page
-func (o TenantOutput) ErrorPage() TenantErrorPagePtrOutput {
-	return o.ApplyT(func(v *Tenant) TenantErrorPagePtrOutput { return v.ErrorPage }).(TenantErrorPagePtrOutput)
+func (o TenantOutput) ErrorPage() TenantErrorPageOutput {
+	return o.ApplyT(func(v *Tenant) TenantErrorPageOutput { return v.ErrorPage }).(TenantErrorPageOutput)
 }
 
 // Configuration settings for tenant flags.

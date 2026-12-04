@@ -18,6 +18,11 @@ import * as utilities from "./utilities";
  * import * as auth0 from "@pulumi/auth0";
  *
  * const minimalClient = new auth0.ClientCimd("minimal_client", {externalClientId: "https://mcp-agent1.example.com/oauth/metadata.json"});
+ * // Available in Early Access (EA). Referenced by `agent_id` below.
+ * const myAgent = new auth0.Agent("my_agent", {
+ *     name: "My Agent",
+ *     externalAgentId: "my-agent-001",
+ * });
  * const myMcpAgent = new auth0.ClientCimd("my_mcp_agent", {
  *     jwtConfiguration: {
  *         lifetimeInSeconds: 300,
@@ -32,11 +37,27 @@ import * as utilities from "./utilities";
  *         infiniteIdleTokenLifetime: false,
  *         leeway: 0,
  *     },
+ *     fedcmLogin: {
+ *         google: {
+ *             isEnabled: true,
+ *         },
+ *     },
+ *     identityAssertionAuthorizationGrant: {
+ *         active: true,
+ *     },
+ *     oidcSupport: {
+ *         isAllowed: true,
+ *         allowedScopes: [
+ *             "profile",
+ *             "email",
+ *         ],
+ *     },
  *     externalClientId: "https://mcp-agent2.example.com/.well-known/client.json",
  *     externalClientIdVersion: 1,
  *     description: "MCP Agent - Production",
  *     appType: "spa",
  *     oidcConformant: true,
+ *     agentId: myAgent.id,
  *     allowedOrigins: ["https://mcp-agent2.example.com"],
  *     webOrigins: ["https://mcp-agent2.example.com"],
  *     grantTypes: [
@@ -101,6 +122,10 @@ export class ClientCimd extends pulumi.CustomResource {
     }
 
     /**
+     * The ID of the agent (`auth0.Agent`) this client is linked to (EA Only). Reference it as `auth0_agent.<name>.id` so that the client is unlinked before the agent is deleted. Removing the attribute unlinks the client, including a link made outside Terraform. Requires the `update:clients` and `update:agents` scopes.
+     */
+    declare public readonly agentId: pulumi.Output<string | undefined>;
+    /**
      * URLs that represent valid origins for cross-origin resource sharing. By default, all your callback URLs will be allowed.
      */
     declare public readonly allowedOrigins: pulumi.Output<string[] | undefined>;
@@ -149,9 +174,17 @@ export class ClientCimd extends pulumi.CustomResource {
      */
     declare public /*out*/ readonly externalMetadataType: pulumi.Output<string>;
     /**
+     * Federated Credential Management (FedCM) configuration. (EA only)
+     */
+    declare public readonly fedcmLogin: pulumi.Output<outputs.ClientCimdFedcmLogin | undefined>;
+    /**
      * Types of grants that this client is authorized to use. CIMD clients support `authorizationCode` and `refreshToken`. Do not update this field for dynamically registered clients where `externalMetadataCreatedBy` is set to `client`. Auth0 rejects the update.
      */
     declare public readonly grantTypes: pulumi.Output<string[]>;
+    /**
+     * Configures the client to participate in the Identity Assertion Authorization Grant (ID-JAG) exchange, used for Cross App Access (XAA). (EA only)
+     */
+    declare public readonly identityAssertionAuthorizationGrant: pulumi.Output<outputs.ClientCimdIdentityAssertionAuthorizationGrant | undefined>;
     /**
      * Whether this is a first-party client. Always `false` for CIMD clients.
      */
@@ -176,6 +209,10 @@ export class ClientCimd extends pulumi.CustomResource {
      * Whether this client conforms to strict OIDC specifications. Must be `true` for CIMD clients.
      */
     declare public readonly oidcConformant: pulumi.Output<boolean>;
+    /**
+     * Controls which optional OIDC scopes the client may request. Auth0 replaces the whole object on every write and cannot clear a stored value on an OIDC conformant client, so removing this block stops Terraform from managing it and does not reset the setting on the API.
+     */
+    declare public readonly oidcSupport: pulumi.Output<outputs.ClientCimdOidcSupport>;
     /**
      * Methods for discovering organizations during the pre*login*prompt. Can include `email` (allows users to find their organization by entering their email address) and/or `organizationName` (requires users to enter the organization name directly). These methods can be combined. Setting this property requires that `organizationRequireBehavior` is set to `preLoginPrompt`.
      */
@@ -238,6 +275,7 @@ export class ClientCimd extends pulumi.CustomResource {
         opts = opts || {};
         if (opts.id) {
             const state = argsOrState as ClientCimdState | undefined;
+            resourceInputs["agentId"] = state?.agentId;
             resourceInputs["allowedOrigins"] = state?.allowedOrigins;
             resourceInputs["appType"] = state?.appType;
             resourceInputs["callbacks"] = state?.callbacks;
@@ -250,13 +288,16 @@ export class ClientCimd extends pulumi.CustomResource {
             resourceInputs["externalMetadataCreatedBy"] = state?.externalMetadataCreatedBy;
             resourceInputs["externalMetadataStatus"] = state?.externalMetadataStatus;
             resourceInputs["externalMetadataType"] = state?.externalMetadataType;
+            resourceInputs["fedcmLogin"] = state?.fedcmLogin;
             resourceInputs["grantTypes"] = state?.grantTypes;
+            resourceInputs["identityAssertionAuthorizationGrant"] = state?.identityAssertionAuthorizationGrant;
             resourceInputs["isFirstParty"] = state?.isFirstParty;
             resourceInputs["jwksUri"] = state?.jwksUri;
             resourceInputs["jwtConfiguration"] = state?.jwtConfiguration;
             resourceInputs["logoUri"] = state?.logoUri;
             resourceInputs["name"] = state?.name;
             resourceInputs["oidcConformant"] = state?.oidcConformant;
+            resourceInputs["oidcSupport"] = state?.oidcSupport;
             resourceInputs["organizationDiscoveryMethods"] = state?.organizationDiscoveryMethods;
             resourceInputs["organizationRequireBehavior"] = state?.organizationRequireBehavior;
             resourceInputs["organizationUsage"] = state?.organizationUsage;
@@ -274,6 +315,7 @@ export class ClientCimd extends pulumi.CustomResource {
             if (args?.externalClientId === undefined && !opts.urn) {
                 throw new Error("Missing required property 'externalClientId'");
             }
+            resourceInputs["agentId"] = args?.agentId;
             resourceInputs["allowedOrigins"] = args?.allowedOrigins;
             resourceInputs["appType"] = args?.appType;
             resourceInputs["clientMetadata"] = args?.clientMetadata;
@@ -281,9 +323,12 @@ export class ClientCimd extends pulumi.CustomResource {
             resourceInputs["description"] = args?.description;
             resourceInputs["externalClientId"] = args?.externalClientId;
             resourceInputs["externalClientIdVersion"] = args?.externalClientIdVersion;
+            resourceInputs["fedcmLogin"] = args?.fedcmLogin;
             resourceInputs["grantTypes"] = args?.grantTypes;
+            resourceInputs["identityAssertionAuthorizationGrant"] = args?.identityAssertionAuthorizationGrant;
             resourceInputs["jwtConfiguration"] = args?.jwtConfiguration;
             resourceInputs["oidcConformant"] = args?.oidcConformant;
+            resourceInputs["oidcSupport"] = args?.oidcSupport;
             resourceInputs["organizationDiscoveryMethods"] = args?.organizationDiscoveryMethods;
             resourceInputs["organizationRequireBehavior"] = args?.organizationRequireBehavior;
             resourceInputs["organizationUsage"] = args?.organizationUsage;
@@ -317,6 +362,10 @@ export class ClientCimd extends pulumi.CustomResource {
  * Input properties used for looking up and filtering ClientCimd resources.
  */
 export interface ClientCimdState {
+    /**
+     * The ID of the agent (`auth0.Agent`) this client is linked to (EA Only). Reference it as `auth0_agent.<name>.id` so that the client is unlinked before the agent is deleted. Removing the attribute unlinks the client, including a link made outside Terraform. Requires the `update:clients` and `update:agents` scopes.
+     */
+    agentId?: pulumi.Input<string | undefined>;
     /**
      * URLs that represent valid origins for cross-origin resource sharing. By default, all your callback URLs will be allowed.
      */
@@ -366,9 +415,17 @@ export interface ClientCimdState {
      */
     externalMetadataType?: pulumi.Input<string | undefined>;
     /**
+     * Federated Credential Management (FedCM) configuration. (EA only)
+     */
+    fedcmLogin?: pulumi.Input<inputs.ClientCimdFedcmLogin | undefined>;
+    /**
      * Types of grants that this client is authorized to use. CIMD clients support `authorizationCode` and `refreshToken`. Do not update this field for dynamically registered clients where `externalMetadataCreatedBy` is set to `client`. Auth0 rejects the update.
      */
     grantTypes?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+    /**
+     * Configures the client to participate in the Identity Assertion Authorization Grant (ID-JAG) exchange, used for Cross App Access (XAA). (EA only)
+     */
+    identityAssertionAuthorizationGrant?: pulumi.Input<inputs.ClientCimdIdentityAssertionAuthorizationGrant | undefined>;
     /**
      * Whether this is a first-party client. Always `false` for CIMD clients.
      */
@@ -393,6 +450,10 @@ export interface ClientCimdState {
      * Whether this client conforms to strict OIDC specifications. Must be `true` for CIMD clients.
      */
     oidcConformant?: pulumi.Input<boolean | undefined>;
+    /**
+     * Controls which optional OIDC scopes the client may request. Auth0 replaces the whole object on every write and cannot clear a stored value on an OIDC conformant client, so removing this block stops Terraform from managing it and does not reset the setting on the API.
+     */
+    oidcSupport?: pulumi.Input<inputs.ClientCimdOidcSupport | undefined>;
     /**
      * Methods for discovering organizations during the pre*login*prompt. Can include `email` (allows users to find their organization by entering their email address) and/or `organizationName` (requires users to enter the organization name directly). These methods can be combined. Setting this property requires that `organizationRequireBehavior` is set to `preLoginPrompt`.
      */
@@ -448,6 +509,10 @@ export interface ClientCimdState {
  */
 export interface ClientCimdArgs {
     /**
+     * The ID of the agent (`auth0.Agent`) this client is linked to (EA Only). Reference it as `auth0_agent.<name>.id` so that the client is unlinked before the agent is deleted. Removing the attribute unlinks the client, including a link made outside Terraform. Requires the `update:clients` and `update:agents` scopes.
+     */
+    agentId?: pulumi.Input<string | undefined>;
+    /**
      * URLs that represent valid origins for cross-origin resource sharing. By default, all your callback URLs will be allowed.
      */
     allowedOrigins?: pulumi.Input<pulumi.Input<string>[] | undefined>;
@@ -476,9 +541,17 @@ export interface ClientCimdArgs {
      */
     externalClientIdVersion?: pulumi.Input<number | undefined>;
     /**
+     * Federated Credential Management (FedCM) configuration. (EA only)
+     */
+    fedcmLogin?: pulumi.Input<inputs.ClientCimdFedcmLogin | undefined>;
+    /**
      * Types of grants that this client is authorized to use. CIMD clients support `authorizationCode` and `refreshToken`. Do not update this field for dynamically registered clients where `externalMetadataCreatedBy` is set to `client`. Auth0 rejects the update.
      */
     grantTypes?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+    /**
+     * Configures the client to participate in the Identity Assertion Authorization Grant (ID-JAG) exchange, used for Cross App Access (XAA). (EA only)
+     */
+    identityAssertionAuthorizationGrant?: pulumi.Input<inputs.ClientCimdIdentityAssertionAuthorizationGrant | undefined>;
     /**
      * Configuration settings for the JWTs issued for this client.
      */
@@ -487,6 +560,10 @@ export interface ClientCimdArgs {
      * Whether this client conforms to strict OIDC specifications. Must be `true` for CIMD clients.
      */
     oidcConformant?: pulumi.Input<boolean | undefined>;
+    /**
+     * Controls which optional OIDC scopes the client may request. Auth0 replaces the whole object on every write and cannot clear a stored value on an OIDC conformant client, so removing this block stops Terraform from managing it and does not reset the setting on the API.
+     */
+    oidcSupport?: pulumi.Input<inputs.ClientCimdOidcSupport | undefined>;
     /**
      * Methods for discovering organizations during the pre*login*prompt. Can include `email` (allows users to find their organization by entering their email address) and/or `organizationName` (requires users to enter the organization name directly). These methods can be combined. Setting this property requires that `organizationRequireBehavior` is set to `preLoginPrompt`.
      */

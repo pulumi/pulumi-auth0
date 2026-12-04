@@ -7,6 +7,7 @@ import com.pulumi.auth0.outputs.GetClientsClientAnonymousSession;
 import com.pulumi.auth0.outputs.GetClientsClientB2bIntegrationConfiguration;
 import com.pulumi.auth0.outputs.GetClientsClientExpressConfiguration;
 import com.pulumi.auth0.outputs.GetClientsClientFedcmLogin;
+import com.pulumi.auth0.outputs.GetClientsClientGoogleAccountLinking;
 import com.pulumi.auth0.outputs.GetClientsClientIdentityAssertionAuthorizationGrant;
 import com.pulumi.auth0.outputs.GetClientsClientMyOrganizationConfiguration;
 import com.pulumi.auth0.outputs.GetClientsClientOidcLogout;
@@ -121,6 +122,11 @@ public final class GetClientsClient {
      * 
      */
     private List<GetClientsClientFedcmLogin> fedcmLogins;
+    /**
+     * @return Configures Google account linking for this client (EA only).
+     * 
+     */
+    private List<GetClientsClientGoogleAccountLinking> googleAccountLinkings;
     /**
      * @return Types of grants that this client is authorized to use.
      * 
@@ -343,6 +349,13 @@ public final class GetClientsClient {
         return this.fedcmLogins;
     }
     /**
+     * @return Configures Google account linking for this client (EA only).
+     * 
+     */
+    public List<GetClientsClientGoogleAccountLinking> googleAccountLinkings() {
+        return this.googleAccountLinkings;
+    }
+    /**
      * @return Types of grants that this client is authorized to use.
      * 
      */
@@ -493,6 +506,7 @@ public final class GetClientsClient {
         private String externalMetadataStatus;
         private String externalMetadataType;
         private List<GetClientsClientFedcmLogin> fedcmLogins;
+        private List<GetClientsClientGoogleAccountLinking> googleAccountLinkings;
         private List<String> grantTypes;
         private List<GetClientsClientIdentityAssertionAuthorizationGrant> identityAssertionAuthorizationGrants;
         private Boolean isFirstParty;
@@ -533,6 +547,7 @@ public final class GetClientsClient {
     	      this.externalMetadataStatus = defaults.externalMetadataStatus;
     	      this.externalMetadataType = defaults.externalMetadataType;
     	      this.fedcmLogins = defaults.fedcmLogins;
+    	      this.googleAccountLinkings = defaults.googleAccountLinkings;
     	      this.grantTypes = defaults.grantTypes;
     	      this.identityAssertionAuthorizationGrants = defaults.identityAssertionAuthorizationGrants;
     	      this.isFirstParty = defaults.isFirstParty;
@@ -731,6 +746,17 @@ public final class GetClientsClient {
             return fedcmLogins(List.of(fedcmLogins));
         }
         @CustomType.Setter
+        public Builder googleAccountLinkings(List<GetClientsClientGoogleAccountLinking> googleAccountLinkings) {
+            if (googleAccountLinkings == null) {
+              throw new MissingRequiredPropertyException("GetClientsClient", "googleAccountLinkings");
+            }
+            this.googleAccountLinkings = googleAccountLinkings;
+            return this;
+        }
+        public Builder googleAccountLinkings(GetClientsClientGoogleAccountLinking... googleAccountLinkings) {
+            return googleAccountLinkings(List.of(googleAccountLinkings));
+        }
+        @CustomType.Setter
         public Builder grantTypes(List<String> grantTypes) {
             if (grantTypes == null) {
               throw new MissingRequiredPropertyException("GetClientsClient", "grantTypes");
@@ -923,6 +949,7 @@ public final class GetClientsClient {
             _resultValue.externalMetadataStatus = externalMetadataStatus;
             _resultValue.externalMetadataType = externalMetadataType;
             _resultValue.fedcmLogins = fedcmLogins;
+            _resultValue.googleAccountLinkings = googleAccountLinkings;
             _resultValue.grantTypes = grantTypes;
             _resultValue.identityAssertionAuthorizationGrants = identityAssertionAuthorizationGrants;
             _resultValue.isFirstParty = isFirstParty;

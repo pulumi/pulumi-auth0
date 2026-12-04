@@ -4,7 +4,10 @@
 package com.pulumi.auth0.inputs;
 
 import com.pulumi.auth0.inputs.ClientCimdDefaultOrganizationArgs;
+import com.pulumi.auth0.inputs.ClientCimdFedcmLoginArgs;
+import com.pulumi.auth0.inputs.ClientCimdIdentityAssertionAuthorizationGrantArgs;
 import com.pulumi.auth0.inputs.ClientCimdJwtConfigurationArgs;
+import com.pulumi.auth0.inputs.ClientCimdOidcSupportArgs;
 import com.pulumi.auth0.inputs.ClientCimdRefreshTokenArgs;
 import com.pulumi.auth0.inputs.ClientCimdTokenQuotaArgs;
 import com.pulumi.auth0.inputs.ClientCimdValidationArgs;
@@ -23,6 +26,21 @@ import javax.annotation.Nullable;
 public final class ClientCimdState extends com.pulumi.resources.ResourceArgs {
 
     public static final ClientCimdState Empty = new ClientCimdState();
+
+    /**
+     * The ID of the agent (`auth0.Agent`) this client is linked to (EA Only). Reference it as `auth0_agent.&lt;name&gt;.id` so that the client is unlinked before the agent is deleted. Removing the attribute unlinks the client, including a link made outside Terraform. Requires the `update:clients` and `update:agents` scopes.
+     * 
+     */
+    @Import(name="agentId")
+    private @Nullable Output<String> agentId;
+
+    /**
+     * @return The ID of the agent (`auth0.Agent`) this client is linked to (EA Only). Reference it as `auth0_agent.&lt;name&gt;.id` so that the client is unlinked before the agent is deleted. Removing the attribute unlinks the client, including a link made outside Terraform. Requires the `update:clients` and `update:agents` scopes.
+     * 
+     */
+    public Optional<Output<String>> agentId() {
+        return Optional.ofNullable(this.agentId);
+    }
 
     /**
      * URLs that represent valid origins for cross-origin resource sharing. By default, all your callback URLs will be allowed.
@@ -205,6 +223,21 @@ public final class ClientCimdState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
+     * Federated Credential Management (FedCM) configuration. (EA only)
+     * 
+     */
+    @Import(name="fedcmLogin")
+    private @Nullable Output<ClientCimdFedcmLoginArgs> fedcmLogin;
+
+    /**
+     * @return Federated Credential Management (FedCM) configuration. (EA only)
+     * 
+     */
+    public Optional<Output<ClientCimdFedcmLoginArgs>> fedcmLogin() {
+        return Optional.ofNullable(this.fedcmLogin);
+    }
+
+    /**
      * Types of grants that this client is authorized to use. CIMD clients support `authorizationCode` and `refreshToken`. Do not update this field for dynamically registered clients where `externalMetadataCreatedBy` is set to `client`. Auth0 rejects the update.
      * 
      */
@@ -217,6 +250,21 @@ public final class ClientCimdState extends com.pulumi.resources.ResourceArgs {
      */
     public Optional<Output<List<String>>> grantTypes() {
         return Optional.ofNullable(this.grantTypes);
+    }
+
+    /**
+     * Configures the client to participate in the Identity Assertion Authorization Grant (ID-JAG) exchange, used for Cross App Access (XAA). (EA only)
+     * 
+     */
+    @Import(name="identityAssertionAuthorizationGrant")
+    private @Nullable Output<ClientCimdIdentityAssertionAuthorizationGrantArgs> identityAssertionAuthorizationGrant;
+
+    /**
+     * @return Configures the client to participate in the Identity Assertion Authorization Grant (ID-JAG) exchange, used for Cross App Access (XAA). (EA only)
+     * 
+     */
+    public Optional<Output<ClientCimdIdentityAssertionAuthorizationGrantArgs>> identityAssertionAuthorizationGrant() {
+        return Optional.ofNullable(this.identityAssertionAuthorizationGrant);
     }
 
     /**
@@ -307,6 +355,21 @@ public final class ClientCimdState extends com.pulumi.resources.ResourceArgs {
      */
     public Optional<Output<Boolean>> oidcConformant() {
         return Optional.ofNullable(this.oidcConformant);
+    }
+
+    /**
+     * Controls which optional OIDC scopes the client may request. Auth0 replaces the whole object on every write and cannot clear a stored value on an OIDC conformant client, so removing this block stops Terraform from managing it and does not reset the setting on the API.
+     * 
+     */
+    @Import(name="oidcSupport")
+    private @Nullable Output<ClientCimdOidcSupportArgs> oidcSupport;
+
+    /**
+     * @return Controls which optional OIDC scopes the client may request. Auth0 replaces the whole object on every write and cannot clear a stored value on an OIDC conformant client, so removing this block stops Terraform from managing it and does not reset the setting on the API.
+     * 
+     */
+    public Optional<Output<ClientCimdOidcSupportArgs>> oidcSupport() {
+        return Optional.ofNullable(this.oidcSupport);
     }
 
     /**
@@ -492,6 +555,7 @@ public final class ClientCimdState extends com.pulumi.resources.ResourceArgs {
     private ClientCimdState() {}
 
     private ClientCimdState(ClientCimdState $) {
+        this.agentId = $.agentId;
         this.allowedOrigins = $.allowedOrigins;
         this.appType = $.appType;
         this.callbacks = $.callbacks;
@@ -504,13 +568,16 @@ public final class ClientCimdState extends com.pulumi.resources.ResourceArgs {
         this.externalMetadataCreatedBy = $.externalMetadataCreatedBy;
         this.externalMetadataStatus = $.externalMetadataStatus;
         this.externalMetadataType = $.externalMetadataType;
+        this.fedcmLogin = $.fedcmLogin;
         this.grantTypes = $.grantTypes;
+        this.identityAssertionAuthorizationGrant = $.identityAssertionAuthorizationGrant;
         this.isFirstParty = $.isFirstParty;
         this.jwksUri = $.jwksUri;
         this.jwtConfiguration = $.jwtConfiguration;
         this.logoUri = $.logoUri;
         this.name = $.name;
         this.oidcConformant = $.oidcConformant;
+        this.oidcSupport = $.oidcSupport;
         this.organizationDiscoveryMethods = $.organizationDiscoveryMethods;
         this.organizationRequireBehavior = $.organizationRequireBehavior;
         this.organizationUsage = $.organizationUsage;
@@ -541,6 +608,27 @@ public final class ClientCimdState extends com.pulumi.resources.ResourceArgs {
 
         public Builder(ClientCimdState defaults) {
             $ = new ClientCimdState(Objects.requireNonNull(defaults));
+        }
+
+        /**
+         * @param agentId The ID of the agent (`auth0.Agent`) this client is linked to (EA Only). Reference it as `auth0_agent.&lt;name&gt;.id` so that the client is unlinked before the agent is deleted. Removing the attribute unlinks the client, including a link made outside Terraform. Requires the `update:clients` and `update:agents` scopes.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder agentId(@Nullable Output<String> agentId) {
+            $.agentId = agentId;
+            return this;
+        }
+
+        /**
+         * @param agentId The ID of the agent (`auth0.Agent`) this client is linked to (EA Only). Reference it as `auth0_agent.&lt;name&gt;.id` so that the client is unlinked before the agent is deleted. Removing the attribute unlinks the client, including a link made outside Terraform. Requires the `update:clients` and `update:agents` scopes.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder agentId(String agentId) {
+            return agentId(Output.of(agentId));
         }
 
         /**
@@ -816,6 +904,27 @@ public final class ClientCimdState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
+         * @param fedcmLogin Federated Credential Management (FedCM) configuration. (EA only)
+         * 
+         * @return builder
+         * 
+         */
+        public Builder fedcmLogin(@Nullable Output<ClientCimdFedcmLoginArgs> fedcmLogin) {
+            $.fedcmLogin = fedcmLogin;
+            return this;
+        }
+
+        /**
+         * @param fedcmLogin Federated Credential Management (FedCM) configuration. (EA only)
+         * 
+         * @return builder
+         * 
+         */
+        public Builder fedcmLogin(ClientCimdFedcmLoginArgs fedcmLogin) {
+            return fedcmLogin(Output.of(fedcmLogin));
+        }
+
+        /**
          * @param grantTypes Types of grants that this client is authorized to use. CIMD clients support `authorizationCode` and `refreshToken`. Do not update this field for dynamically registered clients where `externalMetadataCreatedBy` is set to `client`. Auth0 rejects the update.
          * 
          * @return builder
@@ -844,6 +953,27 @@ public final class ClientCimdState extends com.pulumi.resources.ResourceArgs {
          */
         public Builder grantTypes(String... grantTypes) {
             return grantTypes(List.of(grantTypes));
+        }
+
+        /**
+         * @param identityAssertionAuthorizationGrant Configures the client to participate in the Identity Assertion Authorization Grant (ID-JAG) exchange, used for Cross App Access (XAA). (EA only)
+         * 
+         * @return builder
+         * 
+         */
+        public Builder identityAssertionAuthorizationGrant(@Nullable Output<ClientCimdIdentityAssertionAuthorizationGrantArgs> identityAssertionAuthorizationGrant) {
+            $.identityAssertionAuthorizationGrant = identityAssertionAuthorizationGrant;
+            return this;
+        }
+
+        /**
+         * @param identityAssertionAuthorizationGrant Configures the client to participate in the Identity Assertion Authorization Grant (ID-JAG) exchange, used for Cross App Access (XAA). (EA only)
+         * 
+         * @return builder
+         * 
+         */
+        public Builder identityAssertionAuthorizationGrant(ClientCimdIdentityAssertionAuthorizationGrantArgs identityAssertionAuthorizationGrant) {
+            return identityAssertionAuthorizationGrant(Output.of(identityAssertionAuthorizationGrant));
         }
 
         /**
@@ -970,6 +1100,27 @@ public final class ClientCimdState extends com.pulumi.resources.ResourceArgs {
          */
         public Builder oidcConformant(Boolean oidcConformant) {
             return oidcConformant(Output.of(oidcConformant));
+        }
+
+        /**
+         * @param oidcSupport Controls which optional OIDC scopes the client may request. Auth0 replaces the whole object on every write and cannot clear a stored value on an OIDC conformant client, so removing this block stops Terraform from managing it and does not reset the setting on the API.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder oidcSupport(@Nullable Output<ClientCimdOidcSupportArgs> oidcSupport) {
+            $.oidcSupport = oidcSupport;
+            return this;
+        }
+
+        /**
+         * @param oidcSupport Controls which optional OIDC scopes the client may request. Auth0 replaces the whole object on every write and cannot clear a stored value on an OIDC conformant client, so removing this block stops Terraform from managing it and does not reset the setting on the API.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder oidcSupport(ClientCimdOidcSupportArgs oidcSupport) {
+            return oidcSupport(Output.of(oidcSupport));
         }
 
         /**

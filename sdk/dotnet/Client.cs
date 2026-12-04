@@ -194,6 +194,12 @@ namespace Pulumi.Auth0
         public Output<string?> FormTemplate { get; private set; } = null!;
 
         /// <summary>
+        /// Configures Google account linking for this client (EA only).
+        /// </summary>
+        [Output("googleAccountLinking")]
+        public Output<Outputs.ClientGoogleAccountLinking?> GoogleAccountLinking { get; private set; } = null!;
+
+        /// <summary>
         /// Types of grants that this client is authorized to use.
         /// </summary>
         [Output("grantTypes")]
@@ -631,6 +637,12 @@ namespace Pulumi.Auth0
         [Input("formTemplate")]
         public Input<string>? FormTemplate { get; set; }
 
+        /// <summary>
+        /// Configures Google account linking for this client (EA only).
+        /// </summary>
+        [Input("googleAccountLinking")]
+        public Input<Inputs.ClientGoogleAccountLinkingArgs>? GoogleAccountLinking { get; set; }
+
         [Input("grantTypes")]
         private InputList<string>? _grantTypes;
 
@@ -1063,6 +1075,12 @@ namespace Pulumi.Auth0
         /// </summary>
         [Input("formTemplate")]
         public Input<string>? FormTemplate { get; set; }
+
+        /// <summary>
+        /// Configures Google account linking for this client (EA only).
+        /// </summary>
+        [Input("googleAccountLinking")]
+        public Input<Inputs.ClientGoogleAccountLinkingGetArgs>? GoogleAccountLinking { get; set; }
 
         [Input("grantTypes")]
         private InputList<string>? _grantTypes;

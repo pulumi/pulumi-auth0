@@ -12,6 +12,7 @@ import com.pulumi.auth0.outputs.ClientB2bIntegrationConfiguration;
 import com.pulumi.auth0.outputs.ClientDefaultOrganization;
 import com.pulumi.auth0.outputs.ClientExpressConfiguration;
 import com.pulumi.auth0.outputs.ClientFedcmLogin;
+import com.pulumi.auth0.outputs.ClientGoogleAccountLinking;
 import com.pulumi.auth0.outputs.ClientIdentityAssertionAuthorizationGrant;
 import com.pulumi.auth0.outputs.ClientJwtConfiguration;
 import com.pulumi.auth0.outputs.ClientMobile;
@@ -441,6 +442,20 @@ public class Client extends com.pulumi.resources.CustomResource {
      */
     public Output<Optional<String>> formTemplate() {
         return Codegen.optional(this.formTemplate);
+    }
+    /**
+     * Configures Google account linking for this client (EA only).
+     * 
+     */
+    @Export(name="googleAccountLinking", refs={ClientGoogleAccountLinking.class}, tree="[0]")
+    private Output</* @Nullable */ ClientGoogleAccountLinking> googleAccountLinking;
+
+    /**
+     * @return Configures Google account linking for this client (EA only).
+     * 
+     */
+    public Output<Optional<ClientGoogleAccountLinking>> googleAccountLinking() {
+        return Codegen.optional(this.googleAccountLinking);
     }
     /**
      * Types of grants that this client is authorized to use.

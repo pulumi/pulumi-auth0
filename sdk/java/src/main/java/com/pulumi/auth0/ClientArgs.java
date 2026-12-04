@@ -9,6 +9,7 @@ import com.pulumi.auth0.inputs.ClientB2bIntegrationConfigurationArgs;
 import com.pulumi.auth0.inputs.ClientDefaultOrganizationArgs;
 import com.pulumi.auth0.inputs.ClientExpressConfigurationArgs;
 import com.pulumi.auth0.inputs.ClientFedcmLoginArgs;
+import com.pulumi.auth0.inputs.ClientGoogleAccountLinkingArgs;
 import com.pulumi.auth0.inputs.ClientIdentityAssertionAuthorizationGrantArgs;
 import com.pulumi.auth0.inputs.ClientJwtConfigurationArgs;
 import com.pulumi.auth0.inputs.ClientMobileArgs;
@@ -394,6 +395,21 @@ public final class ClientArgs extends com.pulumi.resources.ResourceArgs {
      */
     public Optional<Output<String>> formTemplate() {
         return Optional.ofNullable(this.formTemplate);
+    }
+
+    /**
+     * Configures Google account linking for this client (EA only).
+     * 
+     */
+    @Import(name="googleAccountLinking")
+    private @Nullable Output<ClientGoogleAccountLinkingArgs> googleAccountLinking;
+
+    /**
+     * @return Configures Google account linking for this client (EA only).
+     * 
+     */
+    public Optional<Output<ClientGoogleAccountLinkingArgs>> googleAccountLinking() {
+        return Optional.ofNullable(this.googleAccountLinking);
     }
 
     /**
@@ -886,6 +902,7 @@ public final class ClientArgs extends com.pulumi.resources.ResourceArgs {
         this.expressConfiguration = $.expressConfiguration;
         this.fedcmLogin = $.fedcmLogin;
         this.formTemplate = $.formTemplate;
+        this.googleAccountLinking = $.googleAccountLinking;
         this.grantTypes = $.grantTypes;
         this.identityAssertionAuthorizationGrant = $.identityAssertionAuthorizationGrant;
         this.initiateLoginUri = $.initiateLoginUri;
@@ -1499,6 +1516,27 @@ public final class ClientArgs extends com.pulumi.resources.ResourceArgs {
          */
         public Builder formTemplate(String formTemplate) {
             return formTemplate(Output.of(formTemplate));
+        }
+
+        /**
+         * @param googleAccountLinking Configures Google account linking for this client (EA only).
+         * 
+         * @return builder
+         * 
+         */
+        public Builder googleAccountLinking(@Nullable Output<ClientGoogleAccountLinkingArgs> googleAccountLinking) {
+            $.googleAccountLinking = googleAccountLinking;
+            return this;
+        }
+
+        /**
+         * @param googleAccountLinking Configures Google account linking for this client (EA only).
+         * 
+         * @return builder
+         * 
+         */
+        public Builder googleAccountLinking(ClientGoogleAccountLinkingArgs googleAccountLinking) {
+            return googleAccountLinking(Output.of(googleAccountLinking));
         }
 
         /**

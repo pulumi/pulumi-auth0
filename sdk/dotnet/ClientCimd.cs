@@ -29,6 +29,13 @@ namespace Pulumi.Auth0
     ///         ExternalClientId = "https://mcp-agent1.example.com/oauth/metadata.json",
     ///     });
     /// 
+    ///     // Available in Early Access (EA). Referenced by `agent_id` below.
+    ///     var myAgent = new Auth0.Agent("my_agent", new()
+    ///     {
+    ///         Name = "My Agent",
+    ///         ExternalAgentId = "my-agent-001",
+    ///     });
+    /// 
     ///     var myMcpAgent = new Auth0.ClientCimd("my_mcp_agent", new()
     ///     {
     ///         JwtConfiguration = new Auth0.Inputs.ClientCimdJwtConfigurationArgs
@@ -46,11 +53,32 @@ namespace Pulumi.Auth0
     ///             InfiniteIdleTokenLifetime = false,
     ///             Leeway = 0,
     ///         },
+    ///         FedcmLogin = new Auth0.Inputs.ClientCimdFedcmLoginArgs
+    ///         {
+    ///             Google = new Auth0.Inputs.ClientCimdFedcmLoginGoogleArgs
+    ///             {
+    ///                 IsEnabled = true,
+    ///             },
+    ///         },
+    ///         IdentityAssertionAuthorizationGrant = new Auth0.Inputs.ClientCimdIdentityAssertionAuthorizationGrantArgs
+    ///         {
+    ///             Active = true,
+    ///         },
+    ///         OidcSupport = new Auth0.Inputs.ClientCimdOidcSupportArgs
+    ///         {
+    ///             IsAllowed = true,
+    ///             AllowedScopes = new[]
+    ///             {
+    ///                 "profile",
+    ///                 "email",
+    ///             },
+    ///         },
     ///         ExternalClientId = "https://mcp-agent2.example.com/.well-known/client.json",
     ///         ExternalClientIdVersion = 1,
     ///         Description = "MCP Agent - Production",
     ///         AppType = "spa",
     ///         OidcConformant = true,
+    ///         AgentId = myAgent.Id,
     ///         AllowedOrigins = new[]
     ///         {
     ///             "https://mcp-agent2.example.com",
@@ -88,6 +116,12 @@ namespace Pulumi.Auth0
     [Auth0ResourceType("auth0:index/clientCimd:ClientCimd")]
     public partial class ClientCimd : global::Pulumi.CustomResource
     {
+        /// <summary>
+        /// The ID of the agent (`auth0.Agent`) this client is linked to (EA Only). Reference it as `auth0_agent.&lt;name&gt;.id` so that the client is unlinked before the agent is deleted. Removing the attribute unlinks the client, including a link made outside Terraform. Requires the `update:clients` and `update:agents` scopes.
+        /// </summary>
+        [Output("agentId")]
+        public Output<string?> AgentId { get; private set; } = null!;
+
         /// <summary>
         /// URLs that represent valid origins for cross-origin resource sharing. By default, all your callback URLs will be allowed.
         /// </summary>
@@ -161,10 +195,22 @@ namespace Pulumi.Auth0
         public Output<string> ExternalMetadataType { get; private set; } = null!;
 
         /// <summary>
+        /// Federated Credential Management (FedCM) configuration. (EA only)
+        /// </summary>
+        [Output("fedcmLogin")]
+        public Output<Outputs.ClientCimdFedcmLogin?> FedcmLogin { get; private set; } = null!;
+
+        /// <summary>
         /// Types of grants that this client is authorized to use. CIMD clients support `AuthorizationCode` and `RefreshToken`. Do not update this field for dynamically registered clients where `ExternalMetadataCreatedBy` is set to `Client`. Auth0 rejects the update.
         /// </summary>
         [Output("grantTypes")]
         public Output<ImmutableArray<string>> GrantTypes { get; private set; } = null!;
+
+        /// <summary>
+        /// Configures the client to participate in the Identity Assertion Authorization Grant (ID-JAG) exchange, used for Cross App Access (XAA). (EA only)
+        /// </summary>
+        [Output("identityAssertionAuthorizationGrant")]
+        public Output<Outputs.ClientCimdIdentityAssertionAuthorizationGrant?> IdentityAssertionAuthorizationGrant { get; private set; } = null!;
 
         /// <summary>
         /// Whether this is a first-party client. Always `False` for CIMD clients.
@@ -201,6 +247,12 @@ namespace Pulumi.Auth0
         /// </summary>
         [Output("oidcConformant")]
         public Output<bool> OidcConformant { get; private set; } = null!;
+
+        /// <summary>
+        /// Controls which optional OIDC scopes the client may request. Auth0 replaces the whole object on every write and cannot clear a stored value on an OIDC conformant client, so removing this block stops Terraform from managing it and does not reset the setting on the API.
+        /// </summary>
+        [Output("oidcSupport")]
+        public Output<Outputs.ClientCimdOidcSupport> OidcSupport { get; private set; } = null!;
 
         /// <summary>
         /// Methods for discovering organizations during the pre*login*prompt. Can include `Email` (allows users to find their organization by entering their email address) and/or `OrganizationName` (requires users to enter the organization name directly). These methods can be combined. Setting this property requires that `OrganizationRequireBehavior` is set to `PreLoginPrompt`.
@@ -324,6 +376,12 @@ namespace Pulumi.Auth0
 
     public sealed class ClientCimdArgs : global::Pulumi.ResourceArgs
     {
+        /// <summary>
+        /// The ID of the agent (`auth0.Agent`) this client is linked to (EA Only). Reference it as `auth0_agent.&lt;name&gt;.id` so that the client is unlinked before the agent is deleted. Removing the attribute unlinks the client, including a link made outside Terraform. Requires the `update:clients` and `update:agents` scopes.
+        /// </summary>
+        [Input("agentId")]
+        public Input<string>? AgentId { get; set; }
+
         [Input("allowedOrigins")]
         private InputList<string>? _allowedOrigins;
 
@@ -378,6 +436,12 @@ namespace Pulumi.Auth0
         [Input("externalClientIdVersion")]
         public Input<int>? ExternalClientIdVersion { get; set; }
 
+        /// <summary>
+        /// Federated Credential Management (FedCM) configuration. (EA only)
+        /// </summary>
+        [Input("fedcmLogin")]
+        public Input<Inputs.ClientCimdFedcmLoginArgs>? FedcmLogin { get; set; }
+
         [Input("grantTypes")]
         private InputList<string>? _grantTypes;
 
@@ -391,6 +455,12 @@ namespace Pulumi.Auth0
         }
 
         /// <summary>
+        /// Configures the client to participate in the Identity Assertion Authorization Grant (ID-JAG) exchange, used for Cross App Access (XAA). (EA only)
+        /// </summary>
+        [Input("identityAssertionAuthorizationGrant")]
+        public Input<Inputs.ClientCimdIdentityAssertionAuthorizationGrantArgs>? IdentityAssertionAuthorizationGrant { get; set; }
+
+        /// <summary>
         /// Configuration settings for the JWTs issued for this client.
         /// </summary>
         [Input("jwtConfiguration")]
@@ -401,6 +471,12 @@ namespace Pulumi.Auth0
         /// </summary>
         [Input("oidcConformant")]
         public Input<bool>? OidcConformant { get; set; }
+
+        /// <summary>
+        /// Controls which optional OIDC scopes the client may request. Auth0 replaces the whole object on every write and cannot clear a stored value on an OIDC conformant client, so removing this block stops Terraform from managing it and does not reset the setting on the API.
+        /// </summary>
+        [Input("oidcSupport")]
+        public Input<Inputs.ClientCimdOidcSupportArgs>? OidcSupport { get; set; }
 
         [Input("organizationDiscoveryMethods")]
         private InputList<string>? _organizationDiscoveryMethods;
@@ -476,6 +552,12 @@ namespace Pulumi.Auth0
 
     public sealed class ClientCimdState : global::Pulumi.ResourceArgs
     {
+        /// <summary>
+        /// The ID of the agent (`auth0.Agent`) this client is linked to (EA Only). Reference it as `auth0_agent.&lt;name&gt;.id` so that the client is unlinked before the agent is deleted. Removing the attribute unlinks the client, including a link made outside Terraform. Requires the `update:clients` and `update:agents` scopes.
+        /// </summary>
+        [Input("agentId")]
+        public Input<string>? AgentId { get; set; }
+
         [Input("allowedOrigins")]
         private InputList<string>? _allowedOrigins;
 
@@ -566,6 +648,12 @@ namespace Pulumi.Auth0
         [Input("externalMetadataType")]
         public Input<string>? ExternalMetadataType { get; set; }
 
+        /// <summary>
+        /// Federated Credential Management (FedCM) configuration. (EA only)
+        /// </summary>
+        [Input("fedcmLogin")]
+        public Input<Inputs.ClientCimdFedcmLoginGetArgs>? FedcmLogin { get; set; }
+
         [Input("grantTypes")]
         private InputList<string>? _grantTypes;
 
@@ -577,6 +665,12 @@ namespace Pulumi.Auth0
             get => _grantTypes ?? (_grantTypes = new InputList<string>());
             set => _grantTypes = value;
         }
+
+        /// <summary>
+        /// Configures the client to participate in the Identity Assertion Authorization Grant (ID-JAG) exchange, used for Cross App Access (XAA). (EA only)
+        /// </summary>
+        [Input("identityAssertionAuthorizationGrant")]
+        public Input<Inputs.ClientCimdIdentityAssertionAuthorizationGrantGetArgs>? IdentityAssertionAuthorizationGrant { get; set; }
 
         /// <summary>
         /// Whether this is a first-party client. Always `False` for CIMD clients.
@@ -613,6 +707,12 @@ namespace Pulumi.Auth0
         /// </summary>
         [Input("oidcConformant")]
         public Input<bool>? OidcConformant { get; set; }
+
+        /// <summary>
+        /// Controls which optional OIDC scopes the client may request. Auth0 replaces the whole object on every write and cannot clear a stored value on an OIDC conformant client, so removing this block stops Terraform from managing it and does not reset the setting on the API.
+        /// </summary>
+        [Input("oidcSupport")]
+        public Input<Inputs.ClientCimdOidcSupportGetArgs>? OidcSupport { get; set; }
 
         [Input("organizationDiscoveryMethods")]
         private InputList<string>? _organizationDiscoveryMethods;
