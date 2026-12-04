@@ -420,6 +420,9 @@
                             }
                         }
                     },
+                    "google_account_linking": {
+                        "maxItemsOne": true
+                    },
                     "grant_types": {
                         "maxItemsOne": false
                     },
@@ -602,11 +605,34 @@
                             }
                         }
                     },
+                    "fedcm_login": {
+                        "maxItemsOne": true,
+                        "elem": {
+                            "fields": {
+                                "google": {
+                                    "maxItemsOne": true
+                                }
+                            }
+                        }
+                    },
                     "grant_types": {
                         "maxItemsOne": false
                     },
+                    "identity_assertion_authorization_grant": {
+                        "maxItemsOne": true
+                    },
                     "jwt_configuration": {
                         "maxItemsOne": true
+                    },
+                    "oidc_support": {
+                        "maxItemsOne": true,
+                        "elem": {
+                            "fields": {
+                                "allowed_scopes": {
+                                    "maxItemsOne": false
+                                }
+                            }
+                        }
                     },
                     "organization_discovery_methods": {
                         "maxItemsOne": false
@@ -3261,6 +3287,9 @@
                             }
                         }
                     },
+                    "google_account_linking": {
+                        "maxItemsOne": false
+                    },
                     "grant_types": {
                         "maxItemsOne": false
                     },
@@ -3601,6 +3630,9 @@
                                             }
                                         }
                                     }
+                                },
+                                "google_account_linking": {
+                                    "maxItemsOne": false
                                 },
                                 "grant_types": {
                                     "maxItemsOne": false
