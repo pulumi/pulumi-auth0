@@ -7,7 +7,10 @@ import com.pulumi.auth0.ClientCimdArgs;
 import com.pulumi.auth0.Utilities;
 import com.pulumi.auth0.inputs.ClientCimdState;
 import com.pulumi.auth0.outputs.ClientCimdDefaultOrganization;
+import com.pulumi.auth0.outputs.ClientCimdFedcmLogin;
+import com.pulumi.auth0.outputs.ClientCimdIdentityAssertionAuthorizationGrant;
 import com.pulumi.auth0.outputs.ClientCimdJwtConfiguration;
+import com.pulumi.auth0.outputs.ClientCimdOidcSupport;
 import com.pulumi.auth0.outputs.ClientCimdRefreshToken;
 import com.pulumi.auth0.outputs.ClientCimdTokenQuota;
 import com.pulumi.auth0.outputs.ClientCimdValidation;
@@ -39,8 +42,14 @@ import javax.annotation.Nullable;
  * import com.pulumi.core.Output;
  * import com.pulumi.auth0.ClientCimd;
  * import com.pulumi.auth0.ClientCimdArgs;
+ * import com.pulumi.auth0.Agent;
+ * import com.pulumi.auth0.AgentArgs;
  * import com.pulumi.auth0.inputs.ClientCimdJwtConfigurationArgs;
  * import com.pulumi.auth0.inputs.ClientCimdRefreshTokenArgs;
+ * import com.pulumi.auth0.inputs.ClientCimdFedcmLoginArgs;
+ * import com.pulumi.auth0.inputs.ClientCimdFedcmLoginGoogleArgs;
+ * import com.pulumi.auth0.inputs.ClientCimdIdentityAssertionAuthorizationGrantArgs;
+ * import com.pulumi.auth0.inputs.ClientCimdOidcSupportArgs;
  * import java.util.ArrayList;
  * import java.util.Arrays;
  * import java.util.Map;
@@ -58,6 +67,12 @@ import javax.annotation.Nullable;
  *             .externalClientId("https://mcp-agent1.example.com/oauth/metadata.json")
  *             .build());
  * 
+ *         // Available in Early Access (EA). Referenced by `agent_id` below.
+ *         var myAgent = new Agent("myAgent", AgentArgs.builder()
+ *             .name("My Agent")
+ *             .externalAgentId("my-agent-001")
+ *             .build());
+ * 
  *         var myMcpAgent = new ClientCimd("myMcpAgent", ClientCimdArgs.builder()
  *             .jwtConfiguration(ClientCimdJwtConfigurationArgs.builder()
  *                 .lifetimeInSeconds(300)
@@ -72,11 +87,26 @@ import javax.annotation.Nullable;
  *                 .infiniteIdleTokenLifetime(false)
  *                 .leeway(0)
  *                 .build())
+ *             .fedcmLogin(ClientCimdFedcmLoginArgs.builder()
+ *                 .google(ClientCimdFedcmLoginGoogleArgs.builder()
+ *                     .isEnabled(true)
+ *                     .build())
+ *                 .build())
+ *             .identityAssertionAuthorizationGrant(ClientCimdIdentityAssertionAuthorizationGrantArgs.builder()
+ *                 .active(true)
+ *                 .build())
+ *             .oidcSupport(ClientCimdOidcSupportArgs.builder()
+ *                 .isAllowed(true)
+ *                 .allowedScopes(                
+ *                     "profile",
+ *                     "email")
+ *                 .build())
  *             .externalClientId("https://mcp-agent2.example.com/.well-known/client.json")
  *             .externalClientIdVersion(1)
  *             .description("MCP Agent - Production")
  *             .appType("spa")
  *             .oidcConformant(true)
+ *             .agentId(myAgent.id())
  *             .allowedOrigins("https://mcp-agent2.example.com")
  *             .webOrigins("https://mcp-agent2.example.com")
  *             .grantTypes(            
@@ -105,6 +135,20 @@ import javax.annotation.Nullable;
  */
 @ResourceType(type="auth0:index/clientCimd:ClientCimd")
 public class ClientCimd extends com.pulumi.resources.CustomResource {
+    /**
+     * The ID of the agent (`auth0.Agent`) this client is linked to (EA Only). Reference it as `auth0_agent.&lt;name&gt;.id` so that the client is unlinked before the agent is deleted. Removing the attribute unlinks the client, including a link made outside Terraform. Requires the `update:clients` and `update:agents` scopes.
+     * 
+     */
+    @Export(name="agentId", refs={String.class}, tree="[0]")
+    private Output</* @Nullable */ String> agentId;
+
+    /**
+     * @return The ID of the agent (`auth0.Agent`) this client is linked to (EA Only). Reference it as `auth0_agent.&lt;name&gt;.id` so that the client is unlinked before the agent is deleted. Removing the attribute unlinks the client, including a link made outside Terraform. Requires the `update:clients` and `update:agents` scopes.
+     * 
+     */
+    public Output<Optional<String>> agentId() {
+        return Codegen.optional(this.agentId);
+    }
     /**
      * URLs that represent valid origins for cross-origin resource sharing. By default, all your callback URLs will be allowed.
      * 
@@ -274,6 +318,20 @@ public class ClientCimd extends com.pulumi.resources.CustomResource {
         return this.externalMetadataType;
     }
     /**
+     * Federated Credential Management (FedCM) configuration. (EA only)
+     * 
+     */
+    @Export(name="fedcmLogin", refs={ClientCimdFedcmLogin.class}, tree="[0]")
+    private Output</* @Nullable */ ClientCimdFedcmLogin> fedcmLogin;
+
+    /**
+     * @return Federated Credential Management (FedCM) configuration. (EA only)
+     * 
+     */
+    public Output<Optional<ClientCimdFedcmLogin>> fedcmLogin() {
+        return Codegen.optional(this.fedcmLogin);
+    }
+    /**
      * Types of grants that this client is authorized to use. CIMD clients support `authorizationCode` and `refreshToken`. Do not update this field for dynamically registered clients where `externalMetadataCreatedBy` is set to `client`. Auth0 rejects the update.
      * 
      */
@@ -286,6 +344,20 @@ public class ClientCimd extends com.pulumi.resources.CustomResource {
      */
     public Output<List<String>> grantTypes() {
         return this.grantTypes;
+    }
+    /**
+     * Configures the client to participate in the Identity Assertion Authorization Grant (ID-JAG) exchange, used for Cross App Access (XAA). (EA only)
+     * 
+     */
+    @Export(name="identityAssertionAuthorizationGrant", refs={ClientCimdIdentityAssertionAuthorizationGrant.class}, tree="[0]")
+    private Output</* @Nullable */ ClientCimdIdentityAssertionAuthorizationGrant> identityAssertionAuthorizationGrant;
+
+    /**
+     * @return Configures the client to participate in the Identity Assertion Authorization Grant (ID-JAG) exchange, used for Cross App Access (XAA). (EA only)
+     * 
+     */
+    public Output<Optional<ClientCimdIdentityAssertionAuthorizationGrant>> identityAssertionAuthorizationGrant() {
+        return Codegen.optional(this.identityAssertionAuthorizationGrant);
     }
     /**
      * Whether this is a first-party client. Always `false` for CIMD clients.
@@ -370,6 +442,20 @@ public class ClientCimd extends com.pulumi.resources.CustomResource {
      */
     public Output<Boolean> oidcConformant() {
         return this.oidcConformant;
+    }
+    /**
+     * Controls which optional OIDC scopes the client may request. Auth0 replaces the whole object on every write and cannot clear a stored value on an OIDC conformant client, so removing this block stops Terraform from managing it and does not reset the setting on the API.
+     * 
+     */
+    @Export(name="oidcSupport", refs={ClientCimdOidcSupport.class}, tree="[0]")
+    private Output<ClientCimdOidcSupport> oidcSupport;
+
+    /**
+     * @return Controls which optional OIDC scopes the client may request. Auth0 replaces the whole object on every write and cannot clear a stored value on an OIDC conformant client, so removing this block stops Terraform from managing it and does not reset the setting on the API.
+     * 
+     */
+    public Output<ClientCimdOidcSupport> oidcSupport() {
+        return this.oidcSupport;
     }
     /**
      * Methods for discovering organizations during the pre*login*prompt. Can include `email` (allows users to find their organization by entering their email address) and/or `organizationName` (requires users to enter the organization name directly). These methods can be combined. Setting this property requires that `organizationRequireBehavior` is set to `preLoginPrompt`.

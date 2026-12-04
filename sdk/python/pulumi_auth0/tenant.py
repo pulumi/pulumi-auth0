@@ -1138,6 +1138,9 @@ class Tenant(pulumi.CustomResource):
         > Creating tenants through the Management API is not currently supported. Therefore, this resource can only
         manage an existing tenant created through the Auth0 dashboard.
 
+        > The `error_page` block in this resource and the `error` block in the `Pages` resource manage the same
+        tenant error page setting. To avoid conflicts, configure the error page in only one of the two resources, never in both.
+
         ## Example Usage
 
         ```python
@@ -1247,6 +1250,9 @@ class Tenant(pulumi.CustomResource):
 
         > Creating tenants through the Management API is not currently supported. Therefore, this resource can only
         manage an existing tenant created through the Auth0 dashboard.
+
+        > The `error_page` block in this resource and the `error` block in the `Pages` resource manage the same
+        tenant error page setting. To avoid conflicts, configure the error page in only one of the two resources, never in both.
 
         ## Example Usage
 
@@ -1717,7 +1723,7 @@ class Tenant(pulumi.CustomResource):
 
     @_builtins.property
     @pulumi.getter(name="errorPage")
-    def error_page(self) -> pulumi.Output[Optional['outputs.TenantErrorPage']]:
+    def error_page(self) -> pulumi.Output['outputs.TenantErrorPage']:
         """
         Configuration for the error page
         """

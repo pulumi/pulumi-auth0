@@ -1332,6 +1332,27 @@ export interface ClientCimdDefaultOrganization {
     organizationId: pulumi.Input<string>;
 }
 
+export interface ClientCimdFedcmLogin {
+    /**
+     * Google FedCM configuration. (EA only)
+     */
+    google: pulumi.Input<inputs.ClientCimdFedcmLoginGoogle>;
+}
+
+export interface ClientCimdFedcmLoginGoogle {
+    /**
+     * Whether to show the Google FedCM prompt on Login. (EA only)
+     */
+    isEnabled: pulumi.Input<boolean>;
+}
+
+export interface ClientCimdIdentityAssertionAuthorizationGrant {
+    /**
+     * Whether the client can exchange ID-JAGs for access tokens. (EA only)
+     */
+    active: pulumi.Input<boolean>;
+}
+
 export interface ClientCimdJwtConfiguration {
     /**
      * Algorithm used to sign JWTs. CIMD clients support `RS256`, `RS512`, and `PS256` (asymmetric only).
@@ -1345,6 +1366,21 @@ export interface ClientCimdJwtConfiguration {
      * Indicates whether the client secret is Base64-encoded.
      */
     secretEncoded?: pulumi.Input<boolean | undefined>;
+}
+
+export interface ClientCimdOidcSupport {
+    /**
+     * Indicates whether the client may request all optional OIDC scopes. Conflicts with `allowedScopes`.
+     */
+    allowAllScopes?: pulumi.Input<boolean | undefined>;
+    /**
+     * Optional OIDC scopes the client may request. Possible values: [profile email address phone]. The `openid` scope is implied and must not be listed. Conflicts with `allowAllScopes`.
+     */
+    allowedScopes?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+    /**
+     * Indicates whether the client may request optional OIDC scopes. When `false`, `allowedScopes` and `allowAllScopes` cannot be set.
+     */
+    isAllowed: pulumi.Input<boolean>;
 }
 
 export interface ClientCimdRefreshToken {
@@ -1717,6 +1753,10 @@ export interface ClientExpressConfiguration {
      */
     oktaOinClientId?: pulumi.Input<string | undefined>;
     /**
+     * HTTPS URL of the application's listing in the Okta Integration Network (OIN) catalog.
+     */
+    oktaOinListingUrl?: pulumi.Input<string | undefined>;
+    /**
      * The ID of the user attribute profile to use for this application.
      */
     userAttributeProfileId?: pulumi.Input<string | undefined>;
@@ -1741,6 +1781,13 @@ export interface ClientFedcmLoginGoogle {
      * Whether to show the Google FedCM prompt on Login. (EA only)
      */
     isEnabled: pulumi.Input<boolean>;
+}
+
+export interface ClientGoogleAccountLinking {
+    /**
+     * Allow Google streamlined account linking for this client (EA only).
+     */
+    allowStreamlinedLinking: pulumi.Input<boolean>;
 }
 
 export interface ClientIdentityAssertionAuthorizationGrant {

@@ -90,6 +90,10 @@ namespace Pulumi.Auth0.Outputs
         /// </summary>
         public readonly ImmutableArray<Outputs.GetClientsClientFedcmLoginResult> FedcmLogins;
         /// <summary>
+        /// Configures Google account linking for this client (EA only).
+        /// </summary>
+        public readonly ImmutableArray<Outputs.GetClientsClientGoogleAccountLinkingResult> GoogleAccountLinkings;
+        /// <summary>
         /// Types of grants that this client is authorized to use.
         /// </summary>
         public readonly ImmutableArray<string> GrantTypes;
@@ -199,6 +203,8 @@ namespace Pulumi.Auth0.Outputs
 
             ImmutableArray<Outputs.GetClientsClientFedcmLoginResult> fedcmLogins,
 
+            ImmutableArray<Outputs.GetClientsClientGoogleAccountLinkingResult> googleAccountLinkings,
+
             ImmutableArray<string> grantTypes,
 
             ImmutableArray<Outputs.GetClientsClientIdentityAssertionAuthorizationGrantResult> identityAssertionAuthorizationGrants,
@@ -254,6 +260,7 @@ namespace Pulumi.Auth0.Outputs
             ExternalMetadataStatus = externalMetadataStatus;
             ExternalMetadataType = externalMetadataType;
             FedcmLogins = fedcmLogins;
+            GoogleAccountLinkings = googleAccountLinkings;
             GrantTypes = grantTypes;
             IdentityAssertionAuthorizationGrants = identityAssertionAuthorizationGrants;
             IsFirstParty = isFirstParty;

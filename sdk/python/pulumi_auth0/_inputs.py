@@ -171,8 +171,16 @@ __all__ = [
     'ClientB2bIntegrationConfigurationArgsDict',
     'ClientCimdDefaultOrganizationArgs',
     'ClientCimdDefaultOrganizationArgsDict',
+    'ClientCimdFedcmLoginArgs',
+    'ClientCimdFedcmLoginArgsDict',
+    'ClientCimdFedcmLoginGoogleArgs',
+    'ClientCimdFedcmLoginGoogleArgsDict',
+    'ClientCimdIdentityAssertionAuthorizationGrantArgs',
+    'ClientCimdIdentityAssertionAuthorizationGrantArgsDict',
     'ClientCimdJwtConfigurationArgs',
     'ClientCimdJwtConfigurationArgsDict',
+    'ClientCimdOidcSupportArgs',
+    'ClientCimdOidcSupportArgsDict',
     'ClientCimdRefreshTokenArgs',
     'ClientCimdRefreshTokenArgsDict',
     'ClientCimdTokenQuotaArgs',
@@ -213,6 +221,8 @@ __all__ = [
     'ClientFedcmLoginArgsDict',
     'ClientFedcmLoginGoogleArgs',
     'ClientFedcmLoginGoogleArgsDict',
+    'ClientGoogleAccountLinkingArgs',
+    'ClientGoogleAccountLinkingArgsDict',
     'ClientIdentityAssertionAuthorizationGrantArgs',
     'ClientIdentityAssertionAuthorizationGrantArgsDict',
     'ClientJwtConfigurationArgs',
@@ -6880,6 +6890,90 @@ class ClientCimdDefaultOrganizationArgs:
         pulumi.set(self, "organization_id", value)
 
 
+class ClientCimdFedcmLoginArgsDict(TypedDict):
+    google: pulumi.Input['ClientCimdFedcmLoginGoogleArgsDict']
+    """
+    Google FedCM configuration. (EA only)
+    """
+
+@pulumi.input_type
+class ClientCimdFedcmLoginArgs:
+    def __init__(__self__, *,
+                 google: pulumi.Input['ClientCimdFedcmLoginGoogleArgs']):
+        """
+        :param pulumi.Input['ClientCimdFedcmLoginGoogleArgs'] google: Google FedCM configuration. (EA only)
+        """
+        pulumi.set(__self__, "google", google)
+
+    @_builtins.property
+    @pulumi.getter
+    def google(self) -> pulumi.Input['ClientCimdFedcmLoginGoogleArgs']:
+        """
+        Google FedCM configuration. (EA only)
+        """
+        return pulumi.get(self, "google")
+
+    @google.setter
+    def google(self, value: pulumi.Input['ClientCimdFedcmLoginGoogleArgs']):
+        pulumi.set(self, "google", value)
+
+
+class ClientCimdFedcmLoginGoogleArgsDict(TypedDict):
+    is_enabled: pulumi.Input[_builtins.bool]
+    """
+    Whether to show the Google FedCM prompt on Login. (EA only)
+    """
+
+@pulumi.input_type
+class ClientCimdFedcmLoginGoogleArgs:
+    def __init__(__self__, *,
+                 is_enabled: pulumi.Input[_builtins.bool]):
+        """
+        :param pulumi.Input[_builtins.bool] is_enabled: Whether to show the Google FedCM prompt on Login. (EA only)
+        """
+        pulumi.set(__self__, "is_enabled", is_enabled)
+
+    @_builtins.property
+    @pulumi.getter(name="isEnabled")
+    def is_enabled(self) -> pulumi.Input[_builtins.bool]:
+        """
+        Whether to show the Google FedCM prompt on Login. (EA only)
+        """
+        return pulumi.get(self, "is_enabled")
+
+    @is_enabled.setter
+    def is_enabled(self, value: pulumi.Input[_builtins.bool]):
+        pulumi.set(self, "is_enabled", value)
+
+
+class ClientCimdIdentityAssertionAuthorizationGrantArgsDict(TypedDict):
+    active: pulumi.Input[_builtins.bool]
+    """
+    Whether the client can exchange ID-JAGs for access tokens. (EA only)
+    """
+
+@pulumi.input_type
+class ClientCimdIdentityAssertionAuthorizationGrantArgs:
+    def __init__(__self__, *,
+                 active: pulumi.Input[_builtins.bool]):
+        """
+        :param pulumi.Input[_builtins.bool] active: Whether the client can exchange ID-JAGs for access tokens. (EA only)
+        """
+        pulumi.set(__self__, "active", active)
+
+    @_builtins.property
+    @pulumi.getter
+    def active(self) -> pulumi.Input[_builtins.bool]:
+        """
+        Whether the client can exchange ID-JAGs for access tokens. (EA only)
+        """
+        return pulumi.get(self, "active")
+
+    @active.setter
+    def active(self, value: pulumi.Input[_builtins.bool]):
+        pulumi.set(self, "active", value)
+
+
 class ClientCimdJwtConfigurationArgsDict(TypedDict):
     alg: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
@@ -6947,6 +7041,74 @@ class ClientCimdJwtConfigurationArgs:
     @secret_encoded.setter
     def secret_encoded(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "secret_encoded", value)
+
+
+class ClientCimdOidcSupportArgsDict(TypedDict):
+    is_allowed: pulumi.Input[_builtins.bool]
+    """
+    Indicates whether the client may request optional OIDC scopes. When `false`, `allowed_scopes` and `allow_all_scopes` cannot be set.
+    """
+    allow_all_scopes: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    """
+    Indicates whether the client may request all optional OIDC scopes. Conflicts with `allowed_scopes`.
+    """
+    allowed_scopes: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
+    """
+    Optional OIDC scopes the client may request. Possible values: [profile email address phone]. The `openid` scope is implied and must not be listed. Conflicts with `allow_all_scopes`.
+    """
+
+@pulumi.input_type
+class ClientCimdOidcSupportArgs:
+    def __init__(__self__, *,
+                 is_allowed: pulumi.Input[_builtins.bool],
+                 allow_all_scopes: pulumi.Input[Optional[_builtins.bool]] = None,
+                 allowed_scopes: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None):
+        """
+        :param pulumi.Input[_builtins.bool] is_allowed: Indicates whether the client may request optional OIDC scopes. When `false`, `allowed_scopes` and `allow_all_scopes` cannot be set.
+        :param pulumi.Input[_builtins.bool] allow_all_scopes: Indicates whether the client may request all optional OIDC scopes. Conflicts with `allowed_scopes`.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] allowed_scopes: Optional OIDC scopes the client may request. Possible values: [profile email address phone]. The `openid` scope is implied and must not be listed. Conflicts with `allow_all_scopes`.
+        """
+        pulumi.set(__self__, "is_allowed", is_allowed)
+        if allow_all_scopes is not None:
+            pulumi.set(__self__, "allow_all_scopes", allow_all_scopes)
+        if allowed_scopes is not None:
+            pulumi.set(__self__, "allowed_scopes", allowed_scopes)
+
+    @_builtins.property
+    @pulumi.getter(name="isAllowed")
+    def is_allowed(self) -> pulumi.Input[_builtins.bool]:
+        """
+        Indicates whether the client may request optional OIDC scopes. When `false`, `allowed_scopes` and `allow_all_scopes` cannot be set.
+        """
+        return pulumi.get(self, "is_allowed")
+
+    @is_allowed.setter
+    def is_allowed(self, value: pulumi.Input[_builtins.bool]):
+        pulumi.set(self, "is_allowed", value)
+
+    @_builtins.property
+    @pulumi.getter(name="allowAllScopes")
+    def allow_all_scopes(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Indicates whether the client may request all optional OIDC scopes. Conflicts with `allowed_scopes`.
+        """
+        return pulumi.get(self, "allow_all_scopes")
+
+    @allow_all_scopes.setter
+    def allow_all_scopes(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "allow_all_scopes", value)
+
+    @_builtins.property
+    @pulumi.getter(name="allowedScopes")
+    def allowed_scopes(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
+        """
+        Optional OIDC scopes the client may request. Possible values: [profile email address phone]. The `openid` scope is implied and must not be listed. Conflicts with `allow_all_scopes`.
+        """
+        return pulumi.get(self, "allowed_scopes")
+
+    @allowed_scopes.setter
+    def allowed_scopes(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
+        pulumi.set(self, "allowed_scopes", value)
 
 
 class ClientCimdRefreshTokenArgsDict(TypedDict):
@@ -8549,6 +8711,10 @@ class ClientExpressConfigurationArgsDict(TypedDict):
     """
     The unique identifier for the Okta OIN Express Configuration Client.
     """
+    okta_oin_listing_url: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    HTTPS URL of the application's listing in the Okta Integration Network (OIN) catalog.
+    """
     user_attribute_profile_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     The ID of the user attribute profile to use for this application.
@@ -8565,6 +8731,7 @@ class ClientExpressConfigurationArgs:
                  linked_clients: pulumi.Input[Optional[Sequence[pulumi.Input['ClientExpressConfigurationLinkedClientArgs']]]] = None,
                  oin_submission_id: pulumi.Input[Optional[_builtins.str]] = None,
                  okta_oin_client_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 okta_oin_listing_url: pulumi.Input[Optional[_builtins.str]] = None,
                  user_attribute_profile_id: pulumi.Input[Optional[_builtins.str]] = None):
         """
         :param pulumi.Input[_builtins.str] admin_login_domain: The domain that admins are expected to log in via for authenticating for express configuration.
@@ -8575,6 +8742,7 @@ class ClientExpressConfigurationArgs:
         :param pulumi.Input[Sequence[pulumi.Input['ClientExpressConfigurationLinkedClientArgs']]] linked_clients: List of client IDs that are linked to this express configuration (e.g. web or mobile clients).
         :param pulumi.Input[_builtins.str] oin_submission_id: The identifier of the published application in the OKTA OIN.
         :param pulumi.Input[_builtins.str] okta_oin_client_id: The unique identifier for the Okta OIN Express Configuration Client.
+        :param pulumi.Input[_builtins.str] okta_oin_listing_url: HTTPS URL of the application's listing in the Okta Integration Network (OIN) catalog.
         :param pulumi.Input[_builtins.str] user_attribute_profile_id: The ID of the user attribute profile to use for this application.
         """
         if admin_login_domain is not None:
@@ -8593,6 +8761,8 @@ class ClientExpressConfigurationArgs:
             pulumi.set(__self__, "oin_submission_id", oin_submission_id)
         if okta_oin_client_id is not None:
             pulumi.set(__self__, "okta_oin_client_id", okta_oin_client_id)
+        if okta_oin_listing_url is not None:
+            pulumi.set(__self__, "okta_oin_listing_url", okta_oin_listing_url)
         if user_attribute_profile_id is not None:
             pulumi.set(__self__, "user_attribute_profile_id", user_attribute_profile_id)
 
@@ -8693,6 +8863,18 @@ class ClientExpressConfigurationArgs:
         pulumi.set(self, "okta_oin_client_id", value)
 
     @_builtins.property
+    @pulumi.getter(name="oktaOinListingUrl")
+    def okta_oin_listing_url(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        HTTPS URL of the application's listing in the Okta Integration Network (OIN) catalog.
+        """
+        return pulumi.get(self, "okta_oin_listing_url")
+
+    @okta_oin_listing_url.setter
+    def okta_oin_listing_url(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "okta_oin_listing_url", value)
+
+    @_builtins.property
     @pulumi.getter(name="userAttributeProfileId")
     def user_attribute_profile_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
@@ -8788,6 +8970,34 @@ class ClientFedcmLoginGoogleArgs:
     @is_enabled.setter
     def is_enabled(self, value: pulumi.Input[_builtins.bool]):
         pulumi.set(self, "is_enabled", value)
+
+
+class ClientGoogleAccountLinkingArgsDict(TypedDict):
+    allow_streamlined_linking: pulumi.Input[_builtins.bool]
+    """
+    Allow Google streamlined account linking for this client (EA only).
+    """
+
+@pulumi.input_type
+class ClientGoogleAccountLinkingArgs:
+    def __init__(__self__, *,
+                 allow_streamlined_linking: pulumi.Input[_builtins.bool]):
+        """
+        :param pulumi.Input[_builtins.bool] allow_streamlined_linking: Allow Google streamlined account linking for this client (EA only).
+        """
+        pulumi.set(__self__, "allow_streamlined_linking", allow_streamlined_linking)
+
+    @_builtins.property
+    @pulumi.getter(name="allowStreamlinedLinking")
+    def allow_streamlined_linking(self) -> pulumi.Input[_builtins.bool]:
+        """
+        Allow Google streamlined account linking for this client (EA only).
+        """
+        return pulumi.get(self, "allow_streamlined_linking")
+
+    @allow_streamlined_linking.setter
+    def allow_streamlined_linking(self, value: pulumi.Input[_builtins.bool]):
+        pulumi.set(self, "allow_streamlined_linking", value)
 
 
 class ClientIdentityAssertionAuthorizationGrantArgsDict(TypedDict):

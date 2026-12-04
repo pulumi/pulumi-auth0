@@ -46,6 +46,10 @@ namespace Pulumi.Auth0.Outputs
         /// </summary>
         public readonly string OktaOinClientId;
         /// <summary>
+        /// HTTPS URL of the application's listing in the Okta Integration Network (OIN) catalog.
+        /// </summary>
+        public readonly string OktaOinListingUrl;
+        /// <summary>
         /// The ID of the user attribute profile to use for this application.
         /// </summary>
         public readonly string UserAttributeProfileId;
@@ -68,6 +72,8 @@ namespace Pulumi.Auth0.Outputs
 
             string oktaOinClientId,
 
+            string oktaOinListingUrl,
+
             string userAttributeProfileId)
         {
             AdminLoginDomain = adminLoginDomain;
@@ -78,6 +84,7 @@ namespace Pulumi.Auth0.Outputs
             LinkedClients = linkedClients;
             OinSubmissionId = oinSubmissionId;
             OktaOinClientId = oktaOinClientId;
+            OktaOinListingUrl = oktaOinListingUrl;
             UserAttributeProfileId = userAttributeProfileId;
         }
     }

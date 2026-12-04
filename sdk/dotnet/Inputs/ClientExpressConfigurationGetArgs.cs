@@ -67,6 +67,12 @@ namespace Pulumi.Auth0.Inputs
         public Input<string>? OktaOinClientId { get; set; }
 
         /// <summary>
+        /// HTTPS URL of the application's listing in the Okta Integration Network (OIN) catalog.
+        /// </summary>
+        [Input("oktaOinListingUrl")]
+        public Input<string>? OktaOinListingUrl { get; set; }
+
+        /// <summary>
         /// The ID of the user attribute profile to use for this application.
         /// </summary>
         [Input("userAttributeProfileId")]

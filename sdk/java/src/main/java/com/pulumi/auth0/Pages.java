@@ -19,8 +19,8 @@ import javax.annotation.Nullable;
 /**
  * With this resource you can manage custom HTML for the Login, Reset Password, Multi-Factor Authentication and Error pages.
  * 
- * &gt; The error block in auth0.Pages is not recommended when you&#39;re managing tenant settings via the auth0.Tenant resource.
- * To avoid conflicts, configure the errorPage directly in auth0.Tenant instead.
+ * &gt; The `error` block in this resource and the `errorPage` block in the `auth0.Tenant` resource manage the same
+ * tenant error page setting. To avoid conflicts, configure the error page in only one of the two resources, never in both.
  * 
  * ## Example Usage
  * 

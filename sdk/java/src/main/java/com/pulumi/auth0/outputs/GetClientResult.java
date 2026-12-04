@@ -10,6 +10,7 @@ import com.pulumi.auth0.outputs.GetClientClientAuthenticationMethod;
 import com.pulumi.auth0.outputs.GetClientDefaultOrganization;
 import com.pulumi.auth0.outputs.GetClientExpressConfiguration;
 import com.pulumi.auth0.outputs.GetClientFedcmLogin;
+import com.pulumi.auth0.outputs.GetClientGoogleAccountLinking;
 import com.pulumi.auth0.outputs.GetClientIdentityAssertionAuthorizationGrant;
 import com.pulumi.auth0.outputs.GetClientJwtConfiguration;
 import com.pulumi.auth0.outputs.GetClientMobile;
@@ -184,6 +185,11 @@ public final class GetClientResult {
      * 
      */
     private String formTemplate;
+    /**
+     * @return Configures Google account linking for this client (EA only).
+     * 
+     */
+    private List<GetClientGoogleAccountLinking> googleAccountLinkings;
     /**
      * @return Types of grants that this client is authorized to use.
      * 
@@ -578,6 +584,13 @@ public final class GetClientResult {
         return this.formTemplate;
     }
     /**
+     * @return Configures Google account linking for this client (EA only).
+     * 
+     */
+    public List<GetClientGoogleAccountLinking> googleAccountLinkings() {
+        return this.googleAccountLinkings;
+    }
+    /**
      * @return Types of grants that this client is authorized to use.
      * 
      */
@@ -872,6 +885,7 @@ public final class GetClientResult {
         private String externalMetadataType;
         private List<GetClientFedcmLogin> fedcmLogins;
         private String formTemplate;
+        private List<GetClientGoogleAccountLinking> googleAccountLinkings;
         private List<String> grantTypes;
         private @Nullable Boolean hideClientSecret;
         private String id;
@@ -942,6 +956,7 @@ public final class GetClientResult {
     	      this.externalMetadataType = defaults.externalMetadataType;
     	      this.fedcmLogins = defaults.fedcmLogins;
     	      this.formTemplate = defaults.formTemplate;
+    	      this.googleAccountLinkings = defaults.googleAccountLinkings;
     	      this.grantTypes = defaults.grantTypes;
     	      this.hideClientSecret = defaults.hideClientSecret;
     	      this.id = defaults.id;
@@ -1257,6 +1272,17 @@ public final class GetClientResult {
             }
             this.formTemplate = formTemplate;
             return this;
+        }
+        @CustomType.Setter
+        public Builder googleAccountLinkings(List<GetClientGoogleAccountLinking> googleAccountLinkings) {
+            if (googleAccountLinkings == null) {
+              throw new MissingRequiredPropertyException("GetClientResult", "googleAccountLinkings");
+            }
+            this.googleAccountLinkings = googleAccountLinkings;
+            return this;
+        }
+        public Builder googleAccountLinkings(GetClientGoogleAccountLinking... googleAccountLinkings) {
+            return googleAccountLinkings(List.of(googleAccountLinkings));
         }
         @CustomType.Setter
         public Builder grantTypes(List<String> grantTypes) {
@@ -1630,6 +1656,7 @@ public final class GetClientResult {
             _resultValue.externalMetadataType = externalMetadataType;
             _resultValue.fedcmLogins = fedcmLogins;
             _resultValue.formTemplate = formTemplate;
+            _resultValue.googleAccountLinkings = googleAccountLinkings;
             _resultValue.grantTypes = grantTypes;
             _resultValue.hideClientSecret = hideClientSecret;
             _resultValue.id = id;

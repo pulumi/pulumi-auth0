@@ -13,8 +13,8 @@ import (
 
 // With this resource you can manage custom HTML for the Login, Reset Password, Multi-Factor Authentication and Error pages.
 //
-// > The error block in Pages is not recommended when you're managing tenant settings via the Tenant resource.
-// To avoid conflicts, configure the errorPage directly in Tenant instead.
+// > The `error` block in this resource and the `errorPage` block in the `Tenant` resource manage the same
+// tenant error page setting. To avoid conflicts, configure the error page in only one of the two resources, never in both.
 //
 // ## Example Usage
 //

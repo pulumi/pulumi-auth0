@@ -12,6 +12,9 @@ import * as utilities from "./utilities";
  * > Creating tenants through the Management API is not currently supported. Therefore, this resource can only
  * manage an existing tenant created through the Auth0 dashboard.
  *
+ * > The `errorPage` block in this resource and the `error` block in the `auth0.Pages` resource manage the same
+ * tenant error page setting. To avoid conflicts, configure the error page in only one of the two resources, never in both.
+ *
  * ## Example Usage
  *
  * ```typescript
@@ -176,7 +179,7 @@ export class Tenant extends pulumi.CustomResource {
     /**
      * Configuration for the error page
      */
-    declare public readonly errorPage: pulumi.Output<outputs.TenantErrorPage | undefined>;
+    declare public readonly errorPage: pulumi.Output<outputs.TenantErrorPage>;
     /**
      * Configuration settings for tenant flags.
      */

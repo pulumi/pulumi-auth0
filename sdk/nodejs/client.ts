@@ -171,6 +171,10 @@ export class Client extends pulumi.CustomResource {
      */
     declare public readonly formTemplate: pulumi.Output<string | undefined>;
     /**
+     * Configures Google account linking for this client (EA only).
+     */
+    declare public readonly googleAccountLinking: pulumi.Output<outputs.ClientGoogleAccountLinking | undefined>;
+    /**
      * Types of grants that this client is authorized to use.
      */
     declare public readonly grantTypes: pulumi.Output<string[]>;
@@ -343,6 +347,7 @@ export class Client extends pulumi.CustomResource {
             resourceInputs["externalMetadataType"] = state?.externalMetadataType;
             resourceInputs["fedcmLogin"] = state?.fedcmLogin;
             resourceInputs["formTemplate"] = state?.formTemplate;
+            resourceInputs["googleAccountLinking"] = state?.googleAccountLinking;
             resourceInputs["grantTypes"] = state?.grantTypes;
             resourceInputs["identityAssertionAuthorizationGrant"] = state?.identityAssertionAuthorizationGrant;
             resourceInputs["initiateLoginUri"] = state?.initiateLoginUri;
@@ -402,6 +407,7 @@ export class Client extends pulumi.CustomResource {
             resourceInputs["expressConfiguration"] = args?.expressConfiguration;
             resourceInputs["fedcmLogin"] = args?.fedcmLogin;
             resourceInputs["formTemplate"] = args?.formTemplate;
+            resourceInputs["googleAccountLinking"] = args?.googleAccountLinking;
             resourceInputs["grantTypes"] = args?.grantTypes;
             resourceInputs["identityAssertionAuthorizationGrant"] = args?.identityAssertionAuthorizationGrant;
             resourceInputs["initiateLoginUri"] = args?.initiateLoginUri;
@@ -563,6 +569,10 @@ export interface ClientState {
      * HTML form template to be used for WS-Federation.
      */
     formTemplate?: pulumi.Input<string | undefined>;
+    /**
+     * Configures Google account linking for this client (EA only).
+     */
+    googleAccountLinking?: pulumi.Input<inputs.ClientGoogleAccountLinking | undefined>;
     /**
      * Types of grants that this client is authorized to use.
      */
@@ -796,6 +806,10 @@ export interface ClientArgs {
      * HTML form template to be used for WS-Federation.
      */
     formTemplate?: pulumi.Input<string | undefined>;
+    /**
+     * Configures Google account linking for this client (EA only).
+     */
+    googleAccountLinking?: pulumi.Input<inputs.ClientGoogleAccountLinking | undefined>;
     /**
      * Types of grants that this client is authorized to use.
      */

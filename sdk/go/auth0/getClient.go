@@ -128,6 +128,8 @@ type LookupClientResult struct {
 	FedcmLogins []GetClientFedcmLogin `pulumi:"fedcmLogins"`
 	// HTML form template to be used for WS-Federation.
 	FormTemplate string `pulumi:"formTemplate"`
+	// Configures Google account linking for this client (EA only).
+	GoogleAccountLinkings []GetClientGoogleAccountLinking `pulumi:"googleAccountLinkings"`
 	// Types of grants that this client is authorized to use.
 	GrantTypes []string `pulumi:"grantTypes"`
 	// Set this to avoid persisting the sensitive `clientSecret` value into state, in which case `clientSecret` will contain an empty string.
@@ -387,6 +389,11 @@ func (o LookupClientResultOutput) FedcmLogins() GetClientFedcmLoginArrayOutput {
 // HTML form template to be used for WS-Federation.
 func (o LookupClientResultOutput) FormTemplate() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupClientResult) string { return v.FormTemplate }).(pulumi.StringOutput)
+}
+
+// Configures Google account linking for this client (EA only).
+func (o LookupClientResultOutput) GoogleAccountLinkings() GetClientGoogleAccountLinkingArrayOutput {
+	return o.ApplyT(func(v LookupClientResult) []GetClientGoogleAccountLinking { return v.GoogleAccountLinkings }).(GetClientGoogleAccountLinkingArrayOutput)
 }
 
 // Types of grants that this client is authorized to use.

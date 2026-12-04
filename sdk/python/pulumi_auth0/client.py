@@ -45,6 +45,7 @@ class ClientArgs:
                  express_configuration: pulumi.Input[Optional['ClientExpressConfigurationArgs']] = None,
                  fedcm_login: pulumi.Input[Optional['ClientFedcmLoginArgs']] = None,
                  form_template: pulumi.Input[Optional[_builtins.str]] = None,
+                 google_account_linking: pulumi.Input[Optional['ClientGoogleAccountLinkingArgs']] = None,
                  grant_types: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  identity_assertion_authorization_grant: pulumi.Input[Optional['ClientIdentityAssertionAuthorizationGrantArgs']] = None,
                  initiate_login_uri: pulumi.Input[Optional[_builtins.str]] = None,
@@ -103,6 +104,7 @@ class ClientArgs:
         :param pulumi.Input['ClientExpressConfigurationArgs'] express_configuration: Express Configuration settings for the client. Used with OIN Express Configuration.
         :param pulumi.Input['ClientFedcmLoginArgs'] fedcm_login: Federated Credential Management (FedCM) configuration. (EA only)
         :param pulumi.Input[_builtins.str] form_template: HTML form template to be used for WS-Federation.
+        :param pulumi.Input['ClientGoogleAccountLinkingArgs'] google_account_linking: Configures Google account linking for this client (EA only).
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] grant_types: Types of grants that this client is authorized to use.
         :param pulumi.Input['ClientIdentityAssertionAuthorizationGrantArgs'] identity_assertion_authorization_grant: Configures the client to participate in the Identity Assertion Authorization Grant (ID-JAG) exchange, used for Cross App Access (XAA). (EA only)
         :param pulumi.Input[_builtins.str] initiate_login_uri: Initiate login URI. Must be HTTPS or an empty string. May contain Auth0 dynamic login URI placeholders such as `{organization.metadata.public_login_host}` or `{custom_domain.metadata.public_app_host}`, which are resolved by Auth0 at request time. See https://auth0.com/docs/get-started/applications/application-settings.
@@ -184,6 +186,8 @@ class ClientArgs:
             pulumi.set(__self__, "fedcm_login", fedcm_login)
         if form_template is not None:
             pulumi.set(__self__, "form_template", form_template)
+        if google_account_linking is not None:
+            pulumi.set(__self__, "google_account_linking", google_account_linking)
         if grant_types is not None:
             pulumi.set(__self__, "grant_types", grant_types)
         if identity_assertion_authorization_grant is not None:
@@ -537,6 +541,18 @@ class ClientArgs:
     @form_template.setter
     def form_template(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "form_template", value)
+
+    @_builtins.property
+    @pulumi.getter(name="googleAccountLinking")
+    def google_account_linking(self) -> pulumi.Input[Optional['ClientGoogleAccountLinkingArgs']]:
+        """
+        Configures Google account linking for this client (EA only).
+        """
+        return pulumi.get(self, "google_account_linking")
+
+    @google_account_linking.setter
+    def google_account_linking(self, value: pulumi.Input[Optional['ClientGoogleAccountLinkingArgs']]):
+        pulumi.set(self, "google_account_linking", value)
 
     @_builtins.property
     @pulumi.getter(name="grantTypes")
@@ -940,6 +956,7 @@ class _ClientState:
                  external_metadata_type: pulumi.Input[Optional[_builtins.str]] = None,
                  fedcm_login: pulumi.Input[Optional['ClientFedcmLoginArgs']] = None,
                  form_template: pulumi.Input[Optional[_builtins.str]] = None,
+                 google_account_linking: pulumi.Input[Optional['ClientGoogleAccountLinkingArgs']] = None,
                  grant_types: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  identity_assertion_authorization_grant: pulumi.Input[Optional['ClientIdentityAssertionAuthorizationGrantArgs']] = None,
                  initiate_login_uri: pulumi.Input[Optional[_builtins.str]] = None,
@@ -1004,6 +1021,7 @@ class _ClientState:
         :param pulumi.Input[_builtins.str] external_metadata_type: Type of external metadata. Value is `cimd` for CIMD-registered clients.
         :param pulumi.Input['ClientFedcmLoginArgs'] fedcm_login: Federated Credential Management (FedCM) configuration. (EA only)
         :param pulumi.Input[_builtins.str] form_template: HTML form template to be used for WS-Federation.
+        :param pulumi.Input['ClientGoogleAccountLinkingArgs'] google_account_linking: Configures Google account linking for this client (EA only).
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] grant_types: Types of grants that this client is authorized to use.
         :param pulumi.Input['ClientIdentityAssertionAuthorizationGrantArgs'] identity_assertion_authorization_grant: Configures the client to participate in the Identity Assertion Authorization Grant (ID-JAG) exchange, used for Cross App Access (XAA). (EA only)
         :param pulumi.Input[_builtins.str] initiate_login_uri: Initiate login URI. Must be HTTPS or an empty string. May contain Auth0 dynamic login URI placeholders such as `{organization.metadata.public_login_host}` or `{custom_domain.metadata.public_app_host}`, which are resolved by Auth0 at request time. See https://auth0.com/docs/get-started/applications/application-settings.
@@ -1095,6 +1113,8 @@ class _ClientState:
             pulumi.set(__self__, "fedcm_login", fedcm_login)
         if form_template is not None:
             pulumi.set(__self__, "form_template", form_template)
+        if google_account_linking is not None:
+            pulumi.set(__self__, "google_account_linking", google_account_linking)
         if grant_types is not None:
             pulumi.set(__self__, "grant_types", grant_types)
         if identity_assertion_authorization_grant is not None:
@@ -1500,6 +1520,18 @@ class _ClientState:
     @form_template.setter
     def form_template(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "form_template", value)
+
+    @_builtins.property
+    @pulumi.getter(name="googleAccountLinking")
+    def google_account_linking(self) -> pulumi.Input[Optional['ClientGoogleAccountLinkingArgs']]:
+        """
+        Configures Google account linking for this client (EA only).
+        """
+        return pulumi.get(self, "google_account_linking")
+
+    @google_account_linking.setter
+    def google_account_linking(self, value: pulumi.Input[Optional['ClientGoogleAccountLinkingArgs']]):
+        pulumi.set(self, "google_account_linking", value)
 
     @_builtins.property
     @pulumi.getter(name="grantTypes")
@@ -1926,6 +1958,7 @@ class Client(pulumi.CustomResource):
                  express_configuration: pulumi.Input[Optional[Union['ClientExpressConfigurationArgs', 'ClientExpressConfigurationArgsDict', 'outputs.ClientExpressConfiguration']]] = None,
                  fedcm_login: pulumi.Input[Optional[Union['ClientFedcmLoginArgs', 'ClientFedcmLoginArgsDict', 'outputs.ClientFedcmLogin']]] = None,
                  form_template: pulumi.Input[Optional[_builtins.str]] = None,
+                 google_account_linking: pulumi.Input[Optional[Union['ClientGoogleAccountLinkingArgs', 'ClientGoogleAccountLinkingArgsDict', 'outputs.ClientGoogleAccountLinking']]] = None,
                  grant_types: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  identity_assertion_authorization_grant: pulumi.Input[Optional[Union['ClientIdentityAssertionAuthorizationGrantArgs', 'ClientIdentityAssertionAuthorizationGrantArgsDict', 'outputs.ClientIdentityAssertionAuthorizationGrant']]] = None,
                  initiate_login_uri: pulumi.Input[Optional[_builtins.str]] = None,
@@ -1998,6 +2031,7 @@ class Client(pulumi.CustomResource):
         :param pulumi.Input[Union['ClientExpressConfigurationArgs', 'ClientExpressConfigurationArgsDict', 'outputs.ClientExpressConfiguration']] express_configuration: Express Configuration settings for the client. Used with OIN Express Configuration.
         :param pulumi.Input[Union['ClientFedcmLoginArgs', 'ClientFedcmLoginArgsDict', 'outputs.ClientFedcmLogin']] fedcm_login: Federated Credential Management (FedCM) configuration. (EA only)
         :param pulumi.Input[_builtins.str] form_template: HTML form template to be used for WS-Federation.
+        :param pulumi.Input[Union['ClientGoogleAccountLinkingArgs', 'ClientGoogleAccountLinkingArgsDict', 'outputs.ClientGoogleAccountLinking']] google_account_linking: Configures Google account linking for this client (EA only).
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] grant_types: Types of grants that this client is authorized to use.
         :param pulumi.Input[Union['ClientIdentityAssertionAuthorizationGrantArgs', 'ClientIdentityAssertionAuthorizationGrantArgsDict', 'outputs.ClientIdentityAssertionAuthorizationGrant']] identity_assertion_authorization_grant: Configures the client to participate in the Identity Assertion Authorization Grant (ID-JAG) exchange, used for Cross App Access (XAA). (EA only)
         :param pulumi.Input[_builtins.str] initiate_login_uri: Initiate login URI. Must be HTTPS or an empty string. May contain Auth0 dynamic login URI placeholders such as `{organization.metadata.public_login_host}` or `{custom_domain.metadata.public_app_host}`, which are resolved by Auth0 at request time. See https://auth0.com/docs/get-started/applications/application-settings.
@@ -2088,6 +2122,7 @@ class Client(pulumi.CustomResource):
                  express_configuration: pulumi.Input[Optional[Union['ClientExpressConfigurationArgs', 'ClientExpressConfigurationArgsDict', 'outputs.ClientExpressConfiguration']]] = None,
                  fedcm_login: pulumi.Input[Optional[Union['ClientFedcmLoginArgs', 'ClientFedcmLoginArgsDict', 'outputs.ClientFedcmLogin']]] = None,
                  form_template: pulumi.Input[Optional[_builtins.str]] = None,
+                 google_account_linking: pulumi.Input[Optional[Union['ClientGoogleAccountLinkingArgs', 'ClientGoogleAccountLinkingArgsDict', 'outputs.ClientGoogleAccountLinking']]] = None,
                  grant_types: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  identity_assertion_authorization_grant: pulumi.Input[Optional[Union['ClientIdentityAssertionAuthorizationGrantArgs', 'ClientIdentityAssertionAuthorizationGrantArgsDict', 'outputs.ClientIdentityAssertionAuthorizationGrant']]] = None,
                  initiate_login_uri: pulumi.Input[Optional[_builtins.str]] = None,
@@ -2154,6 +2189,7 @@ class Client(pulumi.CustomResource):
             __props__.__dict__["express_configuration"] = express_configuration
             __props__.__dict__["fedcm_login"] = fedcm_login
             __props__.__dict__["form_template"] = form_template
+            __props__.__dict__["google_account_linking"] = google_account_linking
             __props__.__dict__["grant_types"] = grant_types
             __props__.__dict__["identity_assertion_authorization_grant"] = identity_assertion_authorization_grant
             __props__.__dict__["initiate_login_uri"] = initiate_login_uri
@@ -2231,6 +2267,7 @@ class Client(pulumi.CustomResource):
             external_metadata_type: pulumi.Input[Optional[_builtins.str]] = None,
             fedcm_login: pulumi.Input[Optional[Union['ClientFedcmLoginArgs', 'ClientFedcmLoginArgsDict', 'outputs.ClientFedcmLogin']]] = None,
             form_template: pulumi.Input[Optional[_builtins.str]] = None,
+            google_account_linking: pulumi.Input[Optional[Union['ClientGoogleAccountLinkingArgs', 'ClientGoogleAccountLinkingArgsDict', 'outputs.ClientGoogleAccountLinking']]] = None,
             grant_types: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
             identity_assertion_authorization_grant: pulumi.Input[Optional[Union['ClientIdentityAssertionAuthorizationGrantArgs', 'ClientIdentityAssertionAuthorizationGrantArgsDict', 'outputs.ClientIdentityAssertionAuthorizationGrant']]] = None,
             initiate_login_uri: pulumi.Input[Optional[_builtins.str]] = None,
@@ -2299,6 +2336,7 @@ class Client(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] external_metadata_type: Type of external metadata. Value is `cimd` for CIMD-registered clients.
         :param pulumi.Input[Union['ClientFedcmLoginArgs', 'ClientFedcmLoginArgsDict', 'outputs.ClientFedcmLogin']] fedcm_login: Federated Credential Management (FedCM) configuration. (EA only)
         :param pulumi.Input[_builtins.str] form_template: HTML form template to be used for WS-Federation.
+        :param pulumi.Input[Union['ClientGoogleAccountLinkingArgs', 'ClientGoogleAccountLinkingArgsDict', 'outputs.ClientGoogleAccountLinking']] google_account_linking: Configures Google account linking for this client (EA only).
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] grant_types: Types of grants that this client is authorized to use.
         :param pulumi.Input[Union['ClientIdentityAssertionAuthorizationGrantArgs', 'ClientIdentityAssertionAuthorizationGrantArgsDict', 'outputs.ClientIdentityAssertionAuthorizationGrant']] identity_assertion_authorization_grant: Configures the client to participate in the Identity Assertion Authorization Grant (ID-JAG) exchange, used for Cross App Access (XAA). (EA only)
         :param pulumi.Input[_builtins.str] initiate_login_uri: Initiate login URI. Must be HTTPS or an empty string. May contain Auth0 dynamic login URI placeholders such as `{organization.metadata.public_login_host}` or `{custom_domain.metadata.public_app_host}`, which are resolved by Auth0 at request time. See https://auth0.com/docs/get-started/applications/application-settings.
@@ -2364,6 +2402,7 @@ class Client(pulumi.CustomResource):
         __props__.__dict__["external_metadata_type"] = external_metadata_type
         __props__.__dict__["fedcm_login"] = fedcm_login
         __props__.__dict__["form_template"] = form_template
+        __props__.__dict__["google_account_linking"] = google_account_linking
         __props__.__dict__["grant_types"] = grant_types
         __props__.__dict__["identity_assertion_authorization_grant"] = identity_assertion_authorization_grant
         __props__.__dict__["initiate_login_uri"] = initiate_login_uri
@@ -2430,6 +2469,7 @@ class Client(pulumi.CustomResource):
             external_metadata_type: pulumi.Input[Optional[_builtins.str]] = None,
             fedcm_login: pulumi.Input[Optional[Union['ClientFedcmLoginArgs', 'ClientFedcmLoginArgsDict', 'outputs.ClientFedcmLogin']]] = None,
             form_template: pulumi.Input[Optional[_builtins.str]] = None,
+            google_account_linking: pulumi.Input[Optional[Union['ClientGoogleAccountLinkingArgs', 'ClientGoogleAccountLinkingArgsDict', 'outputs.ClientGoogleAccountLinking']]] = None,
             grant_types: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
             identity_assertion_authorization_grant: pulumi.Input[Optional[Union['ClientIdentityAssertionAuthorizationGrantArgs', 'ClientIdentityAssertionAuthorizationGrantArgsDict', 'outputs.ClientIdentityAssertionAuthorizationGrant']]] = None,
             initiate_login_uri: pulumi.Input[Optional[_builtins.str]] = None,
@@ -2492,6 +2532,7 @@ class Client(pulumi.CustomResource):
         __props__["externalMetadataType"] = external_metadata_type
         __props__["fedcmLogin"] = fedcm_login
         __props__["formTemplate"] = form_template
+        __props__["googleAccountLinking"] = google_account_linking
         __props__["grantTypes"] = grant_types
         __props__["identityAssertionAuthorizationGrant"] = identity_assertion_authorization_grant
         __props__["initiateLoginUri"] = initiate_login_uri
@@ -2750,6 +2791,14 @@ class Client(pulumi.CustomResource):
         HTML form template to be used for WS-Federation.
         """
         return pulumi.get(self, "form_template")
+
+    @_builtins.property
+    @pulumi.getter(name="googleAccountLinking")
+    def google_account_linking(self) -> pulumi.Output[Optional['outputs.ClientGoogleAccountLinking']]:
+        """
+        Configures Google account linking for this client (EA only).
+        """
+        return pulumi.get(self, "google_account_linking")
 
     @_builtins.property
     @pulumi.getter(name="grantTypes")
