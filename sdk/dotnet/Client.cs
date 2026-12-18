@@ -62,10 +62,10 @@ namespace Pulumi.Auth0
         public Output<Outputs.ClientAnonymousSessions?> AnonymousSessions { get; private set; } = null!;
 
         /// <summary>
-        /// Type of application the client represents. Possible values are: `Native`, `Spa`, `RegularWeb`, `NonInteractive`, `ResourceServer`,`SsoIntegration`. Specific SSO integrations types accepted as well are: `Rms`, `Box`, `Cloudbees`, `Concur`, `Dropbox`, `Mscrm`, `Echosign`, `Egnyte`, `Newrelic`, `Office365`, `Salesforce`, `Sentry`, `Sharepoint`, `Slack`, `Springcm`, `Zendesk`, `Zoom`, `ExpressConfiguration`
+        /// Type of application the client represents. Possible values are: `Native`, `Spa`, `RegularWeb`, `NonInteractive`, `ResourceServer`,`SsoIntegration`. Specific SSO integrations types accepted as well are: `Rms`, `Box`, `Cloudbees`, `Concur`, `Dropbox`, `Mscrm`, `Echosign`, `Egnyte`, `Newrelic`, `Office365`, `Salesforce`, `Sentry`, `Sharepoint`, `Slack`, `Springcm`, `Zendesk`, `Zoom`, `ExpressConfiguration`. Defaults to `NonInteractive` when `client_authentication_methods.workload_federation` is set.
         /// </summary>
         [Output("appType")]
-        public Output<string?> AppType { get; private set; } = null!;
+        public Output<string> AppType { get; private set; } = null!;
 
         /// <summary>
         /// List of notification channels enabled for CIBA (Client-Initiated Backchannel Authentication) requests initiated by this client. Valid values are `guardian-push`, `Email`, and `my-account`.The order is significant as this is the order in which notification channels will be evaluated.
@@ -90,6 +90,12 @@ namespace Pulumi.Auth0
         /// </summary>
         [Output("clientAliases")]
         public Output<ImmutableArray<string>> ClientAliases { get; private set; } = null!;
+
+        /// <summary>
+        /// Currently this block supports methods that Auth0 accepts only during client creation. All other client authentication methods are managed in the `auth0.ClientCredentials` resource.
+        /// </summary>
+        [Output("clientAuthenticationMethods")]
+        public Output<Outputs.ClientClientAuthenticationMethods?> ClientAuthenticationMethods { get; private set; } = null!;
 
         /// <summary>
         /// The ID of the client. If not provided, Auth0 will generate one automatically. Use this to specify a custom client ID for migration or tenant-copy scenarios. Requires feature flag to be enabled on the tenant.
@@ -500,7 +506,7 @@ namespace Pulumi.Auth0
         public Input<Inputs.ClientAnonymousSessionsArgs>? AnonymousSessions { get; set; }
 
         /// <summary>
-        /// Type of application the client represents. Possible values are: `Native`, `Spa`, `RegularWeb`, `NonInteractive`, `ResourceServer`,`SsoIntegration`. Specific SSO integrations types accepted as well are: `Rms`, `Box`, `Cloudbees`, `Concur`, `Dropbox`, `Mscrm`, `Echosign`, `Egnyte`, `Newrelic`, `Office365`, `Salesforce`, `Sentry`, `Sharepoint`, `Slack`, `Springcm`, `Zendesk`, `Zoom`, `ExpressConfiguration`
+        /// Type of application the client represents. Possible values are: `Native`, `Spa`, `RegularWeb`, `NonInteractive`, `ResourceServer`,`SsoIntegration`. Specific SSO integrations types accepted as well are: `Rms`, `Box`, `Cloudbees`, `Concur`, `Dropbox`, `Mscrm`, `Echosign`, `Egnyte`, `Newrelic`, `Office365`, `Salesforce`, `Sentry`, `Sharepoint`, `Slack`, `Springcm`, `Zendesk`, `Zoom`, `ExpressConfiguration`. Defaults to `NonInteractive` when `client_authentication_methods.workload_federation` is set.
         /// </summary>
         [Input("appType")]
         public Input<string>? AppType { get; set; }
@@ -546,6 +552,12 @@ namespace Pulumi.Auth0
             get => _clientAliases ?? (_clientAliases = new InputList<string>());
             set => _clientAliases = value;
         }
+
+        /// <summary>
+        /// Currently this block supports methods that Auth0 accepts only during client creation. All other client authentication methods are managed in the `auth0.ClientCredentials` resource.
+        /// </summary>
+        [Input("clientAuthenticationMethods")]
+        public Input<Inputs.ClientClientAuthenticationMethodsArgs>? ClientAuthenticationMethods { get; set; }
 
         /// <summary>
         /// The ID of the client. If not provided, Auth0 will generate one automatically. Use this to specify a custom client ID for migration or tenant-copy scenarios. Requires feature flag to be enabled on the tenant.
@@ -915,7 +927,7 @@ namespace Pulumi.Auth0
         public Input<Inputs.ClientAnonymousSessionsGetArgs>? AnonymousSessions { get; set; }
 
         /// <summary>
-        /// Type of application the client represents. Possible values are: `Native`, `Spa`, `RegularWeb`, `NonInteractive`, `ResourceServer`,`SsoIntegration`. Specific SSO integrations types accepted as well are: `Rms`, `Box`, `Cloudbees`, `Concur`, `Dropbox`, `Mscrm`, `Echosign`, `Egnyte`, `Newrelic`, `Office365`, `Salesforce`, `Sentry`, `Sharepoint`, `Slack`, `Springcm`, `Zendesk`, `Zoom`, `ExpressConfiguration`
+        /// Type of application the client represents. Possible values are: `Native`, `Spa`, `RegularWeb`, `NonInteractive`, `ResourceServer`,`SsoIntegration`. Specific SSO integrations types accepted as well are: `Rms`, `Box`, `Cloudbees`, `Concur`, `Dropbox`, `Mscrm`, `Echosign`, `Egnyte`, `Newrelic`, `Office365`, `Salesforce`, `Sentry`, `Sharepoint`, `Slack`, `Springcm`, `Zendesk`, `Zoom`, `ExpressConfiguration`. Defaults to `NonInteractive` when `client_authentication_methods.workload_federation` is set.
         /// </summary>
         [Input("appType")]
         public Input<string>? AppType { get; set; }
@@ -961,6 +973,12 @@ namespace Pulumi.Auth0
             get => _clientAliases ?? (_clientAliases = new InputList<string>());
             set => _clientAliases = value;
         }
+
+        /// <summary>
+        /// Currently this block supports methods that Auth0 accepts only during client creation. All other client authentication methods are managed in the `auth0.ClientCredentials` resource.
+        /// </summary>
+        [Input("clientAuthenticationMethods")]
+        public Input<Inputs.ClientClientAuthenticationMethodsGetArgs>? ClientAuthenticationMethods { get; set; }
 
         /// <summary>
         /// The ID of the client. If not provided, Auth0 will generate one automatically. Use this to specify a custom client ID for migration or tenant-copy scenarios. Requires feature flag to be enabled on the tenant.

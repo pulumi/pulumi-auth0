@@ -171,7 +171,7 @@ namespace Pulumi.Auth0
         /// </summary>
         public readonly ImmutableArray<Outputs.GetResourceServerAuthorizationDetailResult> AuthorizationDetails;
         /// <summary>
-        /// Authorization policy for the resource server.(EA Only)
+        /// Authorization policy for the resource server. Omit the block to keep the current policy. Declare an empty `AuthorizationPolicy {}` block to remove the policy on the API. (EA Only)
         /// </summary>
         public readonly ImmutableArray<Outputs.GetResourceServerAuthorizationPolicyResult> AuthorizationPolicies;
         /// <summary>

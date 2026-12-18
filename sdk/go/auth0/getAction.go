@@ -44,7 +44,7 @@ type LookupActionResult struct {
 	Modules []GetActionModuleType `pulumi:"modules"`
 	// The name of the action. If not provided, `id` must be set.
 	Name *string `pulumi:"name"`
-	// The Node runtime. Possible values are: `node12`, `node16` (not recommended), `node18`, `node22`
+	// The Node runtime. Possible values are: `node12`, `node16` (not recommended), `node18`, `node22`, `node26`
 	Runtime string `pulumi:"runtime"`
 	// List of secrets that are included in an action or a version of an action. Partial management of secrets is not supported. If the secret block is edited, the whole object is re-provisioned. **Note:** Secret values are persisted in Terraform state as plain text. For better security, consider using `secretsWo` instead, which supports write-only values and ephemeral variables.
 	Secrets []GetActionSecret `pulumi:"secrets"`
@@ -122,7 +122,7 @@ func (o LookupActionResultOutput) Name() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v LookupActionResult) *string { return v.Name }).(pulumi.StringPtrOutput)
 }
 
-// The Node runtime. Possible values are: `node12`, `node16` (not recommended), `node18`, `node22`
+// The Node runtime. Possible values are: `node12`, `node16` (not recommended), `node18`, `node22`, `node26`
 func (o LookupActionResultOutput) Runtime() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupActionResult) string { return v.Runtime }).(pulumi.StringOutput)
 }

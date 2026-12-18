@@ -120,7 +120,7 @@ class GetActionResult:
     @pulumi.getter
     def runtime(self) -> _builtins.str:
         """
-        The Node runtime. Possible values are: `node12`, `node16` (not recommended), `node18`, `node22`
+        The Node runtime. Possible values are: `node12`, `node16` (not recommended), `node18`, `node22`, `node26`
         """
         return pulumi.get(self, "runtime")
 

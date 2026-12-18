@@ -172,7 +172,7 @@ namespace Pulumi.Auth0
         public Output<string> Name { get; private set; } = null!;
 
         /// <summary>
-        /// The Node runtime. Possible values are: `Node12`, `Node16` (not recommended), `Node18`, `Node22`
+        /// The Node runtime. Possible values are: `Node12`, `Node16` (not recommended), `Node18`, `Node22`, `Node26`
         /// </summary>
         [Output("runtime")]
         public Output<string> Runtime { get; private set; } = null!;
@@ -302,7 +302,7 @@ namespace Pulumi.Auth0
         public Input<string>? Name { get; set; }
 
         /// <summary>
-        /// The Node runtime. Possible values are: `Node12`, `Node16` (not recommended), `Node18`, `Node22`
+        /// The Node runtime. Possible values are: `Node12`, `Node16` (not recommended), `Node18`, `Node22`, `Node26`
         /// </summary>
         [Input("runtime")]
         public Input<string>? Runtime { get; set; }
@@ -394,7 +394,7 @@ namespace Pulumi.Auth0
         public Input<string>? Name { get; set; }
 
         /// <summary>
-        /// The Node runtime. Possible values are: `Node12`, `Node16` (not recommended), `Node18`, `Node22`
+        /// The Node runtime. Possible values are: `Node12`, `Node16` (not recommended), `Node18`, `Node22`, `Node26`
         /// </summary>
         [Input("runtime")]
         public Input<string>? Runtime { get; set; }

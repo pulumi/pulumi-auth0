@@ -99,14 +99,14 @@ public final class ActionState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The Node runtime. Possible values are: `node12`, `node16` (not recommended), `node18`, `node22`
+     * The Node runtime. Possible values are: `node12`, `node16` (not recommended), `node18`, `node22`, `node26`
      * 
      */
     @Import(name="runtime")
     private @Nullable Output<String> runtime;
 
     /**
-     * @return The Node runtime. Possible values are: `node12`, `node16` (not recommended), `node18`, `node22`
+     * @return The Node runtime. Possible values are: `node12`, `node16` (not recommended), `node18`, `node22`, `node26`
      * 
      */
     public Optional<Output<String>> runtime() {
@@ -364,7 +364,7 @@ public final class ActionState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param runtime The Node runtime. Possible values are: `node12`, `node16` (not recommended), `node18`, `node22`
+         * @param runtime The Node runtime. Possible values are: `node12`, `node16` (not recommended), `node18`, `node22`, `node26`
          * 
          * @return builder
          * 
@@ -375,7 +375,7 @@ public final class ActionState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param runtime The Node runtime. Possible values are: `node12`, `node16` (not recommended), `node18`, `node22`
+         * @param runtime The Node runtime. Possible values are: `node12`, `node16` (not recommended), `node18`, `node22`, `node26`
          * 
          * @return builder
          * 

@@ -61,7 +61,7 @@ export interface GetActionResult {
      */
     readonly name?: string;
     /**
-     * The Node runtime. Possible values are: `node12`, `node16` (not recommended), `node18`, `node22`
+     * The Node runtime. Possible values are: `node12`, `node16` (not recommended), `node18`, `node22`, `node26`
      */
     readonly runtime: string;
     /**

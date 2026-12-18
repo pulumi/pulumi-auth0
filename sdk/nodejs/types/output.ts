@@ -1451,6 +1451,35 @@ export interface ClientCimdValidation {
     warnings: string[];
 }
 
+export interface ClientClientAuthenticationMethods {
+    /**
+     * Configuration for a Workload Federation client. A workload uses a token from a workload identity issuer to authenticate, and the rules decide which tokens Auth0 accepts. Auth0 accepts only a limited set of other properties for these clients. Contents can be updated in place but adding or removing whole block forces client recreation. (EA only)
+     */
+    workloadFederation: outputs.ClientClientAuthenticationMethodsWorkloadFederation;
+}
+
+export interface ClientClientAuthenticationMethodsWorkloadFederation {
+    /**
+     * The ID of the workload identity issuer that the client trusts. Use the `id` of an `auth0.WorkloadIdentityIssuer` resource.
+     */
+    issuerId: string;
+    /**
+     * The rules that the claims of a workload token must match. A client has 1 to 10 rules.
+     */
+    rules: outputs.ClientClientAuthenticationMethodsWorkloadFederationRule[];
+}
+
+export interface ClientClientAuthenticationMethodsWorkloadFederationRule {
+    /**
+     * The claim to check. Use a `targetClaim` of a mapping of the issuer.
+     */
+    claim: string;
+    /**
+     * The value the claim must match. Use an exact value, or a prefix that ends in `*`.
+     */
+    pattern: string;
+}
+
 export interface ClientCredentialsPrivateKeyJwt {
     /**
      * Client credentials available for use when Private Key JWT is in use as the client authentication method. A maximum of 2 client credentials can be set.
@@ -2266,7 +2295,7 @@ export interface ConnectionOptions {
      */
     assertionDecryptionSettings: outputs.ConnectionOptionsAssertionDecryptionSettings;
     /**
-     * OpenID Connect and Okta Workforce connections can automatically map claims received from the identity provider (IdP). You can configure this mapping through a library template provided by Auth0 or by entering your own template directly. Click [here](https://auth0.com/docs/authenticate/identity-providers/enterprise-identity-providers/configure-pkce-claim-mapping-for-oidc#map-claims-for-oidc-connections) for more info.
+     * OpenID Connect and Okta Workforce connections can automatically map claims received from the identity provider (IdP). Only applicable when strategy=oidc or okta. You can configure this mapping through a library template provided by Auth0 or by entering your own template directly. Click [here](https://auth0.com/docs/authenticate/identity-providers/enterprise-identity-providers/configure-pkce-claim-mapping-for-oidc#map-claims-for-oidc-connections) for more info.
      */
     attributeMap: outputs.ConnectionOptionsAttributeMap;
     /**
@@ -2409,6 +2438,10 @@ export interface ConnectionOptions {
      * Specifies whether or not request info should be forwarded to sms gateway.
      */
     forwardRequestInfo?: boolean;
+    /**
+     * Custom OAuth 2.0 scopes to request from Google, in addition to the permissions in `scopes`. Only applicable when strategy=google-oauth2. Set to an empty list to remove all of them.
+     */
+    freeformScopes: string[];
     /**
      * Address to use as the sender.
      */
@@ -2578,7 +2611,7 @@ export interface ConnectionOptions {
      */
     requiresUsername?: boolean;
     /**
-     * Permissions to grant to the connection. Within the Auth0 dashboard these appear under the "Attributes" and "Extended Attributes" sections. Some examples: `basicProfile`, `extProfile`, `extNestedGroups`, etc.
+     * Permissions to grant to the connection. Within the Auth0 dashboard these appear under the "Attributes" and "Extended Attributes" sections. Some examples: `basicProfile`, `extProfile`, `extNestedGroups`, etc. For strategy=google-oauth2, set custom scope URLs in `freeformScopes` instead.
      */
     scopes: string[];
     /**
@@ -5932,6 +5965,10 @@ export interface GetClientClientAuthenticationMethod {
      * If this is defined, the client is enabled to use the CA-based mTLS authentication method.
      */
     tlsClientAuths: outputs.GetClientClientAuthenticationMethodTlsClientAuth[];
+    /**
+     * If this is defined, the client is enabled to use the Workload Federation authentication method. (EA only)
+     */
+    workloadFederations: outputs.GetClientClientAuthenticationMethodWorkloadFederation[];
 }
 
 export interface GetClientClientAuthenticationMethodPrivateKeyJwt {
@@ -6038,6 +6075,28 @@ export interface GetClientClientAuthenticationMethodTlsClientAuthCredential {
      * The ISO 8601 formatted date the credential was updated.
      */
     updatedAt: string;
+}
+
+export interface GetClientClientAuthenticationMethodWorkloadFederation {
+    /**
+     * The ID of the workload identity issuer that the client trusts.
+     */
+    issuerId: string;
+    /**
+     * The rules that the claims of a workload token must match.
+     */
+    rules: outputs.GetClientClientAuthenticationMethodWorkloadFederationRule[];
+}
+
+export interface GetClientClientAuthenticationMethodWorkloadFederationRule {
+    /**
+     * The claim to check.
+     */
+    claim: string;
+    /**
+     * The value the claim must match.
+     */
+    pattern: string;
 }
 
 export interface GetClientDefaultOrganization {
@@ -6690,7 +6749,7 @@ export interface GetClientsClient {
      */
     anonymousSessions: outputs.GetClientsClientAnonymousSession[];
     /**
-     * Type of application the client represents. Possible values are: `native`, `spa`, `regularWeb`, `nonInteractive`, `resourceServer`,`ssoIntegration`. Specific SSO integrations types accepted as well are: `rms`, `box`, `cloudbees`, `concur`, `dropbox`, `mscrm`, `echosign`, `egnyte`, `newrelic`, `office365`, `salesforce`, `sentry`, `sharepoint`, `slack`, `springcm`, `zendesk`, `zoom`, `expressConfiguration`
+     * Type of application the client represents. Possible values are: `native`, `spa`, `regularWeb`, `nonInteractive`, `resourceServer`,`ssoIntegration`. Specific SSO integrations types accepted as well are: `rms`, `box`, `cloudbees`, `concur`, `dropbox`, `mscrm`, `echosign`, `egnyte`, `newrelic`, `office365`, `salesforce`, `sentry`, `sharepoint`, `slack`, `springcm`, `zendesk`, `zoom`, `expressConfiguration`. Defaults to `nonInteractive` when `client_authentication_methods.workload_federation` is set.
      */
     appType: string;
     /**
@@ -7224,7 +7283,7 @@ export interface GetConnectionOption {
      */
     assertionDecryptionSettings: outputs.GetConnectionOptionAssertionDecryptionSetting[];
     /**
-     * OpenID Connect and Okta Workforce connections can automatically map claims received from the identity provider (IdP). You can configure this mapping through a library template provided by Auth0 or by entering your own template directly. Click [here](https://auth0.com/docs/authenticate/identity-providers/enterprise-identity-providers/configure-pkce-claim-mapping-for-oidc#map-claims-for-oidc-connections) for more info.
+     * OpenID Connect and Okta Workforce connections can automatically map claims received from the identity provider (IdP). Only applicable when strategy=oidc or okta. You can configure this mapping through a library template provided by Auth0 or by entering your own template directly. Click [here](https://auth0.com/docs/authenticate/identity-providers/enterprise-identity-providers/configure-pkce-claim-mapping-for-oidc#map-claims-for-oidc-connections) for more info.
      */
     attributeMaps: outputs.GetConnectionOptionAttributeMap[];
     /**
@@ -7367,6 +7426,10 @@ export interface GetConnectionOption {
      * Specifies whether or not request info should be forwarded to sms gateway.
      */
     forwardRequestInfo: boolean;
+    /**
+     * Custom OAuth 2.0 scopes to request from Google, in addition to the permissions in `scopes`. Only applicable when strategy=google-oauth2. Set to an empty list to remove all of them.
+     */
+    freeformScopes: string[];
     /**
      * Address to use as the sender.
      */
@@ -7536,7 +7599,7 @@ export interface GetConnectionOption {
      */
     requiresUsername: boolean;
     /**
-     * Permissions to grant to the connection. Within the Auth0 dashboard these appear under the "Attributes" and "Extended Attributes" sections. Some examples: `basicProfile`, `extProfile`, `extNestedGroups`, etc.
+     * Permissions to grant to the connection. Within the Auth0 dashboard these appear under the "Attributes" and "Extended Attributes" sections. Some examples: `basicProfile`, `extProfile`, `extNestedGroups`, etc. For strategy=google-oauth2, set custom scope URLs in `freeformScopes` instead.
      */
     scopes: string[];
     /**
@@ -11121,6 +11184,17 @@ export interface GetUserPermission {
     resourceServerName: string;
 }
 
+export interface GetWorkloadIdentityIssuerMapping {
+    /**
+     * The name of the claim in the token that the workload presents.
+     */
+    sourceClaim: string;
+    /**
+     * The name the claim takes in Auth0. The rules of a client use this name. Each `targetClaim` must be unique.
+     */
+    targetClaim: string;
+}
+
 export interface GuardianDuo {
     /**
      * Indicates whether Duo MFA is enabled.
@@ -12370,7 +12444,7 @@ export interface ResourceServerAuthorizationPolicy {
     /**
      * Identifier of the authorization policy.
      */
-    policyId: string;
+    policyId?: string;
 }
 
 export interface ResourceServerProofOfPossession {
@@ -12904,5 +12978,16 @@ export interface UserPermissionsPermission {
      * Name of resource server that the permission is associated with.
      */
     resourceServerName: string;
+}
+
+export interface WorkloadIdentityIssuerMapping {
+    /**
+     * The name of the claim in the token that the workload presents.
+     */
+    sourceClaim: string;
+    /**
+     * The name the claim takes in Auth0. The rules of a client use this name. Each `targetClaim` must be unique.
+     */
+    targetClaim: string;
 }
 

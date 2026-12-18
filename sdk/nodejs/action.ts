@@ -166,7 +166,7 @@ export class Action extends pulumi.CustomResource {
      */
     declare public readonly name: pulumi.Output<string>;
     /**
-     * The Node runtime. Possible values are: `node12`, `node16` (not recommended), `node18`, `node22`
+     * The Node runtime. Possible values are: `node12`, `node16` (not recommended), `node18`, `node22`, `node26`
      */
     declare public readonly runtime: pulumi.Output<string>;
     /**
@@ -270,7 +270,7 @@ export interface ActionState {
      */
     name?: pulumi.Input<string | undefined>;
     /**
-     * The Node runtime. Possible values are: `node12`, `node16` (not recommended), `node18`, `node22`
+     * The Node runtime. Possible values are: `node12`, `node16` (not recommended), `node18`, `node22`, `node26`
      */
     runtime?: pulumi.Input<string | undefined>;
     /**
@@ -324,7 +324,7 @@ export interface ActionArgs {
      */
     name?: pulumi.Input<string | undefined>;
     /**
-     * The Node runtime. Possible values are: `node12`, `node16` (not recommended), `node18`, `node22`
+     * The Node runtime. Possible values are: `node12`, `node16` (not recommended), `node18`, `node22`, `node26`
      */
     runtime?: pulumi.Input<string | undefined>;
     /**

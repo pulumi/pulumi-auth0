@@ -379,6 +379,9 @@ class ClientCredentials(pulumi.CustomResource):
         """
         With this resource, you can configure the method to use when making requests to any endpoint that requires this client to authenticate.
 
+        > Do not use this resource for a client that has `client_authentication_methods` configured in the `Client`
+        resource. Auth0 allows only one authentication method for each client, so this resource fails for such a client.
+
         > Refer to the client secret rotation guide
         for instructions on how to rotate client secrets with zero downtime.
 
@@ -418,6 +421,9 @@ class ClientCredentials(pulumi.CustomResource):
                  opts: Optional[pulumi.ResourceOptions] = None):
         """
         With this resource, you can configure the method to use when making requests to any endpoint that requires this client to authenticate.
+
+        > Do not use this resource for a client that has `client_authentication_methods` configured in the `Client`
+        resource. Auth0 allows only one authentication method for each client, so this resource fails for such a client.
 
         > Refer to the client secret rotation guide
         for instructions on how to rotate client secrets with zero downtime.

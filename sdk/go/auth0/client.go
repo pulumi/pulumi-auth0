@@ -37,8 +37,8 @@ type Client struct {
 	AllowedOrigins pulumi.StringArrayOutput `pulumi:"allowedOrigins"`
 	// Anonymous Sessions settings for the client. Removing this block clears the setting on the API. (EA only)
 	AnonymousSessions ClientAnonymousSessionsPtrOutput `pulumi:"anonymousSessions"`
-	// Type of application the client represents. Possible values are: `native`, `spa`, `regularWeb`, `nonInteractive`, `resourceServer`,`ssoIntegration`. Specific SSO integrations types accepted as well are: `rms`, `box`, `cloudbees`, `concur`, `dropbox`, `mscrm`, `echosign`, `egnyte`, `newrelic`, `office365`, `salesforce`, `sentry`, `sharepoint`, `slack`, `springcm`, `zendesk`, `zoom`, `expressConfiguration`
-	AppType pulumi.StringPtrOutput `pulumi:"appType"`
+	// Type of application the client represents. Possible values are: `native`, `spa`, `regularWeb`, `nonInteractive`, `resourceServer`,`ssoIntegration`. Specific SSO integrations types accepted as well are: `rms`, `box`, `cloudbees`, `concur`, `dropbox`, `mscrm`, `echosign`, `egnyte`, `newrelic`, `office365`, `salesforce`, `sentry`, `sharepoint`, `slack`, `springcm`, `zendesk`, `zoom`, `expressConfiguration`. Defaults to `nonInteractive` when `client_authentication_methods.workload_federation` is set.
+	AppType pulumi.StringOutput `pulumi:"appType"`
 	// List of notification channels enabled for CIBA (Client-Initiated Backchannel Authentication) requests initiated by this client. Valid values are `guardian-push`, `email`, and `my-account`.The order is significant as this is the order in which notification channels will be evaluated.
 	AsyncApprovalNotificationChannels pulumi.StringArrayOutput `pulumi:"asyncApprovalNotificationChannels"`
 	// Configuration for B2B Integration (Enterprise Connect) clients. Contents can be updated in place, but adding or removing whole block forces client recreation. (EA only)
@@ -47,6 +47,8 @@ type Client struct {
 	Callbacks pulumi.StringArrayOutput `pulumi:"callbacks"`
 	// List of audiences/realms for SAML protocol. Used by the wsfed addon.
 	ClientAliases pulumi.StringArrayOutput `pulumi:"clientAliases"`
+	// Currently this block supports methods that Auth0 accepts only during client creation. All other client authentication methods are managed in the `ClientCredentials` resource.
+	ClientAuthenticationMethods ClientClientAuthenticationMethodsPtrOutput `pulumi:"clientAuthenticationMethods"`
 	// The ID of the client. If not provided, Auth0 will generate one automatically. Use this to specify a custom client ID for migration or tenant-copy scenarios. Requires feature flag to be enabled on the tenant.
 	ClientId pulumi.StringOutput `pulumi:"clientId"`
 	// Metadata associated with the client, in the form of an object with string values (max 255 chars). Maximum of 10 metadata properties allowed. Field names (max 255 chars) are alphanumeric and may only include the following special characters: `:,-+=_*?"/\()<>@ [Tab] [Space]`.
@@ -201,7 +203,7 @@ type clientState struct {
 	AllowedOrigins []string `pulumi:"allowedOrigins"`
 	// Anonymous Sessions settings for the client. Removing this block clears the setting on the API. (EA only)
 	AnonymousSessions *ClientAnonymousSessions `pulumi:"anonymousSessions"`
-	// Type of application the client represents. Possible values are: `native`, `spa`, `regularWeb`, `nonInteractive`, `resourceServer`,`ssoIntegration`. Specific SSO integrations types accepted as well are: `rms`, `box`, `cloudbees`, `concur`, `dropbox`, `mscrm`, `echosign`, `egnyte`, `newrelic`, `office365`, `salesforce`, `sentry`, `sharepoint`, `slack`, `springcm`, `zendesk`, `zoom`, `expressConfiguration`
+	// Type of application the client represents. Possible values are: `native`, `spa`, `regularWeb`, `nonInteractive`, `resourceServer`,`ssoIntegration`. Specific SSO integrations types accepted as well are: `rms`, `box`, `cloudbees`, `concur`, `dropbox`, `mscrm`, `echosign`, `egnyte`, `newrelic`, `office365`, `salesforce`, `sentry`, `sharepoint`, `slack`, `springcm`, `zendesk`, `zoom`, `expressConfiguration`. Defaults to `nonInteractive` when `client_authentication_methods.workload_federation` is set.
 	AppType *string `pulumi:"appType"`
 	// List of notification channels enabled for CIBA (Client-Initiated Backchannel Authentication) requests initiated by this client. Valid values are `guardian-push`, `email`, and `my-account`.The order is significant as this is the order in which notification channels will be evaluated.
 	AsyncApprovalNotificationChannels []string `pulumi:"asyncApprovalNotificationChannels"`
@@ -211,6 +213,8 @@ type clientState struct {
 	Callbacks []string `pulumi:"callbacks"`
 	// List of audiences/realms for SAML protocol. Used by the wsfed addon.
 	ClientAliases []string `pulumi:"clientAliases"`
+	// Currently this block supports methods that Auth0 accepts only during client creation. All other client authentication methods are managed in the `ClientCredentials` resource.
+	ClientAuthenticationMethods *ClientClientAuthenticationMethods `pulumi:"clientAuthenticationMethods"`
 	// The ID of the client. If not provided, Auth0 will generate one automatically. Use this to specify a custom client ID for migration or tenant-copy scenarios. Requires feature flag to be enabled on the tenant.
 	ClientId *string `pulumi:"clientId"`
 	// Metadata associated with the client, in the form of an object with string values (max 255 chars). Maximum of 10 metadata properties allowed. Field names (max 255 chars) are alphanumeric and may only include the following special characters: `:,-+=_*?"/\()<>@ [Tab] [Space]`.
@@ -329,7 +333,7 @@ type ClientState struct {
 	AllowedOrigins pulumi.StringArrayInput
 	// Anonymous Sessions settings for the client. Removing this block clears the setting on the API. (EA only)
 	AnonymousSessions ClientAnonymousSessionsPtrInput
-	// Type of application the client represents. Possible values are: `native`, `spa`, `regularWeb`, `nonInteractive`, `resourceServer`,`ssoIntegration`. Specific SSO integrations types accepted as well are: `rms`, `box`, `cloudbees`, `concur`, `dropbox`, `mscrm`, `echosign`, `egnyte`, `newrelic`, `office365`, `salesforce`, `sentry`, `sharepoint`, `slack`, `springcm`, `zendesk`, `zoom`, `expressConfiguration`
+	// Type of application the client represents. Possible values are: `native`, `spa`, `regularWeb`, `nonInteractive`, `resourceServer`,`ssoIntegration`. Specific SSO integrations types accepted as well are: `rms`, `box`, `cloudbees`, `concur`, `dropbox`, `mscrm`, `echosign`, `egnyte`, `newrelic`, `office365`, `salesforce`, `sentry`, `sharepoint`, `slack`, `springcm`, `zendesk`, `zoom`, `expressConfiguration`. Defaults to `nonInteractive` when `client_authentication_methods.workload_federation` is set.
 	AppType pulumi.StringPtrInput
 	// List of notification channels enabled for CIBA (Client-Initiated Backchannel Authentication) requests initiated by this client. Valid values are `guardian-push`, `email`, and `my-account`.The order is significant as this is the order in which notification channels will be evaluated.
 	AsyncApprovalNotificationChannels pulumi.StringArrayInput
@@ -339,6 +343,8 @@ type ClientState struct {
 	Callbacks pulumi.StringArrayInput
 	// List of audiences/realms for SAML protocol. Used by the wsfed addon.
 	ClientAliases pulumi.StringArrayInput
+	// Currently this block supports methods that Auth0 accepts only during client creation. All other client authentication methods are managed in the `ClientCredentials` resource.
+	ClientAuthenticationMethods ClientClientAuthenticationMethodsPtrInput
 	// The ID of the client. If not provided, Auth0 will generate one automatically. Use this to specify a custom client ID for migration or tenant-copy scenarios. Requires feature flag to be enabled on the tenant.
 	ClientId pulumi.StringPtrInput
 	// Metadata associated with the client, in the form of an object with string values (max 255 chars). Maximum of 10 metadata properties allowed. Field names (max 255 chars) are alphanumeric and may only include the following special characters: `:,-+=_*?"/\()<>@ [Tab] [Space]`.
@@ -467,7 +473,7 @@ type clientArgs struct {
 	AllowedOrigins []string `pulumi:"allowedOrigins"`
 	// Anonymous Sessions settings for the client. Removing this block clears the setting on the API. (EA only)
 	AnonymousSessions *ClientAnonymousSessions `pulumi:"anonymousSessions"`
-	// Type of application the client represents. Possible values are: `native`, `spa`, `regularWeb`, `nonInteractive`, `resourceServer`,`ssoIntegration`. Specific SSO integrations types accepted as well are: `rms`, `box`, `cloudbees`, `concur`, `dropbox`, `mscrm`, `echosign`, `egnyte`, `newrelic`, `office365`, `salesforce`, `sentry`, `sharepoint`, `slack`, `springcm`, `zendesk`, `zoom`, `expressConfiguration`
+	// Type of application the client represents. Possible values are: `native`, `spa`, `regularWeb`, `nonInteractive`, `resourceServer`,`ssoIntegration`. Specific SSO integrations types accepted as well are: `rms`, `box`, `cloudbees`, `concur`, `dropbox`, `mscrm`, `echosign`, `egnyte`, `newrelic`, `office365`, `salesforce`, `sentry`, `sharepoint`, `slack`, `springcm`, `zendesk`, `zoom`, `expressConfiguration`. Defaults to `nonInteractive` when `client_authentication_methods.workload_federation` is set.
 	AppType *string `pulumi:"appType"`
 	// List of notification channels enabled for CIBA (Client-Initiated Backchannel Authentication) requests initiated by this client. Valid values are `guardian-push`, `email`, and `my-account`.The order is significant as this is the order in which notification channels will be evaluated.
 	AsyncApprovalNotificationChannels []string `pulumi:"asyncApprovalNotificationChannels"`
@@ -477,6 +483,8 @@ type clientArgs struct {
 	Callbacks []string `pulumi:"callbacks"`
 	// List of audiences/realms for SAML protocol. Used by the wsfed addon.
 	ClientAliases []string `pulumi:"clientAliases"`
+	// Currently this block supports methods that Auth0 accepts only during client creation. All other client authentication methods are managed in the `ClientCredentials` resource.
+	ClientAuthenticationMethods *ClientClientAuthenticationMethods `pulumi:"clientAuthenticationMethods"`
 	// The ID of the client. If not provided, Auth0 will generate one automatically. Use this to specify a custom client ID for migration or tenant-copy scenarios. Requires feature flag to be enabled on the tenant.
 	ClientId *string `pulumi:"clientId"`
 	// Metadata associated with the client, in the form of an object with string values (max 255 chars). Maximum of 10 metadata properties allowed. Field names (max 255 chars) are alphanumeric and may only include the following special characters: `:,-+=_*?"/\()<>@ [Tab] [Space]`.
@@ -584,7 +592,7 @@ type ClientArgs struct {
 	AllowedOrigins pulumi.StringArrayInput
 	// Anonymous Sessions settings for the client. Removing this block clears the setting on the API. (EA only)
 	AnonymousSessions ClientAnonymousSessionsPtrInput
-	// Type of application the client represents. Possible values are: `native`, `spa`, `regularWeb`, `nonInteractive`, `resourceServer`,`ssoIntegration`. Specific SSO integrations types accepted as well are: `rms`, `box`, `cloudbees`, `concur`, `dropbox`, `mscrm`, `echosign`, `egnyte`, `newrelic`, `office365`, `salesforce`, `sentry`, `sharepoint`, `slack`, `springcm`, `zendesk`, `zoom`, `expressConfiguration`
+	// Type of application the client represents. Possible values are: `native`, `spa`, `regularWeb`, `nonInteractive`, `resourceServer`,`ssoIntegration`. Specific SSO integrations types accepted as well are: `rms`, `box`, `cloudbees`, `concur`, `dropbox`, `mscrm`, `echosign`, `egnyte`, `newrelic`, `office365`, `salesforce`, `sentry`, `sharepoint`, `slack`, `springcm`, `zendesk`, `zoom`, `expressConfiguration`. Defaults to `nonInteractive` when `client_authentication_methods.workload_federation` is set.
 	AppType pulumi.StringPtrInput
 	// List of notification channels enabled for CIBA (Client-Initiated Backchannel Authentication) requests initiated by this client. Valid values are `guardian-push`, `email`, and `my-account`.The order is significant as this is the order in which notification channels will be evaluated.
 	AsyncApprovalNotificationChannels pulumi.StringArrayInput
@@ -594,6 +602,8 @@ type ClientArgs struct {
 	Callbacks pulumi.StringArrayInput
 	// List of audiences/realms for SAML protocol. Used by the wsfed addon.
 	ClientAliases pulumi.StringArrayInput
+	// Currently this block supports methods that Auth0 accepts only during client creation. All other client authentication methods are managed in the `ClientCredentials` resource.
+	ClientAuthenticationMethods ClientClientAuthenticationMethodsPtrInput
 	// The ID of the client. If not provided, Auth0 will generate one automatically. Use this to specify a custom client ID for migration or tenant-copy scenarios. Requires feature flag to be enabled on the tenant.
 	ClientId pulumi.StringPtrInput
 	// Metadata associated with the client, in the form of an object with string values (max 255 chars). Maximum of 10 metadata properties allowed. Field names (max 255 chars) are alphanumeric and may only include the following special characters: `:,-+=_*?"/\()<>@ [Tab] [Space]`.
@@ -804,9 +814,9 @@ func (o ClientOutput) AnonymousSessions() ClientAnonymousSessionsPtrOutput {
 	return o.ApplyT(func(v *Client) ClientAnonymousSessionsPtrOutput { return v.AnonymousSessions }).(ClientAnonymousSessionsPtrOutput)
 }
 
-// Type of application the client represents. Possible values are: `native`, `spa`, `regularWeb`, `nonInteractive`, `resourceServer`,`ssoIntegration`. Specific SSO integrations types accepted as well are: `rms`, `box`, `cloudbees`, `concur`, `dropbox`, `mscrm`, `echosign`, `egnyte`, `newrelic`, `office365`, `salesforce`, `sentry`, `sharepoint`, `slack`, `springcm`, `zendesk`, `zoom`, `expressConfiguration`
-func (o ClientOutput) AppType() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v *Client) pulumi.StringPtrOutput { return v.AppType }).(pulumi.StringPtrOutput)
+// Type of application the client represents. Possible values are: `native`, `spa`, `regularWeb`, `nonInteractive`, `resourceServer`,`ssoIntegration`. Specific SSO integrations types accepted as well are: `rms`, `box`, `cloudbees`, `concur`, `dropbox`, `mscrm`, `echosign`, `egnyte`, `newrelic`, `office365`, `salesforce`, `sentry`, `sharepoint`, `slack`, `springcm`, `zendesk`, `zoom`, `expressConfiguration`. Defaults to `nonInteractive` when `client_authentication_methods.workload_federation` is set.
+func (o ClientOutput) AppType() pulumi.StringOutput {
+	return o.ApplyT(func(v *Client) pulumi.StringOutput { return v.AppType }).(pulumi.StringOutput)
 }
 
 // List of notification channels enabled for CIBA (Client-Initiated Backchannel Authentication) requests initiated by this client. Valid values are `guardian-push`, `email`, and `my-account`.The order is significant as this is the order in which notification channels will be evaluated.
@@ -827,6 +837,11 @@ func (o ClientOutput) Callbacks() pulumi.StringArrayOutput {
 // List of audiences/realms for SAML protocol. Used by the wsfed addon.
 func (o ClientOutput) ClientAliases() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v *Client) pulumi.StringArrayOutput { return v.ClientAliases }).(pulumi.StringArrayOutput)
+}
+
+// Currently this block supports methods that Auth0 accepts only during client creation. All other client authentication methods are managed in the `ClientCredentials` resource.
+func (o ClientOutput) ClientAuthenticationMethods() ClientClientAuthenticationMethodsPtrOutput {
+	return o.ApplyT(func(v *Client) ClientClientAuthenticationMethodsPtrOutput { return v.ClientAuthenticationMethods }).(ClientClientAuthenticationMethodsPtrOutput)
 }
 
 // The ID of the client. If not provided, Auth0 will generate one automatically. Use this to specify a custom client ID for migration or tenant-copy scenarios. Requires feature flag to be enabled on the tenant.

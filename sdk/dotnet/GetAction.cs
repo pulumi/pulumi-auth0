@@ -100,7 +100,7 @@ namespace Pulumi.Auth0
         /// </summary>
         public readonly string? Name;
         /// <summary>
-        /// The Node runtime. Possible values are: `Node12`, `Node16` (not recommended), `Node18`, `Node22`
+        /// The Node runtime. Possible values are: `Node12`, `Node16` (not recommended), `Node18`, `Node22`, `Node26`
         /// </summary>
         public readonly string Runtime;
         /// <summary>

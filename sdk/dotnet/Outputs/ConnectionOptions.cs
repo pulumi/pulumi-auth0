@@ -42,7 +42,7 @@ namespace Pulumi.Auth0.Outputs
         /// </summary>
         public readonly Outputs.ConnectionOptionsAssertionDecryptionSettings? AssertionDecryptionSettings;
         /// <summary>
-        /// OpenID Connect and Okta Workforce connections can automatically map claims received from the identity provider (IdP). You can configure this mapping through a library template provided by Auth0 or by entering your own template directly. Click [here](https://auth0.com/docs/authenticate/identity-providers/enterprise-identity-providers/configure-pkce-claim-mapping-for-oidc#map-claims-for-oidc-connections) for more info.
+        /// OpenID Connect and Okta Workforce connections can automatically map claims received from the identity provider (IdP). Only applicable when strategy=oidc or okta. You can configure this mapping through a library template provided by Auth0 or by entering your own template directly. Click [here](https://auth0.com/docs/authenticate/identity-providers/enterprise-identity-providers/configure-pkce-claim-mapping-for-oidc#map-claims-for-oidc-connections) for more info.
         /// </summary>
         public readonly Outputs.ConnectionOptionsAttributeMap? AttributeMap;
         /// <summary>
@@ -185,6 +185,10 @@ namespace Pulumi.Auth0.Outputs
         /// Specifies whether or not request info should be forwarded to sms gateway.
         /// </summary>
         public readonly bool? ForwardRequestInfo;
+        /// <summary>
+        /// Custom OAuth 2.0 scopes to request from Google, in addition to the permissions in `Scopes`. Only applicable when strategy=google-oauth2. Set to an empty list to remove all of them.
+        /// </summary>
+        public readonly ImmutableArray<string> FreeformScopes;
         /// <summary>
         /// Address to use as the sender.
         /// </summary>
@@ -354,7 +358,7 @@ namespace Pulumi.Auth0.Outputs
         /// </summary>
         public readonly bool? RequiresUsername;
         /// <summary>
-        /// Permissions to grant to the connection. Within the Auth0 dashboard these appear under the "Attributes" and "Extended Attributes" sections. Some examples: `BasicProfile`, `ExtProfile`, `ExtNestedGroups`, etc.
+        /// Permissions to grant to the connection. Within the Auth0 dashboard these appear under the "Attributes" and "Extended Attributes" sections. Some examples: `BasicProfile`, `ExtProfile`, `ExtNestedGroups`, etc. For strategy=google-oauth2, set custom scope URLs in `FreeformScopes` instead.
         /// </summary>
         public readonly ImmutableArray<string> Scopes;
         /// <summary>
@@ -594,6 +598,8 @@ namespace Pulumi.Auth0.Outputs
 
             bool? forwardRequestInfo,
 
+            ImmutableArray<string> freeformScopes,
+
             string? from,
 
             Outputs.ConnectionOptionsGatewayAuthentication? gatewayAuthentication,
@@ -797,6 +803,7 @@ namespace Pulumi.Auth0.Outputs
             FederatedConnectionsAccessTokens = federatedConnectionsAccessTokens;
             FieldsMap = fieldsMap;
             ForwardRequestInfo = forwardRequestInfo;
+            FreeformScopes = freeformScopes;
             From = from;
             GatewayAuthentication = gatewayAuthentication;
             GatewayUrl = gatewayUrl;

@@ -189,6 +189,12 @@ __all__ = [
     'ClientCimdTokenQuotaClientCredentialsArgsDict',
     'ClientCimdValidationArgs',
     'ClientCimdValidationArgsDict',
+    'ClientClientAuthenticationMethodsArgs',
+    'ClientClientAuthenticationMethodsArgsDict',
+    'ClientClientAuthenticationMethodsWorkloadFederationArgs',
+    'ClientClientAuthenticationMethodsWorkloadFederationArgsDict',
+    'ClientClientAuthenticationMethodsWorkloadFederationRuleArgs',
+    'ClientClientAuthenticationMethodsWorkloadFederationRuleArgsDict',
     'ClientCredentialsPrivateKeyJwtArgs',
     'ClientCredentialsPrivateKeyJwtArgsDict',
     'ClientCredentialsPrivateKeyJwtCredentialArgs',
@@ -757,6 +763,8 @@ __all__ = [
     'UserAttributeProfileUserIdStrategyOverrideArgsDict',
     'UserPermissionsPermissionArgs',
     'UserPermissionsPermissionArgsDict',
+    'WorkloadIdentityIssuerMappingArgs',
+    'WorkloadIdentityIssuerMappingArgsDict',
     'GetConnectionScimConfigurationDefaultMappingArgs',
     'GetConnectionScimConfigurationDefaultMappingArgsDict',
     'GetConnectionScimConfigurationMappingArgs',
@@ -7426,6 +7434,128 @@ class ClientCimdValidationArgs:
         pulumi.set(self, "warnings", value)
 
 
+class ClientClientAuthenticationMethodsArgsDict(TypedDict):
+    workload_federation: pulumi.Input['ClientClientAuthenticationMethodsWorkloadFederationArgsDict']
+    """
+    Configuration for a Workload Federation client. A workload uses a token from a workload identity issuer to authenticate, and the rules decide which tokens Auth0 accepts. Auth0 accepts only a limited set of other properties for these clients. Contents can be updated in place but adding or removing whole block forces client recreation. (EA only)
+    """
+
+@pulumi.input_type
+class ClientClientAuthenticationMethodsArgs:
+    def __init__(__self__, *,
+                 workload_federation: pulumi.Input['ClientClientAuthenticationMethodsWorkloadFederationArgs']):
+        """
+        :param pulumi.Input['ClientClientAuthenticationMethodsWorkloadFederationArgs'] workload_federation: Configuration for a Workload Federation client. A workload uses a token from a workload identity issuer to authenticate, and the rules decide which tokens Auth0 accepts. Auth0 accepts only a limited set of other properties for these clients. Contents can be updated in place but adding or removing whole block forces client recreation. (EA only)
+        """
+        pulumi.set(__self__, "workload_federation", workload_federation)
+
+    @_builtins.property
+    @pulumi.getter(name="workloadFederation")
+    def workload_federation(self) -> pulumi.Input['ClientClientAuthenticationMethodsWorkloadFederationArgs']:
+        """
+        Configuration for a Workload Federation client. A workload uses a token from a workload identity issuer to authenticate, and the rules decide which tokens Auth0 accepts. Auth0 accepts only a limited set of other properties for these clients. Contents can be updated in place but adding or removing whole block forces client recreation. (EA only)
+        """
+        return pulumi.get(self, "workload_federation")
+
+    @workload_federation.setter
+    def workload_federation(self, value: pulumi.Input['ClientClientAuthenticationMethodsWorkloadFederationArgs']):
+        pulumi.set(self, "workload_federation", value)
+
+
+class ClientClientAuthenticationMethodsWorkloadFederationArgsDict(TypedDict):
+    issuer_id: pulumi.Input[_builtins.str]
+    """
+    The ID of the workload identity issuer that the client trusts. Use the `id` of an `WorkloadIdentityIssuer` resource.
+    """
+    rules: pulumi.Input[Sequence[pulumi.Input['ClientClientAuthenticationMethodsWorkloadFederationRuleArgsDict']]]
+    """
+    The rules that the claims of a workload token must match. A client has 1 to 10 rules.
+    """
+
+@pulumi.input_type
+class ClientClientAuthenticationMethodsWorkloadFederationArgs:
+    def __init__(__self__, *,
+                 issuer_id: pulumi.Input[_builtins.str],
+                 rules: pulumi.Input[Sequence[pulumi.Input['ClientClientAuthenticationMethodsWorkloadFederationRuleArgs']]]):
+        """
+        :param pulumi.Input[_builtins.str] issuer_id: The ID of the workload identity issuer that the client trusts. Use the `id` of an `WorkloadIdentityIssuer` resource.
+        :param pulumi.Input[Sequence[pulumi.Input['ClientClientAuthenticationMethodsWorkloadFederationRuleArgs']]] rules: The rules that the claims of a workload token must match. A client has 1 to 10 rules.
+        """
+        pulumi.set(__self__, "issuer_id", issuer_id)
+        pulumi.set(__self__, "rules", rules)
+
+    @_builtins.property
+    @pulumi.getter(name="issuerId")
+    def issuer_id(self) -> pulumi.Input[_builtins.str]:
+        """
+        The ID of the workload identity issuer that the client trusts. Use the `id` of an `WorkloadIdentityIssuer` resource.
+        """
+        return pulumi.get(self, "issuer_id")
+
+    @issuer_id.setter
+    def issuer_id(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "issuer_id", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def rules(self) -> pulumi.Input[Sequence[pulumi.Input['ClientClientAuthenticationMethodsWorkloadFederationRuleArgs']]]:
+        """
+        The rules that the claims of a workload token must match. A client has 1 to 10 rules.
+        """
+        return pulumi.get(self, "rules")
+
+    @rules.setter
+    def rules(self, value: pulumi.Input[Sequence[pulumi.Input['ClientClientAuthenticationMethodsWorkloadFederationRuleArgs']]]):
+        pulumi.set(self, "rules", value)
+
+
+class ClientClientAuthenticationMethodsWorkloadFederationRuleArgsDict(TypedDict):
+    claim: pulumi.Input[_builtins.str]
+    """
+    The claim to check. Use a `target_claim` of a mapping of the issuer.
+    """
+    pattern: pulumi.Input[_builtins.str]
+    """
+    The value the claim must match. Use an exact value, or a prefix that ends in `*`.
+    """
+
+@pulumi.input_type
+class ClientClientAuthenticationMethodsWorkloadFederationRuleArgs:
+    def __init__(__self__, *,
+                 claim: pulumi.Input[_builtins.str],
+                 pattern: pulumi.Input[_builtins.str]):
+        """
+        :param pulumi.Input[_builtins.str] claim: The claim to check. Use a `target_claim` of a mapping of the issuer.
+        :param pulumi.Input[_builtins.str] pattern: The value the claim must match. Use an exact value, or a prefix that ends in `*`.
+        """
+        pulumi.set(__self__, "claim", claim)
+        pulumi.set(__self__, "pattern", pattern)
+
+    @_builtins.property
+    @pulumi.getter
+    def claim(self) -> pulumi.Input[_builtins.str]:
+        """
+        The claim to check. Use a `target_claim` of a mapping of the issuer.
+        """
+        return pulumi.get(self, "claim")
+
+    @claim.setter
+    def claim(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "claim", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def pattern(self) -> pulumi.Input[_builtins.str]:
+        """
+        The value the claim must match. Use an exact value, or a prefix that ends in `*`.
+        """
+        return pulumi.get(self, "pattern")
+
+    @pattern.setter
+    def pattern(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "pattern", value)
+
+
 class ClientCredentialsPrivateKeyJwtArgsDict(TypedDict):
     credentials: pulumi.Input[Sequence[pulumi.Input['ClientCredentialsPrivateKeyJwtCredentialArgsDict']]]
     """
@@ -11089,7 +11219,7 @@ class ConnectionOptionsArgsDict(TypedDict):
     """
     attribute_map: NotRequired[pulumi.Input[Optional['ConnectionOptionsAttributeMapArgsDict']]]
     """
-    OpenID Connect and Okta Workforce connections can automatically map claims received from the identity provider (IdP). You can configure this mapping through a library template provided by Auth0 or by entering your own template directly. Click [here](https://auth0.com/docs/authenticate/identity-providers/enterprise-identity-providers/configure-pkce-claim-mapping-for-oidc#map-claims-for-oidc-connections) for more info.
+    OpenID Connect and Okta Workforce connections can automatically map claims received from the identity provider (IdP). Only applicable when strategy=oidc or okta. You can configure this mapping through a library template provided by Auth0 or by entering your own template directly. Click [here](https://auth0.com/docs/authenticate/identity-providers/enterprise-identity-providers/configure-pkce-claim-mapping-for-oidc#map-claims-for-oidc-connections) for more info.
     """
     attributes: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['ConnectionOptionsAttributeArgsDict']]]]]
     """
@@ -11230,6 +11360,10 @@ class ConnectionOptionsArgsDict(TypedDict):
     forward_request_info: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
     Specifies whether or not request info should be forwarded to sms gateway.
+    """
+    freeform_scopes: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
+    """
+    Custom OAuth 2.0 scopes to request from Google, in addition to the permissions in `scopes`. Only applicable when strategy=google-oauth2. Set to an empty list to remove all of them.
     """
     from_: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
@@ -11401,7 +11535,7 @@ class ConnectionOptionsArgsDict(TypedDict):
     """
     scopes: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
     """
-    Permissions to grant to the connection. Within the Auth0 dashboard these appear under the "Attributes" and "Extended Attributes" sections. Some examples: `basic_profile`, `ext_profile`, `ext_nested_groups`, etc.
+    Permissions to grant to the connection. Within the Auth0 dashboard these appear under the "Attributes" and "Extended Attributes" sections. Some examples: `basic_profile`, `ext_profile`, `ext_nested_groups`, etc. For strategy=google-oauth2, set custom scope URLs in `freeform_scopes` instead.
     """
     scripts: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
@@ -11598,6 +11732,7 @@ class ConnectionOptionsArgs:
                  federated_connections_access_tokens: pulumi.Input[Optional['ConnectionOptionsFederatedConnectionsAccessTokensArgs']] = None,
                  fields_map: pulumi.Input[Optional[_builtins.str]] = None,
                  forward_request_info: pulumi.Input[Optional[_builtins.bool]] = None,
+                 freeform_scopes: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  from_: pulumi.Input[Optional[_builtins.str]] = None,
                  gateway_authentication: pulumi.Input[Optional['ConnectionOptionsGatewayAuthenticationArgs']] = None,
                  gateway_url: pulumi.Input[Optional[_builtins.str]] = None,
@@ -11686,7 +11821,7 @@ class ConnectionOptionsArgs:
         :param pulumi.Input[_builtins.bool] api_enable_users: Enable API Access to users.
         :param pulumi.Input[_builtins.str] app_id: App ID.
         :param pulumi.Input['ConnectionOptionsAssertionDecryptionSettingsArgs'] assertion_decryption_settings: Settings for SAML assertion decryption. Only applicable when strategy=samlp or pingfederate.
-        :param pulumi.Input['ConnectionOptionsAttributeMapArgs'] attribute_map: OpenID Connect and Okta Workforce connections can automatically map claims received from the identity provider (IdP). You can configure this mapping through a library template provided by Auth0 or by entering your own template directly. Click [here](https://auth0.com/docs/authenticate/identity-providers/enterprise-identity-providers/configure-pkce-claim-mapping-for-oidc#map-claims-for-oidc-connections) for more info.
+        :param pulumi.Input['ConnectionOptionsAttributeMapArgs'] attribute_map: OpenID Connect and Okta Workforce connections can automatically map claims received from the identity provider (IdP). Only applicable when strategy=oidc or okta. You can configure this mapping through a library template provided by Auth0 or by entering your own template directly. Click [here](https://auth0.com/docs/authenticate/identity-providers/enterprise-identity-providers/configure-pkce-claim-mapping-for-oidc#map-claims-for-oidc-connections) for more info.
         :param pulumi.Input[Sequence[pulumi.Input['ConnectionOptionsAttributeArgs']]] attributes: Order of attributes for precedence in identification.Valid values: email, phone*number, username. If Precedence is set, it must contain all values (email, phone*number, username) in specific order
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] auth_params: Query string parameters to be included as part of the generated passwordless email link.
         :param pulumi.Input[Sequence[pulumi.Input['ConnectionOptionsAuthenticationMethodArgs']]] authentication_methods: Specifies the authentication methods and their configuration (enabled or disabled)
@@ -11722,6 +11857,7 @@ class ConnectionOptionsArgs:
         :param pulumi.Input['ConnectionOptionsFederatedConnectionsAccessTokensArgs'] federated_connections_access_tokens: Configuration for collecting access tokens and refresh tokens from federated connections. Only applicable for OIDC connections.
         :param pulumi.Input[_builtins.str] fields_map: If you're configuring a SAML enterprise connection for a non-standard PingFederate Server, you must update the attribute mappings.
         :param pulumi.Input[_builtins.bool] forward_request_info: Specifies whether or not request info should be forwarded to sms gateway.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] freeform_scopes: Custom OAuth 2.0 scopes to request from Google, in addition to the permissions in `scopes`. Only applicable when strategy=google-oauth2. Set to an empty list to remove all of them.
         :param pulumi.Input[_builtins.str] from_: Address to use as the sender.
         :param pulumi.Input['ConnectionOptionsGatewayAuthenticationArgs'] gateway_authentication: Defines the parameters used to generate the auth token for the custom gateway.
         :param pulumi.Input[_builtins.str] gateway_url: Defines a custom sms gateway to use instead of Twilio.
@@ -11764,7 +11900,7 @@ class ConnectionOptionsArgs:
         :param pulumi.Input[_builtins.str] request_template: Template that formats the SAML request.
         :param pulumi.Input[_builtins.str] request_token_url: URL used to obtain an unauthorized request token.
         :param pulumi.Input[_builtins.bool] requires_username: Indicates whether the user is required to provide a username in addition to an email address.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] scopes: Permissions to grant to the connection. Within the Auth0 dashboard these appear under the "Attributes" and "Extended Attributes" sections. Some examples: `basic_profile`, `ext_profile`, `ext_nested_groups`, etc.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] scopes: Permissions to grant to the connection. Within the Auth0 dashboard these appear under the "Attributes" and "Extended Attributes" sections. Some examples: `basic_profile`, `ext_profile`, `ext_nested_groups`, etc. For strategy=google-oauth2, set custom scope URLs in `freeform_scopes` instead.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] scripts: A map of scripts used for an OAuth connection. Only accepts a `fetchUserProfile` script.
         :param pulumi.Input[_builtins.bool] send_back_channel_nonce: When true and `type` is 'back_channel', includes a cryptographic nonce in authorization requests to prevent replay attacks. The identity provider must include this nonce in the ID token for validation.
         :param pulumi.Input[_builtins.str] session_key: Session Key for storing the request token.
@@ -11889,6 +12025,8 @@ class ConnectionOptionsArgs:
             pulumi.set(__self__, "fields_map", fields_map)
         if forward_request_info is not None:
             pulumi.set(__self__, "forward_request_info", forward_request_info)
+        if freeform_scopes is not None:
+            pulumi.set(__self__, "freeform_scopes", freeform_scopes)
         if from_ is not None:
             pulumi.set(__self__, "from_", from_)
         if gateway_authentication is not None:
@@ -12138,7 +12276,7 @@ class ConnectionOptionsArgs:
     @pulumi.getter(name="attributeMap")
     def attribute_map(self) -> pulumi.Input[Optional['ConnectionOptionsAttributeMapArgs']]:
         """
-        OpenID Connect and Okta Workforce connections can automatically map claims received from the identity provider (IdP). You can configure this mapping through a library template provided by Auth0 or by entering your own template directly. Click [here](https://auth0.com/docs/authenticate/identity-providers/enterprise-identity-providers/configure-pkce-claim-mapping-for-oidc#map-claims-for-oidc-connections) for more info.
+        OpenID Connect and Okta Workforce connections can automatically map claims received from the identity provider (IdP). Only applicable when strategy=oidc or okta. You can configure this mapping through a library template provided by Auth0 or by entering your own template directly. Click [here](https://auth0.com/docs/authenticate/identity-providers/enterprise-identity-providers/configure-pkce-claim-mapping-for-oidc#map-claims-for-oidc-connections) for more info.
         """
         return pulumi.get(self, "attribute_map")
 
@@ -12565,6 +12703,18 @@ class ConnectionOptionsArgs:
     @forward_request_info.setter
     def forward_request_info(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "forward_request_info", value)
+
+    @_builtins.property
+    @pulumi.getter(name="freeformScopes")
+    def freeform_scopes(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
+        """
+        Custom OAuth 2.0 scopes to request from Google, in addition to the permissions in `scopes`. Only applicable when strategy=google-oauth2. Set to an empty list to remove all of them.
+        """
+        return pulumi.get(self, "freeform_scopes")
+
+    @freeform_scopes.setter
+    def freeform_scopes(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
+        pulumi.set(self, "freeform_scopes", value)
 
     @_builtins.property
     @pulumi.getter(name="from")
@@ -13074,7 +13224,7 @@ class ConnectionOptionsArgs:
     @pulumi.getter
     def scopes(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
-        Permissions to grant to the connection. Within the Auth0 dashboard these appear under the "Attributes" and "Extended Attributes" sections. Some examples: `basic_profile`, `ext_profile`, `ext_nested_groups`, etc.
+        Permissions to grant to the connection. Within the Auth0 dashboard these appear under the "Attributes" and "Extended Attributes" sections. Some examples: `basic_profile`, `ext_profile`, `ext_nested_groups`, etc. For strategy=google-oauth2, set custom scope URLs in `freeform_scopes` instead.
         """
         return pulumi.get(self, "scopes")
 
@@ -29904,6 +30054,53 @@ class UserPermissionsPermissionArgs:
     @resource_server_name.setter
     def resource_server_name(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "resource_server_name", value)
+
+
+class WorkloadIdentityIssuerMappingArgsDict(TypedDict):
+    source_claim: pulumi.Input[_builtins.str]
+    """
+    The name of the claim in the token that the workload presents.
+    """
+    target_claim: pulumi.Input[_builtins.str]
+    """
+    The name the claim takes in Auth0. The rules of a client use this name. Each `target_claim` must be unique.
+    """
+
+@pulumi.input_type
+class WorkloadIdentityIssuerMappingArgs:
+    def __init__(__self__, *,
+                 source_claim: pulumi.Input[_builtins.str],
+                 target_claim: pulumi.Input[_builtins.str]):
+        """
+        :param pulumi.Input[_builtins.str] source_claim: The name of the claim in the token that the workload presents.
+        :param pulumi.Input[_builtins.str] target_claim: The name the claim takes in Auth0. The rules of a client use this name. Each `target_claim` must be unique.
+        """
+        pulumi.set(__self__, "source_claim", source_claim)
+        pulumi.set(__self__, "target_claim", target_claim)
+
+    @_builtins.property
+    @pulumi.getter(name="sourceClaim")
+    def source_claim(self) -> pulumi.Input[_builtins.str]:
+        """
+        The name of the claim in the token that the workload presents.
+        """
+        return pulumi.get(self, "source_claim")
+
+    @source_claim.setter
+    def source_claim(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "source_claim", value)
+
+    @_builtins.property
+    @pulumi.getter(name="targetClaim")
+    def target_claim(self) -> pulumi.Input[_builtins.str]:
+        """
+        The name the claim takes in Auth0. The rules of a client use this name. Each `target_claim` must be unique.
+        """
+        return pulumi.get(self, "target_claim")
+
+    @target_claim.setter
+    def target_claim(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "target_claim", value)
 
 
 class GetConnectionScimConfigurationDefaultMappingArgsDict(TypedDict):

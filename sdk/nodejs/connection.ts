@@ -155,6 +155,7 @@ import * as utilities from "./utilities";
  *             "gmail",
  *             "youtube",
  *         ],
+ *         freeformScopes: ["https://www.googleapis.com/auth/business.manage"],
  *         setUserRootAttributes: "on_each_login",
  *         nonPersistentAttrs: [
  *             "ethnicity",

@@ -113,6 +113,7 @@
         "getUserAttributeProfile.ts",
         "getUserConnectedAccounts.ts",
         "getUserOrganizations.ts",
+        "getWorkloadIdentityIssuer.ts",
         "guardian.ts",
         "hook.ts",
         "index.ts",
@@ -169,6 +170,7 @@
         "userPermissions.ts",
         "userRole.ts",
         "userRoles.ts",
-        "utilities.ts"
+        "utilities.ts",
+        "workloadIdentityIssuer.ts"
     ]
 }

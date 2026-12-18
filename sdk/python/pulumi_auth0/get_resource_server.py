@@ -157,7 +157,7 @@ class GetResourceServerResult:
     @pulumi.getter(name="authorizationPolicies")
     def authorization_policies(self) -> Sequence['outputs.GetResourceServerAuthorizationPolicyResult']:
         """
-        Authorization policy for the resource server.(EA Only)
+        Authorization policy for the resource server. Omit the block to keep the current policy. Declare an empty `authorization_policy {}` block to remove the policy on the API. (EA Only)
         """
         return pulumi.get(self, "authorization_policies")
 

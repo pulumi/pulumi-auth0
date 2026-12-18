@@ -73,7 +73,7 @@ export interface GetResourceServerResult {
      */
     readonly authorizationDetails: outputs.GetResourceServerAuthorizationDetail[];
     /**
-     * Authorization policy for the resource server.(EA Only)
+     * Authorization policy for the resource server. Omit the block to keep the current policy. Declare an empty `authorizationPolicy {}` block to remove the policy on the API. (EA Only)
      */
     readonly authorizationPolicies: outputs.GetResourceServerAuthorizationPolicy[];
     /**

@@ -656,6 +656,7 @@ class Connection(pulumi.CustomResource):
                     "gmail",
                     "youtube",
                 ],
+                "freeform_scopes": ["https://www.googleapis.com/auth/business.manage"],
                 "set_user_root_attributes": "on_each_login",
                 "non_persistent_attrs": [
                     "ethnicity",
@@ -1465,6 +1466,7 @@ class Connection(pulumi.CustomResource):
                     "gmail",
                     "youtube",
                 ],
+                "freeform_scopes": ["https://www.googleapis.com/auth/business.manage"],
                 "set_user_root_attributes": "on_each_login",
                 "non_persistent_attrs": [
                     "ethnicity",

@@ -104,7 +104,7 @@ namespace Pulumi.Auth0
     public partial class LogStream : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// Only logs events matching these filters will be delivered by the stream. If omitted or empty, all events will be delivered. Filters available: `auth.ancillary.fail`, `auth.ancillary.success`, `auth.login.fail`, `auth.login.notification`, `auth.login.success`, `auth.logout.fail`, `auth.logout.success`, `auth.signup.fail`, `auth.signup.success`, `auth.silent_auth.fail`, `auth.silent_auth.success`, `auth.token_exchange.fail`, `auth.token_exchange.success`, `management.fail`, `management.success`, `system.notification`, `user.fail`, `user.notification`, `user.success`, `Other`.
+        /// Only logs events matching these filters will be delivered by the stream. If omitted or empty, all events will be delivered. Filters available: `auth.login.fail`, `auth.login.notification`, `auth.login.success`, `auth.logout.fail`, `auth.logout.success`, `auth.signup.fail`, `auth.signup.success`, `auth.silent_auth.fail`, `auth.silent_auth.success`, `auth.token_exchange.fail`, `auth.token_exchange.success`, `management.fail`, `management.success`, `scim.event`, `system.notification`, `user.fail`, `user.notification`, `user.success`, `Actions`, `agent_gateway.authentication.fail`, `agent_gateway.operation.fail`, `agent_gateway.operation.success`, `Other`.
         /// </summary>
         [Output("filters")]
         public Output<ImmutableArray<ImmutableDictionary<string, string>>> Filters { get; private set; } = null!;
@@ -201,7 +201,7 @@ namespace Pulumi.Auth0
         private InputList<ImmutableDictionary<string, string>>? _filters;
 
         /// <summary>
-        /// Only logs events matching these filters will be delivered by the stream. If omitted or empty, all events will be delivered. Filters available: `auth.ancillary.fail`, `auth.ancillary.success`, `auth.login.fail`, `auth.login.notification`, `auth.login.success`, `auth.logout.fail`, `auth.logout.success`, `auth.signup.fail`, `auth.signup.success`, `auth.silent_auth.fail`, `auth.silent_auth.success`, `auth.token_exchange.fail`, `auth.token_exchange.success`, `management.fail`, `management.success`, `system.notification`, `user.fail`, `user.notification`, `user.success`, `Other`.
+        /// Only logs events matching these filters will be delivered by the stream. If omitted or empty, all events will be delivered. Filters available: `auth.login.fail`, `auth.login.notification`, `auth.login.success`, `auth.logout.fail`, `auth.logout.success`, `auth.signup.fail`, `auth.signup.success`, `auth.silent_auth.fail`, `auth.silent_auth.success`, `auth.token_exchange.fail`, `auth.token_exchange.success`, `management.fail`, `management.success`, `scim.event`, `system.notification`, `user.fail`, `user.notification`, `user.success`, `Actions`, `agent_gateway.authentication.fail`, `agent_gateway.operation.fail`, `agent_gateway.operation.success`, `Other`.
         /// </summary>
         public InputList<ImmutableDictionary<string, string>> Filters
         {
@@ -263,7 +263,7 @@ namespace Pulumi.Auth0
         private InputList<ImmutableDictionary<string, string>>? _filters;
 
         /// <summary>
-        /// Only logs events matching these filters will be delivered by the stream. If omitted or empty, all events will be delivered. Filters available: `auth.ancillary.fail`, `auth.ancillary.success`, `auth.login.fail`, `auth.login.notification`, `auth.login.success`, `auth.logout.fail`, `auth.logout.success`, `auth.signup.fail`, `auth.signup.success`, `auth.silent_auth.fail`, `auth.silent_auth.success`, `auth.token_exchange.fail`, `auth.token_exchange.success`, `management.fail`, `management.success`, `system.notification`, `user.fail`, `user.notification`, `user.success`, `Other`.
+        /// Only logs events matching these filters will be delivered by the stream. If omitted or empty, all events will be delivered. Filters available: `auth.login.fail`, `auth.login.notification`, `auth.login.success`, `auth.logout.fail`, `auth.logout.success`, `auth.signup.fail`, `auth.signup.success`, `auth.silent_auth.fail`, `auth.silent_auth.success`, `auth.token_exchange.fail`, `auth.token_exchange.success`, `management.fail`, `management.success`, `scim.event`, `system.notification`, `user.fail`, `user.notification`, `user.success`, `Actions`, `agent_gateway.authentication.fail`, `agent_gateway.operation.fail`, `agent_gateway.operation.success`, `Other`.
         /// </summary>
         public InputList<ImmutableDictionary<string, string>> Filters
         {

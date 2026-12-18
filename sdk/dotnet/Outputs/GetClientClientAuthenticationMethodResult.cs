@@ -25,6 +25,10 @@ namespace Pulumi.Auth0.Outputs
         /// If this is defined, the client is enabled to use the CA-based mTLS authentication method.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetClientClientAuthenticationMethodTlsClientAuthResult> TlsClientAuths;
+        /// <summary>
+        /// If this is defined, the client is enabled to use the Workload Federation authentication method. (EA only)
+        /// </summary>
+        public readonly ImmutableArray<Outputs.GetClientClientAuthenticationMethodWorkloadFederationResult> WorkloadFederations;
 
         [OutputConstructor]
         private GetClientClientAuthenticationMethodResult(
@@ -32,11 +36,14 @@ namespace Pulumi.Auth0.Outputs
 
             ImmutableArray<Outputs.GetClientClientAuthenticationMethodSelfSignedTlsClientAuthResult> selfSignedTlsClientAuths,
 
-            ImmutableArray<Outputs.GetClientClientAuthenticationMethodTlsClientAuthResult> tlsClientAuths)
+            ImmutableArray<Outputs.GetClientClientAuthenticationMethodTlsClientAuthResult> tlsClientAuths,
+
+            ImmutableArray<Outputs.GetClientClientAuthenticationMethodWorkloadFederationResult> workloadFederations)
         {
             PrivateKeyJwts = privateKeyJwts;
             SelfSignedTlsClientAuths = selfSignedTlsClientAuths;
             TlsClientAuths = tlsClientAuths;
+            WorkloadFederations = workloadFederations;
         }
     }
 }

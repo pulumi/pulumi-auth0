@@ -24,6 +24,9 @@ import javax.annotation.Nullable;
 /**
  * With this resource, you can configure the method to use when making requests to any endpoint that requires this client to authenticate.
  * 
+ * &gt; Do not use this resource for a client that has `clientAuthenticationMethods` configured in the `auth0.Client`
+ * resource. Auth0 allows only one authentication method for each client, so this resource fails for such a client.
+ * 
  * &gt; Refer to the client secret rotation guide
  * for instructions on how to rotate client secrets with zero downtime.
  * 

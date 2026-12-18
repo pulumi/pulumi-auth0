@@ -15338,6 +15338,409 @@ func (o ClientCimdValidationArrayOutput) Index(i pulumi.IntInput) ClientCimdVali
 	}).(ClientCimdValidationOutput)
 }
 
+type ClientClientAuthenticationMethods struct {
+	// Configuration for a Workload Federation client. A workload uses a token from a workload identity issuer to authenticate, and the rules decide which tokens Auth0 accepts. Auth0 accepts only a limited set of other properties for these clients. Contents can be updated in place but adding or removing whole block forces client recreation. (EA only)
+	WorkloadFederation ClientClientAuthenticationMethodsWorkloadFederation `pulumi:"workloadFederation"`
+}
+
+// ClientClientAuthenticationMethodsInput is an input type that accepts ClientClientAuthenticationMethodsArgs and ClientClientAuthenticationMethodsOutput values.
+// You can construct a concrete instance of `ClientClientAuthenticationMethodsInput` via:
+//
+//	ClientClientAuthenticationMethodsArgs{...}
+type ClientClientAuthenticationMethodsInput interface {
+	pulumi.Input
+
+	ToClientClientAuthenticationMethodsOutput() ClientClientAuthenticationMethodsOutput
+	ToClientClientAuthenticationMethodsOutputWithContext(context.Context) ClientClientAuthenticationMethodsOutput
+}
+
+type ClientClientAuthenticationMethodsArgs struct {
+	// Configuration for a Workload Federation client. A workload uses a token from a workload identity issuer to authenticate, and the rules decide which tokens Auth0 accepts. Auth0 accepts only a limited set of other properties for these clients. Contents can be updated in place but adding or removing whole block forces client recreation. (EA only)
+	WorkloadFederation ClientClientAuthenticationMethodsWorkloadFederationInput `pulumi:"workloadFederation"`
+}
+
+func (ClientClientAuthenticationMethodsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*ClientClientAuthenticationMethods)(nil)).Elem()
+}
+
+func (i ClientClientAuthenticationMethodsArgs) ToClientClientAuthenticationMethodsOutput() ClientClientAuthenticationMethodsOutput {
+	return i.ToClientClientAuthenticationMethodsOutputWithContext(context.Background())
+}
+
+func (i ClientClientAuthenticationMethodsArgs) ToClientClientAuthenticationMethodsOutputWithContext(ctx context.Context) ClientClientAuthenticationMethodsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ClientClientAuthenticationMethodsOutput)
+}
+
+func (i ClientClientAuthenticationMethodsArgs) ToClientClientAuthenticationMethodsPtrOutput() ClientClientAuthenticationMethodsPtrOutput {
+	return i.ToClientClientAuthenticationMethodsPtrOutputWithContext(context.Background())
+}
+
+func (i ClientClientAuthenticationMethodsArgs) ToClientClientAuthenticationMethodsPtrOutputWithContext(ctx context.Context) ClientClientAuthenticationMethodsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ClientClientAuthenticationMethodsOutput).ToClientClientAuthenticationMethodsPtrOutputWithContext(ctx)
+}
+
+// ClientClientAuthenticationMethodsPtrInput is an input type that accepts ClientClientAuthenticationMethodsArgs, ClientClientAuthenticationMethodsPtr and ClientClientAuthenticationMethodsPtrOutput values.
+// You can construct a concrete instance of `ClientClientAuthenticationMethodsPtrInput` via:
+//
+//	        ClientClientAuthenticationMethodsArgs{...}
+//
+//	or:
+//
+//	        nil
+type ClientClientAuthenticationMethodsPtrInput interface {
+	pulumi.Input
+
+	ToClientClientAuthenticationMethodsPtrOutput() ClientClientAuthenticationMethodsPtrOutput
+	ToClientClientAuthenticationMethodsPtrOutputWithContext(context.Context) ClientClientAuthenticationMethodsPtrOutput
+}
+
+type clientClientAuthenticationMethodsPtrType ClientClientAuthenticationMethodsArgs
+
+func ClientClientAuthenticationMethodsPtr(v *ClientClientAuthenticationMethodsArgs) ClientClientAuthenticationMethodsPtrInput {
+	return (*clientClientAuthenticationMethodsPtrType)(v)
+}
+
+func (*clientClientAuthenticationMethodsPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**ClientClientAuthenticationMethods)(nil)).Elem()
+}
+
+func (i *clientClientAuthenticationMethodsPtrType) ToClientClientAuthenticationMethodsPtrOutput() ClientClientAuthenticationMethodsPtrOutput {
+	return i.ToClientClientAuthenticationMethodsPtrOutputWithContext(context.Background())
+}
+
+func (i *clientClientAuthenticationMethodsPtrType) ToClientClientAuthenticationMethodsPtrOutputWithContext(ctx context.Context) ClientClientAuthenticationMethodsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ClientClientAuthenticationMethodsPtrOutput)
+}
+
+type ClientClientAuthenticationMethodsOutput struct{ *pulumi.OutputState }
+
+func (ClientClientAuthenticationMethodsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*ClientClientAuthenticationMethods)(nil)).Elem()
+}
+
+func (o ClientClientAuthenticationMethodsOutput) ToClientClientAuthenticationMethodsOutput() ClientClientAuthenticationMethodsOutput {
+	return o
+}
+
+func (o ClientClientAuthenticationMethodsOutput) ToClientClientAuthenticationMethodsOutputWithContext(ctx context.Context) ClientClientAuthenticationMethodsOutput {
+	return o
+}
+
+func (o ClientClientAuthenticationMethodsOutput) ToClientClientAuthenticationMethodsPtrOutput() ClientClientAuthenticationMethodsPtrOutput {
+	return o.ToClientClientAuthenticationMethodsPtrOutputWithContext(context.Background())
+}
+
+func (o ClientClientAuthenticationMethodsOutput) ToClientClientAuthenticationMethodsPtrOutputWithContext(ctx context.Context) ClientClientAuthenticationMethodsPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v ClientClientAuthenticationMethods) *ClientClientAuthenticationMethods {
+		return &v
+	}).(ClientClientAuthenticationMethodsPtrOutput)
+}
+
+// Configuration for a Workload Federation client. A workload uses a token from a workload identity issuer to authenticate, and the rules decide which tokens Auth0 accepts. Auth0 accepts only a limited set of other properties for these clients. Contents can be updated in place but adding or removing whole block forces client recreation. (EA only)
+func (o ClientClientAuthenticationMethodsOutput) WorkloadFederation() ClientClientAuthenticationMethodsWorkloadFederationOutput {
+	return o.ApplyT(func(v ClientClientAuthenticationMethods) ClientClientAuthenticationMethodsWorkloadFederation {
+		return v.WorkloadFederation
+	}).(ClientClientAuthenticationMethodsWorkloadFederationOutput)
+}
+
+type ClientClientAuthenticationMethodsPtrOutput struct{ *pulumi.OutputState }
+
+func (ClientClientAuthenticationMethodsPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**ClientClientAuthenticationMethods)(nil)).Elem()
+}
+
+func (o ClientClientAuthenticationMethodsPtrOutput) ToClientClientAuthenticationMethodsPtrOutput() ClientClientAuthenticationMethodsPtrOutput {
+	return o
+}
+
+func (o ClientClientAuthenticationMethodsPtrOutput) ToClientClientAuthenticationMethodsPtrOutputWithContext(ctx context.Context) ClientClientAuthenticationMethodsPtrOutput {
+	return o
+}
+
+func (o ClientClientAuthenticationMethodsPtrOutput) Elem() ClientClientAuthenticationMethodsOutput {
+	return o.ApplyT(func(v *ClientClientAuthenticationMethods) ClientClientAuthenticationMethods {
+		if v != nil {
+			return *v
+		}
+		var ret ClientClientAuthenticationMethods
+		return ret
+	}).(ClientClientAuthenticationMethodsOutput)
+}
+
+// Configuration for a Workload Federation client. A workload uses a token from a workload identity issuer to authenticate, and the rules decide which tokens Auth0 accepts. Auth0 accepts only a limited set of other properties for these clients. Contents can be updated in place but adding or removing whole block forces client recreation. (EA only)
+func (o ClientClientAuthenticationMethodsPtrOutput) WorkloadFederation() ClientClientAuthenticationMethodsWorkloadFederationPtrOutput {
+	return o.ApplyT(func(v *ClientClientAuthenticationMethods) *ClientClientAuthenticationMethodsWorkloadFederation {
+		if v == nil {
+			return nil
+		}
+		return &v.WorkloadFederation
+	}).(ClientClientAuthenticationMethodsWorkloadFederationPtrOutput)
+}
+
+type ClientClientAuthenticationMethodsWorkloadFederation struct {
+	// The ID of the workload identity issuer that the client trusts. Use the `id` of an `WorkloadIdentityIssuer` resource.
+	IssuerId string `pulumi:"issuerId"`
+	// The rules that the claims of a workload token must match. A client has 1 to 10 rules.
+	Rules []ClientClientAuthenticationMethodsWorkloadFederationRule `pulumi:"rules"`
+}
+
+// ClientClientAuthenticationMethodsWorkloadFederationInput is an input type that accepts ClientClientAuthenticationMethodsWorkloadFederationArgs and ClientClientAuthenticationMethodsWorkloadFederationOutput values.
+// You can construct a concrete instance of `ClientClientAuthenticationMethodsWorkloadFederationInput` via:
+//
+//	ClientClientAuthenticationMethodsWorkloadFederationArgs{...}
+type ClientClientAuthenticationMethodsWorkloadFederationInput interface {
+	pulumi.Input
+
+	ToClientClientAuthenticationMethodsWorkloadFederationOutput() ClientClientAuthenticationMethodsWorkloadFederationOutput
+	ToClientClientAuthenticationMethodsWorkloadFederationOutputWithContext(context.Context) ClientClientAuthenticationMethodsWorkloadFederationOutput
+}
+
+type ClientClientAuthenticationMethodsWorkloadFederationArgs struct {
+	// The ID of the workload identity issuer that the client trusts. Use the `id` of an `WorkloadIdentityIssuer` resource.
+	IssuerId pulumi.StringInput `pulumi:"issuerId"`
+	// The rules that the claims of a workload token must match. A client has 1 to 10 rules.
+	Rules ClientClientAuthenticationMethodsWorkloadFederationRuleArrayInput `pulumi:"rules"`
+}
+
+func (ClientClientAuthenticationMethodsWorkloadFederationArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*ClientClientAuthenticationMethodsWorkloadFederation)(nil)).Elem()
+}
+
+func (i ClientClientAuthenticationMethodsWorkloadFederationArgs) ToClientClientAuthenticationMethodsWorkloadFederationOutput() ClientClientAuthenticationMethodsWorkloadFederationOutput {
+	return i.ToClientClientAuthenticationMethodsWorkloadFederationOutputWithContext(context.Background())
+}
+
+func (i ClientClientAuthenticationMethodsWorkloadFederationArgs) ToClientClientAuthenticationMethodsWorkloadFederationOutputWithContext(ctx context.Context) ClientClientAuthenticationMethodsWorkloadFederationOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ClientClientAuthenticationMethodsWorkloadFederationOutput)
+}
+
+func (i ClientClientAuthenticationMethodsWorkloadFederationArgs) ToClientClientAuthenticationMethodsWorkloadFederationPtrOutput() ClientClientAuthenticationMethodsWorkloadFederationPtrOutput {
+	return i.ToClientClientAuthenticationMethodsWorkloadFederationPtrOutputWithContext(context.Background())
+}
+
+func (i ClientClientAuthenticationMethodsWorkloadFederationArgs) ToClientClientAuthenticationMethodsWorkloadFederationPtrOutputWithContext(ctx context.Context) ClientClientAuthenticationMethodsWorkloadFederationPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ClientClientAuthenticationMethodsWorkloadFederationOutput).ToClientClientAuthenticationMethodsWorkloadFederationPtrOutputWithContext(ctx)
+}
+
+// ClientClientAuthenticationMethodsWorkloadFederationPtrInput is an input type that accepts ClientClientAuthenticationMethodsWorkloadFederationArgs, ClientClientAuthenticationMethodsWorkloadFederationPtr and ClientClientAuthenticationMethodsWorkloadFederationPtrOutput values.
+// You can construct a concrete instance of `ClientClientAuthenticationMethodsWorkloadFederationPtrInput` via:
+//
+//	        ClientClientAuthenticationMethodsWorkloadFederationArgs{...}
+//
+//	or:
+//
+//	        nil
+type ClientClientAuthenticationMethodsWorkloadFederationPtrInput interface {
+	pulumi.Input
+
+	ToClientClientAuthenticationMethodsWorkloadFederationPtrOutput() ClientClientAuthenticationMethodsWorkloadFederationPtrOutput
+	ToClientClientAuthenticationMethodsWorkloadFederationPtrOutputWithContext(context.Context) ClientClientAuthenticationMethodsWorkloadFederationPtrOutput
+}
+
+type clientClientAuthenticationMethodsWorkloadFederationPtrType ClientClientAuthenticationMethodsWorkloadFederationArgs
+
+func ClientClientAuthenticationMethodsWorkloadFederationPtr(v *ClientClientAuthenticationMethodsWorkloadFederationArgs) ClientClientAuthenticationMethodsWorkloadFederationPtrInput {
+	return (*clientClientAuthenticationMethodsWorkloadFederationPtrType)(v)
+}
+
+func (*clientClientAuthenticationMethodsWorkloadFederationPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**ClientClientAuthenticationMethodsWorkloadFederation)(nil)).Elem()
+}
+
+func (i *clientClientAuthenticationMethodsWorkloadFederationPtrType) ToClientClientAuthenticationMethodsWorkloadFederationPtrOutput() ClientClientAuthenticationMethodsWorkloadFederationPtrOutput {
+	return i.ToClientClientAuthenticationMethodsWorkloadFederationPtrOutputWithContext(context.Background())
+}
+
+func (i *clientClientAuthenticationMethodsWorkloadFederationPtrType) ToClientClientAuthenticationMethodsWorkloadFederationPtrOutputWithContext(ctx context.Context) ClientClientAuthenticationMethodsWorkloadFederationPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ClientClientAuthenticationMethodsWorkloadFederationPtrOutput)
+}
+
+type ClientClientAuthenticationMethodsWorkloadFederationOutput struct{ *pulumi.OutputState }
+
+func (ClientClientAuthenticationMethodsWorkloadFederationOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*ClientClientAuthenticationMethodsWorkloadFederation)(nil)).Elem()
+}
+
+func (o ClientClientAuthenticationMethodsWorkloadFederationOutput) ToClientClientAuthenticationMethodsWorkloadFederationOutput() ClientClientAuthenticationMethodsWorkloadFederationOutput {
+	return o
+}
+
+func (o ClientClientAuthenticationMethodsWorkloadFederationOutput) ToClientClientAuthenticationMethodsWorkloadFederationOutputWithContext(ctx context.Context) ClientClientAuthenticationMethodsWorkloadFederationOutput {
+	return o
+}
+
+func (o ClientClientAuthenticationMethodsWorkloadFederationOutput) ToClientClientAuthenticationMethodsWorkloadFederationPtrOutput() ClientClientAuthenticationMethodsWorkloadFederationPtrOutput {
+	return o.ToClientClientAuthenticationMethodsWorkloadFederationPtrOutputWithContext(context.Background())
+}
+
+func (o ClientClientAuthenticationMethodsWorkloadFederationOutput) ToClientClientAuthenticationMethodsWorkloadFederationPtrOutputWithContext(ctx context.Context) ClientClientAuthenticationMethodsWorkloadFederationPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v ClientClientAuthenticationMethodsWorkloadFederation) *ClientClientAuthenticationMethodsWorkloadFederation {
+		return &v
+	}).(ClientClientAuthenticationMethodsWorkloadFederationPtrOutput)
+}
+
+// The ID of the workload identity issuer that the client trusts. Use the `id` of an `WorkloadIdentityIssuer` resource.
+func (o ClientClientAuthenticationMethodsWorkloadFederationOutput) IssuerId() pulumi.StringOutput {
+	return o.ApplyT(func(v ClientClientAuthenticationMethodsWorkloadFederation) string { return v.IssuerId }).(pulumi.StringOutput)
+}
+
+// The rules that the claims of a workload token must match. A client has 1 to 10 rules.
+func (o ClientClientAuthenticationMethodsWorkloadFederationOutput) Rules() ClientClientAuthenticationMethodsWorkloadFederationRuleArrayOutput {
+	return o.ApplyT(func(v ClientClientAuthenticationMethodsWorkloadFederation) []ClientClientAuthenticationMethodsWorkloadFederationRule {
+		return v.Rules
+	}).(ClientClientAuthenticationMethodsWorkloadFederationRuleArrayOutput)
+}
+
+type ClientClientAuthenticationMethodsWorkloadFederationPtrOutput struct{ *pulumi.OutputState }
+
+func (ClientClientAuthenticationMethodsWorkloadFederationPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**ClientClientAuthenticationMethodsWorkloadFederation)(nil)).Elem()
+}
+
+func (o ClientClientAuthenticationMethodsWorkloadFederationPtrOutput) ToClientClientAuthenticationMethodsWorkloadFederationPtrOutput() ClientClientAuthenticationMethodsWorkloadFederationPtrOutput {
+	return o
+}
+
+func (o ClientClientAuthenticationMethodsWorkloadFederationPtrOutput) ToClientClientAuthenticationMethodsWorkloadFederationPtrOutputWithContext(ctx context.Context) ClientClientAuthenticationMethodsWorkloadFederationPtrOutput {
+	return o
+}
+
+func (o ClientClientAuthenticationMethodsWorkloadFederationPtrOutput) Elem() ClientClientAuthenticationMethodsWorkloadFederationOutput {
+	return o.ApplyT(func(v *ClientClientAuthenticationMethodsWorkloadFederation) ClientClientAuthenticationMethodsWorkloadFederation {
+		if v != nil {
+			return *v
+		}
+		var ret ClientClientAuthenticationMethodsWorkloadFederation
+		return ret
+	}).(ClientClientAuthenticationMethodsWorkloadFederationOutput)
+}
+
+// The ID of the workload identity issuer that the client trusts. Use the `id` of an `WorkloadIdentityIssuer` resource.
+func (o ClientClientAuthenticationMethodsWorkloadFederationPtrOutput) IssuerId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *ClientClientAuthenticationMethodsWorkloadFederation) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.IssuerId
+	}).(pulumi.StringPtrOutput)
+}
+
+// The rules that the claims of a workload token must match. A client has 1 to 10 rules.
+func (o ClientClientAuthenticationMethodsWorkloadFederationPtrOutput) Rules() ClientClientAuthenticationMethodsWorkloadFederationRuleArrayOutput {
+	return o.ApplyT(func(v *ClientClientAuthenticationMethodsWorkloadFederation) []ClientClientAuthenticationMethodsWorkloadFederationRule {
+		if v == nil {
+			return nil
+		}
+		return v.Rules
+	}).(ClientClientAuthenticationMethodsWorkloadFederationRuleArrayOutput)
+}
+
+type ClientClientAuthenticationMethodsWorkloadFederationRule struct {
+	// The claim to check. Use a `targetClaim` of a mapping of the issuer.
+	Claim string `pulumi:"claim"`
+	// The value the claim must match. Use an exact value, or a prefix that ends in `*`.
+	Pattern string `pulumi:"pattern"`
+}
+
+// ClientClientAuthenticationMethodsWorkloadFederationRuleInput is an input type that accepts ClientClientAuthenticationMethodsWorkloadFederationRuleArgs and ClientClientAuthenticationMethodsWorkloadFederationRuleOutput values.
+// You can construct a concrete instance of `ClientClientAuthenticationMethodsWorkloadFederationRuleInput` via:
+//
+//	ClientClientAuthenticationMethodsWorkloadFederationRuleArgs{...}
+type ClientClientAuthenticationMethodsWorkloadFederationRuleInput interface {
+	pulumi.Input
+
+	ToClientClientAuthenticationMethodsWorkloadFederationRuleOutput() ClientClientAuthenticationMethodsWorkloadFederationRuleOutput
+	ToClientClientAuthenticationMethodsWorkloadFederationRuleOutputWithContext(context.Context) ClientClientAuthenticationMethodsWorkloadFederationRuleOutput
+}
+
+type ClientClientAuthenticationMethodsWorkloadFederationRuleArgs struct {
+	// The claim to check. Use a `targetClaim` of a mapping of the issuer.
+	Claim pulumi.StringInput `pulumi:"claim"`
+	// The value the claim must match. Use an exact value, or a prefix that ends in `*`.
+	Pattern pulumi.StringInput `pulumi:"pattern"`
+}
+
+func (ClientClientAuthenticationMethodsWorkloadFederationRuleArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*ClientClientAuthenticationMethodsWorkloadFederationRule)(nil)).Elem()
+}
+
+func (i ClientClientAuthenticationMethodsWorkloadFederationRuleArgs) ToClientClientAuthenticationMethodsWorkloadFederationRuleOutput() ClientClientAuthenticationMethodsWorkloadFederationRuleOutput {
+	return i.ToClientClientAuthenticationMethodsWorkloadFederationRuleOutputWithContext(context.Background())
+}
+
+func (i ClientClientAuthenticationMethodsWorkloadFederationRuleArgs) ToClientClientAuthenticationMethodsWorkloadFederationRuleOutputWithContext(ctx context.Context) ClientClientAuthenticationMethodsWorkloadFederationRuleOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ClientClientAuthenticationMethodsWorkloadFederationRuleOutput)
+}
+
+// ClientClientAuthenticationMethodsWorkloadFederationRuleArrayInput is an input type that accepts ClientClientAuthenticationMethodsWorkloadFederationRuleArray and ClientClientAuthenticationMethodsWorkloadFederationRuleArrayOutput values.
+// You can construct a concrete instance of `ClientClientAuthenticationMethodsWorkloadFederationRuleArrayInput` via:
+//
+//	ClientClientAuthenticationMethodsWorkloadFederationRuleArray{ ClientClientAuthenticationMethodsWorkloadFederationRuleArgs{...} }
+type ClientClientAuthenticationMethodsWorkloadFederationRuleArrayInput interface {
+	pulumi.Input
+
+	ToClientClientAuthenticationMethodsWorkloadFederationRuleArrayOutput() ClientClientAuthenticationMethodsWorkloadFederationRuleArrayOutput
+	ToClientClientAuthenticationMethodsWorkloadFederationRuleArrayOutputWithContext(context.Context) ClientClientAuthenticationMethodsWorkloadFederationRuleArrayOutput
+}
+
+type ClientClientAuthenticationMethodsWorkloadFederationRuleArray []ClientClientAuthenticationMethodsWorkloadFederationRuleInput
+
+func (ClientClientAuthenticationMethodsWorkloadFederationRuleArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]ClientClientAuthenticationMethodsWorkloadFederationRule)(nil)).Elem()
+}
+
+func (i ClientClientAuthenticationMethodsWorkloadFederationRuleArray) ToClientClientAuthenticationMethodsWorkloadFederationRuleArrayOutput() ClientClientAuthenticationMethodsWorkloadFederationRuleArrayOutput {
+	return i.ToClientClientAuthenticationMethodsWorkloadFederationRuleArrayOutputWithContext(context.Background())
+}
+
+func (i ClientClientAuthenticationMethodsWorkloadFederationRuleArray) ToClientClientAuthenticationMethodsWorkloadFederationRuleArrayOutputWithContext(ctx context.Context) ClientClientAuthenticationMethodsWorkloadFederationRuleArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ClientClientAuthenticationMethodsWorkloadFederationRuleArrayOutput)
+}
+
+type ClientClientAuthenticationMethodsWorkloadFederationRuleOutput struct{ *pulumi.OutputState }
+
+func (ClientClientAuthenticationMethodsWorkloadFederationRuleOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*ClientClientAuthenticationMethodsWorkloadFederationRule)(nil)).Elem()
+}
+
+func (o ClientClientAuthenticationMethodsWorkloadFederationRuleOutput) ToClientClientAuthenticationMethodsWorkloadFederationRuleOutput() ClientClientAuthenticationMethodsWorkloadFederationRuleOutput {
+	return o
+}
+
+func (o ClientClientAuthenticationMethodsWorkloadFederationRuleOutput) ToClientClientAuthenticationMethodsWorkloadFederationRuleOutputWithContext(ctx context.Context) ClientClientAuthenticationMethodsWorkloadFederationRuleOutput {
+	return o
+}
+
+// The claim to check. Use a `targetClaim` of a mapping of the issuer.
+func (o ClientClientAuthenticationMethodsWorkloadFederationRuleOutput) Claim() pulumi.StringOutput {
+	return o.ApplyT(func(v ClientClientAuthenticationMethodsWorkloadFederationRule) string { return v.Claim }).(pulumi.StringOutput)
+}
+
+// The value the claim must match. Use an exact value, or a prefix that ends in `*`.
+func (o ClientClientAuthenticationMethodsWorkloadFederationRuleOutput) Pattern() pulumi.StringOutput {
+	return o.ApplyT(func(v ClientClientAuthenticationMethodsWorkloadFederationRule) string { return v.Pattern }).(pulumi.StringOutput)
+}
+
+type ClientClientAuthenticationMethodsWorkloadFederationRuleArrayOutput struct{ *pulumi.OutputState }
+
+func (ClientClientAuthenticationMethodsWorkloadFederationRuleArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]ClientClientAuthenticationMethodsWorkloadFederationRule)(nil)).Elem()
+}
+
+func (o ClientClientAuthenticationMethodsWorkloadFederationRuleArrayOutput) ToClientClientAuthenticationMethodsWorkloadFederationRuleArrayOutput() ClientClientAuthenticationMethodsWorkloadFederationRuleArrayOutput {
+	return o
+}
+
+func (o ClientClientAuthenticationMethodsWorkloadFederationRuleArrayOutput) ToClientClientAuthenticationMethodsWorkloadFederationRuleArrayOutputWithContext(ctx context.Context) ClientClientAuthenticationMethodsWorkloadFederationRuleArrayOutput {
+	return o
+}
+
+func (o ClientClientAuthenticationMethodsWorkloadFederationRuleArrayOutput) Index(i pulumi.IntInput) ClientClientAuthenticationMethodsWorkloadFederationRuleOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) ClientClientAuthenticationMethodsWorkloadFederationRule {
+		return vs[0].([]ClientClientAuthenticationMethodsWorkloadFederationRule)[vs[1].(int)]
+	}).(ClientClientAuthenticationMethodsWorkloadFederationRuleOutput)
+}
+
 type ClientCredentialsPrivateKeyJwt struct {
 	// Client credentials available for use when Private Key JWT is in use as the client authentication method. A maximum of 2 client credentials can be set.
 	Credentials []ClientCredentialsPrivateKeyJwtCredential `pulumi:"credentials"`
@@ -24317,7 +24720,7 @@ type ConnectionOptions struct {
 	AppId *string `pulumi:"appId"`
 	// Settings for SAML assertion decryption. Only applicable when strategy=samlp or pingfederate.
 	AssertionDecryptionSettings *ConnectionOptionsAssertionDecryptionSettings `pulumi:"assertionDecryptionSettings"`
-	// OpenID Connect and Okta Workforce connections can automatically map claims received from the identity provider (IdP). You can configure this mapping through a library template provided by Auth0 or by entering your own template directly. Click [here](https://auth0.com/docs/authenticate/identity-providers/enterprise-identity-providers/configure-pkce-claim-mapping-for-oidc#map-claims-for-oidc-connections) for more info.
+	// OpenID Connect and Okta Workforce connections can automatically map claims received from the identity provider (IdP). Only applicable when strategy=oidc or okta. You can configure this mapping through a library template provided by Auth0 or by entering your own template directly. Click [here](https://auth0.com/docs/authenticate/identity-providers/enterprise-identity-providers/configure-pkce-claim-mapping-for-oidc#map-claims-for-oidc-connections) for more info.
 	AttributeMap *ConnectionOptionsAttributeMap `pulumi:"attributeMap"`
 	// Order of attributes for precedence in identification.Valid values: email, phone*number, username. If Precedence is set, it must contain all values (email, phone*number, username) in specific order
 	Attributes []ConnectionOptionsAttribute `pulumi:"attributes"`
@@ -24389,6 +24792,8 @@ type ConnectionOptions struct {
 	FieldsMap *string `pulumi:"fieldsMap"`
 	// Specifies whether or not request info should be forwarded to sms gateway.
 	ForwardRequestInfo *bool `pulumi:"forwardRequestInfo"`
+	// Custom OAuth 2.0 scopes to request from Google, in addition to the permissions in `scopes`. Only applicable when strategy=google-oauth2. Set to an empty list to remove all of them.
+	FreeformScopes []string `pulumi:"freeformScopes"`
 	// Address to use as the sender.
 	From *string `pulumi:"from"`
 	// Defines the parameters used to generate the auth token for the custom gateway.
@@ -24473,7 +24878,7 @@ type ConnectionOptions struct {
 	RequestTokenUrl *string `pulumi:"requestTokenUrl"`
 	// Indicates whether the user is required to provide a username in addition to an email address.
 	RequiresUsername *bool `pulumi:"requiresUsername"`
-	// Permissions to grant to the connection. Within the Auth0 dashboard these appear under the "Attributes" and "Extended Attributes" sections. Some examples: `basicProfile`, `extProfile`, `extNestedGroups`, etc.
+	// Permissions to grant to the connection. Within the Auth0 dashboard these appear under the "Attributes" and "Extended Attributes" sections. Some examples: `basicProfile`, `extProfile`, `extNestedGroups`, etc. For strategy=google-oauth2, set custom scope URLs in `freeformScopes` instead.
 	Scopes []string `pulumi:"scopes"`
 	// A map of scripts used for an OAuth connection. Only accepts a `fetchUserProfile` script.
 	Scripts map[string]string `pulumi:"scripts"`
@@ -24577,7 +24982,7 @@ type ConnectionOptionsArgs struct {
 	AppId pulumi.StringPtrInput `pulumi:"appId"`
 	// Settings for SAML assertion decryption. Only applicable when strategy=samlp or pingfederate.
 	AssertionDecryptionSettings ConnectionOptionsAssertionDecryptionSettingsPtrInput `pulumi:"assertionDecryptionSettings"`
-	// OpenID Connect and Okta Workforce connections can automatically map claims received from the identity provider (IdP). You can configure this mapping through a library template provided by Auth0 or by entering your own template directly. Click [here](https://auth0.com/docs/authenticate/identity-providers/enterprise-identity-providers/configure-pkce-claim-mapping-for-oidc#map-claims-for-oidc-connections) for more info.
+	// OpenID Connect and Okta Workforce connections can automatically map claims received from the identity provider (IdP). Only applicable when strategy=oidc or okta. You can configure this mapping through a library template provided by Auth0 or by entering your own template directly. Click [here](https://auth0.com/docs/authenticate/identity-providers/enterprise-identity-providers/configure-pkce-claim-mapping-for-oidc#map-claims-for-oidc-connections) for more info.
 	AttributeMap ConnectionOptionsAttributeMapPtrInput `pulumi:"attributeMap"`
 	// Order of attributes for precedence in identification.Valid values: email, phone*number, username. If Precedence is set, it must contain all values (email, phone*number, username) in specific order
 	Attributes ConnectionOptionsAttributeArrayInput `pulumi:"attributes"`
@@ -24649,6 +25054,8 @@ type ConnectionOptionsArgs struct {
 	FieldsMap pulumi.StringPtrInput `pulumi:"fieldsMap"`
 	// Specifies whether or not request info should be forwarded to sms gateway.
 	ForwardRequestInfo pulumi.BoolPtrInput `pulumi:"forwardRequestInfo"`
+	// Custom OAuth 2.0 scopes to request from Google, in addition to the permissions in `scopes`. Only applicable when strategy=google-oauth2. Set to an empty list to remove all of them.
+	FreeformScopes pulumi.StringArrayInput `pulumi:"freeformScopes"`
 	// Address to use as the sender.
 	From pulumi.StringPtrInput `pulumi:"from"`
 	// Defines the parameters used to generate the auth token for the custom gateway.
@@ -24733,7 +25140,7 @@ type ConnectionOptionsArgs struct {
 	RequestTokenUrl pulumi.StringPtrInput `pulumi:"requestTokenUrl"`
 	// Indicates whether the user is required to provide a username in addition to an email address.
 	RequiresUsername pulumi.BoolPtrInput `pulumi:"requiresUsername"`
-	// Permissions to grant to the connection. Within the Auth0 dashboard these appear under the "Attributes" and "Extended Attributes" sections. Some examples: `basicProfile`, `extProfile`, `extNestedGroups`, etc.
+	// Permissions to grant to the connection. Within the Auth0 dashboard these appear under the "Attributes" and "Extended Attributes" sections. Some examples: `basicProfile`, `extProfile`, `extNestedGroups`, etc. For strategy=google-oauth2, set custom scope URLs in `freeformScopes` instead.
 	Scopes pulumi.StringArrayInput `pulumi:"scopes"`
 	// A map of scripts used for an OAuth connection. Only accepts a `fetchUserProfile` script.
 	Scripts pulumi.StringMapInput `pulumi:"scripts"`
@@ -24925,7 +25332,7 @@ func (o ConnectionOptionsOutput) AssertionDecryptionSettings() ConnectionOptions
 	}).(ConnectionOptionsAssertionDecryptionSettingsPtrOutput)
 }
 
-// OpenID Connect and Okta Workforce connections can automatically map claims received from the identity provider (IdP). You can configure this mapping through a library template provided by Auth0 or by entering your own template directly. Click [here](https://auth0.com/docs/authenticate/identity-providers/enterprise-identity-providers/configure-pkce-claim-mapping-for-oidc#map-claims-for-oidc-connections) for more info.
+// OpenID Connect and Okta Workforce connections can automatically map claims received from the identity provider (IdP). Only applicable when strategy=oidc or okta. You can configure this mapping through a library template provided by Auth0 or by entering your own template directly. Click [here](https://auth0.com/docs/authenticate/identity-providers/enterprise-identity-providers/configure-pkce-claim-mapping-for-oidc#map-claims-for-oidc-connections) for more info.
 func (o ConnectionOptionsOutput) AttributeMap() ConnectionOptionsAttributeMapPtrOutput {
 	return o.ApplyT(func(v ConnectionOptions) *ConnectionOptionsAttributeMap { return v.AttributeMap }).(ConnectionOptionsAttributeMapPtrOutput)
 }
@@ -25105,6 +25512,11 @@ func (o ConnectionOptionsOutput) FieldsMap() pulumi.StringPtrOutput {
 // Specifies whether or not request info should be forwarded to sms gateway.
 func (o ConnectionOptionsOutput) ForwardRequestInfo() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v ConnectionOptions) *bool { return v.ForwardRequestInfo }).(pulumi.BoolPtrOutput)
+}
+
+// Custom OAuth 2.0 scopes to request from Google, in addition to the permissions in `scopes`. Only applicable when strategy=google-oauth2. Set to an empty list to remove all of them.
+func (o ConnectionOptionsOutput) FreeformScopes() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v ConnectionOptions) []string { return v.FreeformScopes }).(pulumi.StringArrayOutput)
 }
 
 // Address to use as the sender.
@@ -25319,7 +25731,7 @@ func (o ConnectionOptionsOutput) RequiresUsername() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v ConnectionOptions) *bool { return v.RequiresUsername }).(pulumi.BoolPtrOutput)
 }
 
-// Permissions to grant to the connection. Within the Auth0 dashboard these appear under the "Attributes" and "Extended Attributes" sections. Some examples: `basicProfile`, `extProfile`, `extNestedGroups`, etc.
+// Permissions to grant to the connection. Within the Auth0 dashboard these appear under the "Attributes" and "Extended Attributes" sections. Some examples: `basicProfile`, `extProfile`, `extNestedGroups`, etc. For strategy=google-oauth2, set custom scope URLs in `freeformScopes` instead.
 func (o ConnectionOptionsOutput) Scopes() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v ConnectionOptions) []string { return v.Scopes }).(pulumi.StringArrayOutput)
 }
@@ -25603,7 +26015,7 @@ func (o ConnectionOptionsPtrOutput) AssertionDecryptionSettings() ConnectionOpti
 	}).(ConnectionOptionsAssertionDecryptionSettingsPtrOutput)
 }
 
-// OpenID Connect and Okta Workforce connections can automatically map claims received from the identity provider (IdP). You can configure this mapping through a library template provided by Auth0 or by entering your own template directly. Click [here](https://auth0.com/docs/authenticate/identity-providers/enterprise-identity-providers/configure-pkce-claim-mapping-for-oidc#map-claims-for-oidc-connections) for more info.
+// OpenID Connect and Okta Workforce connections can automatically map claims received from the identity provider (IdP). Only applicable when strategy=oidc or okta. You can configure this mapping through a library template provided by Auth0 or by entering your own template directly. Click [here](https://auth0.com/docs/authenticate/identity-providers/enterprise-identity-providers/configure-pkce-claim-mapping-for-oidc#map-claims-for-oidc-connections) for more info.
 func (o ConnectionOptionsPtrOutput) AttributeMap() ConnectionOptionsAttributeMapPtrOutput {
 	return o.ApplyT(func(v *ConnectionOptions) *ConnectionOptionsAttributeMap {
 		if v == nil {
@@ -25961,6 +26373,16 @@ func (o ConnectionOptionsPtrOutput) ForwardRequestInfo() pulumi.BoolPtrOutput {
 		}
 		return v.ForwardRequestInfo
 	}).(pulumi.BoolPtrOutput)
+}
+
+// Custom OAuth 2.0 scopes to request from Google, in addition to the permissions in `scopes`. Only applicable when strategy=google-oauth2. Set to an empty list to remove all of them.
+func (o ConnectionOptionsPtrOutput) FreeformScopes() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v *ConnectionOptions) []string {
+		if v == nil {
+			return nil
+		}
+		return v.FreeformScopes
+	}).(pulumi.StringArrayOutput)
 }
 
 // Address to use as the sender.
@@ -26383,7 +26805,7 @@ func (o ConnectionOptionsPtrOutput) RequiresUsername() pulumi.BoolPtrOutput {
 	}).(pulumi.BoolPtrOutput)
 }
 
-// Permissions to grant to the connection. Within the Auth0 dashboard these appear under the "Attributes" and "Extended Attributes" sections. Some examples: `basicProfile`, `extProfile`, `extNestedGroups`, etc.
+// Permissions to grant to the connection. Within the Auth0 dashboard these appear under the "Attributes" and "Extended Attributes" sections. Some examples: `basicProfile`, `extProfile`, `extNestedGroups`, etc. For strategy=google-oauth2, set custom scope URLs in `freeformScopes` instead.
 func (o ConnectionOptionsPtrOutput) Scopes() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v *ConnectionOptions) []string {
 		if v == nil {
@@ -64005,6 +64427,112 @@ func (o UserPermissionsPermissionArrayOutput) Index(i pulumi.IntInput) UserPermi
 	}).(UserPermissionsPermissionOutput)
 }
 
+type WorkloadIdentityIssuerMapping struct {
+	// The name of the claim in the token that the workload presents.
+	SourceClaim string `pulumi:"sourceClaim"`
+	// The name the claim takes in Auth0. The rules of a client use this name. Each `targetClaim` must be unique.
+	TargetClaim string `pulumi:"targetClaim"`
+}
+
+// WorkloadIdentityIssuerMappingInput is an input type that accepts WorkloadIdentityIssuerMappingArgs and WorkloadIdentityIssuerMappingOutput values.
+// You can construct a concrete instance of `WorkloadIdentityIssuerMappingInput` via:
+//
+//	WorkloadIdentityIssuerMappingArgs{...}
+type WorkloadIdentityIssuerMappingInput interface {
+	pulumi.Input
+
+	ToWorkloadIdentityIssuerMappingOutput() WorkloadIdentityIssuerMappingOutput
+	ToWorkloadIdentityIssuerMappingOutputWithContext(context.Context) WorkloadIdentityIssuerMappingOutput
+}
+
+type WorkloadIdentityIssuerMappingArgs struct {
+	// The name of the claim in the token that the workload presents.
+	SourceClaim pulumi.StringInput `pulumi:"sourceClaim"`
+	// The name the claim takes in Auth0. The rules of a client use this name. Each `targetClaim` must be unique.
+	TargetClaim pulumi.StringInput `pulumi:"targetClaim"`
+}
+
+func (WorkloadIdentityIssuerMappingArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*WorkloadIdentityIssuerMapping)(nil)).Elem()
+}
+
+func (i WorkloadIdentityIssuerMappingArgs) ToWorkloadIdentityIssuerMappingOutput() WorkloadIdentityIssuerMappingOutput {
+	return i.ToWorkloadIdentityIssuerMappingOutputWithContext(context.Background())
+}
+
+func (i WorkloadIdentityIssuerMappingArgs) ToWorkloadIdentityIssuerMappingOutputWithContext(ctx context.Context) WorkloadIdentityIssuerMappingOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(WorkloadIdentityIssuerMappingOutput)
+}
+
+// WorkloadIdentityIssuerMappingArrayInput is an input type that accepts WorkloadIdentityIssuerMappingArray and WorkloadIdentityIssuerMappingArrayOutput values.
+// You can construct a concrete instance of `WorkloadIdentityIssuerMappingArrayInput` via:
+//
+//	WorkloadIdentityIssuerMappingArray{ WorkloadIdentityIssuerMappingArgs{...} }
+type WorkloadIdentityIssuerMappingArrayInput interface {
+	pulumi.Input
+
+	ToWorkloadIdentityIssuerMappingArrayOutput() WorkloadIdentityIssuerMappingArrayOutput
+	ToWorkloadIdentityIssuerMappingArrayOutputWithContext(context.Context) WorkloadIdentityIssuerMappingArrayOutput
+}
+
+type WorkloadIdentityIssuerMappingArray []WorkloadIdentityIssuerMappingInput
+
+func (WorkloadIdentityIssuerMappingArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]WorkloadIdentityIssuerMapping)(nil)).Elem()
+}
+
+func (i WorkloadIdentityIssuerMappingArray) ToWorkloadIdentityIssuerMappingArrayOutput() WorkloadIdentityIssuerMappingArrayOutput {
+	return i.ToWorkloadIdentityIssuerMappingArrayOutputWithContext(context.Background())
+}
+
+func (i WorkloadIdentityIssuerMappingArray) ToWorkloadIdentityIssuerMappingArrayOutputWithContext(ctx context.Context) WorkloadIdentityIssuerMappingArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(WorkloadIdentityIssuerMappingArrayOutput)
+}
+
+type WorkloadIdentityIssuerMappingOutput struct{ *pulumi.OutputState }
+
+func (WorkloadIdentityIssuerMappingOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*WorkloadIdentityIssuerMapping)(nil)).Elem()
+}
+
+func (o WorkloadIdentityIssuerMappingOutput) ToWorkloadIdentityIssuerMappingOutput() WorkloadIdentityIssuerMappingOutput {
+	return o
+}
+
+func (o WorkloadIdentityIssuerMappingOutput) ToWorkloadIdentityIssuerMappingOutputWithContext(ctx context.Context) WorkloadIdentityIssuerMappingOutput {
+	return o
+}
+
+// The name of the claim in the token that the workload presents.
+func (o WorkloadIdentityIssuerMappingOutput) SourceClaim() pulumi.StringOutput {
+	return o.ApplyT(func(v WorkloadIdentityIssuerMapping) string { return v.SourceClaim }).(pulumi.StringOutput)
+}
+
+// The name the claim takes in Auth0. The rules of a client use this name. Each `targetClaim` must be unique.
+func (o WorkloadIdentityIssuerMappingOutput) TargetClaim() pulumi.StringOutput {
+	return o.ApplyT(func(v WorkloadIdentityIssuerMapping) string { return v.TargetClaim }).(pulumi.StringOutput)
+}
+
+type WorkloadIdentityIssuerMappingArrayOutput struct{ *pulumi.OutputState }
+
+func (WorkloadIdentityIssuerMappingArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]WorkloadIdentityIssuerMapping)(nil)).Elem()
+}
+
+func (o WorkloadIdentityIssuerMappingArrayOutput) ToWorkloadIdentityIssuerMappingArrayOutput() WorkloadIdentityIssuerMappingArrayOutput {
+	return o
+}
+
+func (o WorkloadIdentityIssuerMappingArrayOutput) ToWorkloadIdentityIssuerMappingArrayOutputWithContext(ctx context.Context) WorkloadIdentityIssuerMappingArrayOutput {
+	return o
+}
+
+func (o WorkloadIdentityIssuerMappingArrayOutput) Index(i pulumi.IntInput) WorkloadIdentityIssuerMappingOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) WorkloadIdentityIssuerMapping {
+		return vs[0].([]WorkloadIdentityIssuerMapping)[vs[1].(int)]
+	}).(WorkloadIdentityIssuerMappingOutput)
+}
+
 type GetActionDependency struct {
 	// Dependency name, e.g. `lodash`.
 	Name string `pulumi:"name"`
@@ -74059,6 +74587,8 @@ type GetClientClientAuthenticationMethod struct {
 	SelfSignedTlsClientAuths []GetClientClientAuthenticationMethodSelfSignedTlsClientAuth `pulumi:"selfSignedTlsClientAuths"`
 	// If this is defined, the client is enabled to use the CA-based mTLS authentication method.
 	TlsClientAuths []GetClientClientAuthenticationMethodTlsClientAuth `pulumi:"tlsClientAuths"`
+	// If this is defined, the client is enabled to use the Workload Federation authentication method. (EA only)
+	WorkloadFederations []GetClientClientAuthenticationMethodWorkloadFederation `pulumi:"workloadFederations"`
 }
 
 // GetClientClientAuthenticationMethodInput is an input type that accepts GetClientClientAuthenticationMethodArgs and GetClientClientAuthenticationMethodOutput values.
@@ -74079,6 +74609,8 @@ type GetClientClientAuthenticationMethodArgs struct {
 	SelfSignedTlsClientAuths GetClientClientAuthenticationMethodSelfSignedTlsClientAuthArrayInput `pulumi:"selfSignedTlsClientAuths"`
 	// If this is defined, the client is enabled to use the CA-based mTLS authentication method.
 	TlsClientAuths GetClientClientAuthenticationMethodTlsClientAuthArrayInput `pulumi:"tlsClientAuths"`
+	// If this is defined, the client is enabled to use the Workload Federation authentication method. (EA only)
+	WorkloadFederations GetClientClientAuthenticationMethodWorkloadFederationArrayInput `pulumi:"workloadFederations"`
 }
 
 func (GetClientClientAuthenticationMethodArgs) ElementType() reflect.Type {
@@ -74151,6 +74683,13 @@ func (o GetClientClientAuthenticationMethodOutput) TlsClientAuths() GetClientCli
 	return o.ApplyT(func(v GetClientClientAuthenticationMethod) []GetClientClientAuthenticationMethodTlsClientAuth {
 		return v.TlsClientAuths
 	}).(GetClientClientAuthenticationMethodTlsClientAuthArrayOutput)
+}
+
+// If this is defined, the client is enabled to use the Workload Federation authentication method. (EA only)
+func (o GetClientClientAuthenticationMethodOutput) WorkloadFederations() GetClientClientAuthenticationMethodWorkloadFederationArrayOutput {
+	return o.ApplyT(func(v GetClientClientAuthenticationMethod) []GetClientClientAuthenticationMethodWorkloadFederation {
+		return v.WorkloadFederations
+	}).(GetClientClientAuthenticationMethodWorkloadFederationArrayOutput)
 }
 
 type GetClientClientAuthenticationMethodArrayOutput struct{ *pulumi.OutputState }
@@ -74909,6 +75448,220 @@ func (o GetClientClientAuthenticationMethodTlsClientAuthCredentialArrayOutput) I
 	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetClientClientAuthenticationMethodTlsClientAuthCredential {
 		return vs[0].([]GetClientClientAuthenticationMethodTlsClientAuthCredential)[vs[1].(int)]
 	}).(GetClientClientAuthenticationMethodTlsClientAuthCredentialOutput)
+}
+
+type GetClientClientAuthenticationMethodWorkloadFederation struct {
+	// The ID of the workload identity issuer that the client trusts.
+	IssuerId string `pulumi:"issuerId"`
+	// The rules that the claims of a workload token must match.
+	Rules []GetClientClientAuthenticationMethodWorkloadFederationRule `pulumi:"rules"`
+}
+
+// GetClientClientAuthenticationMethodWorkloadFederationInput is an input type that accepts GetClientClientAuthenticationMethodWorkloadFederationArgs and GetClientClientAuthenticationMethodWorkloadFederationOutput values.
+// You can construct a concrete instance of `GetClientClientAuthenticationMethodWorkloadFederationInput` via:
+//
+//	GetClientClientAuthenticationMethodWorkloadFederationArgs{...}
+type GetClientClientAuthenticationMethodWorkloadFederationInput interface {
+	pulumi.Input
+
+	ToGetClientClientAuthenticationMethodWorkloadFederationOutput() GetClientClientAuthenticationMethodWorkloadFederationOutput
+	ToGetClientClientAuthenticationMethodWorkloadFederationOutputWithContext(context.Context) GetClientClientAuthenticationMethodWorkloadFederationOutput
+}
+
+type GetClientClientAuthenticationMethodWorkloadFederationArgs struct {
+	// The ID of the workload identity issuer that the client trusts.
+	IssuerId pulumi.StringInput `pulumi:"issuerId"`
+	// The rules that the claims of a workload token must match.
+	Rules GetClientClientAuthenticationMethodWorkloadFederationRuleArrayInput `pulumi:"rules"`
+}
+
+func (GetClientClientAuthenticationMethodWorkloadFederationArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetClientClientAuthenticationMethodWorkloadFederation)(nil)).Elem()
+}
+
+func (i GetClientClientAuthenticationMethodWorkloadFederationArgs) ToGetClientClientAuthenticationMethodWorkloadFederationOutput() GetClientClientAuthenticationMethodWorkloadFederationOutput {
+	return i.ToGetClientClientAuthenticationMethodWorkloadFederationOutputWithContext(context.Background())
+}
+
+func (i GetClientClientAuthenticationMethodWorkloadFederationArgs) ToGetClientClientAuthenticationMethodWorkloadFederationOutputWithContext(ctx context.Context) GetClientClientAuthenticationMethodWorkloadFederationOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetClientClientAuthenticationMethodWorkloadFederationOutput)
+}
+
+// GetClientClientAuthenticationMethodWorkloadFederationArrayInput is an input type that accepts GetClientClientAuthenticationMethodWorkloadFederationArray and GetClientClientAuthenticationMethodWorkloadFederationArrayOutput values.
+// You can construct a concrete instance of `GetClientClientAuthenticationMethodWorkloadFederationArrayInput` via:
+//
+//	GetClientClientAuthenticationMethodWorkloadFederationArray{ GetClientClientAuthenticationMethodWorkloadFederationArgs{...} }
+type GetClientClientAuthenticationMethodWorkloadFederationArrayInput interface {
+	pulumi.Input
+
+	ToGetClientClientAuthenticationMethodWorkloadFederationArrayOutput() GetClientClientAuthenticationMethodWorkloadFederationArrayOutput
+	ToGetClientClientAuthenticationMethodWorkloadFederationArrayOutputWithContext(context.Context) GetClientClientAuthenticationMethodWorkloadFederationArrayOutput
+}
+
+type GetClientClientAuthenticationMethodWorkloadFederationArray []GetClientClientAuthenticationMethodWorkloadFederationInput
+
+func (GetClientClientAuthenticationMethodWorkloadFederationArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetClientClientAuthenticationMethodWorkloadFederation)(nil)).Elem()
+}
+
+func (i GetClientClientAuthenticationMethodWorkloadFederationArray) ToGetClientClientAuthenticationMethodWorkloadFederationArrayOutput() GetClientClientAuthenticationMethodWorkloadFederationArrayOutput {
+	return i.ToGetClientClientAuthenticationMethodWorkloadFederationArrayOutputWithContext(context.Background())
+}
+
+func (i GetClientClientAuthenticationMethodWorkloadFederationArray) ToGetClientClientAuthenticationMethodWorkloadFederationArrayOutputWithContext(ctx context.Context) GetClientClientAuthenticationMethodWorkloadFederationArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetClientClientAuthenticationMethodWorkloadFederationArrayOutput)
+}
+
+type GetClientClientAuthenticationMethodWorkloadFederationOutput struct{ *pulumi.OutputState }
+
+func (GetClientClientAuthenticationMethodWorkloadFederationOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetClientClientAuthenticationMethodWorkloadFederation)(nil)).Elem()
+}
+
+func (o GetClientClientAuthenticationMethodWorkloadFederationOutput) ToGetClientClientAuthenticationMethodWorkloadFederationOutput() GetClientClientAuthenticationMethodWorkloadFederationOutput {
+	return o
+}
+
+func (o GetClientClientAuthenticationMethodWorkloadFederationOutput) ToGetClientClientAuthenticationMethodWorkloadFederationOutputWithContext(ctx context.Context) GetClientClientAuthenticationMethodWorkloadFederationOutput {
+	return o
+}
+
+// The ID of the workload identity issuer that the client trusts.
+func (o GetClientClientAuthenticationMethodWorkloadFederationOutput) IssuerId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetClientClientAuthenticationMethodWorkloadFederation) string { return v.IssuerId }).(pulumi.StringOutput)
+}
+
+// The rules that the claims of a workload token must match.
+func (o GetClientClientAuthenticationMethodWorkloadFederationOutput) Rules() GetClientClientAuthenticationMethodWorkloadFederationRuleArrayOutput {
+	return o.ApplyT(func(v GetClientClientAuthenticationMethodWorkloadFederation) []GetClientClientAuthenticationMethodWorkloadFederationRule {
+		return v.Rules
+	}).(GetClientClientAuthenticationMethodWorkloadFederationRuleArrayOutput)
+}
+
+type GetClientClientAuthenticationMethodWorkloadFederationArrayOutput struct{ *pulumi.OutputState }
+
+func (GetClientClientAuthenticationMethodWorkloadFederationArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetClientClientAuthenticationMethodWorkloadFederation)(nil)).Elem()
+}
+
+func (o GetClientClientAuthenticationMethodWorkloadFederationArrayOutput) ToGetClientClientAuthenticationMethodWorkloadFederationArrayOutput() GetClientClientAuthenticationMethodWorkloadFederationArrayOutput {
+	return o
+}
+
+func (o GetClientClientAuthenticationMethodWorkloadFederationArrayOutput) ToGetClientClientAuthenticationMethodWorkloadFederationArrayOutputWithContext(ctx context.Context) GetClientClientAuthenticationMethodWorkloadFederationArrayOutput {
+	return o
+}
+
+func (o GetClientClientAuthenticationMethodWorkloadFederationArrayOutput) Index(i pulumi.IntInput) GetClientClientAuthenticationMethodWorkloadFederationOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetClientClientAuthenticationMethodWorkloadFederation {
+		return vs[0].([]GetClientClientAuthenticationMethodWorkloadFederation)[vs[1].(int)]
+	}).(GetClientClientAuthenticationMethodWorkloadFederationOutput)
+}
+
+type GetClientClientAuthenticationMethodWorkloadFederationRule struct {
+	// The claim to check.
+	Claim string `pulumi:"claim"`
+	// The value the claim must match.
+	Pattern string `pulumi:"pattern"`
+}
+
+// GetClientClientAuthenticationMethodWorkloadFederationRuleInput is an input type that accepts GetClientClientAuthenticationMethodWorkloadFederationRuleArgs and GetClientClientAuthenticationMethodWorkloadFederationRuleOutput values.
+// You can construct a concrete instance of `GetClientClientAuthenticationMethodWorkloadFederationRuleInput` via:
+//
+//	GetClientClientAuthenticationMethodWorkloadFederationRuleArgs{...}
+type GetClientClientAuthenticationMethodWorkloadFederationRuleInput interface {
+	pulumi.Input
+
+	ToGetClientClientAuthenticationMethodWorkloadFederationRuleOutput() GetClientClientAuthenticationMethodWorkloadFederationRuleOutput
+	ToGetClientClientAuthenticationMethodWorkloadFederationRuleOutputWithContext(context.Context) GetClientClientAuthenticationMethodWorkloadFederationRuleOutput
+}
+
+type GetClientClientAuthenticationMethodWorkloadFederationRuleArgs struct {
+	// The claim to check.
+	Claim pulumi.StringInput `pulumi:"claim"`
+	// The value the claim must match.
+	Pattern pulumi.StringInput `pulumi:"pattern"`
+}
+
+func (GetClientClientAuthenticationMethodWorkloadFederationRuleArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetClientClientAuthenticationMethodWorkloadFederationRule)(nil)).Elem()
+}
+
+func (i GetClientClientAuthenticationMethodWorkloadFederationRuleArgs) ToGetClientClientAuthenticationMethodWorkloadFederationRuleOutput() GetClientClientAuthenticationMethodWorkloadFederationRuleOutput {
+	return i.ToGetClientClientAuthenticationMethodWorkloadFederationRuleOutputWithContext(context.Background())
+}
+
+func (i GetClientClientAuthenticationMethodWorkloadFederationRuleArgs) ToGetClientClientAuthenticationMethodWorkloadFederationRuleOutputWithContext(ctx context.Context) GetClientClientAuthenticationMethodWorkloadFederationRuleOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetClientClientAuthenticationMethodWorkloadFederationRuleOutput)
+}
+
+// GetClientClientAuthenticationMethodWorkloadFederationRuleArrayInput is an input type that accepts GetClientClientAuthenticationMethodWorkloadFederationRuleArray and GetClientClientAuthenticationMethodWorkloadFederationRuleArrayOutput values.
+// You can construct a concrete instance of `GetClientClientAuthenticationMethodWorkloadFederationRuleArrayInput` via:
+//
+//	GetClientClientAuthenticationMethodWorkloadFederationRuleArray{ GetClientClientAuthenticationMethodWorkloadFederationRuleArgs{...} }
+type GetClientClientAuthenticationMethodWorkloadFederationRuleArrayInput interface {
+	pulumi.Input
+
+	ToGetClientClientAuthenticationMethodWorkloadFederationRuleArrayOutput() GetClientClientAuthenticationMethodWorkloadFederationRuleArrayOutput
+	ToGetClientClientAuthenticationMethodWorkloadFederationRuleArrayOutputWithContext(context.Context) GetClientClientAuthenticationMethodWorkloadFederationRuleArrayOutput
+}
+
+type GetClientClientAuthenticationMethodWorkloadFederationRuleArray []GetClientClientAuthenticationMethodWorkloadFederationRuleInput
+
+func (GetClientClientAuthenticationMethodWorkloadFederationRuleArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetClientClientAuthenticationMethodWorkloadFederationRule)(nil)).Elem()
+}
+
+func (i GetClientClientAuthenticationMethodWorkloadFederationRuleArray) ToGetClientClientAuthenticationMethodWorkloadFederationRuleArrayOutput() GetClientClientAuthenticationMethodWorkloadFederationRuleArrayOutput {
+	return i.ToGetClientClientAuthenticationMethodWorkloadFederationRuleArrayOutputWithContext(context.Background())
+}
+
+func (i GetClientClientAuthenticationMethodWorkloadFederationRuleArray) ToGetClientClientAuthenticationMethodWorkloadFederationRuleArrayOutputWithContext(ctx context.Context) GetClientClientAuthenticationMethodWorkloadFederationRuleArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetClientClientAuthenticationMethodWorkloadFederationRuleArrayOutput)
+}
+
+type GetClientClientAuthenticationMethodWorkloadFederationRuleOutput struct{ *pulumi.OutputState }
+
+func (GetClientClientAuthenticationMethodWorkloadFederationRuleOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetClientClientAuthenticationMethodWorkloadFederationRule)(nil)).Elem()
+}
+
+func (o GetClientClientAuthenticationMethodWorkloadFederationRuleOutput) ToGetClientClientAuthenticationMethodWorkloadFederationRuleOutput() GetClientClientAuthenticationMethodWorkloadFederationRuleOutput {
+	return o
+}
+
+func (o GetClientClientAuthenticationMethodWorkloadFederationRuleOutput) ToGetClientClientAuthenticationMethodWorkloadFederationRuleOutputWithContext(ctx context.Context) GetClientClientAuthenticationMethodWorkloadFederationRuleOutput {
+	return o
+}
+
+// The claim to check.
+func (o GetClientClientAuthenticationMethodWorkloadFederationRuleOutput) Claim() pulumi.StringOutput {
+	return o.ApplyT(func(v GetClientClientAuthenticationMethodWorkloadFederationRule) string { return v.Claim }).(pulumi.StringOutput)
+}
+
+// The value the claim must match.
+func (o GetClientClientAuthenticationMethodWorkloadFederationRuleOutput) Pattern() pulumi.StringOutput {
+	return o.ApplyT(func(v GetClientClientAuthenticationMethodWorkloadFederationRule) string { return v.Pattern }).(pulumi.StringOutput)
+}
+
+type GetClientClientAuthenticationMethodWorkloadFederationRuleArrayOutput struct{ *pulumi.OutputState }
+
+func (GetClientClientAuthenticationMethodWorkloadFederationRuleArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetClientClientAuthenticationMethodWorkloadFederationRule)(nil)).Elem()
+}
+
+func (o GetClientClientAuthenticationMethodWorkloadFederationRuleArrayOutput) ToGetClientClientAuthenticationMethodWorkloadFederationRuleArrayOutput() GetClientClientAuthenticationMethodWorkloadFederationRuleArrayOutput {
+	return o
+}
+
+func (o GetClientClientAuthenticationMethodWorkloadFederationRuleArrayOutput) ToGetClientClientAuthenticationMethodWorkloadFederationRuleArrayOutputWithContext(ctx context.Context) GetClientClientAuthenticationMethodWorkloadFederationRuleArrayOutput {
+	return o
+}
+
+func (o GetClientClientAuthenticationMethodWorkloadFederationRuleArrayOutput) Index(i pulumi.IntInput) GetClientClientAuthenticationMethodWorkloadFederationRuleOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetClientClientAuthenticationMethodWorkloadFederationRule {
+		return vs[0].([]GetClientClientAuthenticationMethodWorkloadFederationRule)[vs[1].(int)]
+	}).(GetClientClientAuthenticationMethodWorkloadFederationRuleOutput)
 }
 
 type GetClientDefaultOrganization struct {
@@ -78519,612 +79272,6 @@ func (o GetClientProfileClientConfigurationOrganizationRequireBehaviorArrayOutpu
 	}).(GetClientProfileClientConfigurationOrganizationRequireBehaviorOutput)
 }
 
-type GetClientProfileClientConfigurationOrganizationUsage struct {
-	// Possible values: [deny allow require].
-	DefaultValue string `pulumi:"defaultValue"`
-}
-
-// GetClientProfileClientConfigurationOrganizationUsageInput is an input type that accepts GetClientProfileClientConfigurationOrganizationUsageArgs and GetClientProfileClientConfigurationOrganizationUsageOutput values.
-// You can construct a concrete instance of `GetClientProfileClientConfigurationOrganizationUsageInput` via:
-//
-//	GetClientProfileClientConfigurationOrganizationUsageArgs{...}
-type GetClientProfileClientConfigurationOrganizationUsageInput interface {
-	pulumi.Input
-
-	ToGetClientProfileClientConfigurationOrganizationUsageOutput() GetClientProfileClientConfigurationOrganizationUsageOutput
-	ToGetClientProfileClientConfigurationOrganizationUsageOutputWithContext(context.Context) GetClientProfileClientConfigurationOrganizationUsageOutput
-}
-
-type GetClientProfileClientConfigurationOrganizationUsageArgs struct {
-	// Possible values: [deny allow require].
-	DefaultValue pulumi.StringInput `pulumi:"defaultValue"`
-}
-
-func (GetClientProfileClientConfigurationOrganizationUsageArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetClientProfileClientConfigurationOrganizationUsage)(nil)).Elem()
-}
-
-func (i GetClientProfileClientConfigurationOrganizationUsageArgs) ToGetClientProfileClientConfigurationOrganizationUsageOutput() GetClientProfileClientConfigurationOrganizationUsageOutput {
-	return i.ToGetClientProfileClientConfigurationOrganizationUsageOutputWithContext(context.Background())
-}
-
-func (i GetClientProfileClientConfigurationOrganizationUsageArgs) ToGetClientProfileClientConfigurationOrganizationUsageOutputWithContext(ctx context.Context) GetClientProfileClientConfigurationOrganizationUsageOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetClientProfileClientConfigurationOrganizationUsageOutput)
-}
-
-// GetClientProfileClientConfigurationOrganizationUsageArrayInput is an input type that accepts GetClientProfileClientConfigurationOrganizationUsageArray and GetClientProfileClientConfigurationOrganizationUsageArrayOutput values.
-// You can construct a concrete instance of `GetClientProfileClientConfigurationOrganizationUsageArrayInput` via:
-//
-//	GetClientProfileClientConfigurationOrganizationUsageArray{ GetClientProfileClientConfigurationOrganizationUsageArgs{...} }
-type GetClientProfileClientConfigurationOrganizationUsageArrayInput interface {
-	pulumi.Input
-
-	ToGetClientProfileClientConfigurationOrganizationUsageArrayOutput() GetClientProfileClientConfigurationOrganizationUsageArrayOutput
-	ToGetClientProfileClientConfigurationOrganizationUsageArrayOutputWithContext(context.Context) GetClientProfileClientConfigurationOrganizationUsageArrayOutput
-}
-
-type GetClientProfileClientConfigurationOrganizationUsageArray []GetClientProfileClientConfigurationOrganizationUsageInput
-
-func (GetClientProfileClientConfigurationOrganizationUsageArray) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetClientProfileClientConfigurationOrganizationUsage)(nil)).Elem()
-}
-
-func (i GetClientProfileClientConfigurationOrganizationUsageArray) ToGetClientProfileClientConfigurationOrganizationUsageArrayOutput() GetClientProfileClientConfigurationOrganizationUsageArrayOutput {
-	return i.ToGetClientProfileClientConfigurationOrganizationUsageArrayOutputWithContext(context.Background())
-}
-
-func (i GetClientProfileClientConfigurationOrganizationUsageArray) ToGetClientProfileClientConfigurationOrganizationUsageArrayOutputWithContext(ctx context.Context) GetClientProfileClientConfigurationOrganizationUsageArrayOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetClientProfileClientConfigurationOrganizationUsageArrayOutput)
-}
-
-type GetClientProfileClientConfigurationOrganizationUsageOutput struct{ *pulumi.OutputState }
-
-func (GetClientProfileClientConfigurationOrganizationUsageOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetClientProfileClientConfigurationOrganizationUsage)(nil)).Elem()
-}
-
-func (o GetClientProfileClientConfigurationOrganizationUsageOutput) ToGetClientProfileClientConfigurationOrganizationUsageOutput() GetClientProfileClientConfigurationOrganizationUsageOutput {
-	return o
-}
-
-func (o GetClientProfileClientConfigurationOrganizationUsageOutput) ToGetClientProfileClientConfigurationOrganizationUsageOutputWithContext(ctx context.Context) GetClientProfileClientConfigurationOrganizationUsageOutput {
-	return o
-}
-
-// Possible values: [deny allow require].
-func (o GetClientProfileClientConfigurationOrganizationUsageOutput) DefaultValue() pulumi.StringOutput {
-	return o.ApplyT(func(v GetClientProfileClientConfigurationOrganizationUsage) string { return v.DefaultValue }).(pulumi.StringOutput)
-}
-
-type GetClientProfileClientConfigurationOrganizationUsageArrayOutput struct{ *pulumi.OutputState }
-
-func (GetClientProfileClientConfigurationOrganizationUsageArrayOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetClientProfileClientConfigurationOrganizationUsage)(nil)).Elem()
-}
-
-func (o GetClientProfileClientConfigurationOrganizationUsageArrayOutput) ToGetClientProfileClientConfigurationOrganizationUsageArrayOutput() GetClientProfileClientConfigurationOrganizationUsageArrayOutput {
-	return o
-}
-
-func (o GetClientProfileClientConfigurationOrganizationUsageArrayOutput) ToGetClientProfileClientConfigurationOrganizationUsageArrayOutputWithContext(ctx context.Context) GetClientProfileClientConfigurationOrganizationUsageArrayOutput {
-	return o
-}
-
-func (o GetClientProfileClientConfigurationOrganizationUsageArrayOutput) Index(i pulumi.IntInput) GetClientProfileClientConfigurationOrganizationUsageOutput {
-	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetClientProfileClientConfigurationOrganizationUsage {
-		return vs[0].([]GetClientProfileClientConfigurationOrganizationUsage)[vs[1].(int)]
-	}).(GetClientProfileClientConfigurationOrganizationUsageOutput)
-}
-
-type GetClientProfileClientConfigurationRefreshToken struct {
-	// The inactivity lifetime of a refresh token. It must not exceed `tokenLifetime`. If only one of `tokenLifetime` and `idleTokenLifetime` is set, Auth0 derives the other.
-	IdleTokenLifetimes []GetClientProfileClientConfigurationRefreshTokenIdleTokenLifetime `pulumi:"idleTokenLifetimes"`
-	// The period in which a refresh token may be reused without triggering reuse detection.
-	Leeways []GetClientProfileClientConfigurationRefreshTokenLeeway `pulumi:"leeways"`
-	// The absolute lifetime of a refresh token. If only one of `tokenLifetime` and `idleTokenLifetime` is set, Auth0 derives the other.
-	TokenLifetimes []GetClientProfileClientConfigurationRefreshTokenTokenLifetime `pulumi:"tokenLifetimes"`
-}
-
-// GetClientProfileClientConfigurationRefreshTokenInput is an input type that accepts GetClientProfileClientConfigurationRefreshTokenArgs and GetClientProfileClientConfigurationRefreshTokenOutput values.
-// You can construct a concrete instance of `GetClientProfileClientConfigurationRefreshTokenInput` via:
-//
-//	GetClientProfileClientConfigurationRefreshTokenArgs{...}
-type GetClientProfileClientConfigurationRefreshTokenInput interface {
-	pulumi.Input
-
-	ToGetClientProfileClientConfigurationRefreshTokenOutput() GetClientProfileClientConfigurationRefreshTokenOutput
-	ToGetClientProfileClientConfigurationRefreshTokenOutputWithContext(context.Context) GetClientProfileClientConfigurationRefreshTokenOutput
-}
-
-type GetClientProfileClientConfigurationRefreshTokenArgs struct {
-	// The inactivity lifetime of a refresh token. It must not exceed `tokenLifetime`. If only one of `tokenLifetime` and `idleTokenLifetime` is set, Auth0 derives the other.
-	IdleTokenLifetimes GetClientProfileClientConfigurationRefreshTokenIdleTokenLifetimeArrayInput `pulumi:"idleTokenLifetimes"`
-	// The period in which a refresh token may be reused without triggering reuse detection.
-	Leeways GetClientProfileClientConfigurationRefreshTokenLeewayArrayInput `pulumi:"leeways"`
-	// The absolute lifetime of a refresh token. If only one of `tokenLifetime` and `idleTokenLifetime` is set, Auth0 derives the other.
-	TokenLifetimes GetClientProfileClientConfigurationRefreshTokenTokenLifetimeArrayInput `pulumi:"tokenLifetimes"`
-}
-
-func (GetClientProfileClientConfigurationRefreshTokenArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetClientProfileClientConfigurationRefreshToken)(nil)).Elem()
-}
-
-func (i GetClientProfileClientConfigurationRefreshTokenArgs) ToGetClientProfileClientConfigurationRefreshTokenOutput() GetClientProfileClientConfigurationRefreshTokenOutput {
-	return i.ToGetClientProfileClientConfigurationRefreshTokenOutputWithContext(context.Background())
-}
-
-func (i GetClientProfileClientConfigurationRefreshTokenArgs) ToGetClientProfileClientConfigurationRefreshTokenOutputWithContext(ctx context.Context) GetClientProfileClientConfigurationRefreshTokenOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetClientProfileClientConfigurationRefreshTokenOutput)
-}
-
-// GetClientProfileClientConfigurationRefreshTokenArrayInput is an input type that accepts GetClientProfileClientConfigurationRefreshTokenArray and GetClientProfileClientConfigurationRefreshTokenArrayOutput values.
-// You can construct a concrete instance of `GetClientProfileClientConfigurationRefreshTokenArrayInput` via:
-//
-//	GetClientProfileClientConfigurationRefreshTokenArray{ GetClientProfileClientConfigurationRefreshTokenArgs{...} }
-type GetClientProfileClientConfigurationRefreshTokenArrayInput interface {
-	pulumi.Input
-
-	ToGetClientProfileClientConfigurationRefreshTokenArrayOutput() GetClientProfileClientConfigurationRefreshTokenArrayOutput
-	ToGetClientProfileClientConfigurationRefreshTokenArrayOutputWithContext(context.Context) GetClientProfileClientConfigurationRefreshTokenArrayOutput
-}
-
-type GetClientProfileClientConfigurationRefreshTokenArray []GetClientProfileClientConfigurationRefreshTokenInput
-
-func (GetClientProfileClientConfigurationRefreshTokenArray) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetClientProfileClientConfigurationRefreshToken)(nil)).Elem()
-}
-
-func (i GetClientProfileClientConfigurationRefreshTokenArray) ToGetClientProfileClientConfigurationRefreshTokenArrayOutput() GetClientProfileClientConfigurationRefreshTokenArrayOutput {
-	return i.ToGetClientProfileClientConfigurationRefreshTokenArrayOutputWithContext(context.Background())
-}
-
-func (i GetClientProfileClientConfigurationRefreshTokenArray) ToGetClientProfileClientConfigurationRefreshTokenArrayOutputWithContext(ctx context.Context) GetClientProfileClientConfigurationRefreshTokenArrayOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetClientProfileClientConfigurationRefreshTokenArrayOutput)
-}
-
-type GetClientProfileClientConfigurationRefreshTokenOutput struct{ *pulumi.OutputState }
-
-func (GetClientProfileClientConfigurationRefreshTokenOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetClientProfileClientConfigurationRefreshToken)(nil)).Elem()
-}
-
-func (o GetClientProfileClientConfigurationRefreshTokenOutput) ToGetClientProfileClientConfigurationRefreshTokenOutput() GetClientProfileClientConfigurationRefreshTokenOutput {
-	return o
-}
-
-func (o GetClientProfileClientConfigurationRefreshTokenOutput) ToGetClientProfileClientConfigurationRefreshTokenOutputWithContext(ctx context.Context) GetClientProfileClientConfigurationRefreshTokenOutput {
-	return o
-}
-
-// The inactivity lifetime of a refresh token. It must not exceed `tokenLifetime`. If only one of `tokenLifetime` and `idleTokenLifetime` is set, Auth0 derives the other.
-func (o GetClientProfileClientConfigurationRefreshTokenOutput) IdleTokenLifetimes() GetClientProfileClientConfigurationRefreshTokenIdleTokenLifetimeArrayOutput {
-	return o.ApplyT(func(v GetClientProfileClientConfigurationRefreshToken) []GetClientProfileClientConfigurationRefreshTokenIdleTokenLifetime {
-		return v.IdleTokenLifetimes
-	}).(GetClientProfileClientConfigurationRefreshTokenIdleTokenLifetimeArrayOutput)
-}
-
-// The period in which a refresh token may be reused without triggering reuse detection.
-func (o GetClientProfileClientConfigurationRefreshTokenOutput) Leeways() GetClientProfileClientConfigurationRefreshTokenLeewayArrayOutput {
-	return o.ApplyT(func(v GetClientProfileClientConfigurationRefreshToken) []GetClientProfileClientConfigurationRefreshTokenLeeway {
-		return v.Leeways
-	}).(GetClientProfileClientConfigurationRefreshTokenLeewayArrayOutput)
-}
-
-// The absolute lifetime of a refresh token. If only one of `tokenLifetime` and `idleTokenLifetime` is set, Auth0 derives the other.
-func (o GetClientProfileClientConfigurationRefreshTokenOutput) TokenLifetimes() GetClientProfileClientConfigurationRefreshTokenTokenLifetimeArrayOutput {
-	return o.ApplyT(func(v GetClientProfileClientConfigurationRefreshToken) []GetClientProfileClientConfigurationRefreshTokenTokenLifetime {
-		return v.TokenLifetimes
-	}).(GetClientProfileClientConfigurationRefreshTokenTokenLifetimeArrayOutput)
-}
-
-type GetClientProfileClientConfigurationRefreshTokenArrayOutput struct{ *pulumi.OutputState }
-
-func (GetClientProfileClientConfigurationRefreshTokenArrayOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetClientProfileClientConfigurationRefreshToken)(nil)).Elem()
-}
-
-func (o GetClientProfileClientConfigurationRefreshTokenArrayOutput) ToGetClientProfileClientConfigurationRefreshTokenArrayOutput() GetClientProfileClientConfigurationRefreshTokenArrayOutput {
-	return o
-}
-
-func (o GetClientProfileClientConfigurationRefreshTokenArrayOutput) ToGetClientProfileClientConfigurationRefreshTokenArrayOutputWithContext(ctx context.Context) GetClientProfileClientConfigurationRefreshTokenArrayOutput {
-	return o
-}
-
-func (o GetClientProfileClientConfigurationRefreshTokenArrayOutput) Index(i pulumi.IntInput) GetClientProfileClientConfigurationRefreshTokenOutput {
-	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetClientProfileClientConfigurationRefreshToken {
-		return vs[0].([]GetClientProfileClientConfigurationRefreshToken)[vs[1].(int)]
-	}).(GetClientProfileClientConfigurationRefreshTokenOutput)
-}
-
-type GetClientProfileClientConfigurationRefreshTokenIdleTokenLifetime struct {
-	// The lifetime in seconds.
-	DefaultValue int `pulumi:"defaultValue"`
-}
-
-// GetClientProfileClientConfigurationRefreshTokenIdleTokenLifetimeInput is an input type that accepts GetClientProfileClientConfigurationRefreshTokenIdleTokenLifetimeArgs and GetClientProfileClientConfigurationRefreshTokenIdleTokenLifetimeOutput values.
-// You can construct a concrete instance of `GetClientProfileClientConfigurationRefreshTokenIdleTokenLifetimeInput` via:
-//
-//	GetClientProfileClientConfigurationRefreshTokenIdleTokenLifetimeArgs{...}
-type GetClientProfileClientConfigurationRefreshTokenIdleTokenLifetimeInput interface {
-	pulumi.Input
-
-	ToGetClientProfileClientConfigurationRefreshTokenIdleTokenLifetimeOutput() GetClientProfileClientConfigurationRefreshTokenIdleTokenLifetimeOutput
-	ToGetClientProfileClientConfigurationRefreshTokenIdleTokenLifetimeOutputWithContext(context.Context) GetClientProfileClientConfigurationRefreshTokenIdleTokenLifetimeOutput
-}
-
-type GetClientProfileClientConfigurationRefreshTokenIdleTokenLifetimeArgs struct {
-	// The lifetime in seconds.
-	DefaultValue pulumi.IntInput `pulumi:"defaultValue"`
-}
-
-func (GetClientProfileClientConfigurationRefreshTokenIdleTokenLifetimeArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetClientProfileClientConfigurationRefreshTokenIdleTokenLifetime)(nil)).Elem()
-}
-
-func (i GetClientProfileClientConfigurationRefreshTokenIdleTokenLifetimeArgs) ToGetClientProfileClientConfigurationRefreshTokenIdleTokenLifetimeOutput() GetClientProfileClientConfigurationRefreshTokenIdleTokenLifetimeOutput {
-	return i.ToGetClientProfileClientConfigurationRefreshTokenIdleTokenLifetimeOutputWithContext(context.Background())
-}
-
-func (i GetClientProfileClientConfigurationRefreshTokenIdleTokenLifetimeArgs) ToGetClientProfileClientConfigurationRefreshTokenIdleTokenLifetimeOutputWithContext(ctx context.Context) GetClientProfileClientConfigurationRefreshTokenIdleTokenLifetimeOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetClientProfileClientConfigurationRefreshTokenIdleTokenLifetimeOutput)
-}
-
-// GetClientProfileClientConfigurationRefreshTokenIdleTokenLifetimeArrayInput is an input type that accepts GetClientProfileClientConfigurationRefreshTokenIdleTokenLifetimeArray and GetClientProfileClientConfigurationRefreshTokenIdleTokenLifetimeArrayOutput values.
-// You can construct a concrete instance of `GetClientProfileClientConfigurationRefreshTokenIdleTokenLifetimeArrayInput` via:
-//
-//	GetClientProfileClientConfigurationRefreshTokenIdleTokenLifetimeArray{ GetClientProfileClientConfigurationRefreshTokenIdleTokenLifetimeArgs{...} }
-type GetClientProfileClientConfigurationRefreshTokenIdleTokenLifetimeArrayInput interface {
-	pulumi.Input
-
-	ToGetClientProfileClientConfigurationRefreshTokenIdleTokenLifetimeArrayOutput() GetClientProfileClientConfigurationRefreshTokenIdleTokenLifetimeArrayOutput
-	ToGetClientProfileClientConfigurationRefreshTokenIdleTokenLifetimeArrayOutputWithContext(context.Context) GetClientProfileClientConfigurationRefreshTokenIdleTokenLifetimeArrayOutput
-}
-
-type GetClientProfileClientConfigurationRefreshTokenIdleTokenLifetimeArray []GetClientProfileClientConfigurationRefreshTokenIdleTokenLifetimeInput
-
-func (GetClientProfileClientConfigurationRefreshTokenIdleTokenLifetimeArray) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetClientProfileClientConfigurationRefreshTokenIdleTokenLifetime)(nil)).Elem()
-}
-
-func (i GetClientProfileClientConfigurationRefreshTokenIdleTokenLifetimeArray) ToGetClientProfileClientConfigurationRefreshTokenIdleTokenLifetimeArrayOutput() GetClientProfileClientConfigurationRefreshTokenIdleTokenLifetimeArrayOutput {
-	return i.ToGetClientProfileClientConfigurationRefreshTokenIdleTokenLifetimeArrayOutputWithContext(context.Background())
-}
-
-func (i GetClientProfileClientConfigurationRefreshTokenIdleTokenLifetimeArray) ToGetClientProfileClientConfigurationRefreshTokenIdleTokenLifetimeArrayOutputWithContext(ctx context.Context) GetClientProfileClientConfigurationRefreshTokenIdleTokenLifetimeArrayOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetClientProfileClientConfigurationRefreshTokenIdleTokenLifetimeArrayOutput)
-}
-
-type GetClientProfileClientConfigurationRefreshTokenIdleTokenLifetimeOutput struct{ *pulumi.OutputState }
-
-func (GetClientProfileClientConfigurationRefreshTokenIdleTokenLifetimeOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetClientProfileClientConfigurationRefreshTokenIdleTokenLifetime)(nil)).Elem()
-}
-
-func (o GetClientProfileClientConfigurationRefreshTokenIdleTokenLifetimeOutput) ToGetClientProfileClientConfigurationRefreshTokenIdleTokenLifetimeOutput() GetClientProfileClientConfigurationRefreshTokenIdleTokenLifetimeOutput {
-	return o
-}
-
-func (o GetClientProfileClientConfigurationRefreshTokenIdleTokenLifetimeOutput) ToGetClientProfileClientConfigurationRefreshTokenIdleTokenLifetimeOutputWithContext(ctx context.Context) GetClientProfileClientConfigurationRefreshTokenIdleTokenLifetimeOutput {
-	return o
-}
-
-// The lifetime in seconds.
-func (o GetClientProfileClientConfigurationRefreshTokenIdleTokenLifetimeOutput) DefaultValue() pulumi.IntOutput {
-	return o.ApplyT(func(v GetClientProfileClientConfigurationRefreshTokenIdleTokenLifetime) int { return v.DefaultValue }).(pulumi.IntOutput)
-}
-
-type GetClientProfileClientConfigurationRefreshTokenIdleTokenLifetimeArrayOutput struct{ *pulumi.OutputState }
-
-func (GetClientProfileClientConfigurationRefreshTokenIdleTokenLifetimeArrayOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetClientProfileClientConfigurationRefreshTokenIdleTokenLifetime)(nil)).Elem()
-}
-
-func (o GetClientProfileClientConfigurationRefreshTokenIdleTokenLifetimeArrayOutput) ToGetClientProfileClientConfigurationRefreshTokenIdleTokenLifetimeArrayOutput() GetClientProfileClientConfigurationRefreshTokenIdleTokenLifetimeArrayOutput {
-	return o
-}
-
-func (o GetClientProfileClientConfigurationRefreshTokenIdleTokenLifetimeArrayOutput) ToGetClientProfileClientConfigurationRefreshTokenIdleTokenLifetimeArrayOutputWithContext(ctx context.Context) GetClientProfileClientConfigurationRefreshTokenIdleTokenLifetimeArrayOutput {
-	return o
-}
-
-func (o GetClientProfileClientConfigurationRefreshTokenIdleTokenLifetimeArrayOutput) Index(i pulumi.IntInput) GetClientProfileClientConfigurationRefreshTokenIdleTokenLifetimeOutput {
-	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetClientProfileClientConfigurationRefreshTokenIdleTokenLifetime {
-		return vs[0].([]GetClientProfileClientConfigurationRefreshTokenIdleTokenLifetime)[vs[1].(int)]
-	}).(GetClientProfileClientConfigurationRefreshTokenIdleTokenLifetimeOutput)
-}
-
-type GetClientProfileClientConfigurationRefreshTokenLeeway struct {
-	// The leeway in seconds. `0` disables the leeway.
-	DefaultValue int `pulumi:"defaultValue"`
-}
-
-// GetClientProfileClientConfigurationRefreshTokenLeewayInput is an input type that accepts GetClientProfileClientConfigurationRefreshTokenLeewayArgs and GetClientProfileClientConfigurationRefreshTokenLeewayOutput values.
-// You can construct a concrete instance of `GetClientProfileClientConfigurationRefreshTokenLeewayInput` via:
-//
-//	GetClientProfileClientConfigurationRefreshTokenLeewayArgs{...}
-type GetClientProfileClientConfigurationRefreshTokenLeewayInput interface {
-	pulumi.Input
-
-	ToGetClientProfileClientConfigurationRefreshTokenLeewayOutput() GetClientProfileClientConfigurationRefreshTokenLeewayOutput
-	ToGetClientProfileClientConfigurationRefreshTokenLeewayOutputWithContext(context.Context) GetClientProfileClientConfigurationRefreshTokenLeewayOutput
-}
-
-type GetClientProfileClientConfigurationRefreshTokenLeewayArgs struct {
-	// The leeway in seconds. `0` disables the leeway.
-	DefaultValue pulumi.IntInput `pulumi:"defaultValue"`
-}
-
-func (GetClientProfileClientConfigurationRefreshTokenLeewayArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetClientProfileClientConfigurationRefreshTokenLeeway)(nil)).Elem()
-}
-
-func (i GetClientProfileClientConfigurationRefreshTokenLeewayArgs) ToGetClientProfileClientConfigurationRefreshTokenLeewayOutput() GetClientProfileClientConfigurationRefreshTokenLeewayOutput {
-	return i.ToGetClientProfileClientConfigurationRefreshTokenLeewayOutputWithContext(context.Background())
-}
-
-func (i GetClientProfileClientConfigurationRefreshTokenLeewayArgs) ToGetClientProfileClientConfigurationRefreshTokenLeewayOutputWithContext(ctx context.Context) GetClientProfileClientConfigurationRefreshTokenLeewayOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetClientProfileClientConfigurationRefreshTokenLeewayOutput)
-}
-
-// GetClientProfileClientConfigurationRefreshTokenLeewayArrayInput is an input type that accepts GetClientProfileClientConfigurationRefreshTokenLeewayArray and GetClientProfileClientConfigurationRefreshTokenLeewayArrayOutput values.
-// You can construct a concrete instance of `GetClientProfileClientConfigurationRefreshTokenLeewayArrayInput` via:
-//
-//	GetClientProfileClientConfigurationRefreshTokenLeewayArray{ GetClientProfileClientConfigurationRefreshTokenLeewayArgs{...} }
-type GetClientProfileClientConfigurationRefreshTokenLeewayArrayInput interface {
-	pulumi.Input
-
-	ToGetClientProfileClientConfigurationRefreshTokenLeewayArrayOutput() GetClientProfileClientConfigurationRefreshTokenLeewayArrayOutput
-	ToGetClientProfileClientConfigurationRefreshTokenLeewayArrayOutputWithContext(context.Context) GetClientProfileClientConfigurationRefreshTokenLeewayArrayOutput
-}
-
-type GetClientProfileClientConfigurationRefreshTokenLeewayArray []GetClientProfileClientConfigurationRefreshTokenLeewayInput
-
-func (GetClientProfileClientConfigurationRefreshTokenLeewayArray) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetClientProfileClientConfigurationRefreshTokenLeeway)(nil)).Elem()
-}
-
-func (i GetClientProfileClientConfigurationRefreshTokenLeewayArray) ToGetClientProfileClientConfigurationRefreshTokenLeewayArrayOutput() GetClientProfileClientConfigurationRefreshTokenLeewayArrayOutput {
-	return i.ToGetClientProfileClientConfigurationRefreshTokenLeewayArrayOutputWithContext(context.Background())
-}
-
-func (i GetClientProfileClientConfigurationRefreshTokenLeewayArray) ToGetClientProfileClientConfigurationRefreshTokenLeewayArrayOutputWithContext(ctx context.Context) GetClientProfileClientConfigurationRefreshTokenLeewayArrayOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetClientProfileClientConfigurationRefreshTokenLeewayArrayOutput)
-}
-
-type GetClientProfileClientConfigurationRefreshTokenLeewayOutput struct{ *pulumi.OutputState }
-
-func (GetClientProfileClientConfigurationRefreshTokenLeewayOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetClientProfileClientConfigurationRefreshTokenLeeway)(nil)).Elem()
-}
-
-func (o GetClientProfileClientConfigurationRefreshTokenLeewayOutput) ToGetClientProfileClientConfigurationRefreshTokenLeewayOutput() GetClientProfileClientConfigurationRefreshTokenLeewayOutput {
-	return o
-}
-
-func (o GetClientProfileClientConfigurationRefreshTokenLeewayOutput) ToGetClientProfileClientConfigurationRefreshTokenLeewayOutputWithContext(ctx context.Context) GetClientProfileClientConfigurationRefreshTokenLeewayOutput {
-	return o
-}
-
-// The leeway in seconds. `0` disables the leeway.
-func (o GetClientProfileClientConfigurationRefreshTokenLeewayOutput) DefaultValue() pulumi.IntOutput {
-	return o.ApplyT(func(v GetClientProfileClientConfigurationRefreshTokenLeeway) int { return v.DefaultValue }).(pulumi.IntOutput)
-}
-
-type GetClientProfileClientConfigurationRefreshTokenLeewayArrayOutput struct{ *pulumi.OutputState }
-
-func (GetClientProfileClientConfigurationRefreshTokenLeewayArrayOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetClientProfileClientConfigurationRefreshTokenLeeway)(nil)).Elem()
-}
-
-func (o GetClientProfileClientConfigurationRefreshTokenLeewayArrayOutput) ToGetClientProfileClientConfigurationRefreshTokenLeewayArrayOutput() GetClientProfileClientConfigurationRefreshTokenLeewayArrayOutput {
-	return o
-}
-
-func (o GetClientProfileClientConfigurationRefreshTokenLeewayArrayOutput) ToGetClientProfileClientConfigurationRefreshTokenLeewayArrayOutputWithContext(ctx context.Context) GetClientProfileClientConfigurationRefreshTokenLeewayArrayOutput {
-	return o
-}
-
-func (o GetClientProfileClientConfigurationRefreshTokenLeewayArrayOutput) Index(i pulumi.IntInput) GetClientProfileClientConfigurationRefreshTokenLeewayOutput {
-	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetClientProfileClientConfigurationRefreshTokenLeeway {
-		return vs[0].([]GetClientProfileClientConfigurationRefreshTokenLeeway)[vs[1].(int)]
-	}).(GetClientProfileClientConfigurationRefreshTokenLeewayOutput)
-}
-
-type GetClientProfileClientConfigurationRefreshTokenTokenLifetime struct {
-	// The lifetime in seconds.
-	DefaultValue int `pulumi:"defaultValue"`
-}
-
-// GetClientProfileClientConfigurationRefreshTokenTokenLifetimeInput is an input type that accepts GetClientProfileClientConfigurationRefreshTokenTokenLifetimeArgs and GetClientProfileClientConfigurationRefreshTokenTokenLifetimeOutput values.
-// You can construct a concrete instance of `GetClientProfileClientConfigurationRefreshTokenTokenLifetimeInput` via:
-//
-//	GetClientProfileClientConfigurationRefreshTokenTokenLifetimeArgs{...}
-type GetClientProfileClientConfigurationRefreshTokenTokenLifetimeInput interface {
-	pulumi.Input
-
-	ToGetClientProfileClientConfigurationRefreshTokenTokenLifetimeOutput() GetClientProfileClientConfigurationRefreshTokenTokenLifetimeOutput
-	ToGetClientProfileClientConfigurationRefreshTokenTokenLifetimeOutputWithContext(context.Context) GetClientProfileClientConfigurationRefreshTokenTokenLifetimeOutput
-}
-
-type GetClientProfileClientConfigurationRefreshTokenTokenLifetimeArgs struct {
-	// The lifetime in seconds.
-	DefaultValue pulumi.IntInput `pulumi:"defaultValue"`
-}
-
-func (GetClientProfileClientConfigurationRefreshTokenTokenLifetimeArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetClientProfileClientConfigurationRefreshTokenTokenLifetime)(nil)).Elem()
-}
-
-func (i GetClientProfileClientConfigurationRefreshTokenTokenLifetimeArgs) ToGetClientProfileClientConfigurationRefreshTokenTokenLifetimeOutput() GetClientProfileClientConfigurationRefreshTokenTokenLifetimeOutput {
-	return i.ToGetClientProfileClientConfigurationRefreshTokenTokenLifetimeOutputWithContext(context.Background())
-}
-
-func (i GetClientProfileClientConfigurationRefreshTokenTokenLifetimeArgs) ToGetClientProfileClientConfigurationRefreshTokenTokenLifetimeOutputWithContext(ctx context.Context) GetClientProfileClientConfigurationRefreshTokenTokenLifetimeOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetClientProfileClientConfigurationRefreshTokenTokenLifetimeOutput)
-}
-
-// GetClientProfileClientConfigurationRefreshTokenTokenLifetimeArrayInput is an input type that accepts GetClientProfileClientConfigurationRefreshTokenTokenLifetimeArray and GetClientProfileClientConfigurationRefreshTokenTokenLifetimeArrayOutput values.
-// You can construct a concrete instance of `GetClientProfileClientConfigurationRefreshTokenTokenLifetimeArrayInput` via:
-//
-//	GetClientProfileClientConfigurationRefreshTokenTokenLifetimeArray{ GetClientProfileClientConfigurationRefreshTokenTokenLifetimeArgs{...} }
-type GetClientProfileClientConfigurationRefreshTokenTokenLifetimeArrayInput interface {
-	pulumi.Input
-
-	ToGetClientProfileClientConfigurationRefreshTokenTokenLifetimeArrayOutput() GetClientProfileClientConfigurationRefreshTokenTokenLifetimeArrayOutput
-	ToGetClientProfileClientConfigurationRefreshTokenTokenLifetimeArrayOutputWithContext(context.Context) GetClientProfileClientConfigurationRefreshTokenTokenLifetimeArrayOutput
-}
-
-type GetClientProfileClientConfigurationRefreshTokenTokenLifetimeArray []GetClientProfileClientConfigurationRefreshTokenTokenLifetimeInput
-
-func (GetClientProfileClientConfigurationRefreshTokenTokenLifetimeArray) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetClientProfileClientConfigurationRefreshTokenTokenLifetime)(nil)).Elem()
-}
-
-func (i GetClientProfileClientConfigurationRefreshTokenTokenLifetimeArray) ToGetClientProfileClientConfigurationRefreshTokenTokenLifetimeArrayOutput() GetClientProfileClientConfigurationRefreshTokenTokenLifetimeArrayOutput {
-	return i.ToGetClientProfileClientConfigurationRefreshTokenTokenLifetimeArrayOutputWithContext(context.Background())
-}
-
-func (i GetClientProfileClientConfigurationRefreshTokenTokenLifetimeArray) ToGetClientProfileClientConfigurationRefreshTokenTokenLifetimeArrayOutputWithContext(ctx context.Context) GetClientProfileClientConfigurationRefreshTokenTokenLifetimeArrayOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetClientProfileClientConfigurationRefreshTokenTokenLifetimeArrayOutput)
-}
-
-type GetClientProfileClientConfigurationRefreshTokenTokenLifetimeOutput struct{ *pulumi.OutputState }
-
-func (GetClientProfileClientConfigurationRefreshTokenTokenLifetimeOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetClientProfileClientConfigurationRefreshTokenTokenLifetime)(nil)).Elem()
-}
-
-func (o GetClientProfileClientConfigurationRefreshTokenTokenLifetimeOutput) ToGetClientProfileClientConfigurationRefreshTokenTokenLifetimeOutput() GetClientProfileClientConfigurationRefreshTokenTokenLifetimeOutput {
-	return o
-}
-
-func (o GetClientProfileClientConfigurationRefreshTokenTokenLifetimeOutput) ToGetClientProfileClientConfigurationRefreshTokenTokenLifetimeOutputWithContext(ctx context.Context) GetClientProfileClientConfigurationRefreshTokenTokenLifetimeOutput {
-	return o
-}
-
-// The lifetime in seconds.
-func (o GetClientProfileClientConfigurationRefreshTokenTokenLifetimeOutput) DefaultValue() pulumi.IntOutput {
-	return o.ApplyT(func(v GetClientProfileClientConfigurationRefreshTokenTokenLifetime) int { return v.DefaultValue }).(pulumi.IntOutput)
-}
-
-type GetClientProfileClientConfigurationRefreshTokenTokenLifetimeArrayOutput struct{ *pulumi.OutputState }
-
-func (GetClientProfileClientConfigurationRefreshTokenTokenLifetimeArrayOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetClientProfileClientConfigurationRefreshTokenTokenLifetime)(nil)).Elem()
-}
-
-func (o GetClientProfileClientConfigurationRefreshTokenTokenLifetimeArrayOutput) ToGetClientProfileClientConfigurationRefreshTokenTokenLifetimeArrayOutput() GetClientProfileClientConfigurationRefreshTokenTokenLifetimeArrayOutput {
-	return o
-}
-
-func (o GetClientProfileClientConfigurationRefreshTokenTokenLifetimeArrayOutput) ToGetClientProfileClientConfigurationRefreshTokenTokenLifetimeArrayOutputWithContext(ctx context.Context) GetClientProfileClientConfigurationRefreshTokenTokenLifetimeArrayOutput {
-	return o
-}
-
-func (o GetClientProfileClientConfigurationRefreshTokenTokenLifetimeArrayOutput) Index(i pulumi.IntInput) GetClientProfileClientConfigurationRefreshTokenTokenLifetimeOutput {
-	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetClientProfileClientConfigurationRefreshTokenTokenLifetime {
-		return vs[0].([]GetClientProfileClientConfigurationRefreshTokenTokenLifetime)[vs[1].(int)]
-	}).(GetClientProfileClientConfigurationRefreshTokenTokenLifetimeOutput)
-}
-
-type GetClientProfileClientConfigurationRequireProofOfPossession struct {
-	// Whether proof of possession is required.
-	DefaultValue bool `pulumi:"defaultValue"`
-}
-
-// GetClientProfileClientConfigurationRequireProofOfPossessionInput is an input type that accepts GetClientProfileClientConfigurationRequireProofOfPossessionArgs and GetClientProfileClientConfigurationRequireProofOfPossessionOutput values.
-// You can construct a concrete instance of `GetClientProfileClientConfigurationRequireProofOfPossessionInput` via:
-//
-//	GetClientProfileClientConfigurationRequireProofOfPossessionArgs{...}
-type GetClientProfileClientConfigurationRequireProofOfPossessionInput interface {
-	pulumi.Input
-
-	ToGetClientProfileClientConfigurationRequireProofOfPossessionOutput() GetClientProfileClientConfigurationRequireProofOfPossessionOutput
-	ToGetClientProfileClientConfigurationRequireProofOfPossessionOutputWithContext(context.Context) GetClientProfileClientConfigurationRequireProofOfPossessionOutput
-}
-
-type GetClientProfileClientConfigurationRequireProofOfPossessionArgs struct {
-	// Whether proof of possession is required.
-	DefaultValue pulumi.BoolInput `pulumi:"defaultValue"`
-}
-
-func (GetClientProfileClientConfigurationRequireProofOfPossessionArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetClientProfileClientConfigurationRequireProofOfPossession)(nil)).Elem()
-}
-
-func (i GetClientProfileClientConfigurationRequireProofOfPossessionArgs) ToGetClientProfileClientConfigurationRequireProofOfPossessionOutput() GetClientProfileClientConfigurationRequireProofOfPossessionOutput {
-	return i.ToGetClientProfileClientConfigurationRequireProofOfPossessionOutputWithContext(context.Background())
-}
-
-func (i GetClientProfileClientConfigurationRequireProofOfPossessionArgs) ToGetClientProfileClientConfigurationRequireProofOfPossessionOutputWithContext(ctx context.Context) GetClientProfileClientConfigurationRequireProofOfPossessionOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetClientProfileClientConfigurationRequireProofOfPossessionOutput)
-}
-
-// GetClientProfileClientConfigurationRequireProofOfPossessionArrayInput is an input type that accepts GetClientProfileClientConfigurationRequireProofOfPossessionArray and GetClientProfileClientConfigurationRequireProofOfPossessionArrayOutput values.
-// You can construct a concrete instance of `GetClientProfileClientConfigurationRequireProofOfPossessionArrayInput` via:
-//
-//	GetClientProfileClientConfigurationRequireProofOfPossessionArray{ GetClientProfileClientConfigurationRequireProofOfPossessionArgs{...} }
-type GetClientProfileClientConfigurationRequireProofOfPossessionArrayInput interface {
-	pulumi.Input
-
-	ToGetClientProfileClientConfigurationRequireProofOfPossessionArrayOutput() GetClientProfileClientConfigurationRequireProofOfPossessionArrayOutput
-	ToGetClientProfileClientConfigurationRequireProofOfPossessionArrayOutputWithContext(context.Context) GetClientProfileClientConfigurationRequireProofOfPossessionArrayOutput
-}
-
-type GetClientProfileClientConfigurationRequireProofOfPossessionArray []GetClientProfileClientConfigurationRequireProofOfPossessionInput
-
-func (GetClientProfileClientConfigurationRequireProofOfPossessionArray) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetClientProfileClientConfigurationRequireProofOfPossession)(nil)).Elem()
-}
-
-func (i GetClientProfileClientConfigurationRequireProofOfPossessionArray) ToGetClientProfileClientConfigurationRequireProofOfPossessionArrayOutput() GetClientProfileClientConfigurationRequireProofOfPossessionArrayOutput {
-	return i.ToGetClientProfileClientConfigurationRequireProofOfPossessionArrayOutputWithContext(context.Background())
-}
-
-func (i GetClientProfileClientConfigurationRequireProofOfPossessionArray) ToGetClientProfileClientConfigurationRequireProofOfPossessionArrayOutputWithContext(ctx context.Context) GetClientProfileClientConfigurationRequireProofOfPossessionArrayOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetClientProfileClientConfigurationRequireProofOfPossessionArrayOutput)
-}
-
-type GetClientProfileClientConfigurationRequireProofOfPossessionOutput struct{ *pulumi.OutputState }
-
-func (GetClientProfileClientConfigurationRequireProofOfPossessionOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetClientProfileClientConfigurationRequireProofOfPossession)(nil)).Elem()
-}
-
-func (o GetClientProfileClientConfigurationRequireProofOfPossessionOutput) ToGetClientProfileClientConfigurationRequireProofOfPossessionOutput() GetClientProfileClientConfigurationRequireProofOfPossessionOutput {
-	return o
-}
-
-func (o GetClientProfileClientConfigurationRequireProofOfPossessionOutput) ToGetClientProfileClientConfigurationRequireProofOfPossessionOutputWithContext(ctx context.Context) GetClientProfileClientConfigurationRequireProofOfPossessionOutput {
-	return o
-}
-
-// Whether proof of possession is required.
-func (o GetClientProfileClientConfigurationRequireProofOfPossessionOutput) DefaultValue() pulumi.BoolOutput {
-	return o.ApplyT(func(v GetClientProfileClientConfigurationRequireProofOfPossession) bool { return v.DefaultValue }).(pulumi.BoolOutput)
-}
-
-type GetClientProfileClientConfigurationRequireProofOfPossessionArrayOutput struct{ *pulumi.OutputState }
-
-func (GetClientProfileClientConfigurationRequireProofOfPossessionArrayOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetClientProfileClientConfigurationRequireProofOfPossession)(nil)).Elem()
-}
-
-func (o GetClientProfileClientConfigurationRequireProofOfPossessionArrayOutput) ToGetClientProfileClientConfigurationRequireProofOfPossessionArrayOutput() GetClientProfileClientConfigurationRequireProofOfPossessionArrayOutput {
-	return o
-}
-
-func (o GetClientProfileClientConfigurationRequireProofOfPossessionArrayOutput) ToGetClientProfileClientConfigurationRequireProofOfPossessionArrayOutputWithContext(ctx context.Context) GetClientProfileClientConfigurationRequireProofOfPossessionArrayOutput {
-	return o
-}
-
-func (o GetClientProfileClientConfigurationRequireProofOfPossessionArrayOutput) Index(i pulumi.IntInput) GetClientProfileClientConfigurationRequireProofOfPossessionOutput {
-	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetClientProfileClientConfigurationRequireProofOfPossession {
-		return vs[0].([]GetClientProfileClientConfigurationRequireProofOfPossession)[vs[1].(int)]
-	}).(GetClientProfileClientConfigurationRequireProofOfPossessionOutput)
-}
-
 func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*ActionDependencyInput)(nil)).Elem(), ActionDependencyArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ActionDependencyArrayInput)(nil)).Elem(), ActionDependencyArray{})
@@ -79300,6 +79447,12 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*ClientCimdTokenQuotaClientCredentialsPtrInput)(nil)).Elem(), ClientCimdTokenQuotaClientCredentialsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ClientCimdValidationInput)(nil)).Elem(), ClientCimdValidationArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ClientCimdValidationArrayInput)(nil)).Elem(), ClientCimdValidationArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ClientClientAuthenticationMethodsInput)(nil)).Elem(), ClientClientAuthenticationMethodsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ClientClientAuthenticationMethodsPtrInput)(nil)).Elem(), ClientClientAuthenticationMethodsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ClientClientAuthenticationMethodsWorkloadFederationInput)(nil)).Elem(), ClientClientAuthenticationMethodsWorkloadFederationArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ClientClientAuthenticationMethodsWorkloadFederationPtrInput)(nil)).Elem(), ClientClientAuthenticationMethodsWorkloadFederationArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ClientClientAuthenticationMethodsWorkloadFederationRuleInput)(nil)).Elem(), ClientClientAuthenticationMethodsWorkloadFederationRuleArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ClientClientAuthenticationMethodsWorkloadFederationRuleArrayInput)(nil)).Elem(), ClientClientAuthenticationMethodsWorkloadFederationRuleArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ClientCredentialsPrivateKeyJwtInput)(nil)).Elem(), ClientCredentialsPrivateKeyJwtArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ClientCredentialsPrivateKeyJwtPtrInput)(nil)).Elem(), ClientCredentialsPrivateKeyJwtArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ClientCredentialsPrivateKeyJwtCredentialInput)(nil)).Elem(), ClientCredentialsPrivateKeyJwtCredentialArgs{})
@@ -79867,6 +80020,8 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*UserAttributeProfileUserIdStrategyOverrideArrayInput)(nil)).Elem(), UserAttributeProfileUserIdStrategyOverrideArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*UserPermissionsPermissionInput)(nil)).Elem(), UserPermissionsPermissionArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*UserPermissionsPermissionArrayInput)(nil)).Elem(), UserPermissionsPermissionArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*WorkloadIdentityIssuerMappingInput)(nil)).Elem(), WorkloadIdentityIssuerMappingArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*WorkloadIdentityIssuerMappingArrayInput)(nil)).Elem(), WorkloadIdentityIssuerMappingArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetActionDependencyInput)(nil)).Elem(), GetActionDependencyArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetActionDependencyArrayInput)(nil)).Elem(), GetActionDependencyArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetActionModuleTypeInput)(nil)).Elem(), GetActionModuleTypeArgs{})
@@ -80049,6 +80204,10 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*GetClientClientAuthenticationMethodTlsClientAuthArrayInput)(nil)).Elem(), GetClientClientAuthenticationMethodTlsClientAuthArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetClientClientAuthenticationMethodTlsClientAuthCredentialInput)(nil)).Elem(), GetClientClientAuthenticationMethodTlsClientAuthCredentialArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetClientClientAuthenticationMethodTlsClientAuthCredentialArrayInput)(nil)).Elem(), GetClientClientAuthenticationMethodTlsClientAuthCredentialArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetClientClientAuthenticationMethodWorkloadFederationInput)(nil)).Elem(), GetClientClientAuthenticationMethodWorkloadFederationArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetClientClientAuthenticationMethodWorkloadFederationArrayInput)(nil)).Elem(), GetClientClientAuthenticationMethodWorkloadFederationArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetClientClientAuthenticationMethodWorkloadFederationRuleInput)(nil)).Elem(), GetClientClientAuthenticationMethodWorkloadFederationRuleArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetClientClientAuthenticationMethodWorkloadFederationRuleArrayInput)(nil)).Elem(), GetClientClientAuthenticationMethodWorkloadFederationRuleArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetClientDefaultOrganizationInput)(nil)).Elem(), GetClientDefaultOrganizationArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetClientDefaultOrganizationArrayInput)(nil)).Elem(), GetClientDefaultOrganizationArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetClientExpressConfigurationInput)(nil)).Elem(), GetClientExpressConfigurationArgs{})
@@ -80113,18 +80272,6 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*GetClientProfileClientConfigurationOrganizationDiscoveryMethodArrayInput)(nil)).Elem(), GetClientProfileClientConfigurationOrganizationDiscoveryMethodArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetClientProfileClientConfigurationOrganizationRequireBehaviorInput)(nil)).Elem(), GetClientProfileClientConfigurationOrganizationRequireBehaviorArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetClientProfileClientConfigurationOrganizationRequireBehaviorArrayInput)(nil)).Elem(), GetClientProfileClientConfigurationOrganizationRequireBehaviorArray{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetClientProfileClientConfigurationOrganizationUsageInput)(nil)).Elem(), GetClientProfileClientConfigurationOrganizationUsageArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetClientProfileClientConfigurationOrganizationUsageArrayInput)(nil)).Elem(), GetClientProfileClientConfigurationOrganizationUsageArray{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetClientProfileClientConfigurationRefreshTokenInput)(nil)).Elem(), GetClientProfileClientConfigurationRefreshTokenArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetClientProfileClientConfigurationRefreshTokenArrayInput)(nil)).Elem(), GetClientProfileClientConfigurationRefreshTokenArray{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetClientProfileClientConfigurationRefreshTokenIdleTokenLifetimeInput)(nil)).Elem(), GetClientProfileClientConfigurationRefreshTokenIdleTokenLifetimeArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetClientProfileClientConfigurationRefreshTokenIdleTokenLifetimeArrayInput)(nil)).Elem(), GetClientProfileClientConfigurationRefreshTokenIdleTokenLifetimeArray{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetClientProfileClientConfigurationRefreshTokenLeewayInput)(nil)).Elem(), GetClientProfileClientConfigurationRefreshTokenLeewayArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetClientProfileClientConfigurationRefreshTokenLeewayArrayInput)(nil)).Elem(), GetClientProfileClientConfigurationRefreshTokenLeewayArray{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetClientProfileClientConfigurationRefreshTokenTokenLifetimeInput)(nil)).Elem(), GetClientProfileClientConfigurationRefreshTokenTokenLifetimeArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetClientProfileClientConfigurationRefreshTokenTokenLifetimeArrayInput)(nil)).Elem(), GetClientProfileClientConfigurationRefreshTokenTokenLifetimeArray{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetClientProfileClientConfigurationRequireProofOfPossessionInput)(nil)).Elem(), GetClientProfileClientConfigurationRequireProofOfPossessionArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetClientProfileClientConfigurationRequireProofOfPossessionArrayInput)(nil)).Elem(), GetClientProfileClientConfigurationRequireProofOfPossessionArray{})
 	pulumi.RegisterOutputType(ActionDependencyOutput{})
 	pulumi.RegisterOutputType(ActionDependencyArrayOutput{})
 	pulumi.RegisterOutputType(ActionModuleTypeOutput{})
@@ -80299,6 +80446,12 @@ func init() {
 	pulumi.RegisterOutputType(ClientCimdTokenQuotaClientCredentialsPtrOutput{})
 	pulumi.RegisterOutputType(ClientCimdValidationOutput{})
 	pulumi.RegisterOutputType(ClientCimdValidationArrayOutput{})
+	pulumi.RegisterOutputType(ClientClientAuthenticationMethodsOutput{})
+	pulumi.RegisterOutputType(ClientClientAuthenticationMethodsPtrOutput{})
+	pulumi.RegisterOutputType(ClientClientAuthenticationMethodsWorkloadFederationOutput{})
+	pulumi.RegisterOutputType(ClientClientAuthenticationMethodsWorkloadFederationPtrOutput{})
+	pulumi.RegisterOutputType(ClientClientAuthenticationMethodsWorkloadFederationRuleOutput{})
+	pulumi.RegisterOutputType(ClientClientAuthenticationMethodsWorkloadFederationRuleArrayOutput{})
 	pulumi.RegisterOutputType(ClientCredentialsPrivateKeyJwtOutput{})
 	pulumi.RegisterOutputType(ClientCredentialsPrivateKeyJwtPtrOutput{})
 	pulumi.RegisterOutputType(ClientCredentialsPrivateKeyJwtCredentialOutput{})
@@ -80866,6 +81019,8 @@ func init() {
 	pulumi.RegisterOutputType(UserAttributeProfileUserIdStrategyOverrideArrayOutput{})
 	pulumi.RegisterOutputType(UserPermissionsPermissionOutput{})
 	pulumi.RegisterOutputType(UserPermissionsPermissionArrayOutput{})
+	pulumi.RegisterOutputType(WorkloadIdentityIssuerMappingOutput{})
+	pulumi.RegisterOutputType(WorkloadIdentityIssuerMappingArrayOutput{})
 	pulumi.RegisterOutputType(GetActionDependencyOutput{})
 	pulumi.RegisterOutputType(GetActionDependencyArrayOutput{})
 	pulumi.RegisterOutputType(GetActionModuleTypeOutput{})
@@ -81048,6 +81203,10 @@ func init() {
 	pulumi.RegisterOutputType(GetClientClientAuthenticationMethodTlsClientAuthArrayOutput{})
 	pulumi.RegisterOutputType(GetClientClientAuthenticationMethodTlsClientAuthCredentialOutput{})
 	pulumi.RegisterOutputType(GetClientClientAuthenticationMethodTlsClientAuthCredentialArrayOutput{})
+	pulumi.RegisterOutputType(GetClientClientAuthenticationMethodWorkloadFederationOutput{})
+	pulumi.RegisterOutputType(GetClientClientAuthenticationMethodWorkloadFederationArrayOutput{})
+	pulumi.RegisterOutputType(GetClientClientAuthenticationMethodWorkloadFederationRuleOutput{})
+	pulumi.RegisterOutputType(GetClientClientAuthenticationMethodWorkloadFederationRuleArrayOutput{})
 	pulumi.RegisterOutputType(GetClientDefaultOrganizationOutput{})
 	pulumi.RegisterOutputType(GetClientDefaultOrganizationArrayOutput{})
 	pulumi.RegisterOutputType(GetClientExpressConfigurationOutput{})
@@ -81112,16 +81271,4 @@ func init() {
 	pulumi.RegisterOutputType(GetClientProfileClientConfigurationOrganizationDiscoveryMethodArrayOutput{})
 	pulumi.RegisterOutputType(GetClientProfileClientConfigurationOrganizationRequireBehaviorOutput{})
 	pulumi.RegisterOutputType(GetClientProfileClientConfigurationOrganizationRequireBehaviorArrayOutput{})
-	pulumi.RegisterOutputType(GetClientProfileClientConfigurationOrganizationUsageOutput{})
-	pulumi.RegisterOutputType(GetClientProfileClientConfigurationOrganizationUsageArrayOutput{})
-	pulumi.RegisterOutputType(GetClientProfileClientConfigurationRefreshTokenOutput{})
-	pulumi.RegisterOutputType(GetClientProfileClientConfigurationRefreshTokenArrayOutput{})
-	pulumi.RegisterOutputType(GetClientProfileClientConfigurationRefreshTokenIdleTokenLifetimeOutput{})
-	pulumi.RegisterOutputType(GetClientProfileClientConfigurationRefreshTokenIdleTokenLifetimeArrayOutput{})
-	pulumi.RegisterOutputType(GetClientProfileClientConfigurationRefreshTokenLeewayOutput{})
-	pulumi.RegisterOutputType(GetClientProfileClientConfigurationRefreshTokenLeewayArrayOutput{})
-	pulumi.RegisterOutputType(GetClientProfileClientConfigurationRefreshTokenTokenLifetimeOutput{})
-	pulumi.RegisterOutputType(GetClientProfileClientConfigurationRefreshTokenTokenLifetimeArrayOutput{})
-	pulumi.RegisterOutputType(GetClientProfileClientConfigurationRequireProofOfPossessionOutput{})
-	pulumi.RegisterOutputType(GetClientProfileClientConfigurationRequireProofOfPossessionArrayOutput{})
 }

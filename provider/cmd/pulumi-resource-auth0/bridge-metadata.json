@@ -390,6 +390,23 @@
                     "client_aliases": {
                         "maxItemsOne": false
                     },
+                    "client_authentication_methods": {
+                        "maxItemsOne": true,
+                        "elem": {
+                            "fields": {
+                                "workload_federation": {
+                                    "maxItemsOne": true,
+                                    "elem": {
+                                        "fields": {
+                                            "rules": {
+                                                "maxItemsOne": false
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    },
                     "default_organization": {
                         "maxItemsOne": true,
                         "elem": {
@@ -962,6 +979,9 @@
                                 },
                                 "federated_connections_access_tokens": {
                                     "maxItemsOne": true
+                                },
+                                "freeform_scopes": {
+                                    "maxItemsOne": false
                                 },
                                 "gateway_authentication": {
                                     "maxItemsOne": true
@@ -2781,6 +2801,15 @@
                         "maxItemsOne": false
                     }
                 }
+            },
+            "auth0_workload_identity_issuer": {
+                "current": "auth0:index/workloadIdentityIssuer:WorkloadIdentityIssuer",
+                "majorVersion": 3,
+                "fields": {
+                    "mappings": {
+                        "maxItemsOne": false
+                    }
+                }
             }
         },
         "datasources": {
@@ -3249,6 +3278,16 @@
                                     "elem": {
                                         "fields": {
                                             "credentials": {
+                                                "maxItemsOne": false
+                                            }
+                                        }
+                                    }
+                                },
+                                "workload_federation": {
+                                    "maxItemsOne": false,
+                                    "elem": {
+                                        "fields": {
+                                            "rules": {
                                                 "maxItemsOne": false
                                             }
                                         }
@@ -3881,6 +3920,9 @@
                                     "maxItemsOne": false
                                 },
                                 "federated_connections_access_tokens": {
+                                    "maxItemsOne": false
+                                },
+                                "freeform_scopes": {
                                     "maxItemsOne": false
                                 },
                                 "gateway_authentication": {
@@ -5594,6 +5636,15 @@
                                 }
                             }
                         }
+                    }
+                }
+            },
+            "auth0_workload_identity_issuer": {
+                "current": "auth0:index/getWorkloadIdentityIssuer:getWorkloadIdentityIssuer",
+                "majorVersion": 3,
+                "fields": {
+                    "mappings": {
+                        "maxItemsOne": false
                     }
                 }
             }

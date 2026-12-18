@@ -202,6 +202,10 @@ namespace Pulumi.Auth0
     ///                 "gmail",
     ///                 "youtube",
     ///             },
+    ///             FreeformScopes = new[]
+    ///             {
+    ///                 "https://www.googleapis.com/auth/business.manage",
+    ///             },
     ///             SetUserRootAttributes = "on_each_login",
     ///             NonPersistentAttrs = new[]
     ///             {
