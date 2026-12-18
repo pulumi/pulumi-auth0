@@ -53,7 +53,7 @@ class ResourceServerArgs:
         :param pulumi.Input[_builtins.bool] allow_online_access: Indicates whether Online Refresh Tokens can be issued for this resource server. (EA Only)
         :param pulumi.Input[_builtins.bool] allow_online_access_with_ephemeral_sessions: Indicates whether Online Refresh Tokens can be issued even when sessions are configured as ephemeral. (EA Only)
         :param pulumi.Input[Sequence[pulumi.Input['ResourceServerAuthorizationDetailArgs']]] authorization_details: Authorization details for this resource server.
-        :param pulumi.Input['ResourceServerAuthorizationPolicyArgs'] authorization_policy: Authorization policy for the resource server.(EA Only)
+        :param pulumi.Input['ResourceServerAuthorizationPolicyArgs'] authorization_policy: Authorization policy for the resource server. Omit the block to keep the current policy. Declare an empty `authorization_policy {}` block to remove the policy on the API. (EA Only)
         :param pulumi.Input[_builtins.str] consent_policy: Consent policy for this resource server. Options include `transactional-authorization-with-mfa`, or `null` to disable.
         :param pulumi.Input[_builtins.bool] enforce_policies: If this setting is enabled, RBAC authorization policies will be enforced for this API. Role and permission assignments will be evaluated during the login transaction.
         :param pulumi.Input[_builtins.str] name: Friendly name for the resource server. Cannot include `<` or `>` characters.
@@ -193,7 +193,7 @@ class ResourceServerArgs:
     @pulumi.getter(name="authorizationPolicy")
     def authorization_policy(self) -> pulumi.Input[Optional['ResourceServerAuthorizationPolicyArgs']]:
         """
-        Authorization policy for the resource server.(EA Only)
+        Authorization policy for the resource server. Omit the block to keep the current policy. Declare an empty `authorization_policy {}` block to remove the policy on the API. (EA Only)
         """
         return pulumi.get(self, "authorization_policy")
 
@@ -430,7 +430,7 @@ class _ResourceServerState:
         :param pulumi.Input[_builtins.bool] allow_online_access: Indicates whether Online Refresh Tokens can be issued for this resource server. (EA Only)
         :param pulumi.Input[_builtins.bool] allow_online_access_with_ephemeral_sessions: Indicates whether Online Refresh Tokens can be issued even when sessions are configured as ephemeral. (EA Only)
         :param pulumi.Input[Sequence[pulumi.Input['ResourceServerAuthorizationDetailArgs']]] authorization_details: Authorization details for this resource server.
-        :param pulumi.Input['ResourceServerAuthorizationPolicyArgs'] authorization_policy: Authorization policy for the resource server.(EA Only)
+        :param pulumi.Input['ResourceServerAuthorizationPolicyArgs'] authorization_policy: Authorization policy for the resource server. Omit the block to keep the current policy. Declare an empty `authorization_policy {}` block to remove the policy on the API. (EA Only)
         :param pulumi.Input[_builtins.str] client_id: The ID of the client associated with this resource server. If a client has been created and linked to this resource server, this field will be populated with that client's ID.
         :param pulumi.Input[_builtins.str] consent_policy: Consent policy for this resource server. Options include `transactional-authorization-with-mfa`, or `null` to disable.
         :param pulumi.Input[_builtins.bool] enforce_policies: If this setting is enabled, RBAC authorization policies will be enforced for this API. Role and permission assignments will be evaluated during the login transaction.
@@ -566,7 +566,7 @@ class _ResourceServerState:
     @pulumi.getter(name="authorizationPolicy")
     def authorization_policy(self) -> pulumi.Input[Optional['ResourceServerAuthorizationPolicyArgs']]:
         """
-        Authorization policy for the resource server.(EA Only)
+        Authorization policy for the resource server. Omit the block to keep the current policy. Declare an empty `authorization_policy {}` block to remove the policy on the API. (EA Only)
         """
         return pulumi.get(self, "authorization_policy")
 
@@ -946,7 +946,7 @@ class ResourceServer(pulumi.CustomResource):
         :param pulumi.Input[_builtins.bool] allow_online_access: Indicates whether Online Refresh Tokens can be issued for this resource server. (EA Only)
         :param pulumi.Input[_builtins.bool] allow_online_access_with_ephemeral_sessions: Indicates whether Online Refresh Tokens can be issued even when sessions are configured as ephemeral. (EA Only)
         :param pulumi.Input[Sequence[pulumi.Input[Union['ResourceServerAuthorizationDetailArgs', 'ResourceServerAuthorizationDetailArgsDict', 'outputs.ResourceServerAuthorizationDetail']]]] authorization_details: Authorization details for this resource server.
-        :param pulumi.Input[Union['ResourceServerAuthorizationPolicyArgs', 'ResourceServerAuthorizationPolicyArgsDict', 'outputs.ResourceServerAuthorizationPolicy']] authorization_policy: Authorization policy for the resource server.(EA Only)
+        :param pulumi.Input[Union['ResourceServerAuthorizationPolicyArgs', 'ResourceServerAuthorizationPolicyArgsDict', 'outputs.ResourceServerAuthorizationPolicy']] authorization_policy: Authorization policy for the resource server. Omit the block to keep the current policy. Declare an empty `authorization_policy {}` block to remove the policy on the API. (EA Only)
         :param pulumi.Input[_builtins.str] consent_policy: Consent policy for this resource server. Options include `transactional-authorization-with-mfa`, or `null` to disable.
         :param pulumi.Input[_builtins.bool] enforce_policies: If this setting is enabled, RBAC authorization policies will be enforced for this API. Role and permission assignments will be evaluated during the login transaction.
         :param pulumi.Input[_builtins.str] identifier: Unique identifier for the resource server. Used as the audience parameter for authorization calls. Cannot be changed once set.
@@ -1139,7 +1139,7 @@ class ResourceServer(pulumi.CustomResource):
             __props__.__dict__["proof_of_possession"] = proof_of_possession
             __props__.__dict__["require_consent_non_repudiation"] = require_consent_non_repudiation
             __props__.__dict__["signing_alg"] = signing_alg
-            __props__.__dict__["signing_secret"] = signing_secret
+            __props__.__dict__["signing_secret"] = None if signing_secret is None else pulumi.Output.secret(signing_secret)
             __props__.__dict__["skip_consent_for_verifiable_first_party_clients"] = skip_consent_for_verifiable_first_party_clients
             __props__.__dict__["subject_type_authorization"] = subject_type_authorization
             __props__.__dict__["token_dialect"] = token_dialect
@@ -1151,6 +1151,8 @@ class ResourceServer(pulumi.CustomResource):
             __props__.__dict__["verification_location"] = verification_location
             __props__.__dict__["client_id"] = None
             __props__.__dict__["is_system"] = None
+        secret_opts = pulumi.ResourceOptions(additional_secret_outputs=["signingSecret"])
+        opts = pulumi.ResourceOptions.merge(opts, secret_opts)
         super(ResourceServer, __self__).__init__(
             'auth0:index/resourceServer:ResourceServer',
             resource_name,
@@ -1198,7 +1200,7 @@ class ResourceServer(pulumi.CustomResource):
         :param pulumi.Input[_builtins.bool] allow_online_access: Indicates whether Online Refresh Tokens can be issued for this resource server. (EA Only)
         :param pulumi.Input[_builtins.bool] allow_online_access_with_ephemeral_sessions: Indicates whether Online Refresh Tokens can be issued even when sessions are configured as ephemeral. (EA Only)
         :param pulumi.Input[Sequence[pulumi.Input[Union['ResourceServerAuthorizationDetailArgs', 'ResourceServerAuthorizationDetailArgsDict', 'outputs.ResourceServerAuthorizationDetail']]]] authorization_details: Authorization details for this resource server.
-        :param pulumi.Input[Union['ResourceServerAuthorizationPolicyArgs', 'ResourceServerAuthorizationPolicyArgsDict', 'outputs.ResourceServerAuthorizationPolicy']] authorization_policy: Authorization policy for the resource server.(EA Only)
+        :param pulumi.Input[Union['ResourceServerAuthorizationPolicyArgs', 'ResourceServerAuthorizationPolicyArgsDict', 'outputs.ResourceServerAuthorizationPolicy']] authorization_policy: Authorization policy for the resource server. Omit the block to keep the current policy. Declare an empty `authorization_policy {}` block to remove the policy on the API. (EA Only)
         :param pulumi.Input[_builtins.str] client_id: The ID of the client associated with this resource server. If a client has been created and linked to this resource server, this field will be populated with that client's ID.
         :param pulumi.Input[_builtins.str] consent_policy: Consent policy for this resource server. Options include `transactional-authorization-with-mfa`, or `null` to disable.
         :param pulumi.Input[_builtins.bool] enforce_policies: If this setting is enabled, RBAC authorization policies will be enforced for this API. Role and permission assignments will be evaluated during the login transaction.
@@ -1350,7 +1352,7 @@ class ResourceServer(pulumi.CustomResource):
     @pulumi.getter(name="authorizationPolicy")
     def authorization_policy(self) -> pulumi.Output['outputs.ResourceServerAuthorizationPolicy']:
         """
-        Authorization policy for the resource server.(EA Only)
+        Authorization policy for the resource server. Omit the block to keep the current policy. Declare an empty `authorization_policy {}` block to remove the policy on the API. (EA Only)
         """
         return pulumi.get(self, "authorization_policy")
 

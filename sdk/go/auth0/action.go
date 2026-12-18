@@ -155,7 +155,7 @@ type Action struct {
 	Modules ActionModuleTypeArrayOutput `pulumi:"modules"`
 	// The name of the action.
 	Name pulumi.StringOutput `pulumi:"name"`
-	// The Node runtime. Possible values are: `node12`, `node16` (not recommended), `node18`, `node22`
+	// The Node runtime. Possible values are: `node12`, `node16` (not recommended), `node18`, `node22`, `node26`
 	Runtime pulumi.StringOutput `pulumi:"runtime"`
 	// List of secrets that are included in an action or a version of an action. Partial management of secrets is not supported. If the secret block is edited, the whole object is re-provisioned. **Note:** Secret values are persisted in Terraform state as plain text. For better security, consider using `secretsWo` instead, which supports write-only values and ephemeral variables.
 	Secrets ActionSecretArrayOutput `pulumi:"secrets"`
@@ -217,7 +217,7 @@ type actionState struct {
 	Modules []ActionModuleType `pulumi:"modules"`
 	// The name of the action.
 	Name *string `pulumi:"name"`
-	// The Node runtime. Possible values are: `node12`, `node16` (not recommended), `node18`, `node22`
+	// The Node runtime. Possible values are: `node12`, `node16` (not recommended), `node18`, `node22`, `node26`
 	Runtime *string `pulumi:"runtime"`
 	// List of secrets that are included in an action or a version of an action. Partial management of secrets is not supported. If the secret block is edited, the whole object is re-provisioned. **Note:** Secret values are persisted in Terraform state as plain text. For better security, consider using `secretsWo` instead, which supports write-only values and ephemeral variables.
 	Secrets []ActionSecret `pulumi:"secrets"`
@@ -244,7 +244,7 @@ type ActionState struct {
 	Modules ActionModuleTypeArrayInput
 	// The name of the action.
 	Name pulumi.StringPtrInput
-	// The Node runtime. Possible values are: `node12`, `node16` (not recommended), `node18`, `node22`
+	// The Node runtime. Possible values are: `node12`, `node16` (not recommended), `node18`, `node22`, `node26`
 	Runtime pulumi.StringPtrInput
 	// List of secrets that are included in an action or a version of an action. Partial management of secrets is not supported. If the secret block is edited, the whole object is re-provisioned. **Note:** Secret values are persisted in Terraform state as plain text. For better security, consider using `secretsWo` instead, which supports write-only values and ephemeral variables.
 	Secrets ActionSecretArrayInput
@@ -281,7 +281,7 @@ type actionArgs struct {
 	Modules []ActionModuleType `pulumi:"modules"`
 	// The name of the action.
 	Name *string `pulumi:"name"`
-	// The Node runtime. Possible values are: `node12`, `node16` (not recommended), `node18`, `node22`
+	// The Node runtime. Possible values are: `node12`, `node16` (not recommended), `node18`, `node22`, `node26`
 	Runtime *string `pulumi:"runtime"`
 	// List of secrets that are included in an action or a version of an action. Partial management of secrets is not supported. If the secret block is edited, the whole object is re-provisioned. **Note:** Secret values are persisted in Terraform state as plain text. For better security, consider using `secretsWo` instead, which supports write-only values and ephemeral variables.
 	Secrets []ActionSecret `pulumi:"secrets"`
@@ -305,7 +305,7 @@ type ActionArgs struct {
 	Modules ActionModuleTypeArrayInput
 	// The name of the action.
 	Name pulumi.StringPtrInput
-	// The Node runtime. Possible values are: `node12`, `node16` (not recommended), `node18`, `node22`
+	// The Node runtime. Possible values are: `node12`, `node16` (not recommended), `node18`, `node22`, `node26`
 	Runtime pulumi.StringPtrInput
 	// List of secrets that are included in an action or a version of an action. Partial management of secrets is not supported. If the secret block is edited, the whole object is re-provisioned. **Note:** Secret values are persisted in Terraform state as plain text. For better security, consider using `secretsWo` instead, which supports write-only values and ephemeral variables.
 	Secrets ActionSecretArrayInput
@@ -429,7 +429,7 @@ func (o ActionOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v *Action) pulumi.StringOutput { return v.Name }).(pulumi.StringOutput)
 }
 
-// The Node runtime. Possible values are: `node12`, `node16` (not recommended), `node18`, `node22`
+// The Node runtime. Possible values are: `node12`, `node16` (not recommended), `node18`, `node22`, `node26`
 func (o ActionOutput) Runtime() pulumi.StringOutput {
 	return o.ApplyT(func(v *Action) pulumi.StringOutput { return v.Runtime }).(pulumi.StringOutput)
 }

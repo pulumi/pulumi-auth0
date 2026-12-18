@@ -32,6 +32,7 @@ class ClientArgs:
                  b2b_integration_configuration: pulumi.Input[Optional['ClientB2bIntegrationConfigurationArgs']] = None,
                  callbacks: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  client_aliases: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 client_authentication_methods: pulumi.Input[Optional['ClientClientAuthenticationMethodsArgs']] = None,
                  client_id: pulumi.Input[Optional[_builtins.str]] = None,
                  client_metadata: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                  compliance_level: pulumi.Input[Optional[_builtins.str]] = None,
@@ -86,11 +87,12 @@ class ClientArgs:
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] allowed_logout_urls: URLs that Auth0 may redirect to after logout.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] allowed_origins: URLs that represent valid origins for cross-origin resource sharing. By default, all your callback URLs will be allowed.
         :param pulumi.Input['ClientAnonymousSessionsArgs'] anonymous_sessions: Anonymous Sessions settings for the client. Removing this block clears the setting on the API. (EA only)
-        :param pulumi.Input[_builtins.str] app_type: Type of application the client represents. Possible values are: `native`, `spa`, `regular_web`, `non_interactive`, `resource_server`,`sso_integration`. Specific SSO integrations types accepted as well are: `rms`, `box`, `cloudbees`, `concur`, `dropbox`, `mscrm`, `echosign`, `egnyte`, `newrelic`, `office365`, `salesforce`, `sentry`, `sharepoint`, `slack`, `springcm`, `zendesk`, `zoom`, `express_configuration`
+        :param pulumi.Input[_builtins.str] app_type: Type of application the client represents. Possible values are: `native`, `spa`, `regular_web`, `non_interactive`, `resource_server`,`sso_integration`. Specific SSO integrations types accepted as well are: `rms`, `box`, `cloudbees`, `concur`, `dropbox`, `mscrm`, `echosign`, `egnyte`, `newrelic`, `office365`, `salesforce`, `sentry`, `sharepoint`, `slack`, `springcm`, `zendesk`, `zoom`, `express_configuration`. Defaults to `non_interactive` when `client_authentication_methods.workload_federation` is set.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] async_approval_notification_channels: List of notification channels enabled for CIBA (Client-Initiated Backchannel Authentication) requests initiated by this client. Valid values are `guardian-push`, `email`, and `my-account`.The order is significant as this is the order in which notification channels will be evaluated.
         :param pulumi.Input['ClientB2bIntegrationConfigurationArgs'] b2b_integration_configuration: Configuration for B2B Integration (Enterprise Connect) clients. Contents can be updated in place, but adding or removing whole block forces client recreation. (EA only)
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] callbacks: URLs that Auth0 may call back to after a user authenticates for the client. Make sure to specify the protocol (https://) otherwise the callback may fail in some cases. With the exception of custom URI schemes for native clients, all callbacks should use protocol https://.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] client_aliases: List of audiences/realms for SAML protocol. Used by the wsfed addon.
+        :param pulumi.Input['ClientClientAuthenticationMethodsArgs'] client_authentication_methods: Currently this block supports methods that Auth0 accepts only during client creation. All other client authentication methods are managed in the `ClientCredentials` resource.
         :param pulumi.Input[_builtins.str] client_id: The ID of the client. If not provided, Auth0 will generate one automatically. Use this to specify a custom client ID for migration or tenant-copy scenarios. Requires feature flag to be enabled on the tenant.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] client_metadata: Metadata associated with the client, in the form of an object with string values (max 255 chars). Maximum of 10 metadata properties allowed. Field names (max 255 chars) are alphanumeric and may only include the following special characters: `:,-+=_*?"/\\()<>@ [Tab] [Space]`.
         :param pulumi.Input[_builtins.str] compliance_level: Defines the compliance level for this client, which may restrict it's capabilities. Can be one of `none`, `fapi1_adv_pkj_par`, `fapi1_adv_mtls_par`.
@@ -158,6 +160,8 @@ class ClientArgs:
             pulumi.set(__self__, "callbacks", callbacks)
         if client_aliases is not None:
             pulumi.set(__self__, "client_aliases", client_aliases)
+        if client_authentication_methods is not None:
+            pulumi.set(__self__, "client_authentication_methods", client_authentication_methods)
         if client_id is not None:
             pulumi.set(__self__, "client_id", client_id)
         if client_metadata is not None:
@@ -330,7 +334,7 @@ class ClientArgs:
     @pulumi.getter(name="appType")
     def app_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Type of application the client represents. Possible values are: `native`, `spa`, `regular_web`, `non_interactive`, `resource_server`,`sso_integration`. Specific SSO integrations types accepted as well are: `rms`, `box`, `cloudbees`, `concur`, `dropbox`, `mscrm`, `echosign`, `egnyte`, `newrelic`, `office365`, `salesforce`, `sentry`, `sharepoint`, `slack`, `springcm`, `zendesk`, `zoom`, `express_configuration`
+        Type of application the client represents. Possible values are: `native`, `spa`, `regular_web`, `non_interactive`, `resource_server`,`sso_integration`. Specific SSO integrations types accepted as well are: `rms`, `box`, `cloudbees`, `concur`, `dropbox`, `mscrm`, `echosign`, `egnyte`, `newrelic`, `office365`, `salesforce`, `sentry`, `sharepoint`, `slack`, `springcm`, `zendesk`, `zoom`, `express_configuration`. Defaults to `non_interactive` when `client_authentication_methods.workload_federation` is set.
         """
         return pulumi.get(self, "app_type")
 
@@ -385,6 +389,18 @@ class ClientArgs:
     @client_aliases.setter
     def client_aliases(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "client_aliases", value)
+
+    @_builtins.property
+    @pulumi.getter(name="clientAuthenticationMethods")
+    def client_authentication_methods(self) -> pulumi.Input[Optional['ClientClientAuthenticationMethodsArgs']]:
+        """
+        Currently this block supports methods that Auth0 accepts only during client creation. All other client authentication methods are managed in the `ClientCredentials` resource.
+        """
+        return pulumi.get(self, "client_authentication_methods")
+
+    @client_authentication_methods.setter
+    def client_authentication_methods(self, value: pulumi.Input[Optional['ClientClientAuthenticationMethodsArgs']]):
+        pulumi.set(self, "client_authentication_methods", value)
 
     @_builtins.property
     @pulumi.getter(name="clientId")
@@ -939,6 +955,7 @@ class _ClientState:
                  b2b_integration_configuration: pulumi.Input[Optional['ClientB2bIntegrationConfigurationArgs']] = None,
                  callbacks: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  client_aliases: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 client_authentication_methods: pulumi.Input[Optional['ClientClientAuthenticationMethodsArgs']] = None,
                  client_id: pulumi.Input[Optional[_builtins.str]] = None,
                  client_metadata: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                  compliance_level: pulumi.Input[Optional[_builtins.str]] = None,
@@ -999,11 +1016,12 @@ class _ClientState:
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] allowed_logout_urls: URLs that Auth0 may redirect to after logout.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] allowed_origins: URLs that represent valid origins for cross-origin resource sharing. By default, all your callback URLs will be allowed.
         :param pulumi.Input['ClientAnonymousSessionsArgs'] anonymous_sessions: Anonymous Sessions settings for the client. Removing this block clears the setting on the API. (EA only)
-        :param pulumi.Input[_builtins.str] app_type: Type of application the client represents. Possible values are: `native`, `spa`, `regular_web`, `non_interactive`, `resource_server`,`sso_integration`. Specific SSO integrations types accepted as well are: `rms`, `box`, `cloudbees`, `concur`, `dropbox`, `mscrm`, `echosign`, `egnyte`, `newrelic`, `office365`, `salesforce`, `sentry`, `sharepoint`, `slack`, `springcm`, `zendesk`, `zoom`, `express_configuration`
+        :param pulumi.Input[_builtins.str] app_type: Type of application the client represents. Possible values are: `native`, `spa`, `regular_web`, `non_interactive`, `resource_server`,`sso_integration`. Specific SSO integrations types accepted as well are: `rms`, `box`, `cloudbees`, `concur`, `dropbox`, `mscrm`, `echosign`, `egnyte`, `newrelic`, `office365`, `salesforce`, `sentry`, `sharepoint`, `slack`, `springcm`, `zendesk`, `zoom`, `express_configuration`. Defaults to `non_interactive` when `client_authentication_methods.workload_federation` is set.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] async_approval_notification_channels: List of notification channels enabled for CIBA (Client-Initiated Backchannel Authentication) requests initiated by this client. Valid values are `guardian-push`, `email`, and `my-account`.The order is significant as this is the order in which notification channels will be evaluated.
         :param pulumi.Input['ClientB2bIntegrationConfigurationArgs'] b2b_integration_configuration: Configuration for B2B Integration (Enterprise Connect) clients. Contents can be updated in place, but adding or removing whole block forces client recreation. (EA only)
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] callbacks: URLs that Auth0 may call back to after a user authenticates for the client. Make sure to specify the protocol (https://) otherwise the callback may fail in some cases. With the exception of custom URI schemes for native clients, all callbacks should use protocol https://.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] client_aliases: List of audiences/realms for SAML protocol. Used by the wsfed addon.
+        :param pulumi.Input['ClientClientAuthenticationMethodsArgs'] client_authentication_methods: Currently this block supports methods that Auth0 accepts only during client creation. All other client authentication methods are managed in the `ClientCredentials` resource.
         :param pulumi.Input[_builtins.str] client_id: The ID of the client. If not provided, Auth0 will generate one automatically. Use this to specify a custom client ID for migration or tenant-copy scenarios. Requires feature flag to be enabled on the tenant.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] client_metadata: Metadata associated with the client, in the form of an object with string values (max 255 chars). Maximum of 10 metadata properties allowed. Field names (max 255 chars) are alphanumeric and may only include the following special characters: `:,-+=_*?"/\\()<>@ [Tab] [Space]`.
         :param pulumi.Input[_builtins.str] compliance_level: Defines the compliance level for this client, which may restrict it's capabilities. Can be one of `none`, `fapi1_adv_pkj_par`, `fapi1_adv_mtls_par`.
@@ -1077,6 +1095,8 @@ class _ClientState:
             pulumi.set(__self__, "callbacks", callbacks)
         if client_aliases is not None:
             pulumi.set(__self__, "client_aliases", client_aliases)
+        if client_authentication_methods is not None:
+            pulumi.set(__self__, "client_authentication_methods", client_authentication_methods)
         if client_id is not None:
             pulumi.set(__self__, "client_id", client_id)
         if client_metadata is not None:
@@ -1261,7 +1281,7 @@ class _ClientState:
     @pulumi.getter(name="appType")
     def app_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Type of application the client represents. Possible values are: `native`, `spa`, `regular_web`, `non_interactive`, `resource_server`,`sso_integration`. Specific SSO integrations types accepted as well are: `rms`, `box`, `cloudbees`, `concur`, `dropbox`, `mscrm`, `echosign`, `egnyte`, `newrelic`, `office365`, `salesforce`, `sentry`, `sharepoint`, `slack`, `springcm`, `zendesk`, `zoom`, `express_configuration`
+        Type of application the client represents. Possible values are: `native`, `spa`, `regular_web`, `non_interactive`, `resource_server`,`sso_integration`. Specific SSO integrations types accepted as well are: `rms`, `box`, `cloudbees`, `concur`, `dropbox`, `mscrm`, `echosign`, `egnyte`, `newrelic`, `office365`, `salesforce`, `sentry`, `sharepoint`, `slack`, `springcm`, `zendesk`, `zoom`, `express_configuration`. Defaults to `non_interactive` when `client_authentication_methods.workload_federation` is set.
         """
         return pulumi.get(self, "app_type")
 
@@ -1316,6 +1336,18 @@ class _ClientState:
     @client_aliases.setter
     def client_aliases(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "client_aliases", value)
+
+    @_builtins.property
+    @pulumi.getter(name="clientAuthenticationMethods")
+    def client_authentication_methods(self) -> pulumi.Input[Optional['ClientClientAuthenticationMethodsArgs']]:
+        """
+        Currently this block supports methods that Auth0 accepts only during client creation. All other client authentication methods are managed in the `ClientCredentials` resource.
+        """
+        return pulumi.get(self, "client_authentication_methods")
+
+    @client_authentication_methods.setter
+    def client_authentication_methods(self, value: pulumi.Input[Optional['ClientClientAuthenticationMethodsArgs']]):
+        pulumi.set(self, "client_authentication_methods", value)
 
     @_builtins.property
     @pulumi.getter(name="clientId")
@@ -1945,6 +1977,7 @@ class Client(pulumi.CustomResource):
                  b2b_integration_configuration: pulumi.Input[Optional[Union['ClientB2bIntegrationConfigurationArgs', 'ClientB2bIntegrationConfigurationArgsDict', 'outputs.ClientB2bIntegrationConfiguration']]] = None,
                  callbacks: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  client_aliases: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 client_authentication_methods: pulumi.Input[Optional[Union['ClientClientAuthenticationMethodsArgs', 'ClientClientAuthenticationMethodsArgsDict', 'outputs.ClientClientAuthenticationMethods']]] = None,
                  client_id: pulumi.Input[Optional[_builtins.str]] = None,
                  client_metadata: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                  compliance_level: pulumi.Input[Optional[_builtins.str]] = None,
@@ -2013,11 +2046,12 @@ class Client(pulumi.CustomResource):
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] allowed_logout_urls: URLs that Auth0 may redirect to after logout.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] allowed_origins: URLs that represent valid origins for cross-origin resource sharing. By default, all your callback URLs will be allowed.
         :param pulumi.Input[Union['ClientAnonymousSessionsArgs', 'ClientAnonymousSessionsArgsDict', 'outputs.ClientAnonymousSessions']] anonymous_sessions: Anonymous Sessions settings for the client. Removing this block clears the setting on the API. (EA only)
-        :param pulumi.Input[_builtins.str] app_type: Type of application the client represents. Possible values are: `native`, `spa`, `regular_web`, `non_interactive`, `resource_server`,`sso_integration`. Specific SSO integrations types accepted as well are: `rms`, `box`, `cloudbees`, `concur`, `dropbox`, `mscrm`, `echosign`, `egnyte`, `newrelic`, `office365`, `salesforce`, `sentry`, `sharepoint`, `slack`, `springcm`, `zendesk`, `zoom`, `express_configuration`
+        :param pulumi.Input[_builtins.str] app_type: Type of application the client represents. Possible values are: `native`, `spa`, `regular_web`, `non_interactive`, `resource_server`,`sso_integration`. Specific SSO integrations types accepted as well are: `rms`, `box`, `cloudbees`, `concur`, `dropbox`, `mscrm`, `echosign`, `egnyte`, `newrelic`, `office365`, `salesforce`, `sentry`, `sharepoint`, `slack`, `springcm`, `zendesk`, `zoom`, `express_configuration`. Defaults to `non_interactive` when `client_authentication_methods.workload_federation` is set.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] async_approval_notification_channels: List of notification channels enabled for CIBA (Client-Initiated Backchannel Authentication) requests initiated by this client. Valid values are `guardian-push`, `email`, and `my-account`.The order is significant as this is the order in which notification channels will be evaluated.
         :param pulumi.Input[Union['ClientB2bIntegrationConfigurationArgs', 'ClientB2bIntegrationConfigurationArgsDict', 'outputs.ClientB2bIntegrationConfiguration']] b2b_integration_configuration: Configuration for B2B Integration (Enterprise Connect) clients. Contents can be updated in place, but adding or removing whole block forces client recreation. (EA only)
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] callbacks: URLs that Auth0 may call back to after a user authenticates for the client. Make sure to specify the protocol (https://) otherwise the callback may fail in some cases. With the exception of custom URI schemes for native clients, all callbacks should use protocol https://.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] client_aliases: List of audiences/realms for SAML protocol. Used by the wsfed addon.
+        :param pulumi.Input[Union['ClientClientAuthenticationMethodsArgs', 'ClientClientAuthenticationMethodsArgsDict', 'outputs.ClientClientAuthenticationMethods']] client_authentication_methods: Currently this block supports methods that Auth0 accepts only during client creation. All other client authentication methods are managed in the `ClientCredentials` resource.
         :param pulumi.Input[_builtins.str] client_id: The ID of the client. If not provided, Auth0 will generate one automatically. Use this to specify a custom client ID for migration or tenant-copy scenarios. Requires feature flag to be enabled on the tenant.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] client_metadata: Metadata associated with the client, in the form of an object with string values (max 255 chars). Maximum of 10 metadata properties allowed. Field names (max 255 chars) are alphanumeric and may only include the following special characters: `:,-+=_*?"/\\()<>@ [Tab] [Space]`.
         :param pulumi.Input[_builtins.str] compliance_level: Defines the compliance level for this client, which may restrict it's capabilities. Can be one of `none`, `fapi1_adv_pkj_par`, `fapi1_adv_mtls_par`.
@@ -2109,6 +2143,7 @@ class Client(pulumi.CustomResource):
                  b2b_integration_configuration: pulumi.Input[Optional[Union['ClientB2bIntegrationConfigurationArgs', 'ClientB2bIntegrationConfigurationArgsDict', 'outputs.ClientB2bIntegrationConfiguration']]] = None,
                  callbacks: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  client_aliases: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 client_authentication_methods: pulumi.Input[Optional[Union['ClientClientAuthenticationMethodsArgs', 'ClientClientAuthenticationMethodsArgsDict', 'outputs.ClientClientAuthenticationMethods']]] = None,
                  client_id: pulumi.Input[Optional[_builtins.str]] = None,
                  client_metadata: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                  compliance_level: pulumi.Input[Optional[_builtins.str]] = None,
@@ -2174,6 +2209,7 @@ class Client(pulumi.CustomResource):
             __props__.__dict__["b2b_integration_configuration"] = b2b_integration_configuration
             __props__.__dict__["callbacks"] = callbacks
             __props__.__dict__["client_aliases"] = client_aliases
+            __props__.__dict__["client_authentication_methods"] = client_authentication_methods
             __props__.__dict__["client_id"] = client_id
             __props__.__dict__["client_metadata"] = client_metadata
             __props__.__dict__["compliance_level"] = compliance_level
@@ -2250,6 +2286,7 @@ class Client(pulumi.CustomResource):
             b2b_integration_configuration: pulumi.Input[Optional[Union['ClientB2bIntegrationConfigurationArgs', 'ClientB2bIntegrationConfigurationArgsDict', 'outputs.ClientB2bIntegrationConfiguration']]] = None,
             callbacks: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
             client_aliases: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+            client_authentication_methods: pulumi.Input[Optional[Union['ClientClientAuthenticationMethodsArgs', 'ClientClientAuthenticationMethodsArgsDict', 'outputs.ClientClientAuthenticationMethods']]] = None,
             client_id: pulumi.Input[Optional[_builtins.str]] = None,
             client_metadata: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
             compliance_level: pulumi.Input[Optional[_builtins.str]] = None,
@@ -2314,11 +2351,12 @@ class Client(pulumi.CustomResource):
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] allowed_logout_urls: URLs that Auth0 may redirect to after logout.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] allowed_origins: URLs that represent valid origins for cross-origin resource sharing. By default, all your callback URLs will be allowed.
         :param pulumi.Input[Union['ClientAnonymousSessionsArgs', 'ClientAnonymousSessionsArgsDict', 'outputs.ClientAnonymousSessions']] anonymous_sessions: Anonymous Sessions settings for the client. Removing this block clears the setting on the API. (EA only)
-        :param pulumi.Input[_builtins.str] app_type: Type of application the client represents. Possible values are: `native`, `spa`, `regular_web`, `non_interactive`, `resource_server`,`sso_integration`. Specific SSO integrations types accepted as well are: `rms`, `box`, `cloudbees`, `concur`, `dropbox`, `mscrm`, `echosign`, `egnyte`, `newrelic`, `office365`, `salesforce`, `sentry`, `sharepoint`, `slack`, `springcm`, `zendesk`, `zoom`, `express_configuration`
+        :param pulumi.Input[_builtins.str] app_type: Type of application the client represents. Possible values are: `native`, `spa`, `regular_web`, `non_interactive`, `resource_server`,`sso_integration`. Specific SSO integrations types accepted as well are: `rms`, `box`, `cloudbees`, `concur`, `dropbox`, `mscrm`, `echosign`, `egnyte`, `newrelic`, `office365`, `salesforce`, `sentry`, `sharepoint`, `slack`, `springcm`, `zendesk`, `zoom`, `express_configuration`. Defaults to `non_interactive` when `client_authentication_methods.workload_federation` is set.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] async_approval_notification_channels: List of notification channels enabled for CIBA (Client-Initiated Backchannel Authentication) requests initiated by this client. Valid values are `guardian-push`, `email`, and `my-account`.The order is significant as this is the order in which notification channels will be evaluated.
         :param pulumi.Input[Union['ClientB2bIntegrationConfigurationArgs', 'ClientB2bIntegrationConfigurationArgsDict', 'outputs.ClientB2bIntegrationConfiguration']] b2b_integration_configuration: Configuration for B2B Integration (Enterprise Connect) clients. Contents can be updated in place, but adding or removing whole block forces client recreation. (EA only)
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] callbacks: URLs that Auth0 may call back to after a user authenticates for the client. Make sure to specify the protocol (https://) otherwise the callback may fail in some cases. With the exception of custom URI schemes for native clients, all callbacks should use protocol https://.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] client_aliases: List of audiences/realms for SAML protocol. Used by the wsfed addon.
+        :param pulumi.Input[Union['ClientClientAuthenticationMethodsArgs', 'ClientClientAuthenticationMethodsArgsDict', 'outputs.ClientClientAuthenticationMethods']] client_authentication_methods: Currently this block supports methods that Auth0 accepts only during client creation. All other client authentication methods are managed in the `ClientCredentials` resource.
         :param pulumi.Input[_builtins.str] client_id: The ID of the client. If not provided, Auth0 will generate one automatically. Use this to specify a custom client ID for migration or tenant-copy scenarios. Requires feature flag to be enabled on the tenant.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] client_metadata: Metadata associated with the client, in the form of an object with string values (max 255 chars). Maximum of 10 metadata properties allowed. Field names (max 255 chars) are alphanumeric and may only include the following special characters: `:,-+=_*?"/\\()<>@ [Tab] [Space]`.
         :param pulumi.Input[_builtins.str] compliance_level: Defines the compliance level for this client, which may restrict it's capabilities. Can be one of `none`, `fapi1_adv_pkj_par`, `fapi1_adv_mtls_par`.
@@ -2385,6 +2423,7 @@ class Client(pulumi.CustomResource):
         __props__.__dict__["b2b_integration_configuration"] = b2b_integration_configuration
         __props__.__dict__["callbacks"] = callbacks
         __props__.__dict__["client_aliases"] = client_aliases
+        __props__.__dict__["client_authentication_methods"] = client_authentication_methods
         __props__.__dict__["client_id"] = client_id
         __props__.__dict__["client_metadata"] = client_metadata
         __props__.__dict__["compliance_level"] = compliance_level
@@ -2452,6 +2491,7 @@ class Client(pulumi.CustomResource):
             b2b_integration_configuration: pulumi.Input[Optional[Union['ClientB2bIntegrationConfigurationArgs', 'ClientB2bIntegrationConfigurationArgsDict', 'outputs.ClientB2bIntegrationConfiguration']]] = None,
             callbacks: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
             client_aliases: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+            client_authentication_methods: pulumi.Input[Optional[Union['ClientClientAuthenticationMethodsArgs', 'ClientClientAuthenticationMethodsArgsDict', 'outputs.ClientClientAuthenticationMethods']]] = None,
             client_id: pulumi.Input[Optional[_builtins.str]] = None,
             client_metadata: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
             compliance_level: pulumi.Input[Optional[_builtins.str]] = None,
@@ -2515,6 +2555,7 @@ class Client(pulumi.CustomResource):
         __props__["b2bIntegrationConfiguration"] = b2b_integration_configuration
         __props__["callbacks"] = callbacks
         __props__["clientAliases"] = client_aliases
+        __props__["clientAuthenticationMethods"] = client_authentication_methods
         __props__["clientId"] = client_id
         __props__["clientMetadata"] = client_metadata
         __props__["complianceLevel"] = compliance_level
@@ -2618,9 +2659,9 @@ class Client(pulumi.CustomResource):
 
     @_builtins.property
     @pulumi.getter(name="appType")
-    def app_type(self) -> pulumi.Output[Optional[_builtins.str]]:
+    def app_type(self) -> pulumi.Output[_builtins.str]:
         """
-        Type of application the client represents. Possible values are: `native`, `spa`, `regular_web`, `non_interactive`, `resource_server`,`sso_integration`. Specific SSO integrations types accepted as well are: `rms`, `box`, `cloudbees`, `concur`, `dropbox`, `mscrm`, `echosign`, `egnyte`, `newrelic`, `office365`, `salesforce`, `sentry`, `sharepoint`, `slack`, `springcm`, `zendesk`, `zoom`, `express_configuration`
+        Type of application the client represents. Possible values are: `native`, `spa`, `regular_web`, `non_interactive`, `resource_server`,`sso_integration`. Specific SSO integrations types accepted as well are: `rms`, `box`, `cloudbees`, `concur`, `dropbox`, `mscrm`, `echosign`, `egnyte`, `newrelic`, `office365`, `salesforce`, `sentry`, `sharepoint`, `slack`, `springcm`, `zendesk`, `zoom`, `express_configuration`. Defaults to `non_interactive` when `client_authentication_methods.workload_federation` is set.
         """
         return pulumi.get(self, "app_type")
 
@@ -2655,6 +2696,14 @@ class Client(pulumi.CustomResource):
         List of audiences/realms for SAML protocol. Used by the wsfed addon.
         """
         return pulumi.get(self, "client_aliases")
+
+    @_builtins.property
+    @pulumi.getter(name="clientAuthenticationMethods")
+    def client_authentication_methods(self) -> pulumi.Output[Optional['outputs.ClientClientAuthenticationMethods']]:
+        """
+        Currently this block supports methods that Auth0 accepts only during client creation. All other client authentication methods are managed in the `ClientCredentials` resource.
+        """
+        return pulumi.get(self, "client_authentication_methods")
 
     @_builtins.property
     @pulumi.getter(name="clientId")

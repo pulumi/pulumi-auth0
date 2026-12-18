@@ -241,14 +241,14 @@ public class ResourceServer extends com.pulumi.resources.CustomResource {
         return this.authorizationDetails;
     }
     /**
-     * Authorization policy for the resource server.(EA Only)
+     * Authorization policy for the resource server. Omit the block to keep the current policy. Declare an empty `authorizationPolicy {}` block to remove the policy on the API. (EA Only)
      * 
      */
     @Export(name="authorizationPolicy", refs={ResourceServerAuthorizationPolicy.class}, tree="[0]")
     private Output<ResourceServerAuthorizationPolicy> authorizationPolicy;
 
     /**
-     * @return Authorization policy for the resource server.(EA Only)
+     * @return Authorization policy for the resource server. Omit the block to keep the current policy. Declare an empty `authorizationPolicy {}` block to remove the policy on the API. (EA Only)
      * 
      */
     public Output<ResourceServerAuthorizationPolicy> authorizationPolicy() {
@@ -560,6 +560,9 @@ public class ResourceServer extends com.pulumi.resources.CustomResource {
     private static com.pulumi.resources.CustomResourceOptions makeResourceOptions(@Nullable com.pulumi.resources.CustomResourceOptions options, @Nullable Output<java.lang.String> id) {
         var defaultOptions = com.pulumi.resources.CustomResourceOptions.builder()
             .version(Utilities.getVersion())
+            .additionalSecretOutputs(List.of(
+                "signingSecret"
+            ))
             .build();
         return com.pulumi.resources.CustomResourceOptions.merge(defaultOptions, options, id);
     }

@@ -6,6 +6,7 @@ package com.pulumi.auth0.outputs;
 import com.pulumi.auth0.outputs.GetClientClientAuthenticationMethodPrivateKeyJwt;
 import com.pulumi.auth0.outputs.GetClientClientAuthenticationMethodSelfSignedTlsClientAuth;
 import com.pulumi.auth0.outputs.GetClientClientAuthenticationMethodTlsClientAuth;
+import com.pulumi.auth0.outputs.GetClientClientAuthenticationMethodWorkloadFederation;
 import com.pulumi.core.annotations.CustomType;
 import com.pulumi.exceptions.MissingRequiredPropertyException;
 import java.util.List;
@@ -28,6 +29,11 @@ public final class GetClientClientAuthenticationMethod {
      * 
      */
     private List<GetClientClientAuthenticationMethodTlsClientAuth> tlsClientAuths;
+    /**
+     * @return If this is defined, the client is enabled to use the Workload Federation authentication method. (EA only)
+     * 
+     */
+    private List<GetClientClientAuthenticationMethodWorkloadFederation> workloadFederations;
 
     private GetClientClientAuthenticationMethod() {}
     /**
@@ -51,6 +57,13 @@ public final class GetClientClientAuthenticationMethod {
     public List<GetClientClientAuthenticationMethodTlsClientAuth> tlsClientAuths() {
         return this.tlsClientAuths;
     }
+    /**
+     * @return If this is defined, the client is enabled to use the Workload Federation authentication method. (EA only)
+     * 
+     */
+    public List<GetClientClientAuthenticationMethodWorkloadFederation> workloadFederations() {
+        return this.workloadFederations;
+    }
 
     public static Builder builder() {
         return new Builder();
@@ -64,12 +77,14 @@ public final class GetClientClientAuthenticationMethod {
         private List<GetClientClientAuthenticationMethodPrivateKeyJwt> privateKeyJwts;
         private List<GetClientClientAuthenticationMethodSelfSignedTlsClientAuth> selfSignedTlsClientAuths;
         private List<GetClientClientAuthenticationMethodTlsClientAuth> tlsClientAuths;
+        private List<GetClientClientAuthenticationMethodWorkloadFederation> workloadFederations;
         public Builder() {}
         public Builder(GetClientClientAuthenticationMethod defaults) {
     	      Objects.requireNonNull(defaults);
     	      this.privateKeyJwts = defaults.privateKeyJwts;
     	      this.selfSignedTlsClientAuths = defaults.selfSignedTlsClientAuths;
     	      this.tlsClientAuths = defaults.tlsClientAuths;
+    	      this.workloadFederations = defaults.workloadFederations;
         }
 
         @CustomType.Setter
@@ -105,11 +120,23 @@ public final class GetClientClientAuthenticationMethod {
         public Builder tlsClientAuths(GetClientClientAuthenticationMethodTlsClientAuth... tlsClientAuths) {
             return tlsClientAuths(List.of(tlsClientAuths));
         }
+        @CustomType.Setter
+        public Builder workloadFederations(List<GetClientClientAuthenticationMethodWorkloadFederation> workloadFederations) {
+            if (workloadFederations == null) {
+              throw new MissingRequiredPropertyException("GetClientClientAuthenticationMethod", "workloadFederations");
+            }
+            this.workloadFederations = workloadFederations;
+            return this;
+        }
+        public Builder workloadFederations(GetClientClientAuthenticationMethodWorkloadFederation... workloadFederations) {
+            return workloadFederations(List.of(workloadFederations));
+        }
         public GetClientClientAuthenticationMethod build() {
             final var _resultValue = new GetClientClientAuthenticationMethod();
             _resultValue.privateKeyJwts = privateKeyJwts;
             _resultValue.selfSignedTlsClientAuths = selfSignedTlsClientAuths;
             _resultValue.tlsClientAuths = tlsClientAuths;
+            _resultValue.workloadFederations = workloadFederations;
             return _resultValue;
         }
     }

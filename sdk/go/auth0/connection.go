@@ -194,6 +194,9 @@ import (
 //						pulumi.String("gmail"),
 //						pulumi.String("youtube"),
 //					},
+//					FreeformScopes: pulumi.StringArray{
+//						pulumi.String("https://www.googleapis.com/auth/business.manage"),
+//					},
 //					SetUserRootAttributes: pulumi.String("on_each_login"),
 //					NonPersistentAttrs: pulumi.StringArray{
 //						pulumi.String("ethnicity"),

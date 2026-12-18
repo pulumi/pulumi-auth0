@@ -72,7 +72,7 @@ public final class GetConnectionOption {
      */
     private List<GetConnectionOptionAssertionDecryptionSetting> assertionDecryptionSettings;
     /**
-     * @return OpenID Connect and Okta Workforce connections can automatically map claims received from the identity provider (IdP). You can configure this mapping through a library template provided by Auth0 or by entering your own template directly. Click [here](https://auth0.com/docs/authenticate/identity-providers/enterprise-identity-providers/configure-pkce-claim-mapping-for-oidc#map-claims-for-oidc-connections) for more info.
+     * @return OpenID Connect and Okta Workforce connections can automatically map claims received from the identity provider (IdP). Only applicable when strategy=oidc or okta. You can configure this mapping through a library template provided by Auth0 or by entering your own template directly. Click [here](https://auth0.com/docs/authenticate/identity-providers/enterprise-identity-providers/configure-pkce-claim-mapping-for-oidc#map-claims-for-oidc-connections) for more info.
      * 
      */
     private List<GetConnectionOptionAttributeMap> attributeMaps;
@@ -251,6 +251,11 @@ public final class GetConnectionOption {
      * 
      */
     private Boolean forwardRequestInfo;
+    /**
+     * @return Custom OAuth 2.0 scopes to request from Google, in addition to the permissions in `scopes`. Only applicable when strategy=google-oauth2. Set to an empty list to remove all of them.
+     * 
+     */
+    private List<String> freeformScopes;
     /**
      * @return Address to use as the sender.
      * 
@@ -462,7 +467,7 @@ public final class GetConnectionOption {
      */
     private Boolean requiresUsername;
     /**
-     * @return Permissions to grant to the connection. Within the Auth0 dashboard these appear under the &#34;Attributes&#34; and &#34;Extended Attributes&#34; sections. Some examples: `basicProfile`, `extProfile`, `extNestedGroups`, etc.
+     * @return Permissions to grant to the connection. Within the Auth0 dashboard these appear under the &#34;Attributes&#34; and &#34;Extended Attributes&#34; sections. Some examples: `basicProfile`, `extProfile`, `extNestedGroups`, etc. For strategy=google-oauth2, set custom scope URLs in `freeformScopes` instead.
      * 
      */
     private List<String> scopes;
@@ -703,7 +708,7 @@ public final class GetConnectionOption {
         return this.assertionDecryptionSettings;
     }
     /**
-     * @return OpenID Connect and Okta Workforce connections can automatically map claims received from the identity provider (IdP). You can configure this mapping through a library template provided by Auth0 or by entering your own template directly. Click [here](https://auth0.com/docs/authenticate/identity-providers/enterprise-identity-providers/configure-pkce-claim-mapping-for-oidc#map-claims-for-oidc-connections) for more info.
+     * @return OpenID Connect and Okta Workforce connections can automatically map claims received from the identity provider (IdP). Only applicable when strategy=oidc or okta. You can configure this mapping through a library template provided by Auth0 or by entering your own template directly. Click [here](https://auth0.com/docs/authenticate/identity-providers/enterprise-identity-providers/configure-pkce-claim-mapping-for-oidc#map-claims-for-oidc-connections) for more info.
      * 
      */
     public List<GetConnectionOptionAttributeMap> attributeMaps() {
@@ -953,6 +958,13 @@ public final class GetConnectionOption {
      */
     public Boolean forwardRequestInfo() {
         return this.forwardRequestInfo;
+    }
+    /**
+     * @return Custom OAuth 2.0 scopes to request from Google, in addition to the permissions in `scopes`. Only applicable when strategy=google-oauth2. Set to an empty list to remove all of them.
+     * 
+     */
+    public List<String> freeformScopes() {
+        return this.freeformScopes;
     }
     /**
      * @return Address to use as the sender.
@@ -1249,7 +1261,7 @@ public final class GetConnectionOption {
         return this.requiresUsername;
     }
     /**
-     * @return Permissions to grant to the connection. Within the Auth0 dashboard these appear under the &#34;Attributes&#34; and &#34;Extended Attributes&#34; sections. Some examples: `basicProfile`, `extProfile`, `extNestedGroups`, etc.
+     * @return Permissions to grant to the connection. Within the Auth0 dashboard these appear under the &#34;Attributes&#34; and &#34;Extended Attributes&#34; sections. Some examples: `basicProfile`, `extProfile`, `extNestedGroups`, etc. For strategy=google-oauth2, set custom scope URLs in `freeformScopes` instead.
      * 
      */
     public List<String> scopes() {
@@ -1567,6 +1579,7 @@ public final class GetConnectionOption {
         private List<GetConnectionOptionFederatedConnectionsAccessToken> federatedConnectionsAccessTokens;
         private String fieldsMap;
         private Boolean forwardRequestInfo;
+        private List<String> freeformScopes;
         private String from;
         private List<GetConnectionOptionGatewayAuthentication> gatewayAuthentications;
         private String gatewayUrl;
@@ -1693,6 +1706,7 @@ public final class GetConnectionOption {
     	      this.federatedConnectionsAccessTokens = defaults.federatedConnectionsAccessTokens;
     	      this.fieldsMap = defaults.fieldsMap;
     	      this.forwardRequestInfo = defaults.forwardRequestInfo;
+    	      this.freeformScopes = defaults.freeformScopes;
     	      this.from = defaults.from;
     	      this.gatewayAuthentications = defaults.gatewayAuthentications;
     	      this.gatewayUrl = defaults.gatewayUrl;
@@ -2151,6 +2165,17 @@ public final class GetConnectionOption {
             }
             this.forwardRequestInfo = forwardRequestInfo;
             return this;
+        }
+        @CustomType.Setter
+        public Builder freeformScopes(List<String> freeformScopes) {
+            if (freeformScopes == null) {
+              throw new MissingRequiredPropertyException("GetConnectionOption", "freeformScopes");
+            }
+            this.freeformScopes = freeformScopes;
+            return this;
+        }
+        public Builder freeformScopes(String... freeformScopes) {
+            return freeformScopes(List.of(freeformScopes));
         }
         @CustomType.Setter
         public Builder from(String from) {
@@ -2891,6 +2916,7 @@ public final class GetConnectionOption {
             _resultValue.federatedConnectionsAccessTokens = federatedConnectionsAccessTokens;
             _resultValue.fieldsMap = fieldsMap;
             _resultValue.forwardRequestInfo = forwardRequestInfo;
+            _resultValue.freeformScopes = freeformScopes;
             _resultValue.from = from;
             _resultValue.gatewayAuthentications = gatewayAuthentications;
             _resultValue.gatewayUrl = gatewayUrl;

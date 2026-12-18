@@ -98,6 +98,7 @@ from .get_user import *
 from .get_user_attribute_profile import *
 from .get_user_connected_accounts import *
 from .get_user_organizations import *
+from .get_workload_identity_issuer import *
 from .guardian import *
 from .hook import *
 from .log_stream import *
@@ -150,6 +151,7 @@ from .user_permission import *
 from .user_permissions import *
 from .user_role import *
 from .user_roles import *
+from .workload_identity_issuer import *
 from ._inputs import *
 from . import outputs
 
@@ -841,6 +843,14 @@ _utilities.register(
   "fqn": "pulumi_auth0",
   "classes": {
    "auth0:index/userRoles:UserRoles": "UserRoles"
+  }
+ },
+ {
+  "pkg": "auth0",
+  "mod": "index/workloadIdentityIssuer",
+  "fqn": "pulumi_auth0",
+  "classes": {
+   "auth0:index/workloadIdentityIssuer:WorkloadIdentityIssuer": "WorkloadIdentityIssuer"
   }
  }
 ]

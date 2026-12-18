@@ -6,6 +6,7 @@ package com.pulumi.auth0;
 import com.pulumi.auth0.inputs.ClientAddonsArgs;
 import com.pulumi.auth0.inputs.ClientAnonymousSessionsArgs;
 import com.pulumi.auth0.inputs.ClientB2bIntegrationConfigurationArgs;
+import com.pulumi.auth0.inputs.ClientClientAuthenticationMethodsArgs;
 import com.pulumi.auth0.inputs.ClientDefaultOrganizationArgs;
 import com.pulumi.auth0.inputs.ClientExpressConfigurationArgs;
 import com.pulumi.auth0.inputs.ClientFedcmLoginArgs;
@@ -128,14 +129,14 @@ public final class ClientArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Type of application the client represents. Possible values are: `native`, `spa`, `regularWeb`, `nonInteractive`, `resourceServer`,`ssoIntegration`. Specific SSO integrations types accepted as well are: `rms`, `box`, `cloudbees`, `concur`, `dropbox`, `mscrm`, `echosign`, `egnyte`, `newrelic`, `office365`, `salesforce`, `sentry`, `sharepoint`, `slack`, `springcm`, `zendesk`, `zoom`, `expressConfiguration`
+     * Type of application the client represents. Possible values are: `native`, `spa`, `regularWeb`, `nonInteractive`, `resourceServer`,`ssoIntegration`. Specific SSO integrations types accepted as well are: `rms`, `box`, `cloudbees`, `concur`, `dropbox`, `mscrm`, `echosign`, `egnyte`, `newrelic`, `office365`, `salesforce`, `sentry`, `sharepoint`, `slack`, `springcm`, `zendesk`, `zoom`, `expressConfiguration`. Defaults to `nonInteractive` when `client_authentication_methods.workload_federation` is set.
      * 
      */
     @Import(name="appType")
     private @Nullable Output<String> appType;
 
     /**
-     * @return Type of application the client represents. Possible values are: `native`, `spa`, `regularWeb`, `nonInteractive`, `resourceServer`,`ssoIntegration`. Specific SSO integrations types accepted as well are: `rms`, `box`, `cloudbees`, `concur`, `dropbox`, `mscrm`, `echosign`, `egnyte`, `newrelic`, `office365`, `salesforce`, `sentry`, `sharepoint`, `slack`, `springcm`, `zendesk`, `zoom`, `expressConfiguration`
+     * @return Type of application the client represents. Possible values are: `native`, `spa`, `regularWeb`, `nonInteractive`, `resourceServer`,`ssoIntegration`. Specific SSO integrations types accepted as well are: `rms`, `box`, `cloudbees`, `concur`, `dropbox`, `mscrm`, `echosign`, `egnyte`, `newrelic`, `office365`, `salesforce`, `sentry`, `sharepoint`, `slack`, `springcm`, `zendesk`, `zoom`, `expressConfiguration`. Defaults to `nonInteractive` when `client_authentication_methods.workload_federation` is set.
      * 
      */
     public Optional<Output<String>> appType() {
@@ -200,6 +201,21 @@ public final class ClientArgs extends com.pulumi.resources.ResourceArgs {
      */
     public Optional<Output<List<String>>> clientAliases() {
         return Optional.ofNullable(this.clientAliases);
+    }
+
+    /**
+     * Currently this block supports methods that Auth0 accepts only during client creation. All other client authentication methods are managed in the `auth0.ClientCredentials` resource.
+     * 
+     */
+    @Import(name="clientAuthenticationMethods")
+    private @Nullable Output<ClientClientAuthenticationMethodsArgs> clientAuthenticationMethods;
+
+    /**
+     * @return Currently this block supports methods that Auth0 accepts only during client creation. All other client authentication methods are managed in the `auth0.ClientCredentials` resource.
+     * 
+     */
+    public Optional<Output<ClientClientAuthenticationMethodsArgs>> clientAuthenticationMethods() {
+        return Optional.ofNullable(this.clientAuthenticationMethods);
     }
 
     /**
@@ -889,6 +905,7 @@ public final class ClientArgs extends com.pulumi.resources.ResourceArgs {
         this.b2bIntegrationConfiguration = $.b2bIntegrationConfiguration;
         this.callbacks = $.callbacks;
         this.clientAliases = $.clientAliases;
+        this.clientAuthenticationMethods = $.clientAuthenticationMethods;
         this.clientId = $.clientId;
         this.clientMetadata = $.clientMetadata;
         this.complianceLevel = $.complianceLevel;
@@ -1111,7 +1128,7 @@ public final class ClientArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param appType Type of application the client represents. Possible values are: `native`, `spa`, `regularWeb`, `nonInteractive`, `resourceServer`,`ssoIntegration`. Specific SSO integrations types accepted as well are: `rms`, `box`, `cloudbees`, `concur`, `dropbox`, `mscrm`, `echosign`, `egnyte`, `newrelic`, `office365`, `salesforce`, `sentry`, `sharepoint`, `slack`, `springcm`, `zendesk`, `zoom`, `expressConfiguration`
+         * @param appType Type of application the client represents. Possible values are: `native`, `spa`, `regularWeb`, `nonInteractive`, `resourceServer`,`ssoIntegration`. Specific SSO integrations types accepted as well are: `rms`, `box`, `cloudbees`, `concur`, `dropbox`, `mscrm`, `echosign`, `egnyte`, `newrelic`, `office365`, `salesforce`, `sentry`, `sharepoint`, `slack`, `springcm`, `zendesk`, `zoom`, `expressConfiguration`. Defaults to `nonInteractive` when `client_authentication_methods.workload_federation` is set.
          * 
          * @return builder
          * 
@@ -1122,7 +1139,7 @@ public final class ClientArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param appType Type of application the client represents. Possible values are: `native`, `spa`, `regularWeb`, `nonInteractive`, `resourceServer`,`ssoIntegration`. Specific SSO integrations types accepted as well are: `rms`, `box`, `cloudbees`, `concur`, `dropbox`, `mscrm`, `echosign`, `egnyte`, `newrelic`, `office365`, `salesforce`, `sentry`, `sharepoint`, `slack`, `springcm`, `zendesk`, `zoom`, `expressConfiguration`
+         * @param appType Type of application the client represents. Possible values are: `native`, `spa`, `regularWeb`, `nonInteractive`, `resourceServer`,`ssoIntegration`. Specific SSO integrations types accepted as well are: `rms`, `box`, `cloudbees`, `concur`, `dropbox`, `mscrm`, `echosign`, `egnyte`, `newrelic`, `office365`, `salesforce`, `sentry`, `sharepoint`, `slack`, `springcm`, `zendesk`, `zoom`, `expressConfiguration`. Defaults to `nonInteractive` when `client_authentication_methods.workload_federation` is set.
          * 
          * @return builder
          * 
@@ -1243,6 +1260,27 @@ public final class ClientArgs extends com.pulumi.resources.ResourceArgs {
          */
         public Builder clientAliases(String... clientAliases) {
             return clientAliases(List.of(clientAliases));
+        }
+
+        /**
+         * @param clientAuthenticationMethods Currently this block supports methods that Auth0 accepts only during client creation. All other client authentication methods are managed in the `auth0.ClientCredentials` resource.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder clientAuthenticationMethods(@Nullable Output<ClientClientAuthenticationMethodsArgs> clientAuthenticationMethods) {
+            $.clientAuthenticationMethods = clientAuthenticationMethods;
+            return this;
+        }
+
+        /**
+         * @param clientAuthenticationMethods Currently this block supports methods that Auth0 accepts only during client creation. All other client authentication methods are managed in the `auth0.ClientCredentials` resource.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder clientAuthenticationMethods(ClientClientAuthenticationMethodsArgs clientAuthenticationMethods) {
+            return clientAuthenticationMethods(Output.of(clientAuthenticationMethods));
         }
 
         /**

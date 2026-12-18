@@ -100,14 +100,14 @@ public final class ResourceServerState extends com.pulumi.resources.ResourceArgs
     }
 
     /**
-     * Authorization policy for the resource server.(EA Only)
+     * Authorization policy for the resource server. Omit the block to keep the current policy. Declare an empty `authorizationPolicy {}` block to remove the policy on the API. (EA Only)
      * 
      */
     @Import(name="authorizationPolicy")
     private @Nullable Output<ResourceServerAuthorizationPolicyArgs> authorizationPolicy;
 
     /**
-     * @return Authorization policy for the resource server.(EA Only)
+     * @return Authorization policy for the resource server. Omit the block to keep the current policy. Declare an empty `authorizationPolicy {}` block to remove the policy on the API. (EA Only)
      * 
      */
     public Optional<Output<ResourceServerAuthorizationPolicyArgs>> authorizationPolicy() {
@@ -563,7 +563,7 @@ public final class ResourceServerState extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param authorizationPolicy Authorization policy for the resource server.(EA Only)
+         * @param authorizationPolicy Authorization policy for the resource server. Omit the block to keep the current policy. Declare an empty `authorizationPolicy {}` block to remove the policy on the API. (EA Only)
          * 
          * @return builder
          * 
@@ -574,7 +574,7 @@ public final class ResourceServerState extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param authorizationPolicy Authorization policy for the resource server.(EA Only)
+         * @param authorizationPolicy Authorization policy for the resource server. Omit the block to keep the current policy. Declare an empty `authorizationPolicy {}` block to remove the policy on the API. (EA Only)
          * 
          * @return builder
          * 

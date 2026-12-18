@@ -61,7 +61,7 @@ namespace Pulumi.Auth0.Inputs
         public Input<Inputs.ConnectionOptionsAssertionDecryptionSettingsGetArgs>? AssertionDecryptionSettings { get; set; }
 
         /// <summary>
-        /// OpenID Connect and Okta Workforce connections can automatically map claims received from the identity provider (IdP). You can configure this mapping through a library template provided by Auth0 or by entering your own template directly. Click [here](https://auth0.com/docs/authenticate/identity-providers/enterprise-identity-providers/configure-pkce-claim-mapping-for-oidc#map-claims-for-oidc-connections) for more info.
+        /// OpenID Connect and Okta Workforce connections can automatically map claims received from the identity provider (IdP). Only applicable when strategy=oidc or okta. You can configure this mapping through a library template provided by Auth0 or by entering your own template directly. Click [here](https://auth0.com/docs/authenticate/identity-providers/enterprise-identity-providers/configure-pkce-claim-mapping-for-oidc#map-claims-for-oidc-connections) for more info.
         /// </summary>
         [Input("attributeMap")]
         public Input<Inputs.ConnectionOptionsAttributeMapGetArgs>? AttributeMap { get; set; }
@@ -170,11 +170,21 @@ namespace Pulumi.Auth0.Inputs
         [Input("consumerKey")]
         public Input<string>? ConsumerKey { get; set; }
 
+        [Input("consumerSecret")]
+        private Input<string>? _consumerSecret;
+
         /// <summary>
         /// Secret used to establish ownership of the consumer key.
         /// </summary>
-        [Input("consumerSecret")]
-        public Input<string>? ConsumerSecret { get; set; }
+        public Input<string>? ConsumerSecret
+        {
+            get => _consumerSecret;
+            set
+            {
+                var emptySecret = Output.CreateSecret(0);
+                _consumerSecret = Output.Tuple<Input<string>?, int>(value, emptySecret).Apply(t => t.Item1);
+            }
+        }
 
         [Input("customHeaders")]
         private InputList<Inputs.ConnectionOptionsCustomHeaderGetArgs>? _customHeaders;
@@ -331,6 +341,18 @@ namespace Pulumi.Auth0.Inputs
         /// </summary>
         [Input("forwardRequestInfo")]
         public Input<bool>? ForwardRequestInfo { get; set; }
+
+        [Input("freeformScopes")]
+        private InputList<string>? _freeformScopes;
+
+        /// <summary>
+        /// Custom OAuth 2.0 scopes to request from Google, in addition to the permissions in `Scopes`. Only applicable when strategy=google-oauth2. Set to an empty list to remove all of them.
+        /// </summary>
+        public InputList<string> FreeformScopes
+        {
+            get => _freeformScopes ?? (_freeformScopes = new InputList<string>());
+            set => _freeformScopes = value;
+        }
 
         /// <summary>
         /// Address to use as the sender.
@@ -618,7 +640,7 @@ namespace Pulumi.Auth0.Inputs
         private InputList<string>? _scopes;
 
         /// <summary>
-        /// Permissions to grant to the connection. Within the Auth0 dashboard these appear under the "Attributes" and "Extended Attributes" sections. Some examples: `BasicProfile`, `ExtProfile`, `ExtNestedGroups`, etc.
+        /// Permissions to grant to the connection. Within the Auth0 dashboard these appear under the "Attributes" and "Extended Attributes" sections. Some examples: `BasicProfile`, `ExtProfile`, `ExtNestedGroups`, etc. For strategy=google-oauth2, set custom scope URLs in `FreeformScopes` instead.
         /// </summary>
         public InputList<string> Scopes
         {
@@ -644,11 +666,21 @@ namespace Pulumi.Auth0.Inputs
         [Input("sendBackChannelNonce")]
         public Input<bool>? SendBackChannelNonce { get; set; }
 
+        [Input("sessionKey")]
+        private Input<string>? _sessionKey;
+
         /// <summary>
         /// Session Key for storing the request token.
         /// </summary>
-        [Input("sessionKey")]
-        public Input<string>? SessionKey { get; set; }
+        public Input<string>? SessionKey
+        {
+            get => _sessionKey;
+            set
+            {
+                var emptySecret = Output.CreateSecret(0);
+                _sessionKey = Output.Tuple<Input<string>?, int>(value, emptySecret).Apply(t => t.Item1);
+            }
+        }
 
         /// <summary>
         /// Determines whether to sync user profile attributes (`Name`, `GivenName`, `FamilyName`, `Nickname`, `Picture`) at each login or only on the first login. Options include: `OnEachLogin`, `OnFirstLogin`, `NeverOnLogin`. Default value: `OnEachLogin`.

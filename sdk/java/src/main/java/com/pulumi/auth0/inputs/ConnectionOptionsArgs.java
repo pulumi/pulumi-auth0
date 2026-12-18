@@ -147,14 +147,14 @@ public final class ConnectionOptionsArgs extends com.pulumi.resources.ResourceAr
     }
 
     /**
-     * OpenID Connect and Okta Workforce connections can automatically map claims received from the identity provider (IdP). You can configure this mapping through a library template provided by Auth0 or by entering your own template directly. Click [here](https://auth0.com/docs/authenticate/identity-providers/enterprise-identity-providers/configure-pkce-claim-mapping-for-oidc#map-claims-for-oidc-connections) for more info.
+     * OpenID Connect and Okta Workforce connections can automatically map claims received from the identity provider (IdP). Only applicable when strategy=oidc or okta. You can configure this mapping through a library template provided by Auth0 or by entering your own template directly. Click [here](https://auth0.com/docs/authenticate/identity-providers/enterprise-identity-providers/configure-pkce-claim-mapping-for-oidc#map-claims-for-oidc-connections) for more info.
      * 
      */
     @Import(name="attributeMap")
     private @Nullable Output<ConnectionOptionsAttributeMapArgs> attributeMap;
 
     /**
-     * @return OpenID Connect and Okta Workforce connections can automatically map claims received from the identity provider (IdP). You can configure this mapping through a library template provided by Auth0 or by entering your own template directly. Click [here](https://auth0.com/docs/authenticate/identity-providers/enterprise-identity-providers/configure-pkce-claim-mapping-for-oidc#map-claims-for-oidc-connections) for more info.
+     * @return OpenID Connect and Okta Workforce connections can automatically map claims received from the identity provider (IdP). Only applicable when strategy=oidc or okta. You can configure this mapping through a library template provided by Auth0 or by entering your own template directly. Click [here](https://auth0.com/docs/authenticate/identity-providers/enterprise-identity-providers/configure-pkce-claim-mapping-for-oidc#map-claims-for-oidc-connections) for more info.
      * 
      */
     public Optional<Output<ConnectionOptionsAttributeMapArgs>> attributeMap() {
@@ -684,6 +684,21 @@ public final class ConnectionOptionsArgs extends com.pulumi.resources.ResourceAr
      */
     public Optional<Output<Boolean>> forwardRequestInfo() {
         return Optional.ofNullable(this.forwardRequestInfo);
+    }
+
+    /**
+     * Custom OAuth 2.0 scopes to request from Google, in addition to the permissions in `scopes`. Only applicable when strategy=google-oauth2. Set to an empty list to remove all of them.
+     * 
+     */
+    @Import(name="freeformScopes")
+    private @Nullable Output<List<String>> freeformScopes;
+
+    /**
+     * @return Custom OAuth 2.0 scopes to request from Google, in addition to the permissions in `scopes`. Only applicable when strategy=google-oauth2. Set to an empty list to remove all of them.
+     * 
+     */
+    public Optional<Output<List<String>>> freeformScopes() {
+        return Optional.ofNullable(this.freeformScopes);
     }
 
     /**
@@ -1317,14 +1332,14 @@ public final class ConnectionOptionsArgs extends com.pulumi.resources.ResourceAr
     }
 
     /**
-     * Permissions to grant to the connection. Within the Auth0 dashboard these appear under the &#34;Attributes&#34; and &#34;Extended Attributes&#34; sections. Some examples: `basicProfile`, `extProfile`, `extNestedGroups`, etc.
+     * Permissions to grant to the connection. Within the Auth0 dashboard these appear under the &#34;Attributes&#34; and &#34;Extended Attributes&#34; sections. Some examples: `basicProfile`, `extProfile`, `extNestedGroups`, etc. For strategy=google-oauth2, set custom scope URLs in `freeformScopes` instead.
      * 
      */
     @Import(name="scopes")
     private @Nullable Output<List<String>> scopes;
 
     /**
-     * @return Permissions to grant to the connection. Within the Auth0 dashboard these appear under the &#34;Attributes&#34; and &#34;Extended Attributes&#34; sections. Some examples: `basicProfile`, `extProfile`, `extNestedGroups`, etc.
+     * @return Permissions to grant to the connection. Within the Auth0 dashboard these appear under the &#34;Attributes&#34; and &#34;Extended Attributes&#34; sections. Some examples: `basicProfile`, `extProfile`, `extNestedGroups`, etc. For strategy=google-oauth2, set custom scope URLs in `freeformScopes` instead.
      * 
      */
     public Optional<Output<List<String>>> scopes() {
@@ -1932,6 +1947,7 @@ public final class ConnectionOptionsArgs extends com.pulumi.resources.ResourceAr
         this.federatedConnectionsAccessTokens = $.federatedConnectionsAccessTokens;
         this.fieldsMap = $.fieldsMap;
         this.forwardRequestInfo = $.forwardRequestInfo;
+        this.freeformScopes = $.freeformScopes;
         this.from = $.from;
         this.gatewayAuthentication = $.gatewayAuthentication;
         this.gatewayUrl = $.gatewayUrl;
@@ -2190,7 +2206,7 @@ public final class ConnectionOptionsArgs extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param attributeMap OpenID Connect and Okta Workforce connections can automatically map claims received from the identity provider (IdP). You can configure this mapping through a library template provided by Auth0 or by entering your own template directly. Click [here](https://auth0.com/docs/authenticate/identity-providers/enterprise-identity-providers/configure-pkce-claim-mapping-for-oidc#map-claims-for-oidc-connections) for more info.
+         * @param attributeMap OpenID Connect and Okta Workforce connections can automatically map claims received from the identity provider (IdP). Only applicable when strategy=oidc or okta. You can configure this mapping through a library template provided by Auth0 or by entering your own template directly. Click [here](https://auth0.com/docs/authenticate/identity-providers/enterprise-identity-providers/configure-pkce-claim-mapping-for-oidc#map-claims-for-oidc-connections) for more info.
          * 
          * @return builder
          * 
@@ -2201,7 +2217,7 @@ public final class ConnectionOptionsArgs extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param attributeMap OpenID Connect and Okta Workforce connections can automatically map claims received from the identity provider (IdP). You can configure this mapping through a library template provided by Auth0 or by entering your own template directly. Click [here](https://auth0.com/docs/authenticate/identity-providers/enterprise-identity-providers/configure-pkce-claim-mapping-for-oidc#map-claims-for-oidc-connections) for more info.
+         * @param attributeMap OpenID Connect and Okta Workforce connections can automatically map claims received from the identity provider (IdP). Only applicable when strategy=oidc or okta. You can configure this mapping through a library template provided by Auth0 or by entering your own template directly. Click [here](https://auth0.com/docs/authenticate/identity-providers/enterprise-identity-providers/configure-pkce-claim-mapping-for-oidc#map-claims-for-oidc-connections) for more info.
          * 
          * @return builder
          * 
@@ -2983,6 +2999,37 @@ public final class ConnectionOptionsArgs extends com.pulumi.resources.ResourceAr
          */
         public Builder forwardRequestInfo(Boolean forwardRequestInfo) {
             return forwardRequestInfo(Output.of(forwardRequestInfo));
+        }
+
+        /**
+         * @param freeformScopes Custom OAuth 2.0 scopes to request from Google, in addition to the permissions in `scopes`. Only applicable when strategy=google-oauth2. Set to an empty list to remove all of them.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder freeformScopes(@Nullable Output<List<String>> freeformScopes) {
+            $.freeformScopes = freeformScopes;
+            return this;
+        }
+
+        /**
+         * @param freeformScopes Custom OAuth 2.0 scopes to request from Google, in addition to the permissions in `scopes`. Only applicable when strategy=google-oauth2. Set to an empty list to remove all of them.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder freeformScopes(List<String> freeformScopes) {
+            return freeformScopes(Output.of(freeformScopes));
+        }
+
+        /**
+         * @param freeformScopes Custom OAuth 2.0 scopes to request from Google, in addition to the permissions in `scopes`. Only applicable when strategy=google-oauth2. Set to an empty list to remove all of them.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder freeformScopes(String... freeformScopes) {
+            return freeformScopes(List.of(freeformScopes));
         }
 
         /**
@@ -3918,7 +3965,7 @@ public final class ConnectionOptionsArgs extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param scopes Permissions to grant to the connection. Within the Auth0 dashboard these appear under the &#34;Attributes&#34; and &#34;Extended Attributes&#34; sections. Some examples: `basicProfile`, `extProfile`, `extNestedGroups`, etc.
+         * @param scopes Permissions to grant to the connection. Within the Auth0 dashboard these appear under the &#34;Attributes&#34; and &#34;Extended Attributes&#34; sections. Some examples: `basicProfile`, `extProfile`, `extNestedGroups`, etc. For strategy=google-oauth2, set custom scope URLs in `freeformScopes` instead.
          * 
          * @return builder
          * 
@@ -3929,7 +3976,7 @@ public final class ConnectionOptionsArgs extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param scopes Permissions to grant to the connection. Within the Auth0 dashboard these appear under the &#34;Attributes&#34; and &#34;Extended Attributes&#34; sections. Some examples: `basicProfile`, `extProfile`, `extNestedGroups`, etc.
+         * @param scopes Permissions to grant to the connection. Within the Auth0 dashboard these appear under the &#34;Attributes&#34; and &#34;Extended Attributes&#34; sections. Some examples: `basicProfile`, `extProfile`, `extNestedGroups`, etc. For strategy=google-oauth2, set custom scope URLs in `freeformScopes` instead.
          * 
          * @return builder
          * 
@@ -3939,7 +3986,7 @@ public final class ConnectionOptionsArgs extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param scopes Permissions to grant to the connection. Within the Auth0 dashboard these appear under the &#34;Attributes&#34; and &#34;Extended Attributes&#34; sections. Some examples: `basicProfile`, `extProfile`, `extNestedGroups`, etc.
+         * @param scopes Permissions to grant to the connection. Within the Auth0 dashboard these appear under the &#34;Attributes&#34; and &#34;Extended Attributes&#34; sections. Some examples: `basicProfile`, `extProfile`, `extNestedGroups`, etc. For strategy=google-oauth2, set custom scope URLs in `freeformScopes` instead.
          * 
          * @return builder
          * 

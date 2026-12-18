@@ -106,6 +106,8 @@ import com.pulumi.auth0.inputs.GetUserConnectedAccountsPlainArgs;
 import com.pulumi.auth0.inputs.GetUserOrganizationsArgs;
 import com.pulumi.auth0.inputs.GetUserOrganizationsPlainArgs;
 import com.pulumi.auth0.inputs.GetUserPlainArgs;
+import com.pulumi.auth0.inputs.GetWorkloadIdentityIssuerArgs;
+import com.pulumi.auth0.inputs.GetWorkloadIdentityIssuerPlainArgs;
 import com.pulumi.auth0.outputs.GetActionModuleActionsResult;
 import com.pulumi.auth0.outputs.GetActionModuleResult;
 import com.pulumi.auth0.outputs.GetActionModuleVersionResult;
@@ -164,6 +166,7 @@ import com.pulumi.auth0.outputs.GetUserAttributeProfileResult;
 import com.pulumi.auth0.outputs.GetUserConnectedAccountsResult;
 import com.pulumi.auth0.outputs.GetUserOrganizationsResult;
 import com.pulumi.auth0.outputs.GetUserResult;
+import com.pulumi.auth0.outputs.GetWorkloadIdentityIssuerResult;
 import com.pulumi.core.Output;
 import com.pulumi.core.TypeShape;
 import com.pulumi.deployment.Deployment;
@@ -12791,5 +12794,327 @@ public final class Auth0Functions {
      */
     public static CompletableFuture<GetUserOrganizationsResult> getUserOrganizationsPlain(GetUserOrganizationsPlainArgs args, InvokeOptions options) {
         return Deployment.getInstance().invokeAsync("auth0:index/getUserOrganizations:getUserOrganizations", TypeShape.of(GetUserOrganizationsResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Data source to retrieve a workload identity issuer by `issuerId` or by `issuer`. (EA only)
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.auth0.Auth0Functions;
+     * import com.pulumi.auth0.inputs.GetWorkloadIdentityIssuerArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         // Find an issuer by its ID.
+     *         final var byId = Auth0Functions.getWorkloadIdentityIssuer(GetWorkloadIdentityIssuerArgs.builder()
+     *             .issuerId("wii_XXXXXXXXXXXXXXXXXXXXXX")
+     *             .build());
+     * 
+     *         // Find an issuer by its issuer URL.
+     *         final var byUrl = Auth0Functions.getWorkloadIdentityIssuer(GetWorkloadIdentityIssuerArgs.builder()
+     *             .issuer("https://token.actions.githubusercontent.com")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetWorkloadIdentityIssuerResult> getWorkloadIdentityIssuer() {
+        return getWorkloadIdentityIssuer(GetWorkloadIdentityIssuerArgs.Empty, InvokeOptions.Empty);
+    }
+    /**
+     * Data source to retrieve a workload identity issuer by `issuerId` or by `issuer`. (EA only)
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.auth0.Auth0Functions;
+     * import com.pulumi.auth0.inputs.GetWorkloadIdentityIssuerArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         // Find an issuer by its ID.
+     *         final var byId = Auth0Functions.getWorkloadIdentityIssuer(GetWorkloadIdentityIssuerArgs.builder()
+     *             .issuerId("wii_XXXXXXXXXXXXXXXXXXXXXX")
+     *             .build());
+     * 
+     *         // Find an issuer by its issuer URL.
+     *         final var byUrl = Auth0Functions.getWorkloadIdentityIssuer(GetWorkloadIdentityIssuerArgs.builder()
+     *             .issuer("https://token.actions.githubusercontent.com")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetWorkloadIdentityIssuerResult> getWorkloadIdentityIssuerPlain() {
+        return getWorkloadIdentityIssuerPlain(GetWorkloadIdentityIssuerPlainArgs.Empty, InvokeOptions.Empty);
+    }
+    /**
+     * Data source to retrieve a workload identity issuer by `issuerId` or by `issuer`. (EA only)
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.auth0.Auth0Functions;
+     * import com.pulumi.auth0.inputs.GetWorkloadIdentityIssuerArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         // Find an issuer by its ID.
+     *         final var byId = Auth0Functions.getWorkloadIdentityIssuer(GetWorkloadIdentityIssuerArgs.builder()
+     *             .issuerId("wii_XXXXXXXXXXXXXXXXXXXXXX")
+     *             .build());
+     * 
+     *         // Find an issuer by its issuer URL.
+     *         final var byUrl = Auth0Functions.getWorkloadIdentityIssuer(GetWorkloadIdentityIssuerArgs.builder()
+     *             .issuer("https://token.actions.githubusercontent.com")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetWorkloadIdentityIssuerResult> getWorkloadIdentityIssuer(GetWorkloadIdentityIssuerArgs args) {
+        return getWorkloadIdentityIssuer(args, InvokeOptions.Empty);
+    }
+    /**
+     * Data source to retrieve a workload identity issuer by `issuerId` or by `issuer`. (EA only)
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.auth0.Auth0Functions;
+     * import com.pulumi.auth0.inputs.GetWorkloadIdentityIssuerArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         // Find an issuer by its ID.
+     *         final var byId = Auth0Functions.getWorkloadIdentityIssuer(GetWorkloadIdentityIssuerArgs.builder()
+     *             .issuerId("wii_XXXXXXXXXXXXXXXXXXXXXX")
+     *             .build());
+     * 
+     *         // Find an issuer by its issuer URL.
+     *         final var byUrl = Auth0Functions.getWorkloadIdentityIssuer(GetWorkloadIdentityIssuerArgs.builder()
+     *             .issuer("https://token.actions.githubusercontent.com")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetWorkloadIdentityIssuerResult> getWorkloadIdentityIssuerPlain(GetWorkloadIdentityIssuerPlainArgs args) {
+        return getWorkloadIdentityIssuerPlain(args, InvokeOptions.Empty);
+    }
+    /**
+     * Data source to retrieve a workload identity issuer by `issuerId` or by `issuer`. (EA only)
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.auth0.Auth0Functions;
+     * import com.pulumi.auth0.inputs.GetWorkloadIdentityIssuerArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         // Find an issuer by its ID.
+     *         final var byId = Auth0Functions.getWorkloadIdentityIssuer(GetWorkloadIdentityIssuerArgs.builder()
+     *             .issuerId("wii_XXXXXXXXXXXXXXXXXXXXXX")
+     *             .build());
+     * 
+     *         // Find an issuer by its issuer URL.
+     *         final var byUrl = Auth0Functions.getWorkloadIdentityIssuer(GetWorkloadIdentityIssuerArgs.builder()
+     *             .issuer("https://token.actions.githubusercontent.com")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetWorkloadIdentityIssuerResult> getWorkloadIdentityIssuer(GetWorkloadIdentityIssuerArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("auth0:index/getWorkloadIdentityIssuer:getWorkloadIdentityIssuer", TypeShape.of(GetWorkloadIdentityIssuerResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Data source to retrieve a workload identity issuer by `issuerId` or by `issuer`. (EA only)
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.auth0.Auth0Functions;
+     * import com.pulumi.auth0.inputs.GetWorkloadIdentityIssuerArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         // Find an issuer by its ID.
+     *         final var byId = Auth0Functions.getWorkloadIdentityIssuer(GetWorkloadIdentityIssuerArgs.builder()
+     *             .issuerId("wii_XXXXXXXXXXXXXXXXXXXXXX")
+     *             .build());
+     * 
+     *         // Find an issuer by its issuer URL.
+     *         final var byUrl = Auth0Functions.getWorkloadIdentityIssuer(GetWorkloadIdentityIssuerArgs.builder()
+     *             .issuer("https://token.actions.githubusercontent.com")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetWorkloadIdentityIssuerResult> getWorkloadIdentityIssuer(GetWorkloadIdentityIssuerArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("auth0:index/getWorkloadIdentityIssuer:getWorkloadIdentityIssuer", TypeShape.of(GetWorkloadIdentityIssuerResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Data source to retrieve a workload identity issuer by `issuerId` or by `issuer`. (EA only)
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.auth0.Auth0Functions;
+     * import com.pulumi.auth0.inputs.GetWorkloadIdentityIssuerArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         // Find an issuer by its ID.
+     *         final var byId = Auth0Functions.getWorkloadIdentityIssuer(GetWorkloadIdentityIssuerArgs.builder()
+     *             .issuerId("wii_XXXXXXXXXXXXXXXXXXXXXX")
+     *             .build());
+     * 
+     *         // Find an issuer by its issuer URL.
+     *         final var byUrl = Auth0Functions.getWorkloadIdentityIssuer(GetWorkloadIdentityIssuerArgs.builder()
+     *             .issuer("https://token.actions.githubusercontent.com")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetWorkloadIdentityIssuerResult> getWorkloadIdentityIssuerPlain(GetWorkloadIdentityIssuerPlainArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("auth0:index/getWorkloadIdentityIssuer:getWorkloadIdentityIssuer", TypeShape.of(GetWorkloadIdentityIssuerResult.class), args, Utilities.withVersion(options));
     }
 }

@@ -76,7 +76,7 @@ type LookupResourceServerResult struct {
 	AllowOnlineAccessWithEphemeralSessions bool `pulumi:"allowOnlineAccessWithEphemeralSessions"`
 	// Authorization details for this resource server.
 	AuthorizationDetails []GetResourceServerAuthorizationDetail `pulumi:"authorizationDetails"`
-	// Authorization policy for the resource server.(EA Only)
+	// Authorization policy for the resource server. Omit the block to keep the current policy. Declare an empty `authorizationPolicy {}` block to remove the policy on the API. (EA Only)
 	AuthorizationPolicies []GetResourceServerAuthorizationPolicy `pulumi:"authorizationPolicies"`
 	// The ID of the client associated with this resource server. If a client has been created and linked to this resource server, this field will be populated with that client's ID.
 	ClientId string `pulumi:"clientId"`
@@ -183,7 +183,7 @@ func (o LookupResourceServerResultOutput) AuthorizationDetails() GetResourceServ
 	}).(GetResourceServerAuthorizationDetailArrayOutput)
 }
 
-// Authorization policy for the resource server.(EA Only)
+// Authorization policy for the resource server. Omit the block to keep the current policy. Declare an empty `authorizationPolicy {}` block to remove the policy on the API. (EA Only)
 func (o LookupResourceServerResultOutput) AuthorizationPolicies() GetResourceServerAuthorizationPolicyArrayOutput {
 	return o.ApplyT(func(v LookupResourceServerResult) []GetResourceServerAuthorizationPolicy {
 		return v.AuthorizationPolicies

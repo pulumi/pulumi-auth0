@@ -182,7 +182,7 @@ namespace Pulumi.Auth0
         public Output<ImmutableArray<Outputs.ResourceServerAuthorizationDetail>> AuthorizationDetails { get; private set; } = null!;
 
         /// <summary>
-        /// Authorization policy for the resource server.(EA Only)
+        /// Authorization policy for the resource server. Omit the block to keep the current policy. Declare an empty `AuthorizationPolicy {}` block to remove the policy on the API. (EA Only)
         /// </summary>
         [Output("authorizationPolicy")]
         public Output<Outputs.ResourceServerAuthorizationPolicy> AuthorizationPolicy { get; private set; } = null!;
@@ -324,6 +324,10 @@ namespace Pulumi.Auth0
             var defaultOptions = new CustomResourceOptions
             {
                 Version = Utilities.Version,
+                AdditionalSecretOutputs =
+                {
+                    "signingSecret",
+                },
             };
             var merged = CustomResourceOptions.Merge(defaultOptions, options);
             // Override the ID if one was specified for consistency with other language SDKs.
@@ -384,7 +388,7 @@ namespace Pulumi.Auth0
         }
 
         /// <summary>
-        /// Authorization policy for the resource server.(EA Only)
+        /// Authorization policy for the resource server. Omit the block to keep the current policy. Declare an empty `AuthorizationPolicy {}` block to remove the policy on the API. (EA Only)
         /// </summary>
         [Input("authorizationPolicy")]
         public Input<Inputs.ResourceServerAuthorizationPolicyArgs>? AuthorizationPolicy { get; set; }
@@ -431,11 +435,21 @@ namespace Pulumi.Auth0
         [Input("signingAlg")]
         public Input<string>? SigningAlg { get; set; }
 
+        [Input("signingSecret")]
+        private Input<string>? _signingSecret;
+
         /// <summary>
         /// Secret used to sign tokens when using symmetric algorithms (HS256).
         /// </summary>
-        [Input("signingSecret")]
-        public Input<string>? SigningSecret { get; set; }
+        public Input<string>? SigningSecret
+        {
+            get => _signingSecret;
+            set
+            {
+                var emptySecret = Output.CreateSecret(0);
+                _signingSecret = Output.Tuple<Input<string>?, int>(value, emptySecret).Apply(t => t.Item1);
+            }
+        }
 
         /// <summary>
         /// Indicates whether to skip user consent for applications flagged as first party.
@@ -536,7 +550,7 @@ namespace Pulumi.Auth0
         }
 
         /// <summary>
-        /// Authorization policy for the resource server.(EA Only)
+        /// Authorization policy for the resource server. Omit the block to keep the current policy. Declare an empty `AuthorizationPolicy {}` block to remove the policy on the API. (EA Only)
         /// </summary>
         [Input("authorizationPolicy")]
         public Input<Inputs.ResourceServerAuthorizationPolicyGetArgs>? AuthorizationPolicy { get; set; }
@@ -595,11 +609,21 @@ namespace Pulumi.Auth0
         [Input("signingAlg")]
         public Input<string>? SigningAlg { get; set; }
 
+        [Input("signingSecret")]
+        private Input<string>? _signingSecret;
+
         /// <summary>
         /// Secret used to sign tokens when using symmetric algorithms (HS256).
         /// </summary>
-        [Input("signingSecret")]
-        public Input<string>? SigningSecret { get; set; }
+        public Input<string>? SigningSecret
+        {
+            get => _signingSecret;
+            set
+            {
+                var emptySecret = Output.CreateSecret(0);
+                _signingSecret = Output.Tuple<Input<string>?, int>(value, emptySecret).Apply(t => t.Item1);
+            }
+        }
 
         /// <summary>
         /// Indicates whether to skip user consent for applications flagged as first party.

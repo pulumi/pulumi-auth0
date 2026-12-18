@@ -151,7 +151,7 @@ type ResourceServer struct {
 	AllowOnlineAccessWithEphemeralSessions pulumi.BoolOutput `pulumi:"allowOnlineAccessWithEphemeralSessions"`
 	// Authorization details for this resource server.
 	AuthorizationDetails ResourceServerAuthorizationDetailArrayOutput `pulumi:"authorizationDetails"`
-	// Authorization policy for the resource server.(EA Only)
+	// Authorization policy for the resource server. Omit the block to keep the current policy. Declare an empty `authorizationPolicy {}` block to remove the policy on the API. (EA Only)
 	AuthorizationPolicy ResourceServerAuthorizationPolicyOutput `pulumi:"authorizationPolicy"`
 	// The ID of the client associated with this resource server. If a client has been created and linked to this resource server, this field will be populated with that client's ID.
 	ClientId pulumi.StringOutput `pulumi:"clientId"`
@@ -203,6 +203,13 @@ func NewResourceServer(ctx *pulumi.Context,
 	if args.Identifier == nil {
 		return nil, errors.New("invalid value for required argument 'Identifier'")
 	}
+	if args.SigningSecret != nil {
+		args.SigningSecret = pulumi.ToSecret(args.SigningSecret).(pulumi.StringPtrInput)
+	}
+	secrets := pulumi.AdditionalSecretOutputs([]string{
+		"signingSecret",
+	})
+	opts = append(opts, secrets)
 	opts = internal.PkgResourceDefaultOpts(opts)
 	var resource ResourceServer
 	err := ctx.RegisterResource("auth0:index/resourceServer:ResourceServer", name, args, &resource, opts...)
@@ -236,7 +243,7 @@ type resourceServerState struct {
 	AllowOnlineAccessWithEphemeralSessions *bool `pulumi:"allowOnlineAccessWithEphemeralSessions"`
 	// Authorization details for this resource server.
 	AuthorizationDetails []ResourceServerAuthorizationDetail `pulumi:"authorizationDetails"`
-	// Authorization policy for the resource server.(EA Only)
+	// Authorization policy for the resource server. Omit the block to keep the current policy. Declare an empty `authorizationPolicy {}` block to remove the policy on the API. (EA Only)
 	AuthorizationPolicy *ResourceServerAuthorizationPolicy `pulumi:"authorizationPolicy"`
 	// The ID of the client associated with this resource server. If a client has been created and linked to this resource server, this field will be populated with that client's ID.
 	ClientId *string `pulumi:"clientId"`
@@ -289,7 +296,7 @@ type ResourceServerState struct {
 	AllowOnlineAccessWithEphemeralSessions pulumi.BoolPtrInput
 	// Authorization details for this resource server.
 	AuthorizationDetails ResourceServerAuthorizationDetailArrayInput
-	// Authorization policy for the resource server.(EA Only)
+	// Authorization policy for the resource server. Omit the block to keep the current policy. Declare an empty `authorizationPolicy {}` block to remove the policy on the API. (EA Only)
 	AuthorizationPolicy ResourceServerAuthorizationPolicyPtrInput
 	// The ID of the client associated with this resource server. If a client has been created and linked to this resource server, this field will be populated with that client's ID.
 	ClientId pulumi.StringPtrInput
@@ -352,7 +359,7 @@ type resourceServerArgs struct {
 	AllowOnlineAccessWithEphemeralSessions *bool `pulumi:"allowOnlineAccessWithEphemeralSessions"`
 	// Authorization details for this resource server.
 	AuthorizationDetails []ResourceServerAuthorizationDetail `pulumi:"authorizationDetails"`
-	// Authorization policy for the resource server.(EA Only)
+	// Authorization policy for the resource server. Omit the block to keep the current policy. Declare an empty `authorizationPolicy {}` block to remove the policy on the API. (EA Only)
 	AuthorizationPolicy *ResourceServerAuthorizationPolicy `pulumi:"authorizationPolicy"`
 	// Consent policy for this resource server. Options include `transactional-authorization-with-mfa`, or `null` to disable.
 	ConsentPolicy *string `pulumi:"consentPolicy"`
@@ -402,7 +409,7 @@ type ResourceServerArgs struct {
 	AllowOnlineAccessWithEphemeralSessions pulumi.BoolPtrInput
 	// Authorization details for this resource server.
 	AuthorizationDetails ResourceServerAuthorizationDetailArrayInput
-	// Authorization policy for the resource server.(EA Only)
+	// Authorization policy for the resource server. Omit the block to keep the current policy. Declare an empty `authorizationPolicy {}` block to remove the policy on the API. (EA Only)
 	AuthorizationPolicy ResourceServerAuthorizationPolicyPtrInput
 	// Consent policy for this resource server. Options include `transactional-authorization-with-mfa`, or `null` to disable.
 	ConsentPolicy pulumi.StringPtrInput
@@ -552,7 +559,7 @@ func (o ResourceServerOutput) AuthorizationDetails() ResourceServerAuthorization
 	return o.ApplyT(func(v *ResourceServer) ResourceServerAuthorizationDetailArrayOutput { return v.AuthorizationDetails }).(ResourceServerAuthorizationDetailArrayOutput)
 }
 
-// Authorization policy for the resource server.(EA Only)
+// Authorization policy for the resource server. Omit the block to keep the current policy. Declare an empty `authorizationPolicy {}` block to remove the policy on the API. (EA Only)
 func (o ResourceServerOutput) AuthorizationPolicy() ResourceServerAuthorizationPolicyOutput {
 	return o.ApplyT(func(v *ResourceServer) ResourceServerAuthorizationPolicyOutput { return v.AuthorizationPolicy }).(ResourceServerAuthorizationPolicyOutput)
 }

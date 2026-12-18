@@ -9,6 +9,7 @@ import com.pulumi.auth0.inputs.ClientState;
 import com.pulumi.auth0.outputs.ClientAddons;
 import com.pulumi.auth0.outputs.ClientAnonymousSessions;
 import com.pulumi.auth0.outputs.ClientB2bIntegrationConfiguration;
+import com.pulumi.auth0.outputs.ClientClientAuthenticationMethods;
 import com.pulumi.auth0.outputs.ClientDefaultOrganization;
 import com.pulumi.auth0.outputs.ClientExpressConfiguration;
 import com.pulumi.auth0.outputs.ClientFedcmLogin;
@@ -136,18 +137,18 @@ public class Client extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.anonymousSessions);
     }
     /**
-     * Type of application the client represents. Possible values are: `native`, `spa`, `regularWeb`, `nonInteractive`, `resourceServer`,`ssoIntegration`. Specific SSO integrations types accepted as well are: `rms`, `box`, `cloudbees`, `concur`, `dropbox`, `mscrm`, `echosign`, `egnyte`, `newrelic`, `office365`, `salesforce`, `sentry`, `sharepoint`, `slack`, `springcm`, `zendesk`, `zoom`, `expressConfiguration`
+     * Type of application the client represents. Possible values are: `native`, `spa`, `regularWeb`, `nonInteractive`, `resourceServer`,`ssoIntegration`. Specific SSO integrations types accepted as well are: `rms`, `box`, `cloudbees`, `concur`, `dropbox`, `mscrm`, `echosign`, `egnyte`, `newrelic`, `office365`, `salesforce`, `sentry`, `sharepoint`, `slack`, `springcm`, `zendesk`, `zoom`, `expressConfiguration`. Defaults to `nonInteractive` when `client_authentication_methods.workload_federation` is set.
      * 
      */
     @Export(name="appType", refs={String.class}, tree="[0]")
-    private Output</* @Nullable */ String> appType;
+    private Output<String> appType;
 
     /**
-     * @return Type of application the client represents. Possible values are: `native`, `spa`, `regularWeb`, `nonInteractive`, `resourceServer`,`ssoIntegration`. Specific SSO integrations types accepted as well are: `rms`, `box`, `cloudbees`, `concur`, `dropbox`, `mscrm`, `echosign`, `egnyte`, `newrelic`, `office365`, `salesforce`, `sentry`, `sharepoint`, `slack`, `springcm`, `zendesk`, `zoom`, `expressConfiguration`
+     * @return Type of application the client represents. Possible values are: `native`, `spa`, `regularWeb`, `nonInteractive`, `resourceServer`,`ssoIntegration`. Specific SSO integrations types accepted as well are: `rms`, `box`, `cloudbees`, `concur`, `dropbox`, `mscrm`, `echosign`, `egnyte`, `newrelic`, `office365`, `salesforce`, `sentry`, `sharepoint`, `slack`, `springcm`, `zendesk`, `zoom`, `expressConfiguration`. Defaults to `nonInteractive` when `client_authentication_methods.workload_federation` is set.
      * 
      */
-    public Output<Optional<String>> appType() {
-        return Codegen.optional(this.appType);
+    public Output<String> appType() {
+        return this.appType;
     }
     /**
      * List of notification channels enabled for CIBA (Client-Initiated Backchannel Authentication) requests initiated by this client. Valid values are `guardian-push`, `email`, and `my-account`.The order is significant as this is the order in which notification channels will be evaluated.
@@ -204,6 +205,20 @@ public class Client extends com.pulumi.resources.CustomResource {
      */
     public Output<Optional<List<String>>> clientAliases() {
         return Codegen.optional(this.clientAliases);
+    }
+    /**
+     * Currently this block supports methods that Auth0 accepts only during client creation. All other client authentication methods are managed in the `auth0.ClientCredentials` resource.
+     * 
+     */
+    @Export(name="clientAuthenticationMethods", refs={ClientClientAuthenticationMethods.class}, tree="[0]")
+    private Output</* @Nullable */ ClientClientAuthenticationMethods> clientAuthenticationMethods;
+
+    /**
+     * @return Currently this block supports methods that Auth0 accepts only during client creation. All other client authentication methods are managed in the `auth0.ClientCredentials` resource.
+     * 
+     */
+    public Output<Optional<ClientClientAuthenticationMethods>> clientAuthenticationMethods() {
+        return Codegen.optional(this.clientAuthenticationMethods);
     }
     /**
      * The ID of the client. If not provided, Auth0 will generate one automatically. Use this to specify a custom client ID for migration or tenant-copy scenarios. Requires feature flag to be enabled on the tenant.

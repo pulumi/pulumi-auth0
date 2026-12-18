@@ -465,6 +465,11 @@ export const getUserOrganizations: typeof import("./getUserOrganizations").getUs
 export const getUserOrganizationsOutput: typeof import("./getUserOrganizations").getUserOrganizationsOutput = null as any;
 utilities.lazyLoad(exports, ["getUserOrganizations","getUserOrganizationsOutput"], () => require("./getUserOrganizations"));
 
+export { GetWorkloadIdentityIssuerArgs, GetWorkloadIdentityIssuerResult, GetWorkloadIdentityIssuerOutputArgs } from "./getWorkloadIdentityIssuer";
+export const getWorkloadIdentityIssuer: typeof import("./getWorkloadIdentityIssuer").getWorkloadIdentityIssuer = null as any;
+export const getWorkloadIdentityIssuerOutput: typeof import("./getWorkloadIdentityIssuer").getWorkloadIdentityIssuerOutput = null as any;
+utilities.lazyLoad(exports, ["getWorkloadIdentityIssuer","getWorkloadIdentityIssuerOutput"], () => require("./getWorkloadIdentityIssuer"));
+
 export { GuardianArgs, GuardianState } from "./guardian";
 export type Guardian = import("./guardian").Guardian;
 export const Guardian: typeof import("./guardian").Guardian = null as any;
@@ -723,6 +728,11 @@ export type UserRoles = import("./userRoles").UserRoles;
 export const UserRoles: typeof import("./userRoles").UserRoles = null as any;
 utilities.lazyLoad(exports, ["UserRoles"], () => require("./userRoles"));
 
+export { WorkloadIdentityIssuerArgs, WorkloadIdentityIssuerState } from "./workloadIdentityIssuer";
+export type WorkloadIdentityIssuer = import("./workloadIdentityIssuer").WorkloadIdentityIssuer;
+export const WorkloadIdentityIssuer: typeof import("./workloadIdentityIssuer").WorkloadIdentityIssuer = null as any;
+utilities.lazyLoad(exports, ["WorkloadIdentityIssuer"], () => require("./workloadIdentityIssuer"));
+
 
 // Export sub-modules:
 import * as config from "./config";
@@ -907,6 +917,8 @@ const _module = {
                 return new UserRole(name, <any>undefined, { urn })
             case "auth0:index/userRoles:UserRoles":
                 return new UserRoles(name, <any>undefined, { urn })
+            case "auth0:index/workloadIdentityIssuer:WorkloadIdentityIssuer":
+                return new WorkloadIdentityIssuer(name, <any>undefined, { urn })
             default:
                 throw new Error(`unknown resource type ${type}`);
         }
@@ -997,6 +1009,7 @@ pulumi.runtime.registerResourceModule("auth0", "index/userPermission", _module)
 pulumi.runtime.registerResourceModule("auth0", "index/userPermissions", _module)
 pulumi.runtime.registerResourceModule("auth0", "index/userRole", _module)
 pulumi.runtime.registerResourceModule("auth0", "index/userRoles", _module)
+pulumi.runtime.registerResourceModule("auth0", "index/workloadIdentityIssuer", _module)
 pulumi.runtime.registerResourcePackage("auth0", {
     version: utilities.getVersion(),
     constructProvider: (name: string, type: string, urn: string): pulumi.ProviderResource => {

@@ -16,7 +16,16 @@ namespace Pulumi.Auth0.Inputs
         public Input<string> Cert { get; set; } = null!;
 
         [Input("key", required: true)]
-        public Input<string> Key { get; set; } = null!;
+        private Input<string>? _key;
+        public Input<string>? Key
+        {
+            get => _key;
+            set
+            {
+                var emptySecret = Output.CreateSecret(0);
+                _key = Output.Tuple<Input<string>?, int>(value, emptySecret).Apply(t => t.Item1);
+            }
+        }
 
         public ConnectionOptionsDecryptionKeyArgs()
         {

@@ -174,7 +174,7 @@ export class ResourceServer extends pulumi.CustomResource {
      */
     declare public readonly authorizationDetails: pulumi.Output<outputs.ResourceServerAuthorizationDetail[]>;
     /**
-     * Authorization policy for the resource server.(EA Only)
+     * Authorization policy for the resource server. Omit the block to keep the current policy. Declare an empty `authorizationPolicy {}` block to remove the policy on the API. (EA Only)
      */
     declare public readonly authorizationPolicy: pulumi.Output<outputs.ResourceServerAuthorizationPolicy>;
     /**
@@ -310,7 +310,7 @@ export class ResourceServer extends pulumi.CustomResource {
             resourceInputs["proofOfPossession"] = args?.proofOfPossession;
             resourceInputs["requireConsentNonRepudiation"] = args?.requireConsentNonRepudiation;
             resourceInputs["signingAlg"] = args?.signingAlg;
-            resourceInputs["signingSecret"] = args?.signingSecret;
+            resourceInputs["signingSecret"] = args?.signingSecret ? pulumi.secret(args.signingSecret) : undefined;
             resourceInputs["skipConsentForVerifiableFirstPartyClients"] = args?.skipConsentForVerifiableFirstPartyClients;
             resourceInputs["subjectTypeAuthorization"] = args?.subjectTypeAuthorization;
             resourceInputs["tokenDialect"] = args?.tokenDialect;
@@ -324,6 +324,8 @@ export class ResourceServer extends pulumi.CustomResource {
             resourceInputs["isSystem"] = undefined /*out*/;
         }
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);
+        const secretOpts = { additionalSecretOutputs: ["signingSecret"] };
+        opts = pulumi.mergeOptions(opts, secretOpts);
         super(ResourceServer.__pulumiType, name, resourceInputs, opts);
     }
 }
@@ -353,7 +355,7 @@ export interface ResourceServerState {
      */
     authorizationDetails?: pulumi.Input<pulumi.Input<inputs.ResourceServerAuthorizationDetail>[] | undefined>;
     /**
-     * Authorization policy for the resource server.(EA Only)
+     * Authorization policy for the resource server. Omit the block to keep the current policy. Declare an empty `authorizationPolicy {}` block to remove the policy on the API. (EA Only)
      */
     authorizationPolicy?: pulumi.Input<inputs.ResourceServerAuthorizationPolicy | undefined>;
     /**
@@ -459,7 +461,7 @@ export interface ResourceServerArgs {
      */
     authorizationDetails?: pulumi.Input<pulumi.Input<inputs.ResourceServerAuthorizationDetail>[] | undefined>;
     /**
-     * Authorization policy for the resource server.(EA Only)
+     * Authorization policy for the resource server. Omit the block to keep the current policy. Declare an empty `authorizationPolicy {}` block to remove the policy on the API. (EA Only)
      */
     authorizationPolicy?: pulumi.Input<inputs.ResourceServerAuthorizationPolicy | undefined>;
     /**

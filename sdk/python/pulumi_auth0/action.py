@@ -40,7 +40,7 @@ class ActionArgs:
         :param pulumi.Input[_builtins.bool] deploy: Deploying an action will create a new immutable version of the action. If the action is currently bound to a trigger, then the system will begin executing the newly deployed version of the action immediately.
         :param pulumi.Input[Sequence[pulumi.Input['ActionModuleArgs']]] modules: List of action modules and their versions that this action depends on.
         :param pulumi.Input[_builtins.str] name: The name of the action.
-        :param pulumi.Input[_builtins.str] runtime: The Node runtime. Possible values are: `node12`, `node16` (not recommended), `node18`, `node22`
+        :param pulumi.Input[_builtins.str] runtime: The Node runtime. Possible values are: `node12`, `node16` (not recommended), `node18`, `node22`, `node26`
         :param pulumi.Input[Sequence[pulumi.Input['ActionSecretArgs']]] secrets: List of secrets that are included in an action or a version of an action. Partial management of secrets is not supported. If the secret block is edited, the whole object is re-provisioned. **Note:** Secret values are persisted in Terraform state as plain text. For better security, consider using `secrets_wo` instead, which supports write-only values and ephemeral variables.
         :param pulumi.Input[_builtins.int] secrets_wo_version: Version number for `secrets_wo` changes. Adding, renaming, or removing a `secrets_wo` entry is detected automatically, but changing only the **value** of an existing secret is not (write-only values are not tracked in state). Increment this value to push value-only changes to the API.
         :param pulumi.Input[Sequence[pulumi.Input['ActionSecretsWoArgs']]] secrets_wos: List of secrets for the action (write-only). Secret values are only available during resource creation and update, and are **not** stored in Terraform state. Adding, renaming, or removing an entry is applied automatically; to change only the value of an existing secret, bump the `secrets_wo_version` attribute. To remove all secrets, delete the `secrets_wo` blocks together with the `secrets_wo_version` attribute. This is an ordered list, so reordering the blocks is treated as a change. Conflicts with `secrets`.
@@ -140,7 +140,7 @@ class ActionArgs:
     @pulumi.getter
     def runtime(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The Node runtime. Possible values are: `node12`, `node16` (not recommended), `node18`, `node22`
+        The Node runtime. Possible values are: `node12`, `node16` (not recommended), `node18`, `node22`, `node26`
         """
         return pulumi.get(self, "runtime")
 
@@ -208,7 +208,7 @@ class _ActionState:
         :param pulumi.Input[_builtins.bool] deploy: Deploying an action will create a new immutable version of the action. If the action is currently bound to a trigger, then the system will begin executing the newly deployed version of the action immediately.
         :param pulumi.Input[Sequence[pulumi.Input['ActionModuleArgs']]] modules: List of action modules and their versions that this action depends on.
         :param pulumi.Input[_builtins.str] name: The name of the action.
-        :param pulumi.Input[_builtins.str] runtime: The Node runtime. Possible values are: `node12`, `node16` (not recommended), `node18`, `node22`
+        :param pulumi.Input[_builtins.str] runtime: The Node runtime. Possible values are: `node12`, `node16` (not recommended), `node18`, `node22`, `node26`
         :param pulumi.Input[Sequence[pulumi.Input['ActionSecretArgs']]] secrets: List of secrets that are included in an action or a version of an action. Partial management of secrets is not supported. If the secret block is edited, the whole object is re-provisioned. **Note:** Secret values are persisted in Terraform state as plain text. For better security, consider using `secrets_wo` instead, which supports write-only values and ephemeral variables.
         :param pulumi.Input[_builtins.int] secrets_wo_version: Version number for `secrets_wo` changes. Adding, renaming, or removing a `secrets_wo` entry is detected automatically, but changing only the **value** of an existing secret is not (write-only values are not tracked in state). Increment this value to push value-only changes to the API.
         :param pulumi.Input[Sequence[pulumi.Input['ActionSecretsWoArgs']]] secrets_wos: List of secrets for the action (write-only). Secret values are only available during resource creation and update, and are **not** stored in Terraform state. Adding, renaming, or removing an entry is applied automatically; to change only the value of an existing secret, bump the `secrets_wo_version` attribute. To remove all secrets, delete the `secrets_wo` blocks together with the `secrets_wo_version` attribute. This is an ordered list, so reordering the blocks is treated as a change. Conflicts with `secrets`.
@@ -305,7 +305,7 @@ class _ActionState:
     @pulumi.getter
     def runtime(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The Node runtime. Possible values are: `node12`, `node16` (not recommended), `node18`, `node22`
+        The Node runtime. Possible values are: `node12`, `node16` (not recommended), `node18`, `node22`, `node26`
         """
         return pulumi.get(self, "runtime")
 
@@ -505,7 +505,7 @@ class Action(pulumi.CustomResource):
         :param pulumi.Input[_builtins.bool] deploy: Deploying an action will create a new immutable version of the action. If the action is currently bound to a trigger, then the system will begin executing the newly deployed version of the action immediately.
         :param pulumi.Input[Sequence[pulumi.Input[Union['ActionModuleArgs', 'ActionModuleArgsDict', 'outputs.ActionModule']]]] modules: List of action modules and their versions that this action depends on.
         :param pulumi.Input[_builtins.str] name: The name of the action.
-        :param pulumi.Input[_builtins.str] runtime: The Node runtime. Possible values are: `node12`, `node16` (not recommended), `node18`, `node22`
+        :param pulumi.Input[_builtins.str] runtime: The Node runtime. Possible values are: `node12`, `node16` (not recommended), `node18`, `node22`, `node26`
         :param pulumi.Input[Sequence[pulumi.Input[Union['ActionSecretArgs', 'ActionSecretArgsDict', 'outputs.ActionSecret']]]] secrets: List of secrets that are included in an action or a version of an action. Partial management of secrets is not supported. If the secret block is edited, the whole object is re-provisioned. **Note:** Secret values are persisted in Terraform state as plain text. For better security, consider using `secrets_wo` instead, which supports write-only values and ephemeral variables.
         :param pulumi.Input[_builtins.int] secrets_wo_version: Version number for `secrets_wo` changes. Adding, renaming, or removing a `secrets_wo` entry is detected automatically, but changing only the **value** of an existing secret is not (write-only values are not tracked in state). Increment this value to push value-only changes to the API.
         :param pulumi.Input[Sequence[pulumi.Input[Union['ActionSecretsWoArgs', 'ActionSecretsWoArgsDict', 'outputs.ActionSecretsWo']]]] secrets_wos: List of secrets for the action (write-only). Secret values are only available during resource creation and update, and are **not** stored in Terraform state. Adding, renaming, or removing an entry is applied automatically; to change only the value of an existing secret, bump the `secrets_wo_version` attribute. To remove all secrets, delete the `secrets_wo` blocks together with the `secrets_wo_version` attribute. This is an ordered list, so reordering the blocks is treated as a change. Conflicts with `secrets`.
@@ -696,7 +696,7 @@ class Action(pulumi.CustomResource):
         :param pulumi.Input[_builtins.bool] deploy: Deploying an action will create a new immutable version of the action. If the action is currently bound to a trigger, then the system will begin executing the newly deployed version of the action immediately.
         :param pulumi.Input[Sequence[pulumi.Input[Union['ActionModuleArgs', 'ActionModuleArgsDict', 'outputs.ActionModule']]]] modules: List of action modules and their versions that this action depends on.
         :param pulumi.Input[_builtins.str] name: The name of the action.
-        :param pulumi.Input[_builtins.str] runtime: The Node runtime. Possible values are: `node12`, `node16` (not recommended), `node18`, `node22`
+        :param pulumi.Input[_builtins.str] runtime: The Node runtime. Possible values are: `node12`, `node16` (not recommended), `node18`, `node22`, `node26`
         :param pulumi.Input[Sequence[pulumi.Input[Union['ActionSecretArgs', 'ActionSecretArgsDict', 'outputs.ActionSecret']]]] secrets: List of secrets that are included in an action or a version of an action. Partial management of secrets is not supported. If the secret block is edited, the whole object is re-provisioned. **Note:** Secret values are persisted in Terraform state as plain text. For better security, consider using `secrets_wo` instead, which supports write-only values and ephemeral variables.
         :param pulumi.Input[_builtins.int] secrets_wo_version: Version number for `secrets_wo` changes. Adding, renaming, or removing a `secrets_wo` entry is detected automatically, but changing only the **value** of an existing secret is not (write-only values are not tracked in state). Increment this value to push value-only changes to the API.
         :param pulumi.Input[Sequence[pulumi.Input[Union['ActionSecretsWoArgs', 'ActionSecretsWoArgsDict', 'outputs.ActionSecretsWo']]]] secrets_wos: List of secrets for the action (write-only). Secret values are only available during resource creation and update, and are **not** stored in Terraform state. Adding, renaming, or removing an entry is applied automatically; to change only the value of an existing secret, bump the `secrets_wo_version` attribute. To remove all secrets, delete the `secrets_wo` blocks together with the `secrets_wo_version` attribute. This is an ordered list, so reordering the blocks is treated as a change. Conflicts with `secrets`.
@@ -796,7 +796,7 @@ class Action(pulumi.CustomResource):
     @pulumi.getter
     def runtime(self) -> pulumi.Output[_builtins.str]:
         """
-        The Node runtime. Possible values are: `node12`, `node16` (not recommended), `node18`, `node22`
+        The Node runtime. Possible values are: `node12`, `node16` (not recommended), `node18`, `node22`, `node26`
         """
         return pulumi.get(self, "runtime")
 

@@ -1451,6 +1451,35 @@ export interface ClientCimdValidation {
     warnings?: pulumi.Input<pulumi.Input<string>[] | undefined>;
 }
 
+export interface ClientClientAuthenticationMethods {
+    /**
+     * Configuration for a Workload Federation client. A workload uses a token from a workload identity issuer to authenticate, and the rules decide which tokens Auth0 accepts. Auth0 accepts only a limited set of other properties for these clients. Contents can be updated in place but adding or removing whole block forces client recreation. (EA only)
+     */
+    workloadFederation: pulumi.Input<inputs.ClientClientAuthenticationMethodsWorkloadFederation>;
+}
+
+export interface ClientClientAuthenticationMethodsWorkloadFederation {
+    /**
+     * The ID of the workload identity issuer that the client trusts. Use the `id` of an `auth0.WorkloadIdentityIssuer` resource.
+     */
+    issuerId: pulumi.Input<string>;
+    /**
+     * The rules that the claims of a workload token must match. A client has 1 to 10 rules.
+     */
+    rules: pulumi.Input<pulumi.Input<inputs.ClientClientAuthenticationMethodsWorkloadFederationRule>[]>;
+}
+
+export interface ClientClientAuthenticationMethodsWorkloadFederationRule {
+    /**
+     * The claim to check. Use a `targetClaim` of a mapping of the issuer.
+     */
+    claim: pulumi.Input<string>;
+    /**
+     * The value the claim must match. Use an exact value, or a prefix that ends in `*`.
+     */
+    pattern: pulumi.Input<string>;
+}
+
 export interface ClientCredentialsPrivateKeyJwt {
     /**
      * Client credentials available for use when Private Key JWT is in use as the client authentication method. A maximum of 2 client credentials can be set.
@@ -2266,7 +2295,7 @@ export interface ConnectionOptions {
      */
     assertionDecryptionSettings?: pulumi.Input<inputs.ConnectionOptionsAssertionDecryptionSettings | undefined>;
     /**
-     * OpenID Connect and Okta Workforce connections can automatically map claims received from the identity provider (IdP). You can configure this mapping through a library template provided by Auth0 or by entering your own template directly. Click [here](https://auth0.com/docs/authenticate/identity-providers/enterprise-identity-providers/configure-pkce-claim-mapping-for-oidc#map-claims-for-oidc-connections) for more info.
+     * OpenID Connect and Okta Workforce connections can automatically map claims received from the identity provider (IdP). Only applicable when strategy=oidc or okta. You can configure this mapping through a library template provided by Auth0 or by entering your own template directly. Click [here](https://auth0.com/docs/authenticate/identity-providers/enterprise-identity-providers/configure-pkce-claim-mapping-for-oidc#map-claims-for-oidc-connections) for more info.
      */
     attributeMap?: pulumi.Input<inputs.ConnectionOptionsAttributeMap | undefined>;
     /**
@@ -2409,6 +2438,10 @@ export interface ConnectionOptions {
      * Specifies whether or not request info should be forwarded to sms gateway.
      */
     forwardRequestInfo?: pulumi.Input<boolean | undefined>;
+    /**
+     * Custom OAuth 2.0 scopes to request from Google, in addition to the permissions in `scopes`. Only applicable when strategy=google-oauth2. Set to an empty list to remove all of them.
+     */
+    freeformScopes?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
      * Address to use as the sender.
      */
@@ -2578,7 +2611,7 @@ export interface ConnectionOptions {
      */
     requiresUsername?: pulumi.Input<boolean | undefined>;
     /**
-     * Permissions to grant to the connection. Within the Auth0 dashboard these appear under the "Attributes" and "Extended Attributes" sections. Some examples: `basicProfile`, `extProfile`, `extNestedGroups`, etc.
+     * Permissions to grant to the connection. Within the Auth0 dashboard these appear under the "Attributes" and "Extended Attributes" sections. Some examples: `basicProfile`, `extProfile`, `extNestedGroups`, etc. For strategy=google-oauth2, set custom scope URLs in `freeformScopes` instead.
      */
     scopes?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
@@ -6400,4 +6433,15 @@ export interface UserPermissionsPermission {
      * Name of resource server that the permission is associated with.
      */
     resourceServerName?: pulumi.Input<string | undefined>;
+}
+
+export interface WorkloadIdentityIssuerMapping {
+    /**
+     * The name of the claim in the token that the workload presents.
+     */
+    sourceClaim: pulumi.Input<string>;
+    /**
+     * The name the claim takes in Auth0. The rules of a client use this name. Each `targetClaim` must be unique.
+     */
+    targetClaim: pulumi.Input<string>;
 }

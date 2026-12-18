@@ -48,7 +48,7 @@ public final class GetResourceServerResult {
      */
     private List<GetResourceServerAuthorizationDetail> authorizationDetails;
     /**
-     * @return Authorization policy for the resource server.(EA Only)
+     * @return Authorization policy for the resource server. Omit the block to keep the current policy. Declare an empty `authorizationPolicy {}` block to remove the policy on the API. (EA Only)
      * 
      */
     private List<GetResourceServerAuthorizationPolicy> authorizationPolicies;
@@ -200,7 +200,7 @@ public final class GetResourceServerResult {
         return this.authorizationDetails;
     }
     /**
-     * @return Authorization policy for the resource server.(EA Only)
+     * @return Authorization policy for the resource server. Omit the block to keep the current policy. Declare an empty `authorizationPolicy {}` block to remove the policy on the API. (EA Only)
      * 
      */
     public List<GetResourceServerAuthorizationPolicy> authorizationPolicies() {

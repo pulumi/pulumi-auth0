@@ -191,6 +191,8 @@ func (m *module) Construct(ctx *pulumi.Context, name, typ, urn string) (r pulumi
 		r = &UserRole{}
 	case "auth0:index/userRoles:UserRoles":
 		r = &UserRoles{}
+	case "auth0:index/workloadIdentityIssuer:WorkloadIdentityIssuer":
+		r = &WorkloadIdentityIssuer{}
 	default:
 		return nil, fmt.Errorf("unknown resource type: %s", typ)
 	}
@@ -645,6 +647,11 @@ func init() {
 	pulumi.RegisterResourceModule(
 		"auth0",
 		"index/userRoles",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"auth0",
+		"index/workloadIdentityIssuer",
 		&module{version},
 	)
 	pulumi.RegisterResourcePackage(

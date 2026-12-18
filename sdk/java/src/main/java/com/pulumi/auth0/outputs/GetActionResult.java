@@ -51,7 +51,7 @@ public final class GetActionResult {
      */
     private @Nullable String name;
     /**
-     * @return The Node runtime. Possible values are: `node12`, `node16` (not recommended), `node18`, `node22`
+     * @return The Node runtime. Possible values are: `node12`, `node16` (not recommended), `node18`, `node22`, `node26`
      * 
      */
     private String runtime;
@@ -130,7 +130,7 @@ public final class GetActionResult {
         return Optional.ofNullable(this.name);
     }
     /**
-     * @return The Node runtime. Possible values are: `node12`, `node16` (not recommended), `node18`, `node22`
+     * @return The Node runtime. Possible values are: `node12`, `node16` (not recommended), `node18`, `node22`, `node26`
      * 
      */
     public String runtime() {
