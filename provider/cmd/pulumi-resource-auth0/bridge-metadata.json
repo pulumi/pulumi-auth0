@@ -1168,11 +1168,41 @@
                             }
                         }
                     },
+                    "domain_aliases_config": {
+                        "maxItemsOne": true
+                    },
                     "enabled_features": {
                         "maxItemsOne": false
                     },
                     "organization": {
                         "maxItemsOne": true
+                    },
+                    "provisioning": {
+                        "maxItemsOne": true,
+                        "elem": {
+                            "fields": {
+                                "google_workspace": {
+                                    "maxItemsOne": true
+                                },
+                                "scim": {
+                                    "maxItemsOne": true,
+                                    "elem": {
+                                        "fields": {
+                                            "tokens": {
+                                                "maxItemsOne": true,
+                                                "elem": {
+                                                    "fields": {
+                                                        "scopes": {
+                                                            "maxItemsOne": false
+                                                        }
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
                     },
                     "strategy_overrides": {
                         "maxItemsOne": true,
@@ -1187,6 +1217,33 @@
                                             },
                                             "enabled_features": {
                                                 "maxItemsOne": false
+                                            },
+                                            "provisioning": {
+                                                "maxItemsOne": true,
+                                                "elem": {
+                                                    "fields": {
+                                                        "google_workspace": {
+                                                            "maxItemsOne": true
+                                                        },
+                                                        "scim": {
+                                                            "maxItemsOne": true,
+                                                            "elem": {
+                                                                "fields": {
+                                                                    "tokens": {
+                                                                        "maxItemsOne": true,
+                                                                        "elem": {
+                                                                            "fields": {
+                                                                                "scopes": {
+                                                                                    "maxItemsOne": false
+                                                                                }
+                                                                            }
+                                                                        }
+                                                                    }
+                                                                }
+                                                            }
+                                                        }
+                                                    }
+                                                }
                                             }
                                         }
                                     }
@@ -1200,6 +1257,33 @@
                                             },
                                             "enabled_features": {
                                                 "maxItemsOne": false
+                                            },
+                                            "provisioning": {
+                                                "maxItemsOne": true,
+                                                "elem": {
+                                                    "fields": {
+                                                        "google_workspace": {
+                                                            "maxItemsOne": true
+                                                        },
+                                                        "scim": {
+                                                            "maxItemsOne": true,
+                                                            "elem": {
+                                                                "fields": {
+                                                                    "tokens": {
+                                                                        "maxItemsOne": true,
+                                                                        "elem": {
+                                                                            "fields": {
+                                                                                "scopes": {
+                                                                                    "maxItemsOne": false
+                                                                                }
+                                                                            }
+                                                                        }
+                                                                    }
+                                                                }
+                                                            }
+                                                        }
+                                                    }
+                                                }
                                             }
                                         }
                                     }
@@ -1213,6 +1297,33 @@
                                             },
                                             "enabled_features": {
                                                 "maxItemsOne": false
+                                            },
+                                            "provisioning": {
+                                                "maxItemsOne": true,
+                                                "elem": {
+                                                    "fields": {
+                                                        "google_workspace": {
+                                                            "maxItemsOne": true
+                                                        },
+                                                        "scim": {
+                                                            "maxItemsOne": true,
+                                                            "elem": {
+                                                                "fields": {
+                                                                    "tokens": {
+                                                                        "maxItemsOne": true,
+                                                                        "elem": {
+                                                                            "fields": {
+                                                                                "scopes": {
+                                                                                    "maxItemsOne": false
+                                                                                }
+                                                                            }
+                                                                        }
+                                                                    }
+                                                                }
+                                                            }
+                                                        }
+                                                    }
+                                                }
                                             }
                                         }
                                     }
@@ -1226,6 +1337,33 @@
                                             },
                                             "enabled_features": {
                                                 "maxItemsOne": false
+                                            },
+                                            "provisioning": {
+                                                "maxItemsOne": true,
+                                                "elem": {
+                                                    "fields": {
+                                                        "google_workspace": {
+                                                            "maxItemsOne": true
+                                                        },
+                                                        "scim": {
+                                                            "maxItemsOne": true,
+                                                            "elem": {
+                                                                "fields": {
+                                                                    "tokens": {
+                                                                        "maxItemsOne": true,
+                                                                        "elem": {
+                                                                            "fields": {
+                                                                                "scopes": {
+                                                                                    "maxItemsOne": false
+                                                                                }
+                                                                            }
+                                                                        }
+                                                                    }
+                                                                }
+                                                            }
+                                                        }
+                                                    }
+                                                }
                                             }
                                         }
                                     }
@@ -1239,6 +1377,33 @@
                                             },
                                             "enabled_features": {
                                                 "maxItemsOne": false
+                                            },
+                                            "provisioning": {
+                                                "maxItemsOne": true,
+                                                "elem": {
+                                                    "fields": {
+                                                        "google_workspace": {
+                                                            "maxItemsOne": true
+                                                        },
+                                                        "scim": {
+                                                            "maxItemsOne": true,
+                                                            "elem": {
+                                                                "fields": {
+                                                                    "tokens": {
+                                                                        "maxItemsOne": true,
+                                                                        "elem": {
+                                                                            "fields": {
+                                                                                "scopes": {
+                                                                                    "maxItemsOne": false
+                                                                                }
+                                                                            }
+                                                                        }
+                                                                    }
+                                                                }
+                                                            }
+                                                        }
+                                                    }
+                                                }
                                             }
                                         }
                                     }
@@ -1252,6 +1417,33 @@
                                             },
                                             "enabled_features": {
                                                 "maxItemsOne": false
+                                            },
+                                            "provisioning": {
+                                                "maxItemsOne": true,
+                                                "elem": {
+                                                    "fields": {
+                                                        "google_workspace": {
+                                                            "maxItemsOne": true
+                                                        },
+                                                        "scim": {
+                                                            "maxItemsOne": true,
+                                                            "elem": {
+                                                                "fields": {
+                                                                    "tokens": {
+                                                                        "maxItemsOne": true,
+                                                                        "elem": {
+                                                                            "fields": {
+                                                                                "scopes": {
+                                                                                    "maxItemsOne": false
+                                                                                }
+                                                                            }
+                                                                        }
+                                                                    }
+                                                                }
+                                                            }
+                                                        }
+                                                    }
+                                                }
                                             }
                                         }
                                     }
@@ -1265,6 +1457,33 @@
                                             },
                                             "enabled_features": {
                                                 "maxItemsOne": false
+                                            },
+                                            "provisioning": {
+                                                "maxItemsOne": true,
+                                                "elem": {
+                                                    "fields": {
+                                                        "google_workspace": {
+                                                            "maxItemsOne": true
+                                                        },
+                                                        "scim": {
+                                                            "maxItemsOne": true,
+                                                            "elem": {
+                                                                "fields": {
+                                                                    "tokens": {
+                                                                        "maxItemsOne": true,
+                                                                        "elem": {
+                                                                            "fields": {
+                                                                                "scopes": {
+                                                                                    "maxItemsOne": false
+                                                                                }
+                                                                            }
+                                                                        }
+                                                                    }
+                                                                }
+                                                            }
+                                                        }
+                                                    }
+                                                }
                                             }
                                         }
                                     }
@@ -1278,6 +1497,33 @@
                                             },
                                             "enabled_features": {
                                                 "maxItemsOne": false
+                                            },
+                                            "provisioning": {
+                                                "maxItemsOne": true,
+                                                "elem": {
+                                                    "fields": {
+                                                        "google_workspace": {
+                                                            "maxItemsOne": true
+                                                        },
+                                                        "scim": {
+                                                            "maxItemsOne": true,
+                                                            "elem": {
+                                                                "fields": {
+                                                                    "tokens": {
+                                                                        "maxItemsOne": true,
+                                                                        "elem": {
+                                                                            "fields": {
+                                                                                "scopes": {
+                                                                                    "maxItemsOne": false
+                                                                                }
+                                                                            }
+                                                                        }
+                                                                    }
+                                                                }
+                                                            }
+                                                        }
+                                                    }
+                                                }
                                             }
                                         }
                                     }
@@ -2021,6 +2267,31 @@
                     }
                 }
             },
+            "auth0_metric_stream": {
+                "current": "auth0:index/metricStream:MetricStream",
+                "majorVersion": 3,
+                "fields": {
+                    "destination": {
+                        "maxItemsOne": true,
+                        "elem": {
+                            "fields": {
+                                "cloudwatch_configuration": {
+                                    "maxItemsOne": true
+                                },
+                                "datadog_configuration": {
+                                    "maxItemsOne": true
+                                },
+                                "otlp_configuration": {
+                                    "maxItemsOne": true
+                                }
+                            }
+                        }
+                    },
+                    "subscriptions": {
+                        "maxItemsOne": false
+                    }
+                }
+            },
             "auth0_network_acl": {
                 "current": "auth0:index/networkAcl:NetworkAcl",
                 "majorVersion": 3,
@@ -2239,6 +2510,42 @@
                         "maxItemsOne": false
                     }
                 }
+            },
+            "auth0_organization_template": {
+                "current": "auth0:index/organizationTemplate:OrganizationTemplate",
+                "majorVersion": 3,
+                "fields": {
+                    "admin_roles_assignment": {
+                        "maxItemsOne": false
+                    },
+                    "allowed_strategies": {
+                        "maxItemsOne": false
+                    },
+                    "third_party_client_access": {
+                        "maxItemsOne": true,
+                        "elem": {
+                            "fields": {
+                                "allowed_values": {
+                                    "maxItemsOne": false
+                                }
+                            }
+                        }
+                    },
+                    "use_for_organization_discovery": {
+                        "maxItemsOne": true,
+                        "elem": {
+                            "fields": {
+                                "allowed_values": {
+                                    "maxItemsOne": false
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "auth0_organization_template_assignment": {
+                "current": "auth0:index/organizationTemplateAssignment:OrganizationTemplateAssignment",
+                "majorVersion": 3
             },
             "auth0_pages": {
                 "current": "auth0:index/pages:Pages",
@@ -4111,11 +4418,41 @@
                             }
                         }
                     },
+                    "domain_aliases_config": {
+                        "maxItemsOne": false
+                    },
                     "enabled_features": {
                         "maxItemsOne": false
                     },
                     "organization": {
                         "maxItemsOne": false
+                    },
+                    "provisioning": {
+                        "maxItemsOne": false,
+                        "elem": {
+                            "fields": {
+                                "google_workspace": {
+                                    "maxItemsOne": false
+                                },
+                                "scim": {
+                                    "maxItemsOne": false,
+                                    "elem": {
+                                        "fields": {
+                                            "tokens": {
+                                                "maxItemsOne": false,
+                                                "elem": {
+                                                    "fields": {
+                                                        "scopes": {
+                                                            "maxItemsOne": false
+                                                        }
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
                     },
                     "strategy_overrides": {
                         "maxItemsOne": false,
@@ -4130,6 +4467,33 @@
                                             },
                                             "enabled_features": {
                                                 "maxItemsOne": false
+                                            },
+                                            "provisioning": {
+                                                "maxItemsOne": false,
+                                                "elem": {
+                                                    "fields": {
+                                                        "google_workspace": {
+                                                            "maxItemsOne": false
+                                                        },
+                                                        "scim": {
+                                                            "maxItemsOne": false,
+                                                            "elem": {
+                                                                "fields": {
+                                                                    "tokens": {
+                                                                        "maxItemsOne": false,
+                                                                        "elem": {
+                                                                            "fields": {
+                                                                                "scopes": {
+                                                                                    "maxItemsOne": false
+                                                                                }
+                                                                            }
+                                                                        }
+                                                                    }
+                                                                }
+                                                            }
+                                                        }
+                                                    }
+                                                }
                                             }
                                         }
                                     }
@@ -4143,6 +4507,33 @@
                                             },
                                             "enabled_features": {
                                                 "maxItemsOne": false
+                                            },
+                                            "provisioning": {
+                                                "maxItemsOne": false,
+                                                "elem": {
+                                                    "fields": {
+                                                        "google_workspace": {
+                                                            "maxItemsOne": false
+                                                        },
+                                                        "scim": {
+                                                            "maxItemsOne": false,
+                                                            "elem": {
+                                                                "fields": {
+                                                                    "tokens": {
+                                                                        "maxItemsOne": false,
+                                                                        "elem": {
+                                                                            "fields": {
+                                                                                "scopes": {
+                                                                                    "maxItemsOne": false
+                                                                                }
+                                                                            }
+                                                                        }
+                                                                    }
+                                                                }
+                                                            }
+                                                        }
+                                                    }
+                                                }
                                             }
                                         }
                                     }
@@ -4156,6 +4547,33 @@
                                             },
                                             "enabled_features": {
                                                 "maxItemsOne": false
+                                            },
+                                            "provisioning": {
+                                                "maxItemsOne": false,
+                                                "elem": {
+                                                    "fields": {
+                                                        "google_workspace": {
+                                                            "maxItemsOne": false
+                                                        },
+                                                        "scim": {
+                                                            "maxItemsOne": false,
+                                                            "elem": {
+                                                                "fields": {
+                                                                    "tokens": {
+                                                                        "maxItemsOne": false,
+                                                                        "elem": {
+                                                                            "fields": {
+                                                                                "scopes": {
+                                                                                    "maxItemsOne": false
+                                                                                }
+                                                                            }
+                                                                        }
+                                                                    }
+                                                                }
+                                                            }
+                                                        }
+                                                    }
+                                                }
                                             }
                                         }
                                     }
@@ -4169,6 +4587,33 @@
                                             },
                                             "enabled_features": {
                                                 "maxItemsOne": false
+                                            },
+                                            "provisioning": {
+                                                "maxItemsOne": false,
+                                                "elem": {
+                                                    "fields": {
+                                                        "google_workspace": {
+                                                            "maxItemsOne": false
+                                                        },
+                                                        "scim": {
+                                                            "maxItemsOne": false,
+                                                            "elem": {
+                                                                "fields": {
+                                                                    "tokens": {
+                                                                        "maxItemsOne": false,
+                                                                        "elem": {
+                                                                            "fields": {
+                                                                                "scopes": {
+                                                                                    "maxItemsOne": false
+                                                                                }
+                                                                            }
+                                                                        }
+                                                                    }
+                                                                }
+                                                            }
+                                                        }
+                                                    }
+                                                }
                                             }
                                         }
                                     }
@@ -4182,6 +4627,33 @@
                                             },
                                             "enabled_features": {
                                                 "maxItemsOne": false
+                                            },
+                                            "provisioning": {
+                                                "maxItemsOne": false,
+                                                "elem": {
+                                                    "fields": {
+                                                        "google_workspace": {
+                                                            "maxItemsOne": false
+                                                        },
+                                                        "scim": {
+                                                            "maxItemsOne": false,
+                                                            "elem": {
+                                                                "fields": {
+                                                                    "tokens": {
+                                                                        "maxItemsOne": false,
+                                                                        "elem": {
+                                                                            "fields": {
+                                                                                "scopes": {
+                                                                                    "maxItemsOne": false
+                                                                                }
+                                                                            }
+                                                                        }
+                                                                    }
+                                                                }
+                                                            }
+                                                        }
+                                                    }
+                                                }
                                             }
                                         }
                                     }
@@ -4195,6 +4667,33 @@
                                             },
                                             "enabled_features": {
                                                 "maxItemsOne": false
+                                            },
+                                            "provisioning": {
+                                                "maxItemsOne": false,
+                                                "elem": {
+                                                    "fields": {
+                                                        "google_workspace": {
+                                                            "maxItemsOne": false
+                                                        },
+                                                        "scim": {
+                                                            "maxItemsOne": false,
+                                                            "elem": {
+                                                                "fields": {
+                                                                    "tokens": {
+                                                                        "maxItemsOne": false,
+                                                                        "elem": {
+                                                                            "fields": {
+                                                                                "scopes": {
+                                                                                    "maxItemsOne": false
+                                                                                }
+                                                                            }
+                                                                        }
+                                                                    }
+                                                                }
+                                                            }
+                                                        }
+                                                    }
+                                                }
                                             }
                                         }
                                     }
@@ -4208,6 +4707,33 @@
                                             },
                                             "enabled_features": {
                                                 "maxItemsOne": false
+                                            },
+                                            "provisioning": {
+                                                "maxItemsOne": false,
+                                                "elem": {
+                                                    "fields": {
+                                                        "google_workspace": {
+                                                            "maxItemsOne": false
+                                                        },
+                                                        "scim": {
+                                                            "maxItemsOne": false,
+                                                            "elem": {
+                                                                "fields": {
+                                                                    "tokens": {
+                                                                        "maxItemsOne": false,
+                                                                        "elem": {
+                                                                            "fields": {
+                                                                                "scopes": {
+                                                                                    "maxItemsOne": false
+                                                                                }
+                                                                            }
+                                                                        }
+                                                                    }
+                                                                }
+                                                            }
+                                                        }
+                                                    }
+                                                }
                                             }
                                         }
                                     }
@@ -4221,6 +4747,33 @@
                                             },
                                             "enabled_features": {
                                                 "maxItemsOne": false
+                                            },
+                                            "provisioning": {
+                                                "maxItemsOne": false,
+                                                "elem": {
+                                                    "fields": {
+                                                        "google_workspace": {
+                                                            "maxItemsOne": false
+                                                        },
+                                                        "scim": {
+                                                            "maxItemsOne": false,
+                                                            "elem": {
+                                                                "fields": {
+                                                                    "tokens": {
+                                                                        "maxItemsOne": false,
+                                                                        "elem": {
+                                                                            "fields": {
+                                                                                "scopes": {
+                                                                                    "maxItemsOne": false
+                                                                                }
+                                                                            }
+                                                                        }
+                                                                    }
+                                                                }
+                                                            }
+                                                        }
+                                                    }
+                                                }
                                             }
                                         }
                                     }
@@ -4849,6 +5402,31 @@
                     }
                 }
             },
+            "auth0_metric_stream": {
+                "current": "auth0:index/getMetricStream:getMetricStream",
+                "majorVersion": 3,
+                "fields": {
+                    "destination": {
+                        "maxItemsOne": false,
+                        "elem": {
+                            "fields": {
+                                "cloudwatch_configuration": {
+                                    "maxItemsOne": false
+                                },
+                                "datadog_configuration": {
+                                    "maxItemsOne": false
+                                },
+                                "otlp_configuration": {
+                                    "maxItemsOne": false
+                                }
+                            }
+                        }
+                    },
+                    "subscriptions": {
+                        "maxItemsOne": false
+                    }
+                }
+            },
             "auth0_network_acl": {
                 "current": "auth0:index/getNetworkAcl:getNetworkAcl",
                 "majorVersion": 3,
@@ -5042,6 +5620,47 @@
                 "majorVersion": 3,
                 "fields": {
                     "members": {
+                        "maxItemsOne": false
+                    }
+                }
+            },
+            "auth0_organization_template": {
+                "current": "auth0:index/getOrganizationTemplate:getOrganizationTemplate",
+                "majorVersion": 3,
+                "fields": {
+                    "admin_roles_assignment": {
+                        "maxItemsOne": false
+                    },
+                    "allowed_strategies": {
+                        "maxItemsOne": false
+                    },
+                    "third_party_client_access": {
+                        "maxItemsOne": false,
+                        "elem": {
+                            "fields": {
+                                "allowed_values": {
+                                    "maxItemsOne": false
+                                }
+                            }
+                        }
+                    },
+                    "use_for_organization_discovery": {
+                        "maxItemsOne": false,
+                        "elem": {
+                            "fields": {
+                                "allowed_values": {
+                                    "maxItemsOne": false
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "auth0_organization_template_organizations": {
+                "current": "auth0:index/getOrganizationTemplateOrganizations:getOrganizationTemplateOrganizations",
+                "majorVersion": 3,
+                "fields": {
+                    "organization_ids": {
                         "maxItemsOne": false
                     }
                 }
@@ -5650,7 +6269,30 @@
             }
         }
     },
-    "auto-settings": {},
+    "auto-settings": {
+        "datasources": {
+            "auth0_connection_profile": {
+                "maxItemsOneOverrides": {
+                    "strategy_overrides.$.ad": true,
+                    "strategy_overrides.$.ad.$.connection_config": true,
+                    "strategy_overrides.$.adfs": true,
+                    "strategy_overrides.$.adfs.$.connection_config": true,
+                    "strategy_overrides.$.google_apps": true,
+                    "strategy_overrides.$.google_apps.$.connection_config": true,
+                    "strategy_overrides.$.oidc": true,
+                    "strategy_overrides.$.oidc.$.connection_config": true,
+                    "strategy_overrides.$.okta": true,
+                    "strategy_overrides.$.okta.$.connection_config": true,
+                    "strategy_overrides.$.pingfederate": true,
+                    "strategy_overrides.$.pingfederate.$.connection_config": true,
+                    "strategy_overrides.$.samlp": true,
+                    "strategy_overrides.$.samlp.$.connection_config": true,
+                    "strategy_overrides.$.waad": true,
+                    "strategy_overrides.$.waad.$.connection_config": true
+                }
+            }
+        }
+    },
     "renames": {
         "resources": {
             "auth0:index/action:Action": "auth0_action",
