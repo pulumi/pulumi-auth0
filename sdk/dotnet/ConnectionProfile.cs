@@ -29,6 +29,53 @@ namespace Pulumi.Auth0
     ///             ShowAsButton = "optional",
     ///             AssignMembershipOnLogin = "required",
     ///         },
+    ///         Provisioning = new Auth0.Inputs.ConnectionProfileProvisioningArgs
+    ///         {
+    ///             Scim = new Auth0.Inputs.ConnectionProfileProvisioningScimArgs
+    ///             {
+    ///                 Tokens = new Auth0.Inputs.ConnectionProfileProvisioningScimTokensArgs
+    ///                 {
+    ///                     Scopes = new[]
+    ///                     {
+    ///                         "get:users",
+    ///                         "post:users",
+    ///                         "patch:users",
+    ///                         "delete:users",
+    ///                         "put:users",
+    ///                     },
+    ///                     DefaultExpiry = 3600,
+    ///                     MaxAllowedExpiry = 86400,
+    ///                 },
+    ///             },
+    ///             GoogleWorkspace = new Auth0.Inputs.ConnectionProfileProvisioningGoogleWorkspaceArgs
+    ///             {
+    ///                 SyncUsers = true,
+    ///             },
+    ///         },
+    ///         DomainAliasesConfig = new Auth0.Inputs.ConnectionProfileDomainAliasesConfigArgs
+    ///         {
+    ///             DomainVerification = "optional",
+    ///         },
+    ///         StrategyOverrides = new Auth0.Inputs.ConnectionProfileStrategyOverridesArgs
+    ///         {
+    ///             Okta = new Auth0.Inputs.ConnectionProfileStrategyOverridesOktaArgs
+    ///             {
+    ///                 Provisioning = new Auth0.Inputs.ConnectionProfileStrategyOverridesOktaProvisioningArgs
+    ///                 {
+    ///                     Scim = new Auth0.Inputs.ConnectionProfileStrategyOverridesOktaProvisioningScimArgs
+    ///                     {
+    ///                         Tokens = new Auth0.Inputs.ConnectionProfileStrategyOverridesOktaProvisioningScimTokensArgs
+    ///                         {
+    ///                             Scopes = new[]
+    ///                             {
+    ///                                 "get:users",
+    ///                                 "post:users",
+    ///                             },
+    ///                         },
+    ///                     },
+    ///                 },
+    ///             },
+    ///         },
     ///         CrossAppAccessResourceApp = new Auth0.Inputs.ConnectionProfileCrossAppAccessResourceAppArgs
     ///         {
     ///             Status = new Auth0.Inputs.ConnectionProfileCrossAppAccessResourceAppStatusArgs
@@ -47,6 +94,7 @@ namespace Pulumi.Auth0
     ///         {
     ///             "scim",
     ///             "universal_logout",
+    ///             "directory_sync",
     ///         },
     ///     });
     /// 
@@ -85,7 +133,13 @@ namespace Pulumi.Auth0
         public Output<Outputs.ConnectionProfileCrossAppAccessResourceApp?> CrossAppAccessResourceApp { get; private set; } = null!;
 
         /// <summary>
-        /// List of enabled features for the connection profile.
+        /// The domain aliases settings of the connection profile. (EA only)
+        /// </summary>
+        [Output("domainAliasesConfig")]
+        public Output<Outputs.ConnectionProfileDomainAliasesConfig?> DomainAliasesConfig { get; private set; } = null!;
+
+        /// <summary>
+        /// List of enabled features for the connection profile. Possible values: `Scim`, `UniversalLogout`, `DirectorySync`.
         /// </summary>
         [Output("enabledFeatures")]
         public Output<ImmutableArray<string>> EnabledFeatures { get; private set; } = null!;
@@ -101,6 +155,12 @@ namespace Pulumi.Auth0
         /// </summary>
         [Output("organization")]
         public Output<Outputs.ConnectionProfileOrganization> Organization { get; private set; } = null!;
+
+        /// <summary>
+        /// The provisioning settings of the connection profile. Removing it from the configuration keeps the current value. An empty block is sent as an empty object.
+        /// </summary>
+        [Output("provisioning")]
+        public Output<Outputs.ConnectionProfileProvisioning> Provisioning { get; private set; } = null!;
 
         /// <summary>
         /// Strategy overrides for the connection profile.
@@ -172,11 +232,17 @@ namespace Pulumi.Auth0
         [Input("crossAppAccessResourceApp")]
         public Input<Inputs.ConnectionProfileCrossAppAccessResourceAppArgs>? CrossAppAccessResourceApp { get; set; }
 
+        /// <summary>
+        /// The domain aliases settings of the connection profile. (EA only)
+        /// </summary>
+        [Input("domainAliasesConfig")]
+        public Input<Inputs.ConnectionProfileDomainAliasesConfigArgs>? DomainAliasesConfig { get; set; }
+
         [Input("enabledFeatures")]
         private InputList<string>? _enabledFeatures;
 
         /// <summary>
-        /// List of enabled features for the connection profile.
+        /// List of enabled features for the connection profile. Possible values: `Scim`, `UniversalLogout`, `DirectorySync`.
         /// </summary>
         public InputList<string> EnabledFeatures
         {
@@ -195,6 +261,12 @@ namespace Pulumi.Auth0
         /// </summary>
         [Input("organization")]
         public Input<Inputs.ConnectionProfileOrganizationArgs>? Organization { get; set; }
+
+        /// <summary>
+        /// The provisioning settings of the connection profile. Removing it from the configuration keeps the current value. An empty block is sent as an empty object.
+        /// </summary>
+        [Input("provisioning")]
+        public Input<Inputs.ConnectionProfileProvisioningArgs>? Provisioning { get; set; }
 
         /// <summary>
         /// Strategy overrides for the connection profile.
@@ -228,11 +300,17 @@ namespace Pulumi.Auth0
         [Input("crossAppAccessResourceApp")]
         public Input<Inputs.ConnectionProfileCrossAppAccessResourceAppGetArgs>? CrossAppAccessResourceApp { get; set; }
 
+        /// <summary>
+        /// The domain aliases settings of the connection profile. (EA only)
+        /// </summary>
+        [Input("domainAliasesConfig")]
+        public Input<Inputs.ConnectionProfileDomainAliasesConfigGetArgs>? DomainAliasesConfig { get; set; }
+
         [Input("enabledFeatures")]
         private InputList<string>? _enabledFeatures;
 
         /// <summary>
-        /// List of enabled features for the connection profile.
+        /// List of enabled features for the connection profile. Possible values: `Scim`, `UniversalLogout`, `DirectorySync`.
         /// </summary>
         public InputList<string> EnabledFeatures
         {
@@ -251,6 +329,12 @@ namespace Pulumi.Auth0
         /// </summary>
         [Input("organization")]
         public Input<Inputs.ConnectionProfileOrganizationGetArgs>? Organization { get; set; }
+
+        /// <summary>
+        /// The provisioning settings of the connection profile. Removing it from the configuration keeps the current value. An empty block is sent as an empty object.
+        /// </summary>
+        [Input("provisioning")]
+        public Input<Inputs.ConnectionProfileProvisioningGetArgs>? Provisioning { get; set; }
 
         /// <summary>
         /// Strategy overrides for the connection profile.

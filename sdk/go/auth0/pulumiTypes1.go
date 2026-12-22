@@ -13,6 +13,4998 @@ import (
 
 var _ = internal.GetEnvOrDefault
 
+type GetClientAddonZoom struct {
+	// Zoom account name. Usually the first segment of your Zoom URL, for example `https://acme-org.zoom.us` would be `acme-org`.
+	Account string `pulumi:"account"`
+}
+
+// GetClientAddonZoomInput is an input type that accepts GetClientAddonZoomArgs and GetClientAddonZoomOutput values.
+// You can construct a concrete instance of `GetClientAddonZoomInput` via:
+//
+//	GetClientAddonZoomArgs{...}
+type GetClientAddonZoomInput interface {
+	pulumi.Input
+
+	ToGetClientAddonZoomOutput() GetClientAddonZoomOutput
+	ToGetClientAddonZoomOutputWithContext(context.Context) GetClientAddonZoomOutput
+}
+
+type GetClientAddonZoomArgs struct {
+	// Zoom account name. Usually the first segment of your Zoom URL, for example `https://acme-org.zoom.us` would be `acme-org`.
+	Account pulumi.StringInput `pulumi:"account"`
+}
+
+func (GetClientAddonZoomArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetClientAddonZoom)(nil)).Elem()
+}
+
+func (i GetClientAddonZoomArgs) ToGetClientAddonZoomOutput() GetClientAddonZoomOutput {
+	return i.ToGetClientAddonZoomOutputWithContext(context.Background())
+}
+
+func (i GetClientAddonZoomArgs) ToGetClientAddonZoomOutputWithContext(ctx context.Context) GetClientAddonZoomOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetClientAddonZoomOutput)
+}
+
+// GetClientAddonZoomArrayInput is an input type that accepts GetClientAddonZoomArray and GetClientAddonZoomArrayOutput values.
+// You can construct a concrete instance of `GetClientAddonZoomArrayInput` via:
+//
+//	GetClientAddonZoomArray{ GetClientAddonZoomArgs{...} }
+type GetClientAddonZoomArrayInput interface {
+	pulumi.Input
+
+	ToGetClientAddonZoomArrayOutput() GetClientAddonZoomArrayOutput
+	ToGetClientAddonZoomArrayOutputWithContext(context.Context) GetClientAddonZoomArrayOutput
+}
+
+type GetClientAddonZoomArray []GetClientAddonZoomInput
+
+func (GetClientAddonZoomArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetClientAddonZoom)(nil)).Elem()
+}
+
+func (i GetClientAddonZoomArray) ToGetClientAddonZoomArrayOutput() GetClientAddonZoomArrayOutput {
+	return i.ToGetClientAddonZoomArrayOutputWithContext(context.Background())
+}
+
+func (i GetClientAddonZoomArray) ToGetClientAddonZoomArrayOutputWithContext(ctx context.Context) GetClientAddonZoomArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetClientAddonZoomArrayOutput)
+}
+
+type GetClientAddonZoomOutput struct{ *pulumi.OutputState }
+
+func (GetClientAddonZoomOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetClientAddonZoom)(nil)).Elem()
+}
+
+func (o GetClientAddonZoomOutput) ToGetClientAddonZoomOutput() GetClientAddonZoomOutput {
+	return o
+}
+
+func (o GetClientAddonZoomOutput) ToGetClientAddonZoomOutputWithContext(ctx context.Context) GetClientAddonZoomOutput {
+	return o
+}
+
+// Zoom account name. Usually the first segment of your Zoom URL, for example `https://acme-org.zoom.us` would be `acme-org`.
+func (o GetClientAddonZoomOutput) Account() pulumi.StringOutput {
+	return o.ApplyT(func(v GetClientAddonZoom) string { return v.Account }).(pulumi.StringOutput)
+}
+
+type GetClientAddonZoomArrayOutput struct{ *pulumi.OutputState }
+
+func (GetClientAddonZoomArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetClientAddonZoom)(nil)).Elem()
+}
+
+func (o GetClientAddonZoomArrayOutput) ToGetClientAddonZoomArrayOutput() GetClientAddonZoomArrayOutput {
+	return o
+}
+
+func (o GetClientAddonZoomArrayOutput) ToGetClientAddonZoomArrayOutputWithContext(ctx context.Context) GetClientAddonZoomArrayOutput {
+	return o
+}
+
+func (o GetClientAddonZoomArrayOutput) Index(i pulumi.IntInput) GetClientAddonZoomOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetClientAddonZoom {
+		return vs[0].([]GetClientAddonZoom)[vs[1].(int)]
+	}).(GetClientAddonZoomOutput)
+}
+
+type GetClientAnonymousSession struct {
+	// If set to true, this client is allowed to create anonymous sessions. Requires `oidcConformant` to be set to `true`. Set to `false` to disable. (EA only)
+	Active bool `pulumi:"active"`
+}
+
+// GetClientAnonymousSessionInput is an input type that accepts GetClientAnonymousSessionArgs and GetClientAnonymousSessionOutput values.
+// You can construct a concrete instance of `GetClientAnonymousSessionInput` via:
+//
+//	GetClientAnonymousSessionArgs{...}
+type GetClientAnonymousSessionInput interface {
+	pulumi.Input
+
+	ToGetClientAnonymousSessionOutput() GetClientAnonymousSessionOutput
+	ToGetClientAnonymousSessionOutputWithContext(context.Context) GetClientAnonymousSessionOutput
+}
+
+type GetClientAnonymousSessionArgs struct {
+	// If set to true, this client is allowed to create anonymous sessions. Requires `oidcConformant` to be set to `true`. Set to `false` to disable. (EA only)
+	Active pulumi.BoolInput `pulumi:"active"`
+}
+
+func (GetClientAnonymousSessionArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetClientAnonymousSession)(nil)).Elem()
+}
+
+func (i GetClientAnonymousSessionArgs) ToGetClientAnonymousSessionOutput() GetClientAnonymousSessionOutput {
+	return i.ToGetClientAnonymousSessionOutputWithContext(context.Background())
+}
+
+func (i GetClientAnonymousSessionArgs) ToGetClientAnonymousSessionOutputWithContext(ctx context.Context) GetClientAnonymousSessionOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetClientAnonymousSessionOutput)
+}
+
+// GetClientAnonymousSessionArrayInput is an input type that accepts GetClientAnonymousSessionArray and GetClientAnonymousSessionArrayOutput values.
+// You can construct a concrete instance of `GetClientAnonymousSessionArrayInput` via:
+//
+//	GetClientAnonymousSessionArray{ GetClientAnonymousSessionArgs{...} }
+type GetClientAnonymousSessionArrayInput interface {
+	pulumi.Input
+
+	ToGetClientAnonymousSessionArrayOutput() GetClientAnonymousSessionArrayOutput
+	ToGetClientAnonymousSessionArrayOutputWithContext(context.Context) GetClientAnonymousSessionArrayOutput
+}
+
+type GetClientAnonymousSessionArray []GetClientAnonymousSessionInput
+
+func (GetClientAnonymousSessionArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetClientAnonymousSession)(nil)).Elem()
+}
+
+func (i GetClientAnonymousSessionArray) ToGetClientAnonymousSessionArrayOutput() GetClientAnonymousSessionArrayOutput {
+	return i.ToGetClientAnonymousSessionArrayOutputWithContext(context.Background())
+}
+
+func (i GetClientAnonymousSessionArray) ToGetClientAnonymousSessionArrayOutputWithContext(ctx context.Context) GetClientAnonymousSessionArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetClientAnonymousSessionArrayOutput)
+}
+
+type GetClientAnonymousSessionOutput struct{ *pulumi.OutputState }
+
+func (GetClientAnonymousSessionOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetClientAnonymousSession)(nil)).Elem()
+}
+
+func (o GetClientAnonymousSessionOutput) ToGetClientAnonymousSessionOutput() GetClientAnonymousSessionOutput {
+	return o
+}
+
+func (o GetClientAnonymousSessionOutput) ToGetClientAnonymousSessionOutputWithContext(ctx context.Context) GetClientAnonymousSessionOutput {
+	return o
+}
+
+// If set to true, this client is allowed to create anonymous sessions. Requires `oidcConformant` to be set to `true`. Set to `false` to disable. (EA only)
+func (o GetClientAnonymousSessionOutput) Active() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetClientAnonymousSession) bool { return v.Active }).(pulumi.BoolOutput)
+}
+
+type GetClientAnonymousSessionArrayOutput struct{ *pulumi.OutputState }
+
+func (GetClientAnonymousSessionArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetClientAnonymousSession)(nil)).Elem()
+}
+
+func (o GetClientAnonymousSessionArrayOutput) ToGetClientAnonymousSessionArrayOutput() GetClientAnonymousSessionArrayOutput {
+	return o
+}
+
+func (o GetClientAnonymousSessionArrayOutput) ToGetClientAnonymousSessionArrayOutputWithContext(ctx context.Context) GetClientAnonymousSessionArrayOutput {
+	return o
+}
+
+func (o GetClientAnonymousSessionArrayOutput) Index(i pulumi.IntInput) GetClientAnonymousSessionOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetClientAnonymousSession {
+		return vs[0].([]GetClientAnonymousSession)[vs[1].(int)]
+	}).(GetClientAnonymousSessionOutput)
+}
+
+type GetClientB2bIntegrationConfiguration struct {
+	// The type of integration used to connect to this B2B integration client. One of custom_auth_server, third_party, application
+	IntegrationType string `pulumi:"integrationType"`
+	// ID of the self-service SSO profile (an `SelfServiceProfile` id, in `ssp_...` format) linked to this B2B integration client. Maximum 1.
+	SsoProfiles []string `pulumi:"ssoProfiles"`
+}
+
+// GetClientB2bIntegrationConfigurationInput is an input type that accepts GetClientB2bIntegrationConfigurationArgs and GetClientB2bIntegrationConfigurationOutput values.
+// You can construct a concrete instance of `GetClientB2bIntegrationConfigurationInput` via:
+//
+//	GetClientB2bIntegrationConfigurationArgs{...}
+type GetClientB2bIntegrationConfigurationInput interface {
+	pulumi.Input
+
+	ToGetClientB2bIntegrationConfigurationOutput() GetClientB2bIntegrationConfigurationOutput
+	ToGetClientB2bIntegrationConfigurationOutputWithContext(context.Context) GetClientB2bIntegrationConfigurationOutput
+}
+
+type GetClientB2bIntegrationConfigurationArgs struct {
+	// The type of integration used to connect to this B2B integration client. One of custom_auth_server, third_party, application
+	IntegrationType pulumi.StringInput `pulumi:"integrationType"`
+	// ID of the self-service SSO profile (an `SelfServiceProfile` id, in `ssp_...` format) linked to this B2B integration client. Maximum 1.
+	SsoProfiles pulumi.StringArrayInput `pulumi:"ssoProfiles"`
+}
+
+func (GetClientB2bIntegrationConfigurationArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetClientB2bIntegrationConfiguration)(nil)).Elem()
+}
+
+func (i GetClientB2bIntegrationConfigurationArgs) ToGetClientB2bIntegrationConfigurationOutput() GetClientB2bIntegrationConfigurationOutput {
+	return i.ToGetClientB2bIntegrationConfigurationOutputWithContext(context.Background())
+}
+
+func (i GetClientB2bIntegrationConfigurationArgs) ToGetClientB2bIntegrationConfigurationOutputWithContext(ctx context.Context) GetClientB2bIntegrationConfigurationOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetClientB2bIntegrationConfigurationOutput)
+}
+
+// GetClientB2bIntegrationConfigurationArrayInput is an input type that accepts GetClientB2bIntegrationConfigurationArray and GetClientB2bIntegrationConfigurationArrayOutput values.
+// You can construct a concrete instance of `GetClientB2bIntegrationConfigurationArrayInput` via:
+//
+//	GetClientB2bIntegrationConfigurationArray{ GetClientB2bIntegrationConfigurationArgs{...} }
+type GetClientB2bIntegrationConfigurationArrayInput interface {
+	pulumi.Input
+
+	ToGetClientB2bIntegrationConfigurationArrayOutput() GetClientB2bIntegrationConfigurationArrayOutput
+	ToGetClientB2bIntegrationConfigurationArrayOutputWithContext(context.Context) GetClientB2bIntegrationConfigurationArrayOutput
+}
+
+type GetClientB2bIntegrationConfigurationArray []GetClientB2bIntegrationConfigurationInput
+
+func (GetClientB2bIntegrationConfigurationArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetClientB2bIntegrationConfiguration)(nil)).Elem()
+}
+
+func (i GetClientB2bIntegrationConfigurationArray) ToGetClientB2bIntegrationConfigurationArrayOutput() GetClientB2bIntegrationConfigurationArrayOutput {
+	return i.ToGetClientB2bIntegrationConfigurationArrayOutputWithContext(context.Background())
+}
+
+func (i GetClientB2bIntegrationConfigurationArray) ToGetClientB2bIntegrationConfigurationArrayOutputWithContext(ctx context.Context) GetClientB2bIntegrationConfigurationArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetClientB2bIntegrationConfigurationArrayOutput)
+}
+
+type GetClientB2bIntegrationConfigurationOutput struct{ *pulumi.OutputState }
+
+func (GetClientB2bIntegrationConfigurationOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetClientB2bIntegrationConfiguration)(nil)).Elem()
+}
+
+func (o GetClientB2bIntegrationConfigurationOutput) ToGetClientB2bIntegrationConfigurationOutput() GetClientB2bIntegrationConfigurationOutput {
+	return o
+}
+
+func (o GetClientB2bIntegrationConfigurationOutput) ToGetClientB2bIntegrationConfigurationOutputWithContext(ctx context.Context) GetClientB2bIntegrationConfigurationOutput {
+	return o
+}
+
+// The type of integration used to connect to this B2B integration client. One of custom_auth_server, third_party, application
+func (o GetClientB2bIntegrationConfigurationOutput) IntegrationType() pulumi.StringOutput {
+	return o.ApplyT(func(v GetClientB2bIntegrationConfiguration) string { return v.IntegrationType }).(pulumi.StringOutput)
+}
+
+// ID of the self-service SSO profile (an `SelfServiceProfile` id, in `ssp_...` format) linked to this B2B integration client. Maximum 1.
+func (o GetClientB2bIntegrationConfigurationOutput) SsoProfiles() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GetClientB2bIntegrationConfiguration) []string { return v.SsoProfiles }).(pulumi.StringArrayOutput)
+}
+
+type GetClientB2bIntegrationConfigurationArrayOutput struct{ *pulumi.OutputState }
+
+func (GetClientB2bIntegrationConfigurationArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetClientB2bIntegrationConfiguration)(nil)).Elem()
+}
+
+func (o GetClientB2bIntegrationConfigurationArrayOutput) ToGetClientB2bIntegrationConfigurationArrayOutput() GetClientB2bIntegrationConfigurationArrayOutput {
+	return o
+}
+
+func (o GetClientB2bIntegrationConfigurationArrayOutput) ToGetClientB2bIntegrationConfigurationArrayOutputWithContext(ctx context.Context) GetClientB2bIntegrationConfigurationArrayOutput {
+	return o
+}
+
+func (o GetClientB2bIntegrationConfigurationArrayOutput) Index(i pulumi.IntInput) GetClientB2bIntegrationConfigurationOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetClientB2bIntegrationConfiguration {
+		return vs[0].([]GetClientB2bIntegrationConfiguration)[vs[1].(int)]
+	}).(GetClientB2bIntegrationConfigurationOutput)
+}
+
+type GetClientClientAuthenticationMethod struct {
+	// If this is defined, the client is enabled to use the Private Key JWT authentication method.
+	PrivateKeyJwts []GetClientClientAuthenticationMethodPrivateKeyJwt `pulumi:"privateKeyJwts"`
+	// If this is defined, the client is enabled to use the mTLS authentication method utilizing a self-signed certificate.
+	SelfSignedTlsClientAuths []GetClientClientAuthenticationMethodSelfSignedTlsClientAuth `pulumi:"selfSignedTlsClientAuths"`
+	// If this is defined, the client is enabled to use the CA-based mTLS authentication method.
+	TlsClientAuths []GetClientClientAuthenticationMethodTlsClientAuth `pulumi:"tlsClientAuths"`
+	// If this is defined, the client is enabled to use the Workload Federation authentication method. (EA only)
+	WorkloadFederations []GetClientClientAuthenticationMethodWorkloadFederation `pulumi:"workloadFederations"`
+}
+
+// GetClientClientAuthenticationMethodInput is an input type that accepts GetClientClientAuthenticationMethodArgs and GetClientClientAuthenticationMethodOutput values.
+// You can construct a concrete instance of `GetClientClientAuthenticationMethodInput` via:
+//
+//	GetClientClientAuthenticationMethodArgs{...}
+type GetClientClientAuthenticationMethodInput interface {
+	pulumi.Input
+
+	ToGetClientClientAuthenticationMethodOutput() GetClientClientAuthenticationMethodOutput
+	ToGetClientClientAuthenticationMethodOutputWithContext(context.Context) GetClientClientAuthenticationMethodOutput
+}
+
+type GetClientClientAuthenticationMethodArgs struct {
+	// If this is defined, the client is enabled to use the Private Key JWT authentication method.
+	PrivateKeyJwts GetClientClientAuthenticationMethodPrivateKeyJwtArrayInput `pulumi:"privateKeyJwts"`
+	// If this is defined, the client is enabled to use the mTLS authentication method utilizing a self-signed certificate.
+	SelfSignedTlsClientAuths GetClientClientAuthenticationMethodSelfSignedTlsClientAuthArrayInput `pulumi:"selfSignedTlsClientAuths"`
+	// If this is defined, the client is enabled to use the CA-based mTLS authentication method.
+	TlsClientAuths GetClientClientAuthenticationMethodTlsClientAuthArrayInput `pulumi:"tlsClientAuths"`
+	// If this is defined, the client is enabled to use the Workload Federation authentication method. (EA only)
+	WorkloadFederations GetClientClientAuthenticationMethodWorkloadFederationArrayInput `pulumi:"workloadFederations"`
+}
+
+func (GetClientClientAuthenticationMethodArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetClientClientAuthenticationMethod)(nil)).Elem()
+}
+
+func (i GetClientClientAuthenticationMethodArgs) ToGetClientClientAuthenticationMethodOutput() GetClientClientAuthenticationMethodOutput {
+	return i.ToGetClientClientAuthenticationMethodOutputWithContext(context.Background())
+}
+
+func (i GetClientClientAuthenticationMethodArgs) ToGetClientClientAuthenticationMethodOutputWithContext(ctx context.Context) GetClientClientAuthenticationMethodOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetClientClientAuthenticationMethodOutput)
+}
+
+// GetClientClientAuthenticationMethodArrayInput is an input type that accepts GetClientClientAuthenticationMethodArray and GetClientClientAuthenticationMethodArrayOutput values.
+// You can construct a concrete instance of `GetClientClientAuthenticationMethodArrayInput` via:
+//
+//	GetClientClientAuthenticationMethodArray{ GetClientClientAuthenticationMethodArgs{...} }
+type GetClientClientAuthenticationMethodArrayInput interface {
+	pulumi.Input
+
+	ToGetClientClientAuthenticationMethodArrayOutput() GetClientClientAuthenticationMethodArrayOutput
+	ToGetClientClientAuthenticationMethodArrayOutputWithContext(context.Context) GetClientClientAuthenticationMethodArrayOutput
+}
+
+type GetClientClientAuthenticationMethodArray []GetClientClientAuthenticationMethodInput
+
+func (GetClientClientAuthenticationMethodArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetClientClientAuthenticationMethod)(nil)).Elem()
+}
+
+func (i GetClientClientAuthenticationMethodArray) ToGetClientClientAuthenticationMethodArrayOutput() GetClientClientAuthenticationMethodArrayOutput {
+	return i.ToGetClientClientAuthenticationMethodArrayOutputWithContext(context.Background())
+}
+
+func (i GetClientClientAuthenticationMethodArray) ToGetClientClientAuthenticationMethodArrayOutputWithContext(ctx context.Context) GetClientClientAuthenticationMethodArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetClientClientAuthenticationMethodArrayOutput)
+}
+
+type GetClientClientAuthenticationMethodOutput struct{ *pulumi.OutputState }
+
+func (GetClientClientAuthenticationMethodOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetClientClientAuthenticationMethod)(nil)).Elem()
+}
+
+func (o GetClientClientAuthenticationMethodOutput) ToGetClientClientAuthenticationMethodOutput() GetClientClientAuthenticationMethodOutput {
+	return o
+}
+
+func (o GetClientClientAuthenticationMethodOutput) ToGetClientClientAuthenticationMethodOutputWithContext(ctx context.Context) GetClientClientAuthenticationMethodOutput {
+	return o
+}
+
+// If this is defined, the client is enabled to use the Private Key JWT authentication method.
+func (o GetClientClientAuthenticationMethodOutput) PrivateKeyJwts() GetClientClientAuthenticationMethodPrivateKeyJwtArrayOutput {
+	return o.ApplyT(func(v GetClientClientAuthenticationMethod) []GetClientClientAuthenticationMethodPrivateKeyJwt {
+		return v.PrivateKeyJwts
+	}).(GetClientClientAuthenticationMethodPrivateKeyJwtArrayOutput)
+}
+
+// If this is defined, the client is enabled to use the mTLS authentication method utilizing a self-signed certificate.
+func (o GetClientClientAuthenticationMethodOutput) SelfSignedTlsClientAuths() GetClientClientAuthenticationMethodSelfSignedTlsClientAuthArrayOutput {
+	return o.ApplyT(func(v GetClientClientAuthenticationMethod) []GetClientClientAuthenticationMethodSelfSignedTlsClientAuth {
+		return v.SelfSignedTlsClientAuths
+	}).(GetClientClientAuthenticationMethodSelfSignedTlsClientAuthArrayOutput)
+}
+
+// If this is defined, the client is enabled to use the CA-based mTLS authentication method.
+func (o GetClientClientAuthenticationMethodOutput) TlsClientAuths() GetClientClientAuthenticationMethodTlsClientAuthArrayOutput {
+	return o.ApplyT(func(v GetClientClientAuthenticationMethod) []GetClientClientAuthenticationMethodTlsClientAuth {
+		return v.TlsClientAuths
+	}).(GetClientClientAuthenticationMethodTlsClientAuthArrayOutput)
+}
+
+// If this is defined, the client is enabled to use the Workload Federation authentication method. (EA only)
+func (o GetClientClientAuthenticationMethodOutput) WorkloadFederations() GetClientClientAuthenticationMethodWorkloadFederationArrayOutput {
+	return o.ApplyT(func(v GetClientClientAuthenticationMethod) []GetClientClientAuthenticationMethodWorkloadFederation {
+		return v.WorkloadFederations
+	}).(GetClientClientAuthenticationMethodWorkloadFederationArrayOutput)
+}
+
+type GetClientClientAuthenticationMethodArrayOutput struct{ *pulumi.OutputState }
+
+func (GetClientClientAuthenticationMethodArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetClientClientAuthenticationMethod)(nil)).Elem()
+}
+
+func (o GetClientClientAuthenticationMethodArrayOutput) ToGetClientClientAuthenticationMethodArrayOutput() GetClientClientAuthenticationMethodArrayOutput {
+	return o
+}
+
+func (o GetClientClientAuthenticationMethodArrayOutput) ToGetClientClientAuthenticationMethodArrayOutputWithContext(ctx context.Context) GetClientClientAuthenticationMethodArrayOutput {
+	return o
+}
+
+func (o GetClientClientAuthenticationMethodArrayOutput) Index(i pulumi.IntInput) GetClientClientAuthenticationMethodOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetClientClientAuthenticationMethod {
+		return vs[0].([]GetClientClientAuthenticationMethod)[vs[1].(int)]
+	}).(GetClientClientAuthenticationMethodOutput)
+}
+
+type GetClientClientAuthenticationMethodPrivateKeyJwt struct {
+	// Credentials that will be enabled on the client for Private Key JWT authentication.
+	Credentials []GetClientClientAuthenticationMethodPrivateKeyJwtCredential `pulumi:"credentials"`
+}
+
+// GetClientClientAuthenticationMethodPrivateKeyJwtInput is an input type that accepts GetClientClientAuthenticationMethodPrivateKeyJwtArgs and GetClientClientAuthenticationMethodPrivateKeyJwtOutput values.
+// You can construct a concrete instance of `GetClientClientAuthenticationMethodPrivateKeyJwtInput` via:
+//
+//	GetClientClientAuthenticationMethodPrivateKeyJwtArgs{...}
+type GetClientClientAuthenticationMethodPrivateKeyJwtInput interface {
+	pulumi.Input
+
+	ToGetClientClientAuthenticationMethodPrivateKeyJwtOutput() GetClientClientAuthenticationMethodPrivateKeyJwtOutput
+	ToGetClientClientAuthenticationMethodPrivateKeyJwtOutputWithContext(context.Context) GetClientClientAuthenticationMethodPrivateKeyJwtOutput
+}
+
+type GetClientClientAuthenticationMethodPrivateKeyJwtArgs struct {
+	// Credentials that will be enabled on the client for Private Key JWT authentication.
+	Credentials GetClientClientAuthenticationMethodPrivateKeyJwtCredentialArrayInput `pulumi:"credentials"`
+}
+
+func (GetClientClientAuthenticationMethodPrivateKeyJwtArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetClientClientAuthenticationMethodPrivateKeyJwt)(nil)).Elem()
+}
+
+func (i GetClientClientAuthenticationMethodPrivateKeyJwtArgs) ToGetClientClientAuthenticationMethodPrivateKeyJwtOutput() GetClientClientAuthenticationMethodPrivateKeyJwtOutput {
+	return i.ToGetClientClientAuthenticationMethodPrivateKeyJwtOutputWithContext(context.Background())
+}
+
+func (i GetClientClientAuthenticationMethodPrivateKeyJwtArgs) ToGetClientClientAuthenticationMethodPrivateKeyJwtOutputWithContext(ctx context.Context) GetClientClientAuthenticationMethodPrivateKeyJwtOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetClientClientAuthenticationMethodPrivateKeyJwtOutput)
+}
+
+// GetClientClientAuthenticationMethodPrivateKeyJwtArrayInput is an input type that accepts GetClientClientAuthenticationMethodPrivateKeyJwtArray and GetClientClientAuthenticationMethodPrivateKeyJwtArrayOutput values.
+// You can construct a concrete instance of `GetClientClientAuthenticationMethodPrivateKeyJwtArrayInput` via:
+//
+//	GetClientClientAuthenticationMethodPrivateKeyJwtArray{ GetClientClientAuthenticationMethodPrivateKeyJwtArgs{...} }
+type GetClientClientAuthenticationMethodPrivateKeyJwtArrayInput interface {
+	pulumi.Input
+
+	ToGetClientClientAuthenticationMethodPrivateKeyJwtArrayOutput() GetClientClientAuthenticationMethodPrivateKeyJwtArrayOutput
+	ToGetClientClientAuthenticationMethodPrivateKeyJwtArrayOutputWithContext(context.Context) GetClientClientAuthenticationMethodPrivateKeyJwtArrayOutput
+}
+
+type GetClientClientAuthenticationMethodPrivateKeyJwtArray []GetClientClientAuthenticationMethodPrivateKeyJwtInput
+
+func (GetClientClientAuthenticationMethodPrivateKeyJwtArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetClientClientAuthenticationMethodPrivateKeyJwt)(nil)).Elem()
+}
+
+func (i GetClientClientAuthenticationMethodPrivateKeyJwtArray) ToGetClientClientAuthenticationMethodPrivateKeyJwtArrayOutput() GetClientClientAuthenticationMethodPrivateKeyJwtArrayOutput {
+	return i.ToGetClientClientAuthenticationMethodPrivateKeyJwtArrayOutputWithContext(context.Background())
+}
+
+func (i GetClientClientAuthenticationMethodPrivateKeyJwtArray) ToGetClientClientAuthenticationMethodPrivateKeyJwtArrayOutputWithContext(ctx context.Context) GetClientClientAuthenticationMethodPrivateKeyJwtArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetClientClientAuthenticationMethodPrivateKeyJwtArrayOutput)
+}
+
+type GetClientClientAuthenticationMethodPrivateKeyJwtOutput struct{ *pulumi.OutputState }
+
+func (GetClientClientAuthenticationMethodPrivateKeyJwtOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetClientClientAuthenticationMethodPrivateKeyJwt)(nil)).Elem()
+}
+
+func (o GetClientClientAuthenticationMethodPrivateKeyJwtOutput) ToGetClientClientAuthenticationMethodPrivateKeyJwtOutput() GetClientClientAuthenticationMethodPrivateKeyJwtOutput {
+	return o
+}
+
+func (o GetClientClientAuthenticationMethodPrivateKeyJwtOutput) ToGetClientClientAuthenticationMethodPrivateKeyJwtOutputWithContext(ctx context.Context) GetClientClientAuthenticationMethodPrivateKeyJwtOutput {
+	return o
+}
+
+// Credentials that will be enabled on the client for Private Key JWT authentication.
+func (o GetClientClientAuthenticationMethodPrivateKeyJwtOutput) Credentials() GetClientClientAuthenticationMethodPrivateKeyJwtCredentialArrayOutput {
+	return o.ApplyT(func(v GetClientClientAuthenticationMethodPrivateKeyJwt) []GetClientClientAuthenticationMethodPrivateKeyJwtCredential {
+		return v.Credentials
+	}).(GetClientClientAuthenticationMethodPrivateKeyJwtCredentialArrayOutput)
+}
+
+type GetClientClientAuthenticationMethodPrivateKeyJwtArrayOutput struct{ *pulumi.OutputState }
+
+func (GetClientClientAuthenticationMethodPrivateKeyJwtArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetClientClientAuthenticationMethodPrivateKeyJwt)(nil)).Elem()
+}
+
+func (o GetClientClientAuthenticationMethodPrivateKeyJwtArrayOutput) ToGetClientClientAuthenticationMethodPrivateKeyJwtArrayOutput() GetClientClientAuthenticationMethodPrivateKeyJwtArrayOutput {
+	return o
+}
+
+func (o GetClientClientAuthenticationMethodPrivateKeyJwtArrayOutput) ToGetClientClientAuthenticationMethodPrivateKeyJwtArrayOutputWithContext(ctx context.Context) GetClientClientAuthenticationMethodPrivateKeyJwtArrayOutput {
+	return o
+}
+
+func (o GetClientClientAuthenticationMethodPrivateKeyJwtArrayOutput) Index(i pulumi.IntInput) GetClientClientAuthenticationMethodPrivateKeyJwtOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetClientClientAuthenticationMethodPrivateKeyJwt {
+		return vs[0].([]GetClientClientAuthenticationMethodPrivateKeyJwt)[vs[1].(int)]
+	}).(GetClientClientAuthenticationMethodPrivateKeyJwtOutput)
+}
+
+type GetClientClientAuthenticationMethodPrivateKeyJwtCredential struct {
+	// Algorithm which will be used with the credential. Can be one of `RS256`, `RS384`, `PS256`. If not specified, `RS256` will be used.
+	Algorithm string `pulumi:"algorithm"`
+	// The ISO 8601 formatted date the credential was created.
+	CreatedAt string `pulumi:"createdAt"`
+	// Credential type. Supported types: `publicKey`.
+	CredentialType string `pulumi:"credentialType"`
+	// The ISO 8601 formatted date representing the expiration of the credential.
+	ExpiresAt string `pulumi:"expiresAt"`
+	// The ID of the client credential.
+	Id string `pulumi:"id"`
+	// The key identifier of the credential, generated on creation.
+	KeyId string `pulumi:"keyId"`
+	// Friendly name for a credential.
+	Name string `pulumi:"name"`
+	// The ISO 8601 formatted date the credential was updated.
+	UpdatedAt string `pulumi:"updatedAt"`
+}
+
+// GetClientClientAuthenticationMethodPrivateKeyJwtCredentialInput is an input type that accepts GetClientClientAuthenticationMethodPrivateKeyJwtCredentialArgs and GetClientClientAuthenticationMethodPrivateKeyJwtCredentialOutput values.
+// You can construct a concrete instance of `GetClientClientAuthenticationMethodPrivateKeyJwtCredentialInput` via:
+//
+//	GetClientClientAuthenticationMethodPrivateKeyJwtCredentialArgs{...}
+type GetClientClientAuthenticationMethodPrivateKeyJwtCredentialInput interface {
+	pulumi.Input
+
+	ToGetClientClientAuthenticationMethodPrivateKeyJwtCredentialOutput() GetClientClientAuthenticationMethodPrivateKeyJwtCredentialOutput
+	ToGetClientClientAuthenticationMethodPrivateKeyJwtCredentialOutputWithContext(context.Context) GetClientClientAuthenticationMethodPrivateKeyJwtCredentialOutput
+}
+
+type GetClientClientAuthenticationMethodPrivateKeyJwtCredentialArgs struct {
+	// Algorithm which will be used with the credential. Can be one of `RS256`, `RS384`, `PS256`. If not specified, `RS256` will be used.
+	Algorithm pulumi.StringInput `pulumi:"algorithm"`
+	// The ISO 8601 formatted date the credential was created.
+	CreatedAt pulumi.StringInput `pulumi:"createdAt"`
+	// Credential type. Supported types: `publicKey`.
+	CredentialType pulumi.StringInput `pulumi:"credentialType"`
+	// The ISO 8601 formatted date representing the expiration of the credential.
+	ExpiresAt pulumi.StringInput `pulumi:"expiresAt"`
+	// The ID of the client credential.
+	Id pulumi.StringInput `pulumi:"id"`
+	// The key identifier of the credential, generated on creation.
+	KeyId pulumi.StringInput `pulumi:"keyId"`
+	// Friendly name for a credential.
+	Name pulumi.StringInput `pulumi:"name"`
+	// The ISO 8601 formatted date the credential was updated.
+	UpdatedAt pulumi.StringInput `pulumi:"updatedAt"`
+}
+
+func (GetClientClientAuthenticationMethodPrivateKeyJwtCredentialArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetClientClientAuthenticationMethodPrivateKeyJwtCredential)(nil)).Elem()
+}
+
+func (i GetClientClientAuthenticationMethodPrivateKeyJwtCredentialArgs) ToGetClientClientAuthenticationMethodPrivateKeyJwtCredentialOutput() GetClientClientAuthenticationMethodPrivateKeyJwtCredentialOutput {
+	return i.ToGetClientClientAuthenticationMethodPrivateKeyJwtCredentialOutputWithContext(context.Background())
+}
+
+func (i GetClientClientAuthenticationMethodPrivateKeyJwtCredentialArgs) ToGetClientClientAuthenticationMethodPrivateKeyJwtCredentialOutputWithContext(ctx context.Context) GetClientClientAuthenticationMethodPrivateKeyJwtCredentialOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetClientClientAuthenticationMethodPrivateKeyJwtCredentialOutput)
+}
+
+// GetClientClientAuthenticationMethodPrivateKeyJwtCredentialArrayInput is an input type that accepts GetClientClientAuthenticationMethodPrivateKeyJwtCredentialArray and GetClientClientAuthenticationMethodPrivateKeyJwtCredentialArrayOutput values.
+// You can construct a concrete instance of `GetClientClientAuthenticationMethodPrivateKeyJwtCredentialArrayInput` via:
+//
+//	GetClientClientAuthenticationMethodPrivateKeyJwtCredentialArray{ GetClientClientAuthenticationMethodPrivateKeyJwtCredentialArgs{...} }
+type GetClientClientAuthenticationMethodPrivateKeyJwtCredentialArrayInput interface {
+	pulumi.Input
+
+	ToGetClientClientAuthenticationMethodPrivateKeyJwtCredentialArrayOutput() GetClientClientAuthenticationMethodPrivateKeyJwtCredentialArrayOutput
+	ToGetClientClientAuthenticationMethodPrivateKeyJwtCredentialArrayOutputWithContext(context.Context) GetClientClientAuthenticationMethodPrivateKeyJwtCredentialArrayOutput
+}
+
+type GetClientClientAuthenticationMethodPrivateKeyJwtCredentialArray []GetClientClientAuthenticationMethodPrivateKeyJwtCredentialInput
+
+func (GetClientClientAuthenticationMethodPrivateKeyJwtCredentialArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetClientClientAuthenticationMethodPrivateKeyJwtCredential)(nil)).Elem()
+}
+
+func (i GetClientClientAuthenticationMethodPrivateKeyJwtCredentialArray) ToGetClientClientAuthenticationMethodPrivateKeyJwtCredentialArrayOutput() GetClientClientAuthenticationMethodPrivateKeyJwtCredentialArrayOutput {
+	return i.ToGetClientClientAuthenticationMethodPrivateKeyJwtCredentialArrayOutputWithContext(context.Background())
+}
+
+func (i GetClientClientAuthenticationMethodPrivateKeyJwtCredentialArray) ToGetClientClientAuthenticationMethodPrivateKeyJwtCredentialArrayOutputWithContext(ctx context.Context) GetClientClientAuthenticationMethodPrivateKeyJwtCredentialArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetClientClientAuthenticationMethodPrivateKeyJwtCredentialArrayOutput)
+}
+
+type GetClientClientAuthenticationMethodPrivateKeyJwtCredentialOutput struct{ *pulumi.OutputState }
+
+func (GetClientClientAuthenticationMethodPrivateKeyJwtCredentialOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetClientClientAuthenticationMethodPrivateKeyJwtCredential)(nil)).Elem()
+}
+
+func (o GetClientClientAuthenticationMethodPrivateKeyJwtCredentialOutput) ToGetClientClientAuthenticationMethodPrivateKeyJwtCredentialOutput() GetClientClientAuthenticationMethodPrivateKeyJwtCredentialOutput {
+	return o
+}
+
+func (o GetClientClientAuthenticationMethodPrivateKeyJwtCredentialOutput) ToGetClientClientAuthenticationMethodPrivateKeyJwtCredentialOutputWithContext(ctx context.Context) GetClientClientAuthenticationMethodPrivateKeyJwtCredentialOutput {
+	return o
+}
+
+// Algorithm which will be used with the credential. Can be one of `RS256`, `RS384`, `PS256`. If not specified, `RS256` will be used.
+func (o GetClientClientAuthenticationMethodPrivateKeyJwtCredentialOutput) Algorithm() pulumi.StringOutput {
+	return o.ApplyT(func(v GetClientClientAuthenticationMethodPrivateKeyJwtCredential) string { return v.Algorithm }).(pulumi.StringOutput)
+}
+
+// The ISO 8601 formatted date the credential was created.
+func (o GetClientClientAuthenticationMethodPrivateKeyJwtCredentialOutput) CreatedAt() pulumi.StringOutput {
+	return o.ApplyT(func(v GetClientClientAuthenticationMethodPrivateKeyJwtCredential) string { return v.CreatedAt }).(pulumi.StringOutput)
+}
+
+// Credential type. Supported types: `publicKey`.
+func (o GetClientClientAuthenticationMethodPrivateKeyJwtCredentialOutput) CredentialType() pulumi.StringOutput {
+	return o.ApplyT(func(v GetClientClientAuthenticationMethodPrivateKeyJwtCredential) string { return v.CredentialType }).(pulumi.StringOutput)
+}
+
+// The ISO 8601 formatted date representing the expiration of the credential.
+func (o GetClientClientAuthenticationMethodPrivateKeyJwtCredentialOutput) ExpiresAt() pulumi.StringOutput {
+	return o.ApplyT(func(v GetClientClientAuthenticationMethodPrivateKeyJwtCredential) string { return v.ExpiresAt }).(pulumi.StringOutput)
+}
+
+// The ID of the client credential.
+func (o GetClientClientAuthenticationMethodPrivateKeyJwtCredentialOutput) Id() pulumi.StringOutput {
+	return o.ApplyT(func(v GetClientClientAuthenticationMethodPrivateKeyJwtCredential) string { return v.Id }).(pulumi.StringOutput)
+}
+
+// The key identifier of the credential, generated on creation.
+func (o GetClientClientAuthenticationMethodPrivateKeyJwtCredentialOutput) KeyId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetClientClientAuthenticationMethodPrivateKeyJwtCredential) string { return v.KeyId }).(pulumi.StringOutput)
+}
+
+// Friendly name for a credential.
+func (o GetClientClientAuthenticationMethodPrivateKeyJwtCredentialOutput) Name() pulumi.StringOutput {
+	return o.ApplyT(func(v GetClientClientAuthenticationMethodPrivateKeyJwtCredential) string { return v.Name }).(pulumi.StringOutput)
+}
+
+// The ISO 8601 formatted date the credential was updated.
+func (o GetClientClientAuthenticationMethodPrivateKeyJwtCredentialOutput) UpdatedAt() pulumi.StringOutput {
+	return o.ApplyT(func(v GetClientClientAuthenticationMethodPrivateKeyJwtCredential) string { return v.UpdatedAt }).(pulumi.StringOutput)
+}
+
+type GetClientClientAuthenticationMethodPrivateKeyJwtCredentialArrayOutput struct{ *pulumi.OutputState }
+
+func (GetClientClientAuthenticationMethodPrivateKeyJwtCredentialArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetClientClientAuthenticationMethodPrivateKeyJwtCredential)(nil)).Elem()
+}
+
+func (o GetClientClientAuthenticationMethodPrivateKeyJwtCredentialArrayOutput) ToGetClientClientAuthenticationMethodPrivateKeyJwtCredentialArrayOutput() GetClientClientAuthenticationMethodPrivateKeyJwtCredentialArrayOutput {
+	return o
+}
+
+func (o GetClientClientAuthenticationMethodPrivateKeyJwtCredentialArrayOutput) ToGetClientClientAuthenticationMethodPrivateKeyJwtCredentialArrayOutputWithContext(ctx context.Context) GetClientClientAuthenticationMethodPrivateKeyJwtCredentialArrayOutput {
+	return o
+}
+
+func (o GetClientClientAuthenticationMethodPrivateKeyJwtCredentialArrayOutput) Index(i pulumi.IntInput) GetClientClientAuthenticationMethodPrivateKeyJwtCredentialOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetClientClientAuthenticationMethodPrivateKeyJwtCredential {
+		return vs[0].([]GetClientClientAuthenticationMethodPrivateKeyJwtCredential)[vs[1].(int)]
+	}).(GetClientClientAuthenticationMethodPrivateKeyJwtCredentialOutput)
+}
+
+type GetClientClientAuthenticationMethodSelfSignedTlsClientAuth struct {
+	// Credentials that will be enabled on the client for mTLS authentication utilizing self-signed certificates.
+	Credentials []GetClientClientAuthenticationMethodSelfSignedTlsClientAuthCredential `pulumi:"credentials"`
+}
+
+// GetClientClientAuthenticationMethodSelfSignedTlsClientAuthInput is an input type that accepts GetClientClientAuthenticationMethodSelfSignedTlsClientAuthArgs and GetClientClientAuthenticationMethodSelfSignedTlsClientAuthOutput values.
+// You can construct a concrete instance of `GetClientClientAuthenticationMethodSelfSignedTlsClientAuthInput` via:
+//
+//	GetClientClientAuthenticationMethodSelfSignedTlsClientAuthArgs{...}
+type GetClientClientAuthenticationMethodSelfSignedTlsClientAuthInput interface {
+	pulumi.Input
+
+	ToGetClientClientAuthenticationMethodSelfSignedTlsClientAuthOutput() GetClientClientAuthenticationMethodSelfSignedTlsClientAuthOutput
+	ToGetClientClientAuthenticationMethodSelfSignedTlsClientAuthOutputWithContext(context.Context) GetClientClientAuthenticationMethodSelfSignedTlsClientAuthOutput
+}
+
+type GetClientClientAuthenticationMethodSelfSignedTlsClientAuthArgs struct {
+	// Credentials that will be enabled on the client for mTLS authentication utilizing self-signed certificates.
+	Credentials GetClientClientAuthenticationMethodSelfSignedTlsClientAuthCredentialArrayInput `pulumi:"credentials"`
+}
+
+func (GetClientClientAuthenticationMethodSelfSignedTlsClientAuthArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetClientClientAuthenticationMethodSelfSignedTlsClientAuth)(nil)).Elem()
+}
+
+func (i GetClientClientAuthenticationMethodSelfSignedTlsClientAuthArgs) ToGetClientClientAuthenticationMethodSelfSignedTlsClientAuthOutput() GetClientClientAuthenticationMethodSelfSignedTlsClientAuthOutput {
+	return i.ToGetClientClientAuthenticationMethodSelfSignedTlsClientAuthOutputWithContext(context.Background())
+}
+
+func (i GetClientClientAuthenticationMethodSelfSignedTlsClientAuthArgs) ToGetClientClientAuthenticationMethodSelfSignedTlsClientAuthOutputWithContext(ctx context.Context) GetClientClientAuthenticationMethodSelfSignedTlsClientAuthOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetClientClientAuthenticationMethodSelfSignedTlsClientAuthOutput)
+}
+
+// GetClientClientAuthenticationMethodSelfSignedTlsClientAuthArrayInput is an input type that accepts GetClientClientAuthenticationMethodSelfSignedTlsClientAuthArray and GetClientClientAuthenticationMethodSelfSignedTlsClientAuthArrayOutput values.
+// You can construct a concrete instance of `GetClientClientAuthenticationMethodSelfSignedTlsClientAuthArrayInput` via:
+//
+//	GetClientClientAuthenticationMethodSelfSignedTlsClientAuthArray{ GetClientClientAuthenticationMethodSelfSignedTlsClientAuthArgs{...} }
+type GetClientClientAuthenticationMethodSelfSignedTlsClientAuthArrayInput interface {
+	pulumi.Input
+
+	ToGetClientClientAuthenticationMethodSelfSignedTlsClientAuthArrayOutput() GetClientClientAuthenticationMethodSelfSignedTlsClientAuthArrayOutput
+	ToGetClientClientAuthenticationMethodSelfSignedTlsClientAuthArrayOutputWithContext(context.Context) GetClientClientAuthenticationMethodSelfSignedTlsClientAuthArrayOutput
+}
+
+type GetClientClientAuthenticationMethodSelfSignedTlsClientAuthArray []GetClientClientAuthenticationMethodSelfSignedTlsClientAuthInput
+
+func (GetClientClientAuthenticationMethodSelfSignedTlsClientAuthArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetClientClientAuthenticationMethodSelfSignedTlsClientAuth)(nil)).Elem()
+}
+
+func (i GetClientClientAuthenticationMethodSelfSignedTlsClientAuthArray) ToGetClientClientAuthenticationMethodSelfSignedTlsClientAuthArrayOutput() GetClientClientAuthenticationMethodSelfSignedTlsClientAuthArrayOutput {
+	return i.ToGetClientClientAuthenticationMethodSelfSignedTlsClientAuthArrayOutputWithContext(context.Background())
+}
+
+func (i GetClientClientAuthenticationMethodSelfSignedTlsClientAuthArray) ToGetClientClientAuthenticationMethodSelfSignedTlsClientAuthArrayOutputWithContext(ctx context.Context) GetClientClientAuthenticationMethodSelfSignedTlsClientAuthArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetClientClientAuthenticationMethodSelfSignedTlsClientAuthArrayOutput)
+}
+
+type GetClientClientAuthenticationMethodSelfSignedTlsClientAuthOutput struct{ *pulumi.OutputState }
+
+func (GetClientClientAuthenticationMethodSelfSignedTlsClientAuthOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetClientClientAuthenticationMethodSelfSignedTlsClientAuth)(nil)).Elem()
+}
+
+func (o GetClientClientAuthenticationMethodSelfSignedTlsClientAuthOutput) ToGetClientClientAuthenticationMethodSelfSignedTlsClientAuthOutput() GetClientClientAuthenticationMethodSelfSignedTlsClientAuthOutput {
+	return o
+}
+
+func (o GetClientClientAuthenticationMethodSelfSignedTlsClientAuthOutput) ToGetClientClientAuthenticationMethodSelfSignedTlsClientAuthOutputWithContext(ctx context.Context) GetClientClientAuthenticationMethodSelfSignedTlsClientAuthOutput {
+	return o
+}
+
+// Credentials that will be enabled on the client for mTLS authentication utilizing self-signed certificates.
+func (o GetClientClientAuthenticationMethodSelfSignedTlsClientAuthOutput) Credentials() GetClientClientAuthenticationMethodSelfSignedTlsClientAuthCredentialArrayOutput {
+	return o.ApplyT(func(v GetClientClientAuthenticationMethodSelfSignedTlsClientAuth) []GetClientClientAuthenticationMethodSelfSignedTlsClientAuthCredential {
+		return v.Credentials
+	}).(GetClientClientAuthenticationMethodSelfSignedTlsClientAuthCredentialArrayOutput)
+}
+
+type GetClientClientAuthenticationMethodSelfSignedTlsClientAuthArrayOutput struct{ *pulumi.OutputState }
+
+func (GetClientClientAuthenticationMethodSelfSignedTlsClientAuthArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetClientClientAuthenticationMethodSelfSignedTlsClientAuth)(nil)).Elem()
+}
+
+func (o GetClientClientAuthenticationMethodSelfSignedTlsClientAuthArrayOutput) ToGetClientClientAuthenticationMethodSelfSignedTlsClientAuthArrayOutput() GetClientClientAuthenticationMethodSelfSignedTlsClientAuthArrayOutput {
+	return o
+}
+
+func (o GetClientClientAuthenticationMethodSelfSignedTlsClientAuthArrayOutput) ToGetClientClientAuthenticationMethodSelfSignedTlsClientAuthArrayOutputWithContext(ctx context.Context) GetClientClientAuthenticationMethodSelfSignedTlsClientAuthArrayOutput {
+	return o
+}
+
+func (o GetClientClientAuthenticationMethodSelfSignedTlsClientAuthArrayOutput) Index(i pulumi.IntInput) GetClientClientAuthenticationMethodSelfSignedTlsClientAuthOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetClientClientAuthenticationMethodSelfSignedTlsClientAuth {
+		return vs[0].([]GetClientClientAuthenticationMethodSelfSignedTlsClientAuth)[vs[1].(int)]
+	}).(GetClientClientAuthenticationMethodSelfSignedTlsClientAuthOutput)
+}
+
+type GetClientClientAuthenticationMethodSelfSignedTlsClientAuthCredential struct {
+	// The ISO 8601 formatted date the credential was created.
+	CreatedAt string `pulumi:"createdAt"`
+	// Credential type. Supported types: `x509Cert`.
+	CredentialType string `pulumi:"credentialType"`
+	// The ID of the client credential.
+	Id string `pulumi:"id"`
+	// Friendly name for a credential.
+	Name string `pulumi:"name"`
+	// The ISO 8601 formatted date the credential was updated.
+	UpdatedAt string `pulumi:"updatedAt"`
+}
+
+// GetClientClientAuthenticationMethodSelfSignedTlsClientAuthCredentialInput is an input type that accepts GetClientClientAuthenticationMethodSelfSignedTlsClientAuthCredentialArgs and GetClientClientAuthenticationMethodSelfSignedTlsClientAuthCredentialOutput values.
+// You can construct a concrete instance of `GetClientClientAuthenticationMethodSelfSignedTlsClientAuthCredentialInput` via:
+//
+//	GetClientClientAuthenticationMethodSelfSignedTlsClientAuthCredentialArgs{...}
+type GetClientClientAuthenticationMethodSelfSignedTlsClientAuthCredentialInput interface {
+	pulumi.Input
+
+	ToGetClientClientAuthenticationMethodSelfSignedTlsClientAuthCredentialOutput() GetClientClientAuthenticationMethodSelfSignedTlsClientAuthCredentialOutput
+	ToGetClientClientAuthenticationMethodSelfSignedTlsClientAuthCredentialOutputWithContext(context.Context) GetClientClientAuthenticationMethodSelfSignedTlsClientAuthCredentialOutput
+}
+
+type GetClientClientAuthenticationMethodSelfSignedTlsClientAuthCredentialArgs struct {
+	// The ISO 8601 formatted date the credential was created.
+	CreatedAt pulumi.StringInput `pulumi:"createdAt"`
+	// Credential type. Supported types: `x509Cert`.
+	CredentialType pulumi.StringInput `pulumi:"credentialType"`
+	// The ID of the client credential.
+	Id pulumi.StringInput `pulumi:"id"`
+	// Friendly name for a credential.
+	Name pulumi.StringInput `pulumi:"name"`
+	// The ISO 8601 formatted date the credential was updated.
+	UpdatedAt pulumi.StringInput `pulumi:"updatedAt"`
+}
+
+func (GetClientClientAuthenticationMethodSelfSignedTlsClientAuthCredentialArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetClientClientAuthenticationMethodSelfSignedTlsClientAuthCredential)(nil)).Elem()
+}
+
+func (i GetClientClientAuthenticationMethodSelfSignedTlsClientAuthCredentialArgs) ToGetClientClientAuthenticationMethodSelfSignedTlsClientAuthCredentialOutput() GetClientClientAuthenticationMethodSelfSignedTlsClientAuthCredentialOutput {
+	return i.ToGetClientClientAuthenticationMethodSelfSignedTlsClientAuthCredentialOutputWithContext(context.Background())
+}
+
+func (i GetClientClientAuthenticationMethodSelfSignedTlsClientAuthCredentialArgs) ToGetClientClientAuthenticationMethodSelfSignedTlsClientAuthCredentialOutputWithContext(ctx context.Context) GetClientClientAuthenticationMethodSelfSignedTlsClientAuthCredentialOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetClientClientAuthenticationMethodSelfSignedTlsClientAuthCredentialOutput)
+}
+
+// GetClientClientAuthenticationMethodSelfSignedTlsClientAuthCredentialArrayInput is an input type that accepts GetClientClientAuthenticationMethodSelfSignedTlsClientAuthCredentialArray and GetClientClientAuthenticationMethodSelfSignedTlsClientAuthCredentialArrayOutput values.
+// You can construct a concrete instance of `GetClientClientAuthenticationMethodSelfSignedTlsClientAuthCredentialArrayInput` via:
+//
+//	GetClientClientAuthenticationMethodSelfSignedTlsClientAuthCredentialArray{ GetClientClientAuthenticationMethodSelfSignedTlsClientAuthCredentialArgs{...} }
+type GetClientClientAuthenticationMethodSelfSignedTlsClientAuthCredentialArrayInput interface {
+	pulumi.Input
+
+	ToGetClientClientAuthenticationMethodSelfSignedTlsClientAuthCredentialArrayOutput() GetClientClientAuthenticationMethodSelfSignedTlsClientAuthCredentialArrayOutput
+	ToGetClientClientAuthenticationMethodSelfSignedTlsClientAuthCredentialArrayOutputWithContext(context.Context) GetClientClientAuthenticationMethodSelfSignedTlsClientAuthCredentialArrayOutput
+}
+
+type GetClientClientAuthenticationMethodSelfSignedTlsClientAuthCredentialArray []GetClientClientAuthenticationMethodSelfSignedTlsClientAuthCredentialInput
+
+func (GetClientClientAuthenticationMethodSelfSignedTlsClientAuthCredentialArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetClientClientAuthenticationMethodSelfSignedTlsClientAuthCredential)(nil)).Elem()
+}
+
+func (i GetClientClientAuthenticationMethodSelfSignedTlsClientAuthCredentialArray) ToGetClientClientAuthenticationMethodSelfSignedTlsClientAuthCredentialArrayOutput() GetClientClientAuthenticationMethodSelfSignedTlsClientAuthCredentialArrayOutput {
+	return i.ToGetClientClientAuthenticationMethodSelfSignedTlsClientAuthCredentialArrayOutputWithContext(context.Background())
+}
+
+func (i GetClientClientAuthenticationMethodSelfSignedTlsClientAuthCredentialArray) ToGetClientClientAuthenticationMethodSelfSignedTlsClientAuthCredentialArrayOutputWithContext(ctx context.Context) GetClientClientAuthenticationMethodSelfSignedTlsClientAuthCredentialArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetClientClientAuthenticationMethodSelfSignedTlsClientAuthCredentialArrayOutput)
+}
+
+type GetClientClientAuthenticationMethodSelfSignedTlsClientAuthCredentialOutput struct{ *pulumi.OutputState }
+
+func (GetClientClientAuthenticationMethodSelfSignedTlsClientAuthCredentialOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetClientClientAuthenticationMethodSelfSignedTlsClientAuthCredential)(nil)).Elem()
+}
+
+func (o GetClientClientAuthenticationMethodSelfSignedTlsClientAuthCredentialOutput) ToGetClientClientAuthenticationMethodSelfSignedTlsClientAuthCredentialOutput() GetClientClientAuthenticationMethodSelfSignedTlsClientAuthCredentialOutput {
+	return o
+}
+
+func (o GetClientClientAuthenticationMethodSelfSignedTlsClientAuthCredentialOutput) ToGetClientClientAuthenticationMethodSelfSignedTlsClientAuthCredentialOutputWithContext(ctx context.Context) GetClientClientAuthenticationMethodSelfSignedTlsClientAuthCredentialOutput {
+	return o
+}
+
+// The ISO 8601 formatted date the credential was created.
+func (o GetClientClientAuthenticationMethodSelfSignedTlsClientAuthCredentialOutput) CreatedAt() pulumi.StringOutput {
+	return o.ApplyT(func(v GetClientClientAuthenticationMethodSelfSignedTlsClientAuthCredential) string {
+		return v.CreatedAt
+	}).(pulumi.StringOutput)
+}
+
+// Credential type. Supported types: `x509Cert`.
+func (o GetClientClientAuthenticationMethodSelfSignedTlsClientAuthCredentialOutput) CredentialType() pulumi.StringOutput {
+	return o.ApplyT(func(v GetClientClientAuthenticationMethodSelfSignedTlsClientAuthCredential) string {
+		return v.CredentialType
+	}).(pulumi.StringOutput)
+}
+
+// The ID of the client credential.
+func (o GetClientClientAuthenticationMethodSelfSignedTlsClientAuthCredentialOutput) Id() pulumi.StringOutput {
+	return o.ApplyT(func(v GetClientClientAuthenticationMethodSelfSignedTlsClientAuthCredential) string { return v.Id }).(pulumi.StringOutput)
+}
+
+// Friendly name for a credential.
+func (o GetClientClientAuthenticationMethodSelfSignedTlsClientAuthCredentialOutput) Name() pulumi.StringOutput {
+	return o.ApplyT(func(v GetClientClientAuthenticationMethodSelfSignedTlsClientAuthCredential) string { return v.Name }).(pulumi.StringOutput)
+}
+
+// The ISO 8601 formatted date the credential was updated.
+func (o GetClientClientAuthenticationMethodSelfSignedTlsClientAuthCredentialOutput) UpdatedAt() pulumi.StringOutput {
+	return o.ApplyT(func(v GetClientClientAuthenticationMethodSelfSignedTlsClientAuthCredential) string {
+		return v.UpdatedAt
+	}).(pulumi.StringOutput)
+}
+
+type GetClientClientAuthenticationMethodSelfSignedTlsClientAuthCredentialArrayOutput struct{ *pulumi.OutputState }
+
+func (GetClientClientAuthenticationMethodSelfSignedTlsClientAuthCredentialArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetClientClientAuthenticationMethodSelfSignedTlsClientAuthCredential)(nil)).Elem()
+}
+
+func (o GetClientClientAuthenticationMethodSelfSignedTlsClientAuthCredentialArrayOutput) ToGetClientClientAuthenticationMethodSelfSignedTlsClientAuthCredentialArrayOutput() GetClientClientAuthenticationMethodSelfSignedTlsClientAuthCredentialArrayOutput {
+	return o
+}
+
+func (o GetClientClientAuthenticationMethodSelfSignedTlsClientAuthCredentialArrayOutput) ToGetClientClientAuthenticationMethodSelfSignedTlsClientAuthCredentialArrayOutputWithContext(ctx context.Context) GetClientClientAuthenticationMethodSelfSignedTlsClientAuthCredentialArrayOutput {
+	return o
+}
+
+func (o GetClientClientAuthenticationMethodSelfSignedTlsClientAuthCredentialArrayOutput) Index(i pulumi.IntInput) GetClientClientAuthenticationMethodSelfSignedTlsClientAuthCredentialOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetClientClientAuthenticationMethodSelfSignedTlsClientAuthCredential {
+		return vs[0].([]GetClientClientAuthenticationMethodSelfSignedTlsClientAuthCredential)[vs[1].(int)]
+	}).(GetClientClientAuthenticationMethodSelfSignedTlsClientAuthCredentialOutput)
+}
+
+type GetClientClientAuthenticationMethodTlsClientAuth struct {
+	// Credentials that will be enabled on the client for CA-based mTLS authentication.
+	Credentials []GetClientClientAuthenticationMethodTlsClientAuthCredential `pulumi:"credentials"`
+}
+
+// GetClientClientAuthenticationMethodTlsClientAuthInput is an input type that accepts GetClientClientAuthenticationMethodTlsClientAuthArgs and GetClientClientAuthenticationMethodTlsClientAuthOutput values.
+// You can construct a concrete instance of `GetClientClientAuthenticationMethodTlsClientAuthInput` via:
+//
+//	GetClientClientAuthenticationMethodTlsClientAuthArgs{...}
+type GetClientClientAuthenticationMethodTlsClientAuthInput interface {
+	pulumi.Input
+
+	ToGetClientClientAuthenticationMethodTlsClientAuthOutput() GetClientClientAuthenticationMethodTlsClientAuthOutput
+	ToGetClientClientAuthenticationMethodTlsClientAuthOutputWithContext(context.Context) GetClientClientAuthenticationMethodTlsClientAuthOutput
+}
+
+type GetClientClientAuthenticationMethodTlsClientAuthArgs struct {
+	// Credentials that will be enabled on the client for CA-based mTLS authentication.
+	Credentials GetClientClientAuthenticationMethodTlsClientAuthCredentialArrayInput `pulumi:"credentials"`
+}
+
+func (GetClientClientAuthenticationMethodTlsClientAuthArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetClientClientAuthenticationMethodTlsClientAuth)(nil)).Elem()
+}
+
+func (i GetClientClientAuthenticationMethodTlsClientAuthArgs) ToGetClientClientAuthenticationMethodTlsClientAuthOutput() GetClientClientAuthenticationMethodTlsClientAuthOutput {
+	return i.ToGetClientClientAuthenticationMethodTlsClientAuthOutputWithContext(context.Background())
+}
+
+func (i GetClientClientAuthenticationMethodTlsClientAuthArgs) ToGetClientClientAuthenticationMethodTlsClientAuthOutputWithContext(ctx context.Context) GetClientClientAuthenticationMethodTlsClientAuthOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetClientClientAuthenticationMethodTlsClientAuthOutput)
+}
+
+// GetClientClientAuthenticationMethodTlsClientAuthArrayInput is an input type that accepts GetClientClientAuthenticationMethodTlsClientAuthArray and GetClientClientAuthenticationMethodTlsClientAuthArrayOutput values.
+// You can construct a concrete instance of `GetClientClientAuthenticationMethodTlsClientAuthArrayInput` via:
+//
+//	GetClientClientAuthenticationMethodTlsClientAuthArray{ GetClientClientAuthenticationMethodTlsClientAuthArgs{...} }
+type GetClientClientAuthenticationMethodTlsClientAuthArrayInput interface {
+	pulumi.Input
+
+	ToGetClientClientAuthenticationMethodTlsClientAuthArrayOutput() GetClientClientAuthenticationMethodTlsClientAuthArrayOutput
+	ToGetClientClientAuthenticationMethodTlsClientAuthArrayOutputWithContext(context.Context) GetClientClientAuthenticationMethodTlsClientAuthArrayOutput
+}
+
+type GetClientClientAuthenticationMethodTlsClientAuthArray []GetClientClientAuthenticationMethodTlsClientAuthInput
+
+func (GetClientClientAuthenticationMethodTlsClientAuthArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetClientClientAuthenticationMethodTlsClientAuth)(nil)).Elem()
+}
+
+func (i GetClientClientAuthenticationMethodTlsClientAuthArray) ToGetClientClientAuthenticationMethodTlsClientAuthArrayOutput() GetClientClientAuthenticationMethodTlsClientAuthArrayOutput {
+	return i.ToGetClientClientAuthenticationMethodTlsClientAuthArrayOutputWithContext(context.Background())
+}
+
+func (i GetClientClientAuthenticationMethodTlsClientAuthArray) ToGetClientClientAuthenticationMethodTlsClientAuthArrayOutputWithContext(ctx context.Context) GetClientClientAuthenticationMethodTlsClientAuthArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetClientClientAuthenticationMethodTlsClientAuthArrayOutput)
+}
+
+type GetClientClientAuthenticationMethodTlsClientAuthOutput struct{ *pulumi.OutputState }
+
+func (GetClientClientAuthenticationMethodTlsClientAuthOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetClientClientAuthenticationMethodTlsClientAuth)(nil)).Elem()
+}
+
+func (o GetClientClientAuthenticationMethodTlsClientAuthOutput) ToGetClientClientAuthenticationMethodTlsClientAuthOutput() GetClientClientAuthenticationMethodTlsClientAuthOutput {
+	return o
+}
+
+func (o GetClientClientAuthenticationMethodTlsClientAuthOutput) ToGetClientClientAuthenticationMethodTlsClientAuthOutputWithContext(ctx context.Context) GetClientClientAuthenticationMethodTlsClientAuthOutput {
+	return o
+}
+
+// Credentials that will be enabled on the client for CA-based mTLS authentication.
+func (o GetClientClientAuthenticationMethodTlsClientAuthOutput) Credentials() GetClientClientAuthenticationMethodTlsClientAuthCredentialArrayOutput {
+	return o.ApplyT(func(v GetClientClientAuthenticationMethodTlsClientAuth) []GetClientClientAuthenticationMethodTlsClientAuthCredential {
+		return v.Credentials
+	}).(GetClientClientAuthenticationMethodTlsClientAuthCredentialArrayOutput)
+}
+
+type GetClientClientAuthenticationMethodTlsClientAuthArrayOutput struct{ *pulumi.OutputState }
+
+func (GetClientClientAuthenticationMethodTlsClientAuthArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetClientClientAuthenticationMethodTlsClientAuth)(nil)).Elem()
+}
+
+func (o GetClientClientAuthenticationMethodTlsClientAuthArrayOutput) ToGetClientClientAuthenticationMethodTlsClientAuthArrayOutput() GetClientClientAuthenticationMethodTlsClientAuthArrayOutput {
+	return o
+}
+
+func (o GetClientClientAuthenticationMethodTlsClientAuthArrayOutput) ToGetClientClientAuthenticationMethodTlsClientAuthArrayOutputWithContext(ctx context.Context) GetClientClientAuthenticationMethodTlsClientAuthArrayOutput {
+	return o
+}
+
+func (o GetClientClientAuthenticationMethodTlsClientAuthArrayOutput) Index(i pulumi.IntInput) GetClientClientAuthenticationMethodTlsClientAuthOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetClientClientAuthenticationMethodTlsClientAuth {
+		return vs[0].([]GetClientClientAuthenticationMethodTlsClientAuth)[vs[1].(int)]
+	}).(GetClientClientAuthenticationMethodTlsClientAuthOutput)
+}
+
+type GetClientClientAuthenticationMethodTlsClientAuthCredential struct {
+	// The ISO 8601 formatted date the credential was created.
+	CreatedAt string `pulumi:"createdAt"`
+	// Credential type. Supported types: `certSubjectDn`.
+	CredentialType string `pulumi:"credentialType"`
+	// The ID of the client credential.
+	Id string `pulumi:"id"`
+	// Friendly name for a credential.
+	Name string `pulumi:"name"`
+	// Subject Distinguished Name. Mutually exlusive with `pem` property.
+	SubjectDn string `pulumi:"subjectDn"`
+	// The ISO 8601 formatted date the credential was updated.
+	UpdatedAt string `pulumi:"updatedAt"`
+}
+
+// GetClientClientAuthenticationMethodTlsClientAuthCredentialInput is an input type that accepts GetClientClientAuthenticationMethodTlsClientAuthCredentialArgs and GetClientClientAuthenticationMethodTlsClientAuthCredentialOutput values.
+// You can construct a concrete instance of `GetClientClientAuthenticationMethodTlsClientAuthCredentialInput` via:
+//
+//	GetClientClientAuthenticationMethodTlsClientAuthCredentialArgs{...}
+type GetClientClientAuthenticationMethodTlsClientAuthCredentialInput interface {
+	pulumi.Input
+
+	ToGetClientClientAuthenticationMethodTlsClientAuthCredentialOutput() GetClientClientAuthenticationMethodTlsClientAuthCredentialOutput
+	ToGetClientClientAuthenticationMethodTlsClientAuthCredentialOutputWithContext(context.Context) GetClientClientAuthenticationMethodTlsClientAuthCredentialOutput
+}
+
+type GetClientClientAuthenticationMethodTlsClientAuthCredentialArgs struct {
+	// The ISO 8601 formatted date the credential was created.
+	CreatedAt pulumi.StringInput `pulumi:"createdAt"`
+	// Credential type. Supported types: `certSubjectDn`.
+	CredentialType pulumi.StringInput `pulumi:"credentialType"`
+	// The ID of the client credential.
+	Id pulumi.StringInput `pulumi:"id"`
+	// Friendly name for a credential.
+	Name pulumi.StringInput `pulumi:"name"`
+	// Subject Distinguished Name. Mutually exlusive with `pem` property.
+	SubjectDn pulumi.StringInput `pulumi:"subjectDn"`
+	// The ISO 8601 formatted date the credential was updated.
+	UpdatedAt pulumi.StringInput `pulumi:"updatedAt"`
+}
+
+func (GetClientClientAuthenticationMethodTlsClientAuthCredentialArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetClientClientAuthenticationMethodTlsClientAuthCredential)(nil)).Elem()
+}
+
+func (i GetClientClientAuthenticationMethodTlsClientAuthCredentialArgs) ToGetClientClientAuthenticationMethodTlsClientAuthCredentialOutput() GetClientClientAuthenticationMethodTlsClientAuthCredentialOutput {
+	return i.ToGetClientClientAuthenticationMethodTlsClientAuthCredentialOutputWithContext(context.Background())
+}
+
+func (i GetClientClientAuthenticationMethodTlsClientAuthCredentialArgs) ToGetClientClientAuthenticationMethodTlsClientAuthCredentialOutputWithContext(ctx context.Context) GetClientClientAuthenticationMethodTlsClientAuthCredentialOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetClientClientAuthenticationMethodTlsClientAuthCredentialOutput)
+}
+
+// GetClientClientAuthenticationMethodTlsClientAuthCredentialArrayInput is an input type that accepts GetClientClientAuthenticationMethodTlsClientAuthCredentialArray and GetClientClientAuthenticationMethodTlsClientAuthCredentialArrayOutput values.
+// You can construct a concrete instance of `GetClientClientAuthenticationMethodTlsClientAuthCredentialArrayInput` via:
+//
+//	GetClientClientAuthenticationMethodTlsClientAuthCredentialArray{ GetClientClientAuthenticationMethodTlsClientAuthCredentialArgs{...} }
+type GetClientClientAuthenticationMethodTlsClientAuthCredentialArrayInput interface {
+	pulumi.Input
+
+	ToGetClientClientAuthenticationMethodTlsClientAuthCredentialArrayOutput() GetClientClientAuthenticationMethodTlsClientAuthCredentialArrayOutput
+	ToGetClientClientAuthenticationMethodTlsClientAuthCredentialArrayOutputWithContext(context.Context) GetClientClientAuthenticationMethodTlsClientAuthCredentialArrayOutput
+}
+
+type GetClientClientAuthenticationMethodTlsClientAuthCredentialArray []GetClientClientAuthenticationMethodTlsClientAuthCredentialInput
+
+func (GetClientClientAuthenticationMethodTlsClientAuthCredentialArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetClientClientAuthenticationMethodTlsClientAuthCredential)(nil)).Elem()
+}
+
+func (i GetClientClientAuthenticationMethodTlsClientAuthCredentialArray) ToGetClientClientAuthenticationMethodTlsClientAuthCredentialArrayOutput() GetClientClientAuthenticationMethodTlsClientAuthCredentialArrayOutput {
+	return i.ToGetClientClientAuthenticationMethodTlsClientAuthCredentialArrayOutputWithContext(context.Background())
+}
+
+func (i GetClientClientAuthenticationMethodTlsClientAuthCredentialArray) ToGetClientClientAuthenticationMethodTlsClientAuthCredentialArrayOutputWithContext(ctx context.Context) GetClientClientAuthenticationMethodTlsClientAuthCredentialArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetClientClientAuthenticationMethodTlsClientAuthCredentialArrayOutput)
+}
+
+type GetClientClientAuthenticationMethodTlsClientAuthCredentialOutput struct{ *pulumi.OutputState }
+
+func (GetClientClientAuthenticationMethodTlsClientAuthCredentialOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetClientClientAuthenticationMethodTlsClientAuthCredential)(nil)).Elem()
+}
+
+func (o GetClientClientAuthenticationMethodTlsClientAuthCredentialOutput) ToGetClientClientAuthenticationMethodTlsClientAuthCredentialOutput() GetClientClientAuthenticationMethodTlsClientAuthCredentialOutput {
+	return o
+}
+
+func (o GetClientClientAuthenticationMethodTlsClientAuthCredentialOutput) ToGetClientClientAuthenticationMethodTlsClientAuthCredentialOutputWithContext(ctx context.Context) GetClientClientAuthenticationMethodTlsClientAuthCredentialOutput {
+	return o
+}
+
+// The ISO 8601 formatted date the credential was created.
+func (o GetClientClientAuthenticationMethodTlsClientAuthCredentialOutput) CreatedAt() pulumi.StringOutput {
+	return o.ApplyT(func(v GetClientClientAuthenticationMethodTlsClientAuthCredential) string { return v.CreatedAt }).(pulumi.StringOutput)
+}
+
+// Credential type. Supported types: `certSubjectDn`.
+func (o GetClientClientAuthenticationMethodTlsClientAuthCredentialOutput) CredentialType() pulumi.StringOutput {
+	return o.ApplyT(func(v GetClientClientAuthenticationMethodTlsClientAuthCredential) string { return v.CredentialType }).(pulumi.StringOutput)
+}
+
+// The ID of the client credential.
+func (o GetClientClientAuthenticationMethodTlsClientAuthCredentialOutput) Id() pulumi.StringOutput {
+	return o.ApplyT(func(v GetClientClientAuthenticationMethodTlsClientAuthCredential) string { return v.Id }).(pulumi.StringOutput)
+}
+
+// Friendly name for a credential.
+func (o GetClientClientAuthenticationMethodTlsClientAuthCredentialOutput) Name() pulumi.StringOutput {
+	return o.ApplyT(func(v GetClientClientAuthenticationMethodTlsClientAuthCredential) string { return v.Name }).(pulumi.StringOutput)
+}
+
+// Subject Distinguished Name. Mutually exlusive with `pem` property.
+func (o GetClientClientAuthenticationMethodTlsClientAuthCredentialOutput) SubjectDn() pulumi.StringOutput {
+	return o.ApplyT(func(v GetClientClientAuthenticationMethodTlsClientAuthCredential) string { return v.SubjectDn }).(pulumi.StringOutput)
+}
+
+// The ISO 8601 formatted date the credential was updated.
+func (o GetClientClientAuthenticationMethodTlsClientAuthCredentialOutput) UpdatedAt() pulumi.StringOutput {
+	return o.ApplyT(func(v GetClientClientAuthenticationMethodTlsClientAuthCredential) string { return v.UpdatedAt }).(pulumi.StringOutput)
+}
+
+type GetClientClientAuthenticationMethodTlsClientAuthCredentialArrayOutput struct{ *pulumi.OutputState }
+
+func (GetClientClientAuthenticationMethodTlsClientAuthCredentialArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetClientClientAuthenticationMethodTlsClientAuthCredential)(nil)).Elem()
+}
+
+func (o GetClientClientAuthenticationMethodTlsClientAuthCredentialArrayOutput) ToGetClientClientAuthenticationMethodTlsClientAuthCredentialArrayOutput() GetClientClientAuthenticationMethodTlsClientAuthCredentialArrayOutput {
+	return o
+}
+
+func (o GetClientClientAuthenticationMethodTlsClientAuthCredentialArrayOutput) ToGetClientClientAuthenticationMethodTlsClientAuthCredentialArrayOutputWithContext(ctx context.Context) GetClientClientAuthenticationMethodTlsClientAuthCredentialArrayOutput {
+	return o
+}
+
+func (o GetClientClientAuthenticationMethodTlsClientAuthCredentialArrayOutput) Index(i pulumi.IntInput) GetClientClientAuthenticationMethodTlsClientAuthCredentialOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetClientClientAuthenticationMethodTlsClientAuthCredential {
+		return vs[0].([]GetClientClientAuthenticationMethodTlsClientAuthCredential)[vs[1].(int)]
+	}).(GetClientClientAuthenticationMethodTlsClientAuthCredentialOutput)
+}
+
+type GetClientClientAuthenticationMethodWorkloadFederation struct {
+	// The ID of the workload identity issuer that the client trusts.
+	IssuerId string `pulumi:"issuerId"`
+	// The rules that the claims of a workload token must match.
+	Rules []GetClientClientAuthenticationMethodWorkloadFederationRule `pulumi:"rules"`
+}
+
+// GetClientClientAuthenticationMethodWorkloadFederationInput is an input type that accepts GetClientClientAuthenticationMethodWorkloadFederationArgs and GetClientClientAuthenticationMethodWorkloadFederationOutput values.
+// You can construct a concrete instance of `GetClientClientAuthenticationMethodWorkloadFederationInput` via:
+//
+//	GetClientClientAuthenticationMethodWorkloadFederationArgs{...}
+type GetClientClientAuthenticationMethodWorkloadFederationInput interface {
+	pulumi.Input
+
+	ToGetClientClientAuthenticationMethodWorkloadFederationOutput() GetClientClientAuthenticationMethodWorkloadFederationOutput
+	ToGetClientClientAuthenticationMethodWorkloadFederationOutputWithContext(context.Context) GetClientClientAuthenticationMethodWorkloadFederationOutput
+}
+
+type GetClientClientAuthenticationMethodWorkloadFederationArgs struct {
+	// The ID of the workload identity issuer that the client trusts.
+	IssuerId pulumi.StringInput `pulumi:"issuerId"`
+	// The rules that the claims of a workload token must match.
+	Rules GetClientClientAuthenticationMethodWorkloadFederationRuleArrayInput `pulumi:"rules"`
+}
+
+func (GetClientClientAuthenticationMethodWorkloadFederationArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetClientClientAuthenticationMethodWorkloadFederation)(nil)).Elem()
+}
+
+func (i GetClientClientAuthenticationMethodWorkloadFederationArgs) ToGetClientClientAuthenticationMethodWorkloadFederationOutput() GetClientClientAuthenticationMethodWorkloadFederationOutput {
+	return i.ToGetClientClientAuthenticationMethodWorkloadFederationOutputWithContext(context.Background())
+}
+
+func (i GetClientClientAuthenticationMethodWorkloadFederationArgs) ToGetClientClientAuthenticationMethodWorkloadFederationOutputWithContext(ctx context.Context) GetClientClientAuthenticationMethodWorkloadFederationOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetClientClientAuthenticationMethodWorkloadFederationOutput)
+}
+
+// GetClientClientAuthenticationMethodWorkloadFederationArrayInput is an input type that accepts GetClientClientAuthenticationMethodWorkloadFederationArray and GetClientClientAuthenticationMethodWorkloadFederationArrayOutput values.
+// You can construct a concrete instance of `GetClientClientAuthenticationMethodWorkloadFederationArrayInput` via:
+//
+//	GetClientClientAuthenticationMethodWorkloadFederationArray{ GetClientClientAuthenticationMethodWorkloadFederationArgs{...} }
+type GetClientClientAuthenticationMethodWorkloadFederationArrayInput interface {
+	pulumi.Input
+
+	ToGetClientClientAuthenticationMethodWorkloadFederationArrayOutput() GetClientClientAuthenticationMethodWorkloadFederationArrayOutput
+	ToGetClientClientAuthenticationMethodWorkloadFederationArrayOutputWithContext(context.Context) GetClientClientAuthenticationMethodWorkloadFederationArrayOutput
+}
+
+type GetClientClientAuthenticationMethodWorkloadFederationArray []GetClientClientAuthenticationMethodWorkloadFederationInput
+
+func (GetClientClientAuthenticationMethodWorkloadFederationArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetClientClientAuthenticationMethodWorkloadFederation)(nil)).Elem()
+}
+
+func (i GetClientClientAuthenticationMethodWorkloadFederationArray) ToGetClientClientAuthenticationMethodWorkloadFederationArrayOutput() GetClientClientAuthenticationMethodWorkloadFederationArrayOutput {
+	return i.ToGetClientClientAuthenticationMethodWorkloadFederationArrayOutputWithContext(context.Background())
+}
+
+func (i GetClientClientAuthenticationMethodWorkloadFederationArray) ToGetClientClientAuthenticationMethodWorkloadFederationArrayOutputWithContext(ctx context.Context) GetClientClientAuthenticationMethodWorkloadFederationArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetClientClientAuthenticationMethodWorkloadFederationArrayOutput)
+}
+
+type GetClientClientAuthenticationMethodWorkloadFederationOutput struct{ *pulumi.OutputState }
+
+func (GetClientClientAuthenticationMethodWorkloadFederationOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetClientClientAuthenticationMethodWorkloadFederation)(nil)).Elem()
+}
+
+func (o GetClientClientAuthenticationMethodWorkloadFederationOutput) ToGetClientClientAuthenticationMethodWorkloadFederationOutput() GetClientClientAuthenticationMethodWorkloadFederationOutput {
+	return o
+}
+
+func (o GetClientClientAuthenticationMethodWorkloadFederationOutput) ToGetClientClientAuthenticationMethodWorkloadFederationOutputWithContext(ctx context.Context) GetClientClientAuthenticationMethodWorkloadFederationOutput {
+	return o
+}
+
+// The ID of the workload identity issuer that the client trusts.
+func (o GetClientClientAuthenticationMethodWorkloadFederationOutput) IssuerId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetClientClientAuthenticationMethodWorkloadFederation) string { return v.IssuerId }).(pulumi.StringOutput)
+}
+
+// The rules that the claims of a workload token must match.
+func (o GetClientClientAuthenticationMethodWorkloadFederationOutput) Rules() GetClientClientAuthenticationMethodWorkloadFederationRuleArrayOutput {
+	return o.ApplyT(func(v GetClientClientAuthenticationMethodWorkloadFederation) []GetClientClientAuthenticationMethodWorkloadFederationRule {
+		return v.Rules
+	}).(GetClientClientAuthenticationMethodWorkloadFederationRuleArrayOutput)
+}
+
+type GetClientClientAuthenticationMethodWorkloadFederationArrayOutput struct{ *pulumi.OutputState }
+
+func (GetClientClientAuthenticationMethodWorkloadFederationArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetClientClientAuthenticationMethodWorkloadFederation)(nil)).Elem()
+}
+
+func (o GetClientClientAuthenticationMethodWorkloadFederationArrayOutput) ToGetClientClientAuthenticationMethodWorkloadFederationArrayOutput() GetClientClientAuthenticationMethodWorkloadFederationArrayOutput {
+	return o
+}
+
+func (o GetClientClientAuthenticationMethodWorkloadFederationArrayOutput) ToGetClientClientAuthenticationMethodWorkloadFederationArrayOutputWithContext(ctx context.Context) GetClientClientAuthenticationMethodWorkloadFederationArrayOutput {
+	return o
+}
+
+func (o GetClientClientAuthenticationMethodWorkloadFederationArrayOutput) Index(i pulumi.IntInput) GetClientClientAuthenticationMethodWorkloadFederationOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetClientClientAuthenticationMethodWorkloadFederation {
+		return vs[0].([]GetClientClientAuthenticationMethodWorkloadFederation)[vs[1].(int)]
+	}).(GetClientClientAuthenticationMethodWorkloadFederationOutput)
+}
+
+type GetClientClientAuthenticationMethodWorkloadFederationRule struct {
+	// The claim to check.
+	Claim string `pulumi:"claim"`
+	// The value the claim must match.
+	Pattern string `pulumi:"pattern"`
+}
+
+// GetClientClientAuthenticationMethodWorkloadFederationRuleInput is an input type that accepts GetClientClientAuthenticationMethodWorkloadFederationRuleArgs and GetClientClientAuthenticationMethodWorkloadFederationRuleOutput values.
+// You can construct a concrete instance of `GetClientClientAuthenticationMethodWorkloadFederationRuleInput` via:
+//
+//	GetClientClientAuthenticationMethodWorkloadFederationRuleArgs{...}
+type GetClientClientAuthenticationMethodWorkloadFederationRuleInput interface {
+	pulumi.Input
+
+	ToGetClientClientAuthenticationMethodWorkloadFederationRuleOutput() GetClientClientAuthenticationMethodWorkloadFederationRuleOutput
+	ToGetClientClientAuthenticationMethodWorkloadFederationRuleOutputWithContext(context.Context) GetClientClientAuthenticationMethodWorkloadFederationRuleOutput
+}
+
+type GetClientClientAuthenticationMethodWorkloadFederationRuleArgs struct {
+	// The claim to check.
+	Claim pulumi.StringInput `pulumi:"claim"`
+	// The value the claim must match.
+	Pattern pulumi.StringInput `pulumi:"pattern"`
+}
+
+func (GetClientClientAuthenticationMethodWorkloadFederationRuleArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetClientClientAuthenticationMethodWorkloadFederationRule)(nil)).Elem()
+}
+
+func (i GetClientClientAuthenticationMethodWorkloadFederationRuleArgs) ToGetClientClientAuthenticationMethodWorkloadFederationRuleOutput() GetClientClientAuthenticationMethodWorkloadFederationRuleOutput {
+	return i.ToGetClientClientAuthenticationMethodWorkloadFederationRuleOutputWithContext(context.Background())
+}
+
+func (i GetClientClientAuthenticationMethodWorkloadFederationRuleArgs) ToGetClientClientAuthenticationMethodWorkloadFederationRuleOutputWithContext(ctx context.Context) GetClientClientAuthenticationMethodWorkloadFederationRuleOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetClientClientAuthenticationMethodWorkloadFederationRuleOutput)
+}
+
+// GetClientClientAuthenticationMethodWorkloadFederationRuleArrayInput is an input type that accepts GetClientClientAuthenticationMethodWorkloadFederationRuleArray and GetClientClientAuthenticationMethodWorkloadFederationRuleArrayOutput values.
+// You can construct a concrete instance of `GetClientClientAuthenticationMethodWorkloadFederationRuleArrayInput` via:
+//
+//	GetClientClientAuthenticationMethodWorkloadFederationRuleArray{ GetClientClientAuthenticationMethodWorkloadFederationRuleArgs{...} }
+type GetClientClientAuthenticationMethodWorkloadFederationRuleArrayInput interface {
+	pulumi.Input
+
+	ToGetClientClientAuthenticationMethodWorkloadFederationRuleArrayOutput() GetClientClientAuthenticationMethodWorkloadFederationRuleArrayOutput
+	ToGetClientClientAuthenticationMethodWorkloadFederationRuleArrayOutputWithContext(context.Context) GetClientClientAuthenticationMethodWorkloadFederationRuleArrayOutput
+}
+
+type GetClientClientAuthenticationMethodWorkloadFederationRuleArray []GetClientClientAuthenticationMethodWorkloadFederationRuleInput
+
+func (GetClientClientAuthenticationMethodWorkloadFederationRuleArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetClientClientAuthenticationMethodWorkloadFederationRule)(nil)).Elem()
+}
+
+func (i GetClientClientAuthenticationMethodWorkloadFederationRuleArray) ToGetClientClientAuthenticationMethodWorkloadFederationRuleArrayOutput() GetClientClientAuthenticationMethodWorkloadFederationRuleArrayOutput {
+	return i.ToGetClientClientAuthenticationMethodWorkloadFederationRuleArrayOutputWithContext(context.Background())
+}
+
+func (i GetClientClientAuthenticationMethodWorkloadFederationRuleArray) ToGetClientClientAuthenticationMethodWorkloadFederationRuleArrayOutputWithContext(ctx context.Context) GetClientClientAuthenticationMethodWorkloadFederationRuleArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetClientClientAuthenticationMethodWorkloadFederationRuleArrayOutput)
+}
+
+type GetClientClientAuthenticationMethodWorkloadFederationRuleOutput struct{ *pulumi.OutputState }
+
+func (GetClientClientAuthenticationMethodWorkloadFederationRuleOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetClientClientAuthenticationMethodWorkloadFederationRule)(nil)).Elem()
+}
+
+func (o GetClientClientAuthenticationMethodWorkloadFederationRuleOutput) ToGetClientClientAuthenticationMethodWorkloadFederationRuleOutput() GetClientClientAuthenticationMethodWorkloadFederationRuleOutput {
+	return o
+}
+
+func (o GetClientClientAuthenticationMethodWorkloadFederationRuleOutput) ToGetClientClientAuthenticationMethodWorkloadFederationRuleOutputWithContext(ctx context.Context) GetClientClientAuthenticationMethodWorkloadFederationRuleOutput {
+	return o
+}
+
+// The claim to check.
+func (o GetClientClientAuthenticationMethodWorkloadFederationRuleOutput) Claim() pulumi.StringOutput {
+	return o.ApplyT(func(v GetClientClientAuthenticationMethodWorkloadFederationRule) string { return v.Claim }).(pulumi.StringOutput)
+}
+
+// The value the claim must match.
+func (o GetClientClientAuthenticationMethodWorkloadFederationRuleOutput) Pattern() pulumi.StringOutput {
+	return o.ApplyT(func(v GetClientClientAuthenticationMethodWorkloadFederationRule) string { return v.Pattern }).(pulumi.StringOutput)
+}
+
+type GetClientClientAuthenticationMethodWorkloadFederationRuleArrayOutput struct{ *pulumi.OutputState }
+
+func (GetClientClientAuthenticationMethodWorkloadFederationRuleArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetClientClientAuthenticationMethodWorkloadFederationRule)(nil)).Elem()
+}
+
+func (o GetClientClientAuthenticationMethodWorkloadFederationRuleArrayOutput) ToGetClientClientAuthenticationMethodWorkloadFederationRuleArrayOutput() GetClientClientAuthenticationMethodWorkloadFederationRuleArrayOutput {
+	return o
+}
+
+func (o GetClientClientAuthenticationMethodWorkloadFederationRuleArrayOutput) ToGetClientClientAuthenticationMethodWorkloadFederationRuleArrayOutputWithContext(ctx context.Context) GetClientClientAuthenticationMethodWorkloadFederationRuleArrayOutput {
+	return o
+}
+
+func (o GetClientClientAuthenticationMethodWorkloadFederationRuleArrayOutput) Index(i pulumi.IntInput) GetClientClientAuthenticationMethodWorkloadFederationRuleOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetClientClientAuthenticationMethodWorkloadFederationRule {
+		return vs[0].([]GetClientClientAuthenticationMethodWorkloadFederationRule)[vs[1].(int)]
+	}).(GetClientClientAuthenticationMethodWorkloadFederationRuleOutput)
+}
+
+type GetClientDefaultOrganization struct {
+	// If set, the `defaultOrganization` will be removed.
+	Disable bool `pulumi:"disable"`
+	// Definition of the flow that needs to be configured. Eg. client_credentials
+	Flows []string `pulumi:"flows"`
+	// The unique identifier of the organization
+	OrganizationId string `pulumi:"organizationId"`
+}
+
+// GetClientDefaultOrganizationInput is an input type that accepts GetClientDefaultOrganizationArgs and GetClientDefaultOrganizationOutput values.
+// You can construct a concrete instance of `GetClientDefaultOrganizationInput` via:
+//
+//	GetClientDefaultOrganizationArgs{...}
+type GetClientDefaultOrganizationInput interface {
+	pulumi.Input
+
+	ToGetClientDefaultOrganizationOutput() GetClientDefaultOrganizationOutput
+	ToGetClientDefaultOrganizationOutputWithContext(context.Context) GetClientDefaultOrganizationOutput
+}
+
+type GetClientDefaultOrganizationArgs struct {
+	// If set, the `defaultOrganization` will be removed.
+	Disable pulumi.BoolInput `pulumi:"disable"`
+	// Definition of the flow that needs to be configured. Eg. client_credentials
+	Flows pulumi.StringArrayInput `pulumi:"flows"`
+	// The unique identifier of the organization
+	OrganizationId pulumi.StringInput `pulumi:"organizationId"`
+}
+
+func (GetClientDefaultOrganizationArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetClientDefaultOrganization)(nil)).Elem()
+}
+
+func (i GetClientDefaultOrganizationArgs) ToGetClientDefaultOrganizationOutput() GetClientDefaultOrganizationOutput {
+	return i.ToGetClientDefaultOrganizationOutputWithContext(context.Background())
+}
+
+func (i GetClientDefaultOrganizationArgs) ToGetClientDefaultOrganizationOutputWithContext(ctx context.Context) GetClientDefaultOrganizationOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetClientDefaultOrganizationOutput)
+}
+
+// GetClientDefaultOrganizationArrayInput is an input type that accepts GetClientDefaultOrganizationArray and GetClientDefaultOrganizationArrayOutput values.
+// You can construct a concrete instance of `GetClientDefaultOrganizationArrayInput` via:
+//
+//	GetClientDefaultOrganizationArray{ GetClientDefaultOrganizationArgs{...} }
+type GetClientDefaultOrganizationArrayInput interface {
+	pulumi.Input
+
+	ToGetClientDefaultOrganizationArrayOutput() GetClientDefaultOrganizationArrayOutput
+	ToGetClientDefaultOrganizationArrayOutputWithContext(context.Context) GetClientDefaultOrganizationArrayOutput
+}
+
+type GetClientDefaultOrganizationArray []GetClientDefaultOrganizationInput
+
+func (GetClientDefaultOrganizationArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetClientDefaultOrganization)(nil)).Elem()
+}
+
+func (i GetClientDefaultOrganizationArray) ToGetClientDefaultOrganizationArrayOutput() GetClientDefaultOrganizationArrayOutput {
+	return i.ToGetClientDefaultOrganizationArrayOutputWithContext(context.Background())
+}
+
+func (i GetClientDefaultOrganizationArray) ToGetClientDefaultOrganizationArrayOutputWithContext(ctx context.Context) GetClientDefaultOrganizationArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetClientDefaultOrganizationArrayOutput)
+}
+
+type GetClientDefaultOrganizationOutput struct{ *pulumi.OutputState }
+
+func (GetClientDefaultOrganizationOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetClientDefaultOrganization)(nil)).Elem()
+}
+
+func (o GetClientDefaultOrganizationOutput) ToGetClientDefaultOrganizationOutput() GetClientDefaultOrganizationOutput {
+	return o
+}
+
+func (o GetClientDefaultOrganizationOutput) ToGetClientDefaultOrganizationOutputWithContext(ctx context.Context) GetClientDefaultOrganizationOutput {
+	return o
+}
+
+// If set, the `defaultOrganization` will be removed.
+func (o GetClientDefaultOrganizationOutput) Disable() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetClientDefaultOrganization) bool { return v.Disable }).(pulumi.BoolOutput)
+}
+
+// Definition of the flow that needs to be configured. Eg. client_credentials
+func (o GetClientDefaultOrganizationOutput) Flows() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GetClientDefaultOrganization) []string { return v.Flows }).(pulumi.StringArrayOutput)
+}
+
+// The unique identifier of the organization
+func (o GetClientDefaultOrganizationOutput) OrganizationId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetClientDefaultOrganization) string { return v.OrganizationId }).(pulumi.StringOutput)
+}
+
+type GetClientDefaultOrganizationArrayOutput struct{ *pulumi.OutputState }
+
+func (GetClientDefaultOrganizationArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetClientDefaultOrganization)(nil)).Elem()
+}
+
+func (o GetClientDefaultOrganizationArrayOutput) ToGetClientDefaultOrganizationArrayOutput() GetClientDefaultOrganizationArrayOutput {
+	return o
+}
+
+func (o GetClientDefaultOrganizationArrayOutput) ToGetClientDefaultOrganizationArrayOutputWithContext(ctx context.Context) GetClientDefaultOrganizationArrayOutput {
+	return o
+}
+
+func (o GetClientDefaultOrganizationArrayOutput) Index(i pulumi.IntInput) GetClientDefaultOrganizationOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetClientDefaultOrganization {
+		return vs[0].([]GetClientDefaultOrganization)[vs[1].(int)]
+	}).(GetClientDefaultOrganizationOutput)
+}
+
+type GetClientExpressConfiguration struct {
+	// The domain that admins are expected to log in via for authenticating for express configuration.
+	AdminLoginDomain string `pulumi:"adminLoginDomain"`
+	// The ID of the connection profile to use for this application.
+	ConnectionProfileId string `pulumi:"connectionProfileId"`
+	// When true, all connections made via express configuration will be enabled for this application.
+	EnableClient bool `pulumi:"enableClient"`
+	// When true, all connections made via express configuration will have the associated organization enabled.
+	EnableOrganization bool `pulumi:"enableOrganization"`
+	// The URI users should bookmark to log in to this application. Variable substitution is permitted for: organization_name, organization_id, and connection_name.
+	InitiateLoginUriTemplate string `pulumi:"initiateLoginUriTemplate"`
+	// List of client IDs that are linked to this express configuration (e.g. web or mobile clients).
+	LinkedClients []GetClientExpressConfigurationLinkedClient `pulumi:"linkedClients"`
+	// The identifier of the published application in the OKTA OIN.
+	OinSubmissionId string `pulumi:"oinSubmissionId"`
+	// The unique identifier for the Okta OIN Express Configuration Client.
+	OktaOinClientId string `pulumi:"oktaOinClientId"`
+	// HTTPS URL of the application's listing in the Okta Integration Network (OIN) catalog.
+	OktaOinListingUrl string `pulumi:"oktaOinListingUrl"`
+	// The ID of the user attribute profile to use for this application.
+	UserAttributeProfileId string `pulumi:"userAttributeProfileId"`
+}
+
+// GetClientExpressConfigurationInput is an input type that accepts GetClientExpressConfigurationArgs and GetClientExpressConfigurationOutput values.
+// You can construct a concrete instance of `GetClientExpressConfigurationInput` via:
+//
+//	GetClientExpressConfigurationArgs{...}
+type GetClientExpressConfigurationInput interface {
+	pulumi.Input
+
+	ToGetClientExpressConfigurationOutput() GetClientExpressConfigurationOutput
+	ToGetClientExpressConfigurationOutputWithContext(context.Context) GetClientExpressConfigurationOutput
+}
+
+type GetClientExpressConfigurationArgs struct {
+	// The domain that admins are expected to log in via for authenticating for express configuration.
+	AdminLoginDomain pulumi.StringInput `pulumi:"adminLoginDomain"`
+	// The ID of the connection profile to use for this application.
+	ConnectionProfileId pulumi.StringInput `pulumi:"connectionProfileId"`
+	// When true, all connections made via express configuration will be enabled for this application.
+	EnableClient pulumi.BoolInput `pulumi:"enableClient"`
+	// When true, all connections made via express configuration will have the associated organization enabled.
+	EnableOrganization pulumi.BoolInput `pulumi:"enableOrganization"`
+	// The URI users should bookmark to log in to this application. Variable substitution is permitted for: organization_name, organization_id, and connection_name.
+	InitiateLoginUriTemplate pulumi.StringInput `pulumi:"initiateLoginUriTemplate"`
+	// List of client IDs that are linked to this express configuration (e.g. web or mobile clients).
+	LinkedClients GetClientExpressConfigurationLinkedClientArrayInput `pulumi:"linkedClients"`
+	// The identifier of the published application in the OKTA OIN.
+	OinSubmissionId pulumi.StringInput `pulumi:"oinSubmissionId"`
+	// The unique identifier for the Okta OIN Express Configuration Client.
+	OktaOinClientId pulumi.StringInput `pulumi:"oktaOinClientId"`
+	// HTTPS URL of the application's listing in the Okta Integration Network (OIN) catalog.
+	OktaOinListingUrl pulumi.StringInput `pulumi:"oktaOinListingUrl"`
+	// The ID of the user attribute profile to use for this application.
+	UserAttributeProfileId pulumi.StringInput `pulumi:"userAttributeProfileId"`
+}
+
+func (GetClientExpressConfigurationArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetClientExpressConfiguration)(nil)).Elem()
+}
+
+func (i GetClientExpressConfigurationArgs) ToGetClientExpressConfigurationOutput() GetClientExpressConfigurationOutput {
+	return i.ToGetClientExpressConfigurationOutputWithContext(context.Background())
+}
+
+func (i GetClientExpressConfigurationArgs) ToGetClientExpressConfigurationOutputWithContext(ctx context.Context) GetClientExpressConfigurationOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetClientExpressConfigurationOutput)
+}
+
+// GetClientExpressConfigurationArrayInput is an input type that accepts GetClientExpressConfigurationArray and GetClientExpressConfigurationArrayOutput values.
+// You can construct a concrete instance of `GetClientExpressConfigurationArrayInput` via:
+//
+//	GetClientExpressConfigurationArray{ GetClientExpressConfigurationArgs{...} }
+type GetClientExpressConfigurationArrayInput interface {
+	pulumi.Input
+
+	ToGetClientExpressConfigurationArrayOutput() GetClientExpressConfigurationArrayOutput
+	ToGetClientExpressConfigurationArrayOutputWithContext(context.Context) GetClientExpressConfigurationArrayOutput
+}
+
+type GetClientExpressConfigurationArray []GetClientExpressConfigurationInput
+
+func (GetClientExpressConfigurationArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetClientExpressConfiguration)(nil)).Elem()
+}
+
+func (i GetClientExpressConfigurationArray) ToGetClientExpressConfigurationArrayOutput() GetClientExpressConfigurationArrayOutput {
+	return i.ToGetClientExpressConfigurationArrayOutputWithContext(context.Background())
+}
+
+func (i GetClientExpressConfigurationArray) ToGetClientExpressConfigurationArrayOutputWithContext(ctx context.Context) GetClientExpressConfigurationArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetClientExpressConfigurationArrayOutput)
+}
+
+type GetClientExpressConfigurationOutput struct{ *pulumi.OutputState }
+
+func (GetClientExpressConfigurationOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetClientExpressConfiguration)(nil)).Elem()
+}
+
+func (o GetClientExpressConfigurationOutput) ToGetClientExpressConfigurationOutput() GetClientExpressConfigurationOutput {
+	return o
+}
+
+func (o GetClientExpressConfigurationOutput) ToGetClientExpressConfigurationOutputWithContext(ctx context.Context) GetClientExpressConfigurationOutput {
+	return o
+}
+
+// The domain that admins are expected to log in via for authenticating for express configuration.
+func (o GetClientExpressConfigurationOutput) AdminLoginDomain() pulumi.StringOutput {
+	return o.ApplyT(func(v GetClientExpressConfiguration) string { return v.AdminLoginDomain }).(pulumi.StringOutput)
+}
+
+// The ID of the connection profile to use for this application.
+func (o GetClientExpressConfigurationOutput) ConnectionProfileId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetClientExpressConfiguration) string { return v.ConnectionProfileId }).(pulumi.StringOutput)
+}
+
+// When true, all connections made via express configuration will be enabled for this application.
+func (o GetClientExpressConfigurationOutput) EnableClient() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetClientExpressConfiguration) bool { return v.EnableClient }).(pulumi.BoolOutput)
+}
+
+// When true, all connections made via express configuration will have the associated organization enabled.
+func (o GetClientExpressConfigurationOutput) EnableOrganization() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetClientExpressConfiguration) bool { return v.EnableOrganization }).(pulumi.BoolOutput)
+}
+
+// The URI users should bookmark to log in to this application. Variable substitution is permitted for: organization_name, organization_id, and connection_name.
+func (o GetClientExpressConfigurationOutput) InitiateLoginUriTemplate() pulumi.StringOutput {
+	return o.ApplyT(func(v GetClientExpressConfiguration) string { return v.InitiateLoginUriTemplate }).(pulumi.StringOutput)
+}
+
+// List of client IDs that are linked to this express configuration (e.g. web or mobile clients).
+func (o GetClientExpressConfigurationOutput) LinkedClients() GetClientExpressConfigurationLinkedClientArrayOutput {
+	return o.ApplyT(func(v GetClientExpressConfiguration) []GetClientExpressConfigurationLinkedClient {
+		return v.LinkedClients
+	}).(GetClientExpressConfigurationLinkedClientArrayOutput)
+}
+
+// The identifier of the published application in the OKTA OIN.
+func (o GetClientExpressConfigurationOutput) OinSubmissionId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetClientExpressConfiguration) string { return v.OinSubmissionId }).(pulumi.StringOutput)
+}
+
+// The unique identifier for the Okta OIN Express Configuration Client.
+func (o GetClientExpressConfigurationOutput) OktaOinClientId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetClientExpressConfiguration) string { return v.OktaOinClientId }).(pulumi.StringOutput)
+}
+
+// HTTPS URL of the application's listing in the Okta Integration Network (OIN) catalog.
+func (o GetClientExpressConfigurationOutput) OktaOinListingUrl() pulumi.StringOutput {
+	return o.ApplyT(func(v GetClientExpressConfiguration) string { return v.OktaOinListingUrl }).(pulumi.StringOutput)
+}
+
+// The ID of the user attribute profile to use for this application.
+func (o GetClientExpressConfigurationOutput) UserAttributeProfileId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetClientExpressConfiguration) string { return v.UserAttributeProfileId }).(pulumi.StringOutput)
+}
+
+type GetClientExpressConfigurationArrayOutput struct{ *pulumi.OutputState }
+
+func (GetClientExpressConfigurationArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetClientExpressConfiguration)(nil)).Elem()
+}
+
+func (o GetClientExpressConfigurationArrayOutput) ToGetClientExpressConfigurationArrayOutput() GetClientExpressConfigurationArrayOutput {
+	return o
+}
+
+func (o GetClientExpressConfigurationArrayOutput) ToGetClientExpressConfigurationArrayOutputWithContext(ctx context.Context) GetClientExpressConfigurationArrayOutput {
+	return o
+}
+
+func (o GetClientExpressConfigurationArrayOutput) Index(i pulumi.IntInput) GetClientExpressConfigurationOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetClientExpressConfiguration {
+		return vs[0].([]GetClientExpressConfiguration)[vs[1].(int)]
+	}).(GetClientExpressConfigurationOutput)
+}
+
+type GetClientExpressConfigurationLinkedClient struct {
+	// The ID of the linked client.
+	ClientId string `pulumi:"clientId"`
+}
+
+// GetClientExpressConfigurationLinkedClientInput is an input type that accepts GetClientExpressConfigurationLinkedClientArgs and GetClientExpressConfigurationLinkedClientOutput values.
+// You can construct a concrete instance of `GetClientExpressConfigurationLinkedClientInput` via:
+//
+//	GetClientExpressConfigurationLinkedClientArgs{...}
+type GetClientExpressConfigurationLinkedClientInput interface {
+	pulumi.Input
+
+	ToGetClientExpressConfigurationLinkedClientOutput() GetClientExpressConfigurationLinkedClientOutput
+	ToGetClientExpressConfigurationLinkedClientOutputWithContext(context.Context) GetClientExpressConfigurationLinkedClientOutput
+}
+
+type GetClientExpressConfigurationLinkedClientArgs struct {
+	// The ID of the linked client.
+	ClientId pulumi.StringInput `pulumi:"clientId"`
+}
+
+func (GetClientExpressConfigurationLinkedClientArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetClientExpressConfigurationLinkedClient)(nil)).Elem()
+}
+
+func (i GetClientExpressConfigurationLinkedClientArgs) ToGetClientExpressConfigurationLinkedClientOutput() GetClientExpressConfigurationLinkedClientOutput {
+	return i.ToGetClientExpressConfigurationLinkedClientOutputWithContext(context.Background())
+}
+
+func (i GetClientExpressConfigurationLinkedClientArgs) ToGetClientExpressConfigurationLinkedClientOutputWithContext(ctx context.Context) GetClientExpressConfigurationLinkedClientOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetClientExpressConfigurationLinkedClientOutput)
+}
+
+// GetClientExpressConfigurationLinkedClientArrayInput is an input type that accepts GetClientExpressConfigurationLinkedClientArray and GetClientExpressConfigurationLinkedClientArrayOutput values.
+// You can construct a concrete instance of `GetClientExpressConfigurationLinkedClientArrayInput` via:
+//
+//	GetClientExpressConfigurationLinkedClientArray{ GetClientExpressConfigurationLinkedClientArgs{...} }
+type GetClientExpressConfigurationLinkedClientArrayInput interface {
+	pulumi.Input
+
+	ToGetClientExpressConfigurationLinkedClientArrayOutput() GetClientExpressConfigurationLinkedClientArrayOutput
+	ToGetClientExpressConfigurationLinkedClientArrayOutputWithContext(context.Context) GetClientExpressConfigurationLinkedClientArrayOutput
+}
+
+type GetClientExpressConfigurationLinkedClientArray []GetClientExpressConfigurationLinkedClientInput
+
+func (GetClientExpressConfigurationLinkedClientArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetClientExpressConfigurationLinkedClient)(nil)).Elem()
+}
+
+func (i GetClientExpressConfigurationLinkedClientArray) ToGetClientExpressConfigurationLinkedClientArrayOutput() GetClientExpressConfigurationLinkedClientArrayOutput {
+	return i.ToGetClientExpressConfigurationLinkedClientArrayOutputWithContext(context.Background())
+}
+
+func (i GetClientExpressConfigurationLinkedClientArray) ToGetClientExpressConfigurationLinkedClientArrayOutputWithContext(ctx context.Context) GetClientExpressConfigurationLinkedClientArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetClientExpressConfigurationLinkedClientArrayOutput)
+}
+
+type GetClientExpressConfigurationLinkedClientOutput struct{ *pulumi.OutputState }
+
+func (GetClientExpressConfigurationLinkedClientOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetClientExpressConfigurationLinkedClient)(nil)).Elem()
+}
+
+func (o GetClientExpressConfigurationLinkedClientOutput) ToGetClientExpressConfigurationLinkedClientOutput() GetClientExpressConfigurationLinkedClientOutput {
+	return o
+}
+
+func (o GetClientExpressConfigurationLinkedClientOutput) ToGetClientExpressConfigurationLinkedClientOutputWithContext(ctx context.Context) GetClientExpressConfigurationLinkedClientOutput {
+	return o
+}
+
+// The ID of the linked client.
+func (o GetClientExpressConfigurationLinkedClientOutput) ClientId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetClientExpressConfigurationLinkedClient) string { return v.ClientId }).(pulumi.StringOutput)
+}
+
+type GetClientExpressConfigurationLinkedClientArrayOutput struct{ *pulumi.OutputState }
+
+func (GetClientExpressConfigurationLinkedClientArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetClientExpressConfigurationLinkedClient)(nil)).Elem()
+}
+
+func (o GetClientExpressConfigurationLinkedClientArrayOutput) ToGetClientExpressConfigurationLinkedClientArrayOutput() GetClientExpressConfigurationLinkedClientArrayOutput {
+	return o
+}
+
+func (o GetClientExpressConfigurationLinkedClientArrayOutput) ToGetClientExpressConfigurationLinkedClientArrayOutputWithContext(ctx context.Context) GetClientExpressConfigurationLinkedClientArrayOutput {
+	return o
+}
+
+func (o GetClientExpressConfigurationLinkedClientArrayOutput) Index(i pulumi.IntInput) GetClientExpressConfigurationLinkedClientOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetClientExpressConfigurationLinkedClient {
+		return vs[0].([]GetClientExpressConfigurationLinkedClient)[vs[1].(int)]
+	}).(GetClientExpressConfigurationLinkedClientOutput)
+}
+
+type GetClientFedcmLogin struct {
+	// Google FedCM configuration. (EA only)
+	Googles []GetClientFedcmLoginGoogle `pulumi:"googles"`
+}
+
+// GetClientFedcmLoginInput is an input type that accepts GetClientFedcmLoginArgs and GetClientFedcmLoginOutput values.
+// You can construct a concrete instance of `GetClientFedcmLoginInput` via:
+//
+//	GetClientFedcmLoginArgs{...}
+type GetClientFedcmLoginInput interface {
+	pulumi.Input
+
+	ToGetClientFedcmLoginOutput() GetClientFedcmLoginOutput
+	ToGetClientFedcmLoginOutputWithContext(context.Context) GetClientFedcmLoginOutput
+}
+
+type GetClientFedcmLoginArgs struct {
+	// Google FedCM configuration. (EA only)
+	Googles GetClientFedcmLoginGoogleArrayInput `pulumi:"googles"`
+}
+
+func (GetClientFedcmLoginArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetClientFedcmLogin)(nil)).Elem()
+}
+
+func (i GetClientFedcmLoginArgs) ToGetClientFedcmLoginOutput() GetClientFedcmLoginOutput {
+	return i.ToGetClientFedcmLoginOutputWithContext(context.Background())
+}
+
+func (i GetClientFedcmLoginArgs) ToGetClientFedcmLoginOutputWithContext(ctx context.Context) GetClientFedcmLoginOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetClientFedcmLoginOutput)
+}
+
+// GetClientFedcmLoginArrayInput is an input type that accepts GetClientFedcmLoginArray and GetClientFedcmLoginArrayOutput values.
+// You can construct a concrete instance of `GetClientFedcmLoginArrayInput` via:
+//
+//	GetClientFedcmLoginArray{ GetClientFedcmLoginArgs{...} }
+type GetClientFedcmLoginArrayInput interface {
+	pulumi.Input
+
+	ToGetClientFedcmLoginArrayOutput() GetClientFedcmLoginArrayOutput
+	ToGetClientFedcmLoginArrayOutputWithContext(context.Context) GetClientFedcmLoginArrayOutput
+}
+
+type GetClientFedcmLoginArray []GetClientFedcmLoginInput
+
+func (GetClientFedcmLoginArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetClientFedcmLogin)(nil)).Elem()
+}
+
+func (i GetClientFedcmLoginArray) ToGetClientFedcmLoginArrayOutput() GetClientFedcmLoginArrayOutput {
+	return i.ToGetClientFedcmLoginArrayOutputWithContext(context.Background())
+}
+
+func (i GetClientFedcmLoginArray) ToGetClientFedcmLoginArrayOutputWithContext(ctx context.Context) GetClientFedcmLoginArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetClientFedcmLoginArrayOutput)
+}
+
+type GetClientFedcmLoginOutput struct{ *pulumi.OutputState }
+
+func (GetClientFedcmLoginOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetClientFedcmLogin)(nil)).Elem()
+}
+
+func (o GetClientFedcmLoginOutput) ToGetClientFedcmLoginOutput() GetClientFedcmLoginOutput {
+	return o
+}
+
+func (o GetClientFedcmLoginOutput) ToGetClientFedcmLoginOutputWithContext(ctx context.Context) GetClientFedcmLoginOutput {
+	return o
+}
+
+// Google FedCM configuration. (EA only)
+func (o GetClientFedcmLoginOutput) Googles() GetClientFedcmLoginGoogleArrayOutput {
+	return o.ApplyT(func(v GetClientFedcmLogin) []GetClientFedcmLoginGoogle { return v.Googles }).(GetClientFedcmLoginGoogleArrayOutput)
+}
+
+type GetClientFedcmLoginArrayOutput struct{ *pulumi.OutputState }
+
+func (GetClientFedcmLoginArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetClientFedcmLogin)(nil)).Elem()
+}
+
+func (o GetClientFedcmLoginArrayOutput) ToGetClientFedcmLoginArrayOutput() GetClientFedcmLoginArrayOutput {
+	return o
+}
+
+func (o GetClientFedcmLoginArrayOutput) ToGetClientFedcmLoginArrayOutputWithContext(ctx context.Context) GetClientFedcmLoginArrayOutput {
+	return o
+}
+
+func (o GetClientFedcmLoginArrayOutput) Index(i pulumi.IntInput) GetClientFedcmLoginOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetClientFedcmLogin {
+		return vs[0].([]GetClientFedcmLogin)[vs[1].(int)]
+	}).(GetClientFedcmLoginOutput)
+}
+
+type GetClientFedcmLoginGoogle struct {
+	// Whether to show the Google FedCM prompt on Login. (EA only)
+	IsEnabled bool `pulumi:"isEnabled"`
+}
+
+// GetClientFedcmLoginGoogleInput is an input type that accepts GetClientFedcmLoginGoogleArgs and GetClientFedcmLoginGoogleOutput values.
+// You can construct a concrete instance of `GetClientFedcmLoginGoogleInput` via:
+//
+//	GetClientFedcmLoginGoogleArgs{...}
+type GetClientFedcmLoginGoogleInput interface {
+	pulumi.Input
+
+	ToGetClientFedcmLoginGoogleOutput() GetClientFedcmLoginGoogleOutput
+	ToGetClientFedcmLoginGoogleOutputWithContext(context.Context) GetClientFedcmLoginGoogleOutput
+}
+
+type GetClientFedcmLoginGoogleArgs struct {
+	// Whether to show the Google FedCM prompt on Login. (EA only)
+	IsEnabled pulumi.BoolInput `pulumi:"isEnabled"`
+}
+
+func (GetClientFedcmLoginGoogleArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetClientFedcmLoginGoogle)(nil)).Elem()
+}
+
+func (i GetClientFedcmLoginGoogleArgs) ToGetClientFedcmLoginGoogleOutput() GetClientFedcmLoginGoogleOutput {
+	return i.ToGetClientFedcmLoginGoogleOutputWithContext(context.Background())
+}
+
+func (i GetClientFedcmLoginGoogleArgs) ToGetClientFedcmLoginGoogleOutputWithContext(ctx context.Context) GetClientFedcmLoginGoogleOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetClientFedcmLoginGoogleOutput)
+}
+
+// GetClientFedcmLoginGoogleArrayInput is an input type that accepts GetClientFedcmLoginGoogleArray and GetClientFedcmLoginGoogleArrayOutput values.
+// You can construct a concrete instance of `GetClientFedcmLoginGoogleArrayInput` via:
+//
+//	GetClientFedcmLoginGoogleArray{ GetClientFedcmLoginGoogleArgs{...} }
+type GetClientFedcmLoginGoogleArrayInput interface {
+	pulumi.Input
+
+	ToGetClientFedcmLoginGoogleArrayOutput() GetClientFedcmLoginGoogleArrayOutput
+	ToGetClientFedcmLoginGoogleArrayOutputWithContext(context.Context) GetClientFedcmLoginGoogleArrayOutput
+}
+
+type GetClientFedcmLoginGoogleArray []GetClientFedcmLoginGoogleInput
+
+func (GetClientFedcmLoginGoogleArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetClientFedcmLoginGoogle)(nil)).Elem()
+}
+
+func (i GetClientFedcmLoginGoogleArray) ToGetClientFedcmLoginGoogleArrayOutput() GetClientFedcmLoginGoogleArrayOutput {
+	return i.ToGetClientFedcmLoginGoogleArrayOutputWithContext(context.Background())
+}
+
+func (i GetClientFedcmLoginGoogleArray) ToGetClientFedcmLoginGoogleArrayOutputWithContext(ctx context.Context) GetClientFedcmLoginGoogleArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetClientFedcmLoginGoogleArrayOutput)
+}
+
+type GetClientFedcmLoginGoogleOutput struct{ *pulumi.OutputState }
+
+func (GetClientFedcmLoginGoogleOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetClientFedcmLoginGoogle)(nil)).Elem()
+}
+
+func (o GetClientFedcmLoginGoogleOutput) ToGetClientFedcmLoginGoogleOutput() GetClientFedcmLoginGoogleOutput {
+	return o
+}
+
+func (o GetClientFedcmLoginGoogleOutput) ToGetClientFedcmLoginGoogleOutputWithContext(ctx context.Context) GetClientFedcmLoginGoogleOutput {
+	return o
+}
+
+// Whether to show the Google FedCM prompt on Login. (EA only)
+func (o GetClientFedcmLoginGoogleOutput) IsEnabled() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetClientFedcmLoginGoogle) bool { return v.IsEnabled }).(pulumi.BoolOutput)
+}
+
+type GetClientFedcmLoginGoogleArrayOutput struct{ *pulumi.OutputState }
+
+func (GetClientFedcmLoginGoogleArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetClientFedcmLoginGoogle)(nil)).Elem()
+}
+
+func (o GetClientFedcmLoginGoogleArrayOutput) ToGetClientFedcmLoginGoogleArrayOutput() GetClientFedcmLoginGoogleArrayOutput {
+	return o
+}
+
+func (o GetClientFedcmLoginGoogleArrayOutput) ToGetClientFedcmLoginGoogleArrayOutputWithContext(ctx context.Context) GetClientFedcmLoginGoogleArrayOutput {
+	return o
+}
+
+func (o GetClientFedcmLoginGoogleArrayOutput) Index(i pulumi.IntInput) GetClientFedcmLoginGoogleOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetClientFedcmLoginGoogle {
+		return vs[0].([]GetClientFedcmLoginGoogle)[vs[1].(int)]
+	}).(GetClientFedcmLoginGoogleOutput)
+}
+
+type GetClientGoogleAccountLinking struct {
+	// Allow Google streamlined account linking for this client (EA only).
+	AllowStreamlinedLinking bool `pulumi:"allowStreamlinedLinking"`
+}
+
+// GetClientGoogleAccountLinkingInput is an input type that accepts GetClientGoogleAccountLinkingArgs and GetClientGoogleAccountLinkingOutput values.
+// You can construct a concrete instance of `GetClientGoogleAccountLinkingInput` via:
+//
+//	GetClientGoogleAccountLinkingArgs{...}
+type GetClientGoogleAccountLinkingInput interface {
+	pulumi.Input
+
+	ToGetClientGoogleAccountLinkingOutput() GetClientGoogleAccountLinkingOutput
+	ToGetClientGoogleAccountLinkingOutputWithContext(context.Context) GetClientGoogleAccountLinkingOutput
+}
+
+type GetClientGoogleAccountLinkingArgs struct {
+	// Allow Google streamlined account linking for this client (EA only).
+	AllowStreamlinedLinking pulumi.BoolInput `pulumi:"allowStreamlinedLinking"`
+}
+
+func (GetClientGoogleAccountLinkingArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetClientGoogleAccountLinking)(nil)).Elem()
+}
+
+func (i GetClientGoogleAccountLinkingArgs) ToGetClientGoogleAccountLinkingOutput() GetClientGoogleAccountLinkingOutput {
+	return i.ToGetClientGoogleAccountLinkingOutputWithContext(context.Background())
+}
+
+func (i GetClientGoogleAccountLinkingArgs) ToGetClientGoogleAccountLinkingOutputWithContext(ctx context.Context) GetClientGoogleAccountLinkingOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetClientGoogleAccountLinkingOutput)
+}
+
+// GetClientGoogleAccountLinkingArrayInput is an input type that accepts GetClientGoogleAccountLinkingArray and GetClientGoogleAccountLinkingArrayOutput values.
+// You can construct a concrete instance of `GetClientGoogleAccountLinkingArrayInput` via:
+//
+//	GetClientGoogleAccountLinkingArray{ GetClientGoogleAccountLinkingArgs{...} }
+type GetClientGoogleAccountLinkingArrayInput interface {
+	pulumi.Input
+
+	ToGetClientGoogleAccountLinkingArrayOutput() GetClientGoogleAccountLinkingArrayOutput
+	ToGetClientGoogleAccountLinkingArrayOutputWithContext(context.Context) GetClientGoogleAccountLinkingArrayOutput
+}
+
+type GetClientGoogleAccountLinkingArray []GetClientGoogleAccountLinkingInput
+
+func (GetClientGoogleAccountLinkingArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetClientGoogleAccountLinking)(nil)).Elem()
+}
+
+func (i GetClientGoogleAccountLinkingArray) ToGetClientGoogleAccountLinkingArrayOutput() GetClientGoogleAccountLinkingArrayOutput {
+	return i.ToGetClientGoogleAccountLinkingArrayOutputWithContext(context.Background())
+}
+
+func (i GetClientGoogleAccountLinkingArray) ToGetClientGoogleAccountLinkingArrayOutputWithContext(ctx context.Context) GetClientGoogleAccountLinkingArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetClientGoogleAccountLinkingArrayOutput)
+}
+
+type GetClientGoogleAccountLinkingOutput struct{ *pulumi.OutputState }
+
+func (GetClientGoogleAccountLinkingOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetClientGoogleAccountLinking)(nil)).Elem()
+}
+
+func (o GetClientGoogleAccountLinkingOutput) ToGetClientGoogleAccountLinkingOutput() GetClientGoogleAccountLinkingOutput {
+	return o
+}
+
+func (o GetClientGoogleAccountLinkingOutput) ToGetClientGoogleAccountLinkingOutputWithContext(ctx context.Context) GetClientGoogleAccountLinkingOutput {
+	return o
+}
+
+// Allow Google streamlined account linking for this client (EA only).
+func (o GetClientGoogleAccountLinkingOutput) AllowStreamlinedLinking() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetClientGoogleAccountLinking) bool { return v.AllowStreamlinedLinking }).(pulumi.BoolOutput)
+}
+
+type GetClientGoogleAccountLinkingArrayOutput struct{ *pulumi.OutputState }
+
+func (GetClientGoogleAccountLinkingArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetClientGoogleAccountLinking)(nil)).Elem()
+}
+
+func (o GetClientGoogleAccountLinkingArrayOutput) ToGetClientGoogleAccountLinkingArrayOutput() GetClientGoogleAccountLinkingArrayOutput {
+	return o
+}
+
+func (o GetClientGoogleAccountLinkingArrayOutput) ToGetClientGoogleAccountLinkingArrayOutputWithContext(ctx context.Context) GetClientGoogleAccountLinkingArrayOutput {
+	return o
+}
+
+func (o GetClientGoogleAccountLinkingArrayOutput) Index(i pulumi.IntInput) GetClientGoogleAccountLinkingOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetClientGoogleAccountLinking {
+		return vs[0].([]GetClientGoogleAccountLinking)[vs[1].(int)]
+	}).(GetClientGoogleAccountLinkingOutput)
+}
+
+type GetClientGrantOrganizationsOrganization struct {
+	// How to style the login pages for this organization.
+	Brandings []GetClientGrantOrganizationsOrganizationBranding `pulumi:"brandings"`
+	// Friendly name of the organization.
+	DisplayName string `pulumi:"displayName"`
+	// Whether this organization's app entitlement is active (EA only).
+	IsAppEntitlementActive bool `pulumi:"isAppEntitlementActive"`
+	// Metadata associated with the organization.
+	Metadata map[string]string `pulumi:"metadata"`
+	// The name of the organization.
+	Name string `pulumi:"name"`
+	// The ID of the organization.
+	OrganizationId string `pulumi:"organizationId"`
+	// Controls whether this organization can be used in user flows with third-party clients. Available values are `allow` or `block`.
+	ThirdPartyClientAccess string `pulumi:"thirdPartyClientAccess"`
+	// The token quota configuration for this organization.
+	TokenQuotas []GetClientGrantOrganizationsOrganizationTokenQuota `pulumi:"tokenQuotas"`
+}
+
+// GetClientGrantOrganizationsOrganizationInput is an input type that accepts GetClientGrantOrganizationsOrganizationArgs and GetClientGrantOrganizationsOrganizationOutput values.
+// You can construct a concrete instance of `GetClientGrantOrganizationsOrganizationInput` via:
+//
+//	GetClientGrantOrganizationsOrganizationArgs{...}
+type GetClientGrantOrganizationsOrganizationInput interface {
+	pulumi.Input
+
+	ToGetClientGrantOrganizationsOrganizationOutput() GetClientGrantOrganizationsOrganizationOutput
+	ToGetClientGrantOrganizationsOrganizationOutputWithContext(context.Context) GetClientGrantOrganizationsOrganizationOutput
+}
+
+type GetClientGrantOrganizationsOrganizationArgs struct {
+	// How to style the login pages for this organization.
+	Brandings GetClientGrantOrganizationsOrganizationBrandingArrayInput `pulumi:"brandings"`
+	// Friendly name of the organization.
+	DisplayName pulumi.StringInput `pulumi:"displayName"`
+	// Whether this organization's app entitlement is active (EA only).
+	IsAppEntitlementActive pulumi.BoolInput `pulumi:"isAppEntitlementActive"`
+	// Metadata associated with the organization.
+	Metadata pulumi.StringMapInput `pulumi:"metadata"`
+	// The name of the organization.
+	Name pulumi.StringInput `pulumi:"name"`
+	// The ID of the organization.
+	OrganizationId pulumi.StringInput `pulumi:"organizationId"`
+	// Controls whether this organization can be used in user flows with third-party clients. Available values are `allow` or `block`.
+	ThirdPartyClientAccess pulumi.StringInput `pulumi:"thirdPartyClientAccess"`
+	// The token quota configuration for this organization.
+	TokenQuotas GetClientGrantOrganizationsOrganizationTokenQuotaArrayInput `pulumi:"tokenQuotas"`
+}
+
+func (GetClientGrantOrganizationsOrganizationArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetClientGrantOrganizationsOrganization)(nil)).Elem()
+}
+
+func (i GetClientGrantOrganizationsOrganizationArgs) ToGetClientGrantOrganizationsOrganizationOutput() GetClientGrantOrganizationsOrganizationOutput {
+	return i.ToGetClientGrantOrganizationsOrganizationOutputWithContext(context.Background())
+}
+
+func (i GetClientGrantOrganizationsOrganizationArgs) ToGetClientGrantOrganizationsOrganizationOutputWithContext(ctx context.Context) GetClientGrantOrganizationsOrganizationOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetClientGrantOrganizationsOrganizationOutput)
+}
+
+// GetClientGrantOrganizationsOrganizationArrayInput is an input type that accepts GetClientGrantOrganizationsOrganizationArray and GetClientGrantOrganizationsOrganizationArrayOutput values.
+// You can construct a concrete instance of `GetClientGrantOrganizationsOrganizationArrayInput` via:
+//
+//	GetClientGrantOrganizationsOrganizationArray{ GetClientGrantOrganizationsOrganizationArgs{...} }
+type GetClientGrantOrganizationsOrganizationArrayInput interface {
+	pulumi.Input
+
+	ToGetClientGrantOrganizationsOrganizationArrayOutput() GetClientGrantOrganizationsOrganizationArrayOutput
+	ToGetClientGrantOrganizationsOrganizationArrayOutputWithContext(context.Context) GetClientGrantOrganizationsOrganizationArrayOutput
+}
+
+type GetClientGrantOrganizationsOrganizationArray []GetClientGrantOrganizationsOrganizationInput
+
+func (GetClientGrantOrganizationsOrganizationArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetClientGrantOrganizationsOrganization)(nil)).Elem()
+}
+
+func (i GetClientGrantOrganizationsOrganizationArray) ToGetClientGrantOrganizationsOrganizationArrayOutput() GetClientGrantOrganizationsOrganizationArrayOutput {
+	return i.ToGetClientGrantOrganizationsOrganizationArrayOutputWithContext(context.Background())
+}
+
+func (i GetClientGrantOrganizationsOrganizationArray) ToGetClientGrantOrganizationsOrganizationArrayOutputWithContext(ctx context.Context) GetClientGrantOrganizationsOrganizationArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetClientGrantOrganizationsOrganizationArrayOutput)
+}
+
+type GetClientGrantOrganizationsOrganizationOutput struct{ *pulumi.OutputState }
+
+func (GetClientGrantOrganizationsOrganizationOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetClientGrantOrganizationsOrganization)(nil)).Elem()
+}
+
+func (o GetClientGrantOrganizationsOrganizationOutput) ToGetClientGrantOrganizationsOrganizationOutput() GetClientGrantOrganizationsOrganizationOutput {
+	return o
+}
+
+func (o GetClientGrantOrganizationsOrganizationOutput) ToGetClientGrantOrganizationsOrganizationOutputWithContext(ctx context.Context) GetClientGrantOrganizationsOrganizationOutput {
+	return o
+}
+
+// How to style the login pages for this organization.
+func (o GetClientGrantOrganizationsOrganizationOutput) Brandings() GetClientGrantOrganizationsOrganizationBrandingArrayOutput {
+	return o.ApplyT(func(v GetClientGrantOrganizationsOrganization) []GetClientGrantOrganizationsOrganizationBranding {
+		return v.Brandings
+	}).(GetClientGrantOrganizationsOrganizationBrandingArrayOutput)
+}
+
+// Friendly name of the organization.
+func (o GetClientGrantOrganizationsOrganizationOutput) DisplayName() pulumi.StringOutput {
+	return o.ApplyT(func(v GetClientGrantOrganizationsOrganization) string { return v.DisplayName }).(pulumi.StringOutput)
+}
+
+// Whether this organization's app entitlement is active (EA only).
+func (o GetClientGrantOrganizationsOrganizationOutput) IsAppEntitlementActive() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetClientGrantOrganizationsOrganization) bool { return v.IsAppEntitlementActive }).(pulumi.BoolOutput)
+}
+
+// Metadata associated with the organization.
+func (o GetClientGrantOrganizationsOrganizationOutput) Metadata() pulumi.StringMapOutput {
+	return o.ApplyT(func(v GetClientGrantOrganizationsOrganization) map[string]string { return v.Metadata }).(pulumi.StringMapOutput)
+}
+
+// The name of the organization.
+func (o GetClientGrantOrganizationsOrganizationOutput) Name() pulumi.StringOutput {
+	return o.ApplyT(func(v GetClientGrantOrganizationsOrganization) string { return v.Name }).(pulumi.StringOutput)
+}
+
+// The ID of the organization.
+func (o GetClientGrantOrganizationsOrganizationOutput) OrganizationId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetClientGrantOrganizationsOrganization) string { return v.OrganizationId }).(pulumi.StringOutput)
+}
+
+// Controls whether this organization can be used in user flows with third-party clients. Available values are `allow` or `block`.
+func (o GetClientGrantOrganizationsOrganizationOutput) ThirdPartyClientAccess() pulumi.StringOutput {
+	return o.ApplyT(func(v GetClientGrantOrganizationsOrganization) string { return v.ThirdPartyClientAccess }).(pulumi.StringOutput)
+}
+
+// The token quota configuration for this organization.
+func (o GetClientGrantOrganizationsOrganizationOutput) TokenQuotas() GetClientGrantOrganizationsOrganizationTokenQuotaArrayOutput {
+	return o.ApplyT(func(v GetClientGrantOrganizationsOrganization) []GetClientGrantOrganizationsOrganizationTokenQuota {
+		return v.TokenQuotas
+	}).(GetClientGrantOrganizationsOrganizationTokenQuotaArrayOutput)
+}
+
+type GetClientGrantOrganizationsOrganizationArrayOutput struct{ *pulumi.OutputState }
+
+func (GetClientGrantOrganizationsOrganizationArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetClientGrantOrganizationsOrganization)(nil)).Elem()
+}
+
+func (o GetClientGrantOrganizationsOrganizationArrayOutput) ToGetClientGrantOrganizationsOrganizationArrayOutput() GetClientGrantOrganizationsOrganizationArrayOutput {
+	return o
+}
+
+func (o GetClientGrantOrganizationsOrganizationArrayOutput) ToGetClientGrantOrganizationsOrganizationArrayOutputWithContext(ctx context.Context) GetClientGrantOrganizationsOrganizationArrayOutput {
+	return o
+}
+
+func (o GetClientGrantOrganizationsOrganizationArrayOutput) Index(i pulumi.IntInput) GetClientGrantOrganizationsOrganizationOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetClientGrantOrganizationsOrganization {
+		return vs[0].([]GetClientGrantOrganizationsOrganization)[vs[1].(int)]
+	}).(GetClientGrantOrganizationsOrganizationOutput)
+}
+
+type GetClientGrantOrganizationsOrganizationBranding struct {
+	// Color scheme used to customize the login pages.
+	Colors map[string]string `pulumi:"colors"`
+	// URL of logo to display on login page.
+	LogoUrl string `pulumi:"logoUrl"`
+}
+
+// GetClientGrantOrganizationsOrganizationBrandingInput is an input type that accepts GetClientGrantOrganizationsOrganizationBrandingArgs and GetClientGrantOrganizationsOrganizationBrandingOutput values.
+// You can construct a concrete instance of `GetClientGrantOrganizationsOrganizationBrandingInput` via:
+//
+//	GetClientGrantOrganizationsOrganizationBrandingArgs{...}
+type GetClientGrantOrganizationsOrganizationBrandingInput interface {
+	pulumi.Input
+
+	ToGetClientGrantOrganizationsOrganizationBrandingOutput() GetClientGrantOrganizationsOrganizationBrandingOutput
+	ToGetClientGrantOrganizationsOrganizationBrandingOutputWithContext(context.Context) GetClientGrantOrganizationsOrganizationBrandingOutput
+}
+
+type GetClientGrantOrganizationsOrganizationBrandingArgs struct {
+	// Color scheme used to customize the login pages.
+	Colors pulumi.StringMapInput `pulumi:"colors"`
+	// URL of logo to display on login page.
+	LogoUrl pulumi.StringInput `pulumi:"logoUrl"`
+}
+
+func (GetClientGrantOrganizationsOrganizationBrandingArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetClientGrantOrganizationsOrganizationBranding)(nil)).Elem()
+}
+
+func (i GetClientGrantOrganizationsOrganizationBrandingArgs) ToGetClientGrantOrganizationsOrganizationBrandingOutput() GetClientGrantOrganizationsOrganizationBrandingOutput {
+	return i.ToGetClientGrantOrganizationsOrganizationBrandingOutputWithContext(context.Background())
+}
+
+func (i GetClientGrantOrganizationsOrganizationBrandingArgs) ToGetClientGrantOrganizationsOrganizationBrandingOutputWithContext(ctx context.Context) GetClientGrantOrganizationsOrganizationBrandingOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetClientGrantOrganizationsOrganizationBrandingOutput)
+}
+
+// GetClientGrantOrganizationsOrganizationBrandingArrayInput is an input type that accepts GetClientGrantOrganizationsOrganizationBrandingArray and GetClientGrantOrganizationsOrganizationBrandingArrayOutput values.
+// You can construct a concrete instance of `GetClientGrantOrganizationsOrganizationBrandingArrayInput` via:
+//
+//	GetClientGrantOrganizationsOrganizationBrandingArray{ GetClientGrantOrganizationsOrganizationBrandingArgs{...} }
+type GetClientGrantOrganizationsOrganizationBrandingArrayInput interface {
+	pulumi.Input
+
+	ToGetClientGrantOrganizationsOrganizationBrandingArrayOutput() GetClientGrantOrganizationsOrganizationBrandingArrayOutput
+	ToGetClientGrantOrganizationsOrganizationBrandingArrayOutputWithContext(context.Context) GetClientGrantOrganizationsOrganizationBrandingArrayOutput
+}
+
+type GetClientGrantOrganizationsOrganizationBrandingArray []GetClientGrantOrganizationsOrganizationBrandingInput
+
+func (GetClientGrantOrganizationsOrganizationBrandingArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetClientGrantOrganizationsOrganizationBranding)(nil)).Elem()
+}
+
+func (i GetClientGrantOrganizationsOrganizationBrandingArray) ToGetClientGrantOrganizationsOrganizationBrandingArrayOutput() GetClientGrantOrganizationsOrganizationBrandingArrayOutput {
+	return i.ToGetClientGrantOrganizationsOrganizationBrandingArrayOutputWithContext(context.Background())
+}
+
+func (i GetClientGrantOrganizationsOrganizationBrandingArray) ToGetClientGrantOrganizationsOrganizationBrandingArrayOutputWithContext(ctx context.Context) GetClientGrantOrganizationsOrganizationBrandingArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetClientGrantOrganizationsOrganizationBrandingArrayOutput)
+}
+
+type GetClientGrantOrganizationsOrganizationBrandingOutput struct{ *pulumi.OutputState }
+
+func (GetClientGrantOrganizationsOrganizationBrandingOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetClientGrantOrganizationsOrganizationBranding)(nil)).Elem()
+}
+
+func (o GetClientGrantOrganizationsOrganizationBrandingOutput) ToGetClientGrantOrganizationsOrganizationBrandingOutput() GetClientGrantOrganizationsOrganizationBrandingOutput {
+	return o
+}
+
+func (o GetClientGrantOrganizationsOrganizationBrandingOutput) ToGetClientGrantOrganizationsOrganizationBrandingOutputWithContext(ctx context.Context) GetClientGrantOrganizationsOrganizationBrandingOutput {
+	return o
+}
+
+// Color scheme used to customize the login pages.
+func (o GetClientGrantOrganizationsOrganizationBrandingOutput) Colors() pulumi.StringMapOutput {
+	return o.ApplyT(func(v GetClientGrantOrganizationsOrganizationBranding) map[string]string { return v.Colors }).(pulumi.StringMapOutput)
+}
+
+// URL of logo to display on login page.
+func (o GetClientGrantOrganizationsOrganizationBrandingOutput) LogoUrl() pulumi.StringOutput {
+	return o.ApplyT(func(v GetClientGrantOrganizationsOrganizationBranding) string { return v.LogoUrl }).(pulumi.StringOutput)
+}
+
+type GetClientGrantOrganizationsOrganizationBrandingArrayOutput struct{ *pulumi.OutputState }
+
+func (GetClientGrantOrganizationsOrganizationBrandingArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetClientGrantOrganizationsOrganizationBranding)(nil)).Elem()
+}
+
+func (o GetClientGrantOrganizationsOrganizationBrandingArrayOutput) ToGetClientGrantOrganizationsOrganizationBrandingArrayOutput() GetClientGrantOrganizationsOrganizationBrandingArrayOutput {
+	return o
+}
+
+func (o GetClientGrantOrganizationsOrganizationBrandingArrayOutput) ToGetClientGrantOrganizationsOrganizationBrandingArrayOutputWithContext(ctx context.Context) GetClientGrantOrganizationsOrganizationBrandingArrayOutput {
+	return o
+}
+
+func (o GetClientGrantOrganizationsOrganizationBrandingArrayOutput) Index(i pulumi.IntInput) GetClientGrantOrganizationsOrganizationBrandingOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetClientGrantOrganizationsOrganizationBranding {
+		return vs[0].([]GetClientGrantOrganizationsOrganizationBranding)[vs[1].(int)]
+	}).(GetClientGrantOrganizationsOrganizationBrandingOutput)
+}
+
+type GetClientGrantOrganizationsOrganizationTokenQuota struct {
+	// The token quota configuration for client credentials.
+	ClientCredentials []GetClientGrantOrganizationsOrganizationTokenQuotaClientCredential `pulumi:"clientCredentials"`
+}
+
+// GetClientGrantOrganizationsOrganizationTokenQuotaInput is an input type that accepts GetClientGrantOrganizationsOrganizationTokenQuotaArgs and GetClientGrantOrganizationsOrganizationTokenQuotaOutput values.
+// You can construct a concrete instance of `GetClientGrantOrganizationsOrganizationTokenQuotaInput` via:
+//
+//	GetClientGrantOrganizationsOrganizationTokenQuotaArgs{...}
+type GetClientGrantOrganizationsOrganizationTokenQuotaInput interface {
+	pulumi.Input
+
+	ToGetClientGrantOrganizationsOrganizationTokenQuotaOutput() GetClientGrantOrganizationsOrganizationTokenQuotaOutput
+	ToGetClientGrantOrganizationsOrganizationTokenQuotaOutputWithContext(context.Context) GetClientGrantOrganizationsOrganizationTokenQuotaOutput
+}
+
+type GetClientGrantOrganizationsOrganizationTokenQuotaArgs struct {
+	// The token quota configuration for client credentials.
+	ClientCredentials GetClientGrantOrganizationsOrganizationTokenQuotaClientCredentialArrayInput `pulumi:"clientCredentials"`
+}
+
+func (GetClientGrantOrganizationsOrganizationTokenQuotaArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetClientGrantOrganizationsOrganizationTokenQuota)(nil)).Elem()
+}
+
+func (i GetClientGrantOrganizationsOrganizationTokenQuotaArgs) ToGetClientGrantOrganizationsOrganizationTokenQuotaOutput() GetClientGrantOrganizationsOrganizationTokenQuotaOutput {
+	return i.ToGetClientGrantOrganizationsOrganizationTokenQuotaOutputWithContext(context.Background())
+}
+
+func (i GetClientGrantOrganizationsOrganizationTokenQuotaArgs) ToGetClientGrantOrganizationsOrganizationTokenQuotaOutputWithContext(ctx context.Context) GetClientGrantOrganizationsOrganizationTokenQuotaOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetClientGrantOrganizationsOrganizationTokenQuotaOutput)
+}
+
+// GetClientGrantOrganizationsOrganizationTokenQuotaArrayInput is an input type that accepts GetClientGrantOrganizationsOrganizationTokenQuotaArray and GetClientGrantOrganizationsOrganizationTokenQuotaArrayOutput values.
+// You can construct a concrete instance of `GetClientGrantOrganizationsOrganizationTokenQuotaArrayInput` via:
+//
+//	GetClientGrantOrganizationsOrganizationTokenQuotaArray{ GetClientGrantOrganizationsOrganizationTokenQuotaArgs{...} }
+type GetClientGrantOrganizationsOrganizationTokenQuotaArrayInput interface {
+	pulumi.Input
+
+	ToGetClientGrantOrganizationsOrganizationTokenQuotaArrayOutput() GetClientGrantOrganizationsOrganizationTokenQuotaArrayOutput
+	ToGetClientGrantOrganizationsOrganizationTokenQuotaArrayOutputWithContext(context.Context) GetClientGrantOrganizationsOrganizationTokenQuotaArrayOutput
+}
+
+type GetClientGrantOrganizationsOrganizationTokenQuotaArray []GetClientGrantOrganizationsOrganizationTokenQuotaInput
+
+func (GetClientGrantOrganizationsOrganizationTokenQuotaArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetClientGrantOrganizationsOrganizationTokenQuota)(nil)).Elem()
+}
+
+func (i GetClientGrantOrganizationsOrganizationTokenQuotaArray) ToGetClientGrantOrganizationsOrganizationTokenQuotaArrayOutput() GetClientGrantOrganizationsOrganizationTokenQuotaArrayOutput {
+	return i.ToGetClientGrantOrganizationsOrganizationTokenQuotaArrayOutputWithContext(context.Background())
+}
+
+func (i GetClientGrantOrganizationsOrganizationTokenQuotaArray) ToGetClientGrantOrganizationsOrganizationTokenQuotaArrayOutputWithContext(ctx context.Context) GetClientGrantOrganizationsOrganizationTokenQuotaArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetClientGrantOrganizationsOrganizationTokenQuotaArrayOutput)
+}
+
+type GetClientGrantOrganizationsOrganizationTokenQuotaOutput struct{ *pulumi.OutputState }
+
+func (GetClientGrantOrganizationsOrganizationTokenQuotaOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetClientGrantOrganizationsOrganizationTokenQuota)(nil)).Elem()
+}
+
+func (o GetClientGrantOrganizationsOrganizationTokenQuotaOutput) ToGetClientGrantOrganizationsOrganizationTokenQuotaOutput() GetClientGrantOrganizationsOrganizationTokenQuotaOutput {
+	return o
+}
+
+func (o GetClientGrantOrganizationsOrganizationTokenQuotaOutput) ToGetClientGrantOrganizationsOrganizationTokenQuotaOutputWithContext(ctx context.Context) GetClientGrantOrganizationsOrganizationTokenQuotaOutput {
+	return o
+}
+
+// The token quota configuration for client credentials.
+func (o GetClientGrantOrganizationsOrganizationTokenQuotaOutput) ClientCredentials() GetClientGrantOrganizationsOrganizationTokenQuotaClientCredentialArrayOutput {
+	return o.ApplyT(func(v GetClientGrantOrganizationsOrganizationTokenQuota) []GetClientGrantOrganizationsOrganizationTokenQuotaClientCredential {
+		return v.ClientCredentials
+	}).(GetClientGrantOrganizationsOrganizationTokenQuotaClientCredentialArrayOutput)
+}
+
+type GetClientGrantOrganizationsOrganizationTokenQuotaArrayOutput struct{ *pulumi.OutputState }
+
+func (GetClientGrantOrganizationsOrganizationTokenQuotaArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetClientGrantOrganizationsOrganizationTokenQuota)(nil)).Elem()
+}
+
+func (o GetClientGrantOrganizationsOrganizationTokenQuotaArrayOutput) ToGetClientGrantOrganizationsOrganizationTokenQuotaArrayOutput() GetClientGrantOrganizationsOrganizationTokenQuotaArrayOutput {
+	return o
+}
+
+func (o GetClientGrantOrganizationsOrganizationTokenQuotaArrayOutput) ToGetClientGrantOrganizationsOrganizationTokenQuotaArrayOutputWithContext(ctx context.Context) GetClientGrantOrganizationsOrganizationTokenQuotaArrayOutput {
+	return o
+}
+
+func (o GetClientGrantOrganizationsOrganizationTokenQuotaArrayOutput) Index(i pulumi.IntInput) GetClientGrantOrganizationsOrganizationTokenQuotaOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetClientGrantOrganizationsOrganizationTokenQuota {
+		return vs[0].([]GetClientGrantOrganizationsOrganizationTokenQuota)[vs[1].(int)]
+	}).(GetClientGrantOrganizationsOrganizationTokenQuotaOutput)
+}
+
+type GetClientGrantOrganizationsOrganizationTokenQuotaClientCredential struct {
+	// Whether the quota is enforced.
+	Enforce bool `pulumi:"enforce"`
+	// Maximum number of issued tokens per day.
+	PerDay int `pulumi:"perDay"`
+	// Maximum number of issued tokens per hour.
+	PerHour int `pulumi:"perHour"`
+}
+
+// GetClientGrantOrganizationsOrganizationTokenQuotaClientCredentialInput is an input type that accepts GetClientGrantOrganizationsOrganizationTokenQuotaClientCredentialArgs and GetClientGrantOrganizationsOrganizationTokenQuotaClientCredentialOutput values.
+// You can construct a concrete instance of `GetClientGrantOrganizationsOrganizationTokenQuotaClientCredentialInput` via:
+//
+//	GetClientGrantOrganizationsOrganizationTokenQuotaClientCredentialArgs{...}
+type GetClientGrantOrganizationsOrganizationTokenQuotaClientCredentialInput interface {
+	pulumi.Input
+
+	ToGetClientGrantOrganizationsOrganizationTokenQuotaClientCredentialOutput() GetClientGrantOrganizationsOrganizationTokenQuotaClientCredentialOutput
+	ToGetClientGrantOrganizationsOrganizationTokenQuotaClientCredentialOutputWithContext(context.Context) GetClientGrantOrganizationsOrganizationTokenQuotaClientCredentialOutput
+}
+
+type GetClientGrantOrganizationsOrganizationTokenQuotaClientCredentialArgs struct {
+	// Whether the quota is enforced.
+	Enforce pulumi.BoolInput `pulumi:"enforce"`
+	// Maximum number of issued tokens per day.
+	PerDay pulumi.IntInput `pulumi:"perDay"`
+	// Maximum number of issued tokens per hour.
+	PerHour pulumi.IntInput `pulumi:"perHour"`
+}
+
+func (GetClientGrantOrganizationsOrganizationTokenQuotaClientCredentialArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetClientGrantOrganizationsOrganizationTokenQuotaClientCredential)(nil)).Elem()
+}
+
+func (i GetClientGrantOrganizationsOrganizationTokenQuotaClientCredentialArgs) ToGetClientGrantOrganizationsOrganizationTokenQuotaClientCredentialOutput() GetClientGrantOrganizationsOrganizationTokenQuotaClientCredentialOutput {
+	return i.ToGetClientGrantOrganizationsOrganizationTokenQuotaClientCredentialOutputWithContext(context.Background())
+}
+
+func (i GetClientGrantOrganizationsOrganizationTokenQuotaClientCredentialArgs) ToGetClientGrantOrganizationsOrganizationTokenQuotaClientCredentialOutputWithContext(ctx context.Context) GetClientGrantOrganizationsOrganizationTokenQuotaClientCredentialOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetClientGrantOrganizationsOrganizationTokenQuotaClientCredentialOutput)
+}
+
+// GetClientGrantOrganizationsOrganizationTokenQuotaClientCredentialArrayInput is an input type that accepts GetClientGrantOrganizationsOrganizationTokenQuotaClientCredentialArray and GetClientGrantOrganizationsOrganizationTokenQuotaClientCredentialArrayOutput values.
+// You can construct a concrete instance of `GetClientGrantOrganizationsOrganizationTokenQuotaClientCredentialArrayInput` via:
+//
+//	GetClientGrantOrganizationsOrganizationTokenQuotaClientCredentialArray{ GetClientGrantOrganizationsOrganizationTokenQuotaClientCredentialArgs{...} }
+type GetClientGrantOrganizationsOrganizationTokenQuotaClientCredentialArrayInput interface {
+	pulumi.Input
+
+	ToGetClientGrantOrganizationsOrganizationTokenQuotaClientCredentialArrayOutput() GetClientGrantOrganizationsOrganizationTokenQuotaClientCredentialArrayOutput
+	ToGetClientGrantOrganizationsOrganizationTokenQuotaClientCredentialArrayOutputWithContext(context.Context) GetClientGrantOrganizationsOrganizationTokenQuotaClientCredentialArrayOutput
+}
+
+type GetClientGrantOrganizationsOrganizationTokenQuotaClientCredentialArray []GetClientGrantOrganizationsOrganizationTokenQuotaClientCredentialInput
+
+func (GetClientGrantOrganizationsOrganizationTokenQuotaClientCredentialArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetClientGrantOrganizationsOrganizationTokenQuotaClientCredential)(nil)).Elem()
+}
+
+func (i GetClientGrantOrganizationsOrganizationTokenQuotaClientCredentialArray) ToGetClientGrantOrganizationsOrganizationTokenQuotaClientCredentialArrayOutput() GetClientGrantOrganizationsOrganizationTokenQuotaClientCredentialArrayOutput {
+	return i.ToGetClientGrantOrganizationsOrganizationTokenQuotaClientCredentialArrayOutputWithContext(context.Background())
+}
+
+func (i GetClientGrantOrganizationsOrganizationTokenQuotaClientCredentialArray) ToGetClientGrantOrganizationsOrganizationTokenQuotaClientCredentialArrayOutputWithContext(ctx context.Context) GetClientGrantOrganizationsOrganizationTokenQuotaClientCredentialArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetClientGrantOrganizationsOrganizationTokenQuotaClientCredentialArrayOutput)
+}
+
+type GetClientGrantOrganizationsOrganizationTokenQuotaClientCredentialOutput struct{ *pulumi.OutputState }
+
+func (GetClientGrantOrganizationsOrganizationTokenQuotaClientCredentialOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetClientGrantOrganizationsOrganizationTokenQuotaClientCredential)(nil)).Elem()
+}
+
+func (o GetClientGrantOrganizationsOrganizationTokenQuotaClientCredentialOutput) ToGetClientGrantOrganizationsOrganizationTokenQuotaClientCredentialOutput() GetClientGrantOrganizationsOrganizationTokenQuotaClientCredentialOutput {
+	return o
+}
+
+func (o GetClientGrantOrganizationsOrganizationTokenQuotaClientCredentialOutput) ToGetClientGrantOrganizationsOrganizationTokenQuotaClientCredentialOutputWithContext(ctx context.Context) GetClientGrantOrganizationsOrganizationTokenQuotaClientCredentialOutput {
+	return o
+}
+
+// Whether the quota is enforced.
+func (o GetClientGrantOrganizationsOrganizationTokenQuotaClientCredentialOutput) Enforce() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetClientGrantOrganizationsOrganizationTokenQuotaClientCredential) bool { return v.Enforce }).(pulumi.BoolOutput)
+}
+
+// Maximum number of issued tokens per day.
+func (o GetClientGrantOrganizationsOrganizationTokenQuotaClientCredentialOutput) PerDay() pulumi.IntOutput {
+	return o.ApplyT(func(v GetClientGrantOrganizationsOrganizationTokenQuotaClientCredential) int { return v.PerDay }).(pulumi.IntOutput)
+}
+
+// Maximum number of issued tokens per hour.
+func (o GetClientGrantOrganizationsOrganizationTokenQuotaClientCredentialOutput) PerHour() pulumi.IntOutput {
+	return o.ApplyT(func(v GetClientGrantOrganizationsOrganizationTokenQuotaClientCredential) int { return v.PerHour }).(pulumi.IntOutput)
+}
+
+type GetClientGrantOrganizationsOrganizationTokenQuotaClientCredentialArrayOutput struct{ *pulumi.OutputState }
+
+func (GetClientGrantOrganizationsOrganizationTokenQuotaClientCredentialArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetClientGrantOrganizationsOrganizationTokenQuotaClientCredential)(nil)).Elem()
+}
+
+func (o GetClientGrantOrganizationsOrganizationTokenQuotaClientCredentialArrayOutput) ToGetClientGrantOrganizationsOrganizationTokenQuotaClientCredentialArrayOutput() GetClientGrantOrganizationsOrganizationTokenQuotaClientCredentialArrayOutput {
+	return o
+}
+
+func (o GetClientGrantOrganizationsOrganizationTokenQuotaClientCredentialArrayOutput) ToGetClientGrantOrganizationsOrganizationTokenQuotaClientCredentialArrayOutputWithContext(ctx context.Context) GetClientGrantOrganizationsOrganizationTokenQuotaClientCredentialArrayOutput {
+	return o
+}
+
+func (o GetClientGrantOrganizationsOrganizationTokenQuotaClientCredentialArrayOutput) Index(i pulumi.IntInput) GetClientGrantOrganizationsOrganizationTokenQuotaClientCredentialOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetClientGrantOrganizationsOrganizationTokenQuotaClientCredential {
+		return vs[0].([]GetClientGrantOrganizationsOrganizationTokenQuotaClientCredential)[vs[1].(int)]
+	}).(GetClientGrantOrganizationsOrganizationTokenQuotaClientCredentialOutput)
+}
+
+type GetClientGrantsClientGrant struct {
+	// When enabled, all scopes configured on the resource server are allowed for this client grant. EA Only.
+	AllowAllScopes bool `pulumi:"allowAllScopes"`
+	// The audience of the client grant.
+	Audience string `pulumi:"audience"`
+	// The client ID associated with the grant.
+	ClientId string `pulumi:"clientId"`
+	// Indicates this grant is the default for a category of clients.
+	DefaultFor string `pulumi:"defaultFor"`
+	// The ID of the client grant.
+	Id string `pulumi:"id"`
+	// List of granted scopes.
+	Scopes []string `pulumi:"scopes"`
+	// The subject type (usually 'client').
+	SubjectType string `pulumi:"subjectType"`
+}
+
+// GetClientGrantsClientGrantInput is an input type that accepts GetClientGrantsClientGrantArgs and GetClientGrantsClientGrantOutput values.
+// You can construct a concrete instance of `GetClientGrantsClientGrantInput` via:
+//
+//	GetClientGrantsClientGrantArgs{...}
+type GetClientGrantsClientGrantInput interface {
+	pulumi.Input
+
+	ToGetClientGrantsClientGrantOutput() GetClientGrantsClientGrantOutput
+	ToGetClientGrantsClientGrantOutputWithContext(context.Context) GetClientGrantsClientGrantOutput
+}
+
+type GetClientGrantsClientGrantArgs struct {
+	// When enabled, all scopes configured on the resource server are allowed for this client grant. EA Only.
+	AllowAllScopes pulumi.BoolInput `pulumi:"allowAllScopes"`
+	// The audience of the client grant.
+	Audience pulumi.StringInput `pulumi:"audience"`
+	// The client ID associated with the grant.
+	ClientId pulumi.StringInput `pulumi:"clientId"`
+	// Indicates this grant is the default for a category of clients.
+	DefaultFor pulumi.StringInput `pulumi:"defaultFor"`
+	// The ID of the client grant.
+	Id pulumi.StringInput `pulumi:"id"`
+	// List of granted scopes.
+	Scopes pulumi.StringArrayInput `pulumi:"scopes"`
+	// The subject type (usually 'client').
+	SubjectType pulumi.StringInput `pulumi:"subjectType"`
+}
+
+func (GetClientGrantsClientGrantArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetClientGrantsClientGrant)(nil)).Elem()
+}
+
+func (i GetClientGrantsClientGrantArgs) ToGetClientGrantsClientGrantOutput() GetClientGrantsClientGrantOutput {
+	return i.ToGetClientGrantsClientGrantOutputWithContext(context.Background())
+}
+
+func (i GetClientGrantsClientGrantArgs) ToGetClientGrantsClientGrantOutputWithContext(ctx context.Context) GetClientGrantsClientGrantOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetClientGrantsClientGrantOutput)
+}
+
+// GetClientGrantsClientGrantArrayInput is an input type that accepts GetClientGrantsClientGrantArray and GetClientGrantsClientGrantArrayOutput values.
+// You can construct a concrete instance of `GetClientGrantsClientGrantArrayInput` via:
+//
+//	GetClientGrantsClientGrantArray{ GetClientGrantsClientGrantArgs{...} }
+type GetClientGrantsClientGrantArrayInput interface {
+	pulumi.Input
+
+	ToGetClientGrantsClientGrantArrayOutput() GetClientGrantsClientGrantArrayOutput
+	ToGetClientGrantsClientGrantArrayOutputWithContext(context.Context) GetClientGrantsClientGrantArrayOutput
+}
+
+type GetClientGrantsClientGrantArray []GetClientGrantsClientGrantInput
+
+func (GetClientGrantsClientGrantArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetClientGrantsClientGrant)(nil)).Elem()
+}
+
+func (i GetClientGrantsClientGrantArray) ToGetClientGrantsClientGrantArrayOutput() GetClientGrantsClientGrantArrayOutput {
+	return i.ToGetClientGrantsClientGrantArrayOutputWithContext(context.Background())
+}
+
+func (i GetClientGrantsClientGrantArray) ToGetClientGrantsClientGrantArrayOutputWithContext(ctx context.Context) GetClientGrantsClientGrantArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetClientGrantsClientGrantArrayOutput)
+}
+
+type GetClientGrantsClientGrantOutput struct{ *pulumi.OutputState }
+
+func (GetClientGrantsClientGrantOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetClientGrantsClientGrant)(nil)).Elem()
+}
+
+func (o GetClientGrantsClientGrantOutput) ToGetClientGrantsClientGrantOutput() GetClientGrantsClientGrantOutput {
+	return o
+}
+
+func (o GetClientGrantsClientGrantOutput) ToGetClientGrantsClientGrantOutputWithContext(ctx context.Context) GetClientGrantsClientGrantOutput {
+	return o
+}
+
+// When enabled, all scopes configured on the resource server are allowed for this client grant. EA Only.
+func (o GetClientGrantsClientGrantOutput) AllowAllScopes() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetClientGrantsClientGrant) bool { return v.AllowAllScopes }).(pulumi.BoolOutput)
+}
+
+// The audience of the client grant.
+func (o GetClientGrantsClientGrantOutput) Audience() pulumi.StringOutput {
+	return o.ApplyT(func(v GetClientGrantsClientGrant) string { return v.Audience }).(pulumi.StringOutput)
+}
+
+// The client ID associated with the grant.
+func (o GetClientGrantsClientGrantOutput) ClientId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetClientGrantsClientGrant) string { return v.ClientId }).(pulumi.StringOutput)
+}
+
+// Indicates this grant is the default for a category of clients.
+func (o GetClientGrantsClientGrantOutput) DefaultFor() pulumi.StringOutput {
+	return o.ApplyT(func(v GetClientGrantsClientGrant) string { return v.DefaultFor }).(pulumi.StringOutput)
+}
+
+// The ID of the client grant.
+func (o GetClientGrantsClientGrantOutput) Id() pulumi.StringOutput {
+	return o.ApplyT(func(v GetClientGrantsClientGrant) string { return v.Id }).(pulumi.StringOutput)
+}
+
+// List of granted scopes.
+func (o GetClientGrantsClientGrantOutput) Scopes() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GetClientGrantsClientGrant) []string { return v.Scopes }).(pulumi.StringArrayOutput)
+}
+
+// The subject type (usually 'client').
+func (o GetClientGrantsClientGrantOutput) SubjectType() pulumi.StringOutput {
+	return o.ApplyT(func(v GetClientGrantsClientGrant) string { return v.SubjectType }).(pulumi.StringOutput)
+}
+
+type GetClientGrantsClientGrantArrayOutput struct{ *pulumi.OutputState }
+
+func (GetClientGrantsClientGrantArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetClientGrantsClientGrant)(nil)).Elem()
+}
+
+func (o GetClientGrantsClientGrantArrayOutput) ToGetClientGrantsClientGrantArrayOutput() GetClientGrantsClientGrantArrayOutput {
+	return o
+}
+
+func (o GetClientGrantsClientGrantArrayOutput) ToGetClientGrantsClientGrantArrayOutputWithContext(ctx context.Context) GetClientGrantsClientGrantArrayOutput {
+	return o
+}
+
+func (o GetClientGrantsClientGrantArrayOutput) Index(i pulumi.IntInput) GetClientGrantsClientGrantOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetClientGrantsClientGrant {
+		return vs[0].([]GetClientGrantsClientGrant)[vs[1].(int)]
+	}).(GetClientGrantsClientGrantOutput)
+}
+
+type GetClientIdentityAssertionAuthorizationGrant struct {
+	// Whether the client can exchange ID-JAGs for access tokens. (EA only)
+	Active bool `pulumi:"active"`
+}
+
+// GetClientIdentityAssertionAuthorizationGrantInput is an input type that accepts GetClientIdentityAssertionAuthorizationGrantArgs and GetClientIdentityAssertionAuthorizationGrantOutput values.
+// You can construct a concrete instance of `GetClientIdentityAssertionAuthorizationGrantInput` via:
+//
+//	GetClientIdentityAssertionAuthorizationGrantArgs{...}
+type GetClientIdentityAssertionAuthorizationGrantInput interface {
+	pulumi.Input
+
+	ToGetClientIdentityAssertionAuthorizationGrantOutput() GetClientIdentityAssertionAuthorizationGrantOutput
+	ToGetClientIdentityAssertionAuthorizationGrantOutputWithContext(context.Context) GetClientIdentityAssertionAuthorizationGrantOutput
+}
+
+type GetClientIdentityAssertionAuthorizationGrantArgs struct {
+	// Whether the client can exchange ID-JAGs for access tokens. (EA only)
+	Active pulumi.BoolInput `pulumi:"active"`
+}
+
+func (GetClientIdentityAssertionAuthorizationGrantArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetClientIdentityAssertionAuthorizationGrant)(nil)).Elem()
+}
+
+func (i GetClientIdentityAssertionAuthorizationGrantArgs) ToGetClientIdentityAssertionAuthorizationGrantOutput() GetClientIdentityAssertionAuthorizationGrantOutput {
+	return i.ToGetClientIdentityAssertionAuthorizationGrantOutputWithContext(context.Background())
+}
+
+func (i GetClientIdentityAssertionAuthorizationGrantArgs) ToGetClientIdentityAssertionAuthorizationGrantOutputWithContext(ctx context.Context) GetClientIdentityAssertionAuthorizationGrantOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetClientIdentityAssertionAuthorizationGrantOutput)
+}
+
+// GetClientIdentityAssertionAuthorizationGrantArrayInput is an input type that accepts GetClientIdentityAssertionAuthorizationGrantArray and GetClientIdentityAssertionAuthorizationGrantArrayOutput values.
+// You can construct a concrete instance of `GetClientIdentityAssertionAuthorizationGrantArrayInput` via:
+//
+//	GetClientIdentityAssertionAuthorizationGrantArray{ GetClientIdentityAssertionAuthorizationGrantArgs{...} }
+type GetClientIdentityAssertionAuthorizationGrantArrayInput interface {
+	pulumi.Input
+
+	ToGetClientIdentityAssertionAuthorizationGrantArrayOutput() GetClientIdentityAssertionAuthorizationGrantArrayOutput
+	ToGetClientIdentityAssertionAuthorizationGrantArrayOutputWithContext(context.Context) GetClientIdentityAssertionAuthorizationGrantArrayOutput
+}
+
+type GetClientIdentityAssertionAuthorizationGrantArray []GetClientIdentityAssertionAuthorizationGrantInput
+
+func (GetClientIdentityAssertionAuthorizationGrantArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetClientIdentityAssertionAuthorizationGrant)(nil)).Elem()
+}
+
+func (i GetClientIdentityAssertionAuthorizationGrantArray) ToGetClientIdentityAssertionAuthorizationGrantArrayOutput() GetClientIdentityAssertionAuthorizationGrantArrayOutput {
+	return i.ToGetClientIdentityAssertionAuthorizationGrantArrayOutputWithContext(context.Background())
+}
+
+func (i GetClientIdentityAssertionAuthorizationGrantArray) ToGetClientIdentityAssertionAuthorizationGrantArrayOutputWithContext(ctx context.Context) GetClientIdentityAssertionAuthorizationGrantArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetClientIdentityAssertionAuthorizationGrantArrayOutput)
+}
+
+type GetClientIdentityAssertionAuthorizationGrantOutput struct{ *pulumi.OutputState }
+
+func (GetClientIdentityAssertionAuthorizationGrantOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetClientIdentityAssertionAuthorizationGrant)(nil)).Elem()
+}
+
+func (o GetClientIdentityAssertionAuthorizationGrantOutput) ToGetClientIdentityAssertionAuthorizationGrantOutput() GetClientIdentityAssertionAuthorizationGrantOutput {
+	return o
+}
+
+func (o GetClientIdentityAssertionAuthorizationGrantOutput) ToGetClientIdentityAssertionAuthorizationGrantOutputWithContext(ctx context.Context) GetClientIdentityAssertionAuthorizationGrantOutput {
+	return o
+}
+
+// Whether the client can exchange ID-JAGs for access tokens. (EA only)
+func (o GetClientIdentityAssertionAuthorizationGrantOutput) Active() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetClientIdentityAssertionAuthorizationGrant) bool { return v.Active }).(pulumi.BoolOutput)
+}
+
+type GetClientIdentityAssertionAuthorizationGrantArrayOutput struct{ *pulumi.OutputState }
+
+func (GetClientIdentityAssertionAuthorizationGrantArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetClientIdentityAssertionAuthorizationGrant)(nil)).Elem()
+}
+
+func (o GetClientIdentityAssertionAuthorizationGrantArrayOutput) ToGetClientIdentityAssertionAuthorizationGrantArrayOutput() GetClientIdentityAssertionAuthorizationGrantArrayOutput {
+	return o
+}
+
+func (o GetClientIdentityAssertionAuthorizationGrantArrayOutput) ToGetClientIdentityAssertionAuthorizationGrantArrayOutputWithContext(ctx context.Context) GetClientIdentityAssertionAuthorizationGrantArrayOutput {
+	return o
+}
+
+func (o GetClientIdentityAssertionAuthorizationGrantArrayOutput) Index(i pulumi.IntInput) GetClientIdentityAssertionAuthorizationGrantOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetClientIdentityAssertionAuthorizationGrant {
+		return vs[0].([]GetClientIdentityAssertionAuthorizationGrant)[vs[1].(int)]
+	}).(GetClientIdentityAssertionAuthorizationGrantOutput)
+}
+
+type GetClientJwtConfiguration struct {
+	// Algorithm used to sign JWTs. Can be one of `HS256`, `RS256`, `PS256`.
+	Alg string `pulumi:"alg"`
+	// Number of seconds during which the JWT will be valid.
+	LifetimeInSeconds int `pulumi:"lifetimeInSeconds"`
+	// Permissions (scopes) included in JWTs.
+	Scopes map[string]string `pulumi:"scopes"`
+	// Indicates whether the client secret is Base64-encoded.
+	SecretEncoded bool `pulumi:"secretEncoded"`
+}
+
+// GetClientJwtConfigurationInput is an input type that accepts GetClientJwtConfigurationArgs and GetClientJwtConfigurationOutput values.
+// You can construct a concrete instance of `GetClientJwtConfigurationInput` via:
+//
+//	GetClientJwtConfigurationArgs{...}
+type GetClientJwtConfigurationInput interface {
+	pulumi.Input
+
+	ToGetClientJwtConfigurationOutput() GetClientJwtConfigurationOutput
+	ToGetClientJwtConfigurationOutputWithContext(context.Context) GetClientJwtConfigurationOutput
+}
+
+type GetClientJwtConfigurationArgs struct {
+	// Algorithm used to sign JWTs. Can be one of `HS256`, `RS256`, `PS256`.
+	Alg pulumi.StringInput `pulumi:"alg"`
+	// Number of seconds during which the JWT will be valid.
+	LifetimeInSeconds pulumi.IntInput `pulumi:"lifetimeInSeconds"`
+	// Permissions (scopes) included in JWTs.
+	Scopes pulumi.StringMapInput `pulumi:"scopes"`
+	// Indicates whether the client secret is Base64-encoded.
+	SecretEncoded pulumi.BoolInput `pulumi:"secretEncoded"`
+}
+
+func (GetClientJwtConfigurationArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetClientJwtConfiguration)(nil)).Elem()
+}
+
+func (i GetClientJwtConfigurationArgs) ToGetClientJwtConfigurationOutput() GetClientJwtConfigurationOutput {
+	return i.ToGetClientJwtConfigurationOutputWithContext(context.Background())
+}
+
+func (i GetClientJwtConfigurationArgs) ToGetClientJwtConfigurationOutputWithContext(ctx context.Context) GetClientJwtConfigurationOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetClientJwtConfigurationOutput)
+}
+
+// GetClientJwtConfigurationArrayInput is an input type that accepts GetClientJwtConfigurationArray and GetClientJwtConfigurationArrayOutput values.
+// You can construct a concrete instance of `GetClientJwtConfigurationArrayInput` via:
+//
+//	GetClientJwtConfigurationArray{ GetClientJwtConfigurationArgs{...} }
+type GetClientJwtConfigurationArrayInput interface {
+	pulumi.Input
+
+	ToGetClientJwtConfigurationArrayOutput() GetClientJwtConfigurationArrayOutput
+	ToGetClientJwtConfigurationArrayOutputWithContext(context.Context) GetClientJwtConfigurationArrayOutput
+}
+
+type GetClientJwtConfigurationArray []GetClientJwtConfigurationInput
+
+func (GetClientJwtConfigurationArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetClientJwtConfiguration)(nil)).Elem()
+}
+
+func (i GetClientJwtConfigurationArray) ToGetClientJwtConfigurationArrayOutput() GetClientJwtConfigurationArrayOutput {
+	return i.ToGetClientJwtConfigurationArrayOutputWithContext(context.Background())
+}
+
+func (i GetClientJwtConfigurationArray) ToGetClientJwtConfigurationArrayOutputWithContext(ctx context.Context) GetClientJwtConfigurationArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetClientJwtConfigurationArrayOutput)
+}
+
+type GetClientJwtConfigurationOutput struct{ *pulumi.OutputState }
+
+func (GetClientJwtConfigurationOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetClientJwtConfiguration)(nil)).Elem()
+}
+
+func (o GetClientJwtConfigurationOutput) ToGetClientJwtConfigurationOutput() GetClientJwtConfigurationOutput {
+	return o
+}
+
+func (o GetClientJwtConfigurationOutput) ToGetClientJwtConfigurationOutputWithContext(ctx context.Context) GetClientJwtConfigurationOutput {
+	return o
+}
+
+// Algorithm used to sign JWTs. Can be one of `HS256`, `RS256`, `PS256`.
+func (o GetClientJwtConfigurationOutput) Alg() pulumi.StringOutput {
+	return o.ApplyT(func(v GetClientJwtConfiguration) string { return v.Alg }).(pulumi.StringOutput)
+}
+
+// Number of seconds during which the JWT will be valid.
+func (o GetClientJwtConfigurationOutput) LifetimeInSeconds() pulumi.IntOutput {
+	return o.ApplyT(func(v GetClientJwtConfiguration) int { return v.LifetimeInSeconds }).(pulumi.IntOutput)
+}
+
+// Permissions (scopes) included in JWTs.
+func (o GetClientJwtConfigurationOutput) Scopes() pulumi.StringMapOutput {
+	return o.ApplyT(func(v GetClientJwtConfiguration) map[string]string { return v.Scopes }).(pulumi.StringMapOutput)
+}
+
+// Indicates whether the client secret is Base64-encoded.
+func (o GetClientJwtConfigurationOutput) SecretEncoded() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetClientJwtConfiguration) bool { return v.SecretEncoded }).(pulumi.BoolOutput)
+}
+
+type GetClientJwtConfigurationArrayOutput struct{ *pulumi.OutputState }
+
+func (GetClientJwtConfigurationArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetClientJwtConfiguration)(nil)).Elem()
+}
+
+func (o GetClientJwtConfigurationArrayOutput) ToGetClientJwtConfigurationArrayOutput() GetClientJwtConfigurationArrayOutput {
+	return o
+}
+
+func (o GetClientJwtConfigurationArrayOutput) ToGetClientJwtConfigurationArrayOutputWithContext(ctx context.Context) GetClientJwtConfigurationArrayOutput {
+	return o
+}
+
+func (o GetClientJwtConfigurationArrayOutput) Index(i pulumi.IntInput) GetClientJwtConfigurationOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetClientJwtConfiguration {
+		return vs[0].([]GetClientJwtConfiguration)[vs[1].(int)]
+	}).(GetClientJwtConfigurationOutput)
+}
+
+type GetClientMobile struct {
+	// Configuration settings for Android native apps.
+	Androids []GetClientMobileAndroid `pulumi:"androids"`
+	// Configuration settings for i0S native apps.
+	Ios []GetClientMobileIo `pulumi:"ios"`
+}
+
+// GetClientMobileInput is an input type that accepts GetClientMobileArgs and GetClientMobileOutput values.
+// You can construct a concrete instance of `GetClientMobileInput` via:
+//
+//	GetClientMobileArgs{...}
+type GetClientMobileInput interface {
+	pulumi.Input
+
+	ToGetClientMobileOutput() GetClientMobileOutput
+	ToGetClientMobileOutputWithContext(context.Context) GetClientMobileOutput
+}
+
+type GetClientMobileArgs struct {
+	// Configuration settings for Android native apps.
+	Androids GetClientMobileAndroidArrayInput `pulumi:"androids"`
+	// Configuration settings for i0S native apps.
+	Ios GetClientMobileIoArrayInput `pulumi:"ios"`
+}
+
+func (GetClientMobileArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetClientMobile)(nil)).Elem()
+}
+
+func (i GetClientMobileArgs) ToGetClientMobileOutput() GetClientMobileOutput {
+	return i.ToGetClientMobileOutputWithContext(context.Background())
+}
+
+func (i GetClientMobileArgs) ToGetClientMobileOutputWithContext(ctx context.Context) GetClientMobileOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetClientMobileOutput)
+}
+
+// GetClientMobileArrayInput is an input type that accepts GetClientMobileArray and GetClientMobileArrayOutput values.
+// You can construct a concrete instance of `GetClientMobileArrayInput` via:
+//
+//	GetClientMobileArray{ GetClientMobileArgs{...} }
+type GetClientMobileArrayInput interface {
+	pulumi.Input
+
+	ToGetClientMobileArrayOutput() GetClientMobileArrayOutput
+	ToGetClientMobileArrayOutputWithContext(context.Context) GetClientMobileArrayOutput
+}
+
+type GetClientMobileArray []GetClientMobileInput
+
+func (GetClientMobileArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetClientMobile)(nil)).Elem()
+}
+
+func (i GetClientMobileArray) ToGetClientMobileArrayOutput() GetClientMobileArrayOutput {
+	return i.ToGetClientMobileArrayOutputWithContext(context.Background())
+}
+
+func (i GetClientMobileArray) ToGetClientMobileArrayOutputWithContext(ctx context.Context) GetClientMobileArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetClientMobileArrayOutput)
+}
+
+type GetClientMobileOutput struct{ *pulumi.OutputState }
+
+func (GetClientMobileOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetClientMobile)(nil)).Elem()
+}
+
+func (o GetClientMobileOutput) ToGetClientMobileOutput() GetClientMobileOutput {
+	return o
+}
+
+func (o GetClientMobileOutput) ToGetClientMobileOutputWithContext(ctx context.Context) GetClientMobileOutput {
+	return o
+}
+
+// Configuration settings for Android native apps.
+func (o GetClientMobileOutput) Androids() GetClientMobileAndroidArrayOutput {
+	return o.ApplyT(func(v GetClientMobile) []GetClientMobileAndroid { return v.Androids }).(GetClientMobileAndroidArrayOutput)
+}
+
+// Configuration settings for i0S native apps.
+func (o GetClientMobileOutput) Ios() GetClientMobileIoArrayOutput {
+	return o.ApplyT(func(v GetClientMobile) []GetClientMobileIo { return v.Ios }).(GetClientMobileIoArrayOutput)
+}
+
+type GetClientMobileArrayOutput struct{ *pulumi.OutputState }
+
+func (GetClientMobileArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetClientMobile)(nil)).Elem()
+}
+
+func (o GetClientMobileArrayOutput) ToGetClientMobileArrayOutput() GetClientMobileArrayOutput {
+	return o
+}
+
+func (o GetClientMobileArrayOutput) ToGetClientMobileArrayOutputWithContext(ctx context.Context) GetClientMobileArrayOutput {
+	return o
+}
+
+func (o GetClientMobileArrayOutput) Index(i pulumi.IntInput) GetClientMobileOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetClientMobile {
+		return vs[0].([]GetClientMobile)[vs[1].(int)]
+	}).(GetClientMobileOutput)
+}
+
+type GetClientMobileAndroid struct {
+	AppPackageName         string   `pulumi:"appPackageName"`
+	Sha256CertFingerprints []string `pulumi:"sha256CertFingerprints"`
+}
+
+// GetClientMobileAndroidInput is an input type that accepts GetClientMobileAndroidArgs and GetClientMobileAndroidOutput values.
+// You can construct a concrete instance of `GetClientMobileAndroidInput` via:
+//
+//	GetClientMobileAndroidArgs{...}
+type GetClientMobileAndroidInput interface {
+	pulumi.Input
+
+	ToGetClientMobileAndroidOutput() GetClientMobileAndroidOutput
+	ToGetClientMobileAndroidOutputWithContext(context.Context) GetClientMobileAndroidOutput
+}
+
+type GetClientMobileAndroidArgs struct {
+	AppPackageName         pulumi.StringInput      `pulumi:"appPackageName"`
+	Sha256CertFingerprints pulumi.StringArrayInput `pulumi:"sha256CertFingerprints"`
+}
+
+func (GetClientMobileAndroidArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetClientMobileAndroid)(nil)).Elem()
+}
+
+func (i GetClientMobileAndroidArgs) ToGetClientMobileAndroidOutput() GetClientMobileAndroidOutput {
+	return i.ToGetClientMobileAndroidOutputWithContext(context.Background())
+}
+
+func (i GetClientMobileAndroidArgs) ToGetClientMobileAndroidOutputWithContext(ctx context.Context) GetClientMobileAndroidOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetClientMobileAndroidOutput)
+}
+
+// GetClientMobileAndroidArrayInput is an input type that accepts GetClientMobileAndroidArray and GetClientMobileAndroidArrayOutput values.
+// You can construct a concrete instance of `GetClientMobileAndroidArrayInput` via:
+//
+//	GetClientMobileAndroidArray{ GetClientMobileAndroidArgs{...} }
+type GetClientMobileAndroidArrayInput interface {
+	pulumi.Input
+
+	ToGetClientMobileAndroidArrayOutput() GetClientMobileAndroidArrayOutput
+	ToGetClientMobileAndroidArrayOutputWithContext(context.Context) GetClientMobileAndroidArrayOutput
+}
+
+type GetClientMobileAndroidArray []GetClientMobileAndroidInput
+
+func (GetClientMobileAndroidArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetClientMobileAndroid)(nil)).Elem()
+}
+
+func (i GetClientMobileAndroidArray) ToGetClientMobileAndroidArrayOutput() GetClientMobileAndroidArrayOutput {
+	return i.ToGetClientMobileAndroidArrayOutputWithContext(context.Background())
+}
+
+func (i GetClientMobileAndroidArray) ToGetClientMobileAndroidArrayOutputWithContext(ctx context.Context) GetClientMobileAndroidArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetClientMobileAndroidArrayOutput)
+}
+
+type GetClientMobileAndroidOutput struct{ *pulumi.OutputState }
+
+func (GetClientMobileAndroidOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetClientMobileAndroid)(nil)).Elem()
+}
+
+func (o GetClientMobileAndroidOutput) ToGetClientMobileAndroidOutput() GetClientMobileAndroidOutput {
+	return o
+}
+
+func (o GetClientMobileAndroidOutput) ToGetClientMobileAndroidOutputWithContext(ctx context.Context) GetClientMobileAndroidOutput {
+	return o
+}
+
+func (o GetClientMobileAndroidOutput) AppPackageName() pulumi.StringOutput {
+	return o.ApplyT(func(v GetClientMobileAndroid) string { return v.AppPackageName }).(pulumi.StringOutput)
+}
+
+func (o GetClientMobileAndroidOutput) Sha256CertFingerprints() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GetClientMobileAndroid) []string { return v.Sha256CertFingerprints }).(pulumi.StringArrayOutput)
+}
+
+type GetClientMobileAndroidArrayOutput struct{ *pulumi.OutputState }
+
+func (GetClientMobileAndroidArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetClientMobileAndroid)(nil)).Elem()
+}
+
+func (o GetClientMobileAndroidArrayOutput) ToGetClientMobileAndroidArrayOutput() GetClientMobileAndroidArrayOutput {
+	return o
+}
+
+func (o GetClientMobileAndroidArrayOutput) ToGetClientMobileAndroidArrayOutputWithContext(ctx context.Context) GetClientMobileAndroidArrayOutput {
+	return o
+}
+
+func (o GetClientMobileAndroidArrayOutput) Index(i pulumi.IntInput) GetClientMobileAndroidOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetClientMobileAndroid {
+		return vs[0].([]GetClientMobileAndroid)[vs[1].(int)]
+	}).(GetClientMobileAndroidOutput)
+}
+
+type GetClientMobileIo struct {
+	AppBundleIdentifier string `pulumi:"appBundleIdentifier"`
+	TeamId              string `pulumi:"teamId"`
+}
+
+// GetClientMobileIoInput is an input type that accepts GetClientMobileIoArgs and GetClientMobileIoOutput values.
+// You can construct a concrete instance of `GetClientMobileIoInput` via:
+//
+//	GetClientMobileIoArgs{...}
+type GetClientMobileIoInput interface {
+	pulumi.Input
+
+	ToGetClientMobileIoOutput() GetClientMobileIoOutput
+	ToGetClientMobileIoOutputWithContext(context.Context) GetClientMobileIoOutput
+}
+
+type GetClientMobileIoArgs struct {
+	AppBundleIdentifier pulumi.StringInput `pulumi:"appBundleIdentifier"`
+	TeamId              pulumi.StringInput `pulumi:"teamId"`
+}
+
+func (GetClientMobileIoArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetClientMobileIo)(nil)).Elem()
+}
+
+func (i GetClientMobileIoArgs) ToGetClientMobileIoOutput() GetClientMobileIoOutput {
+	return i.ToGetClientMobileIoOutputWithContext(context.Background())
+}
+
+func (i GetClientMobileIoArgs) ToGetClientMobileIoOutputWithContext(ctx context.Context) GetClientMobileIoOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetClientMobileIoOutput)
+}
+
+// GetClientMobileIoArrayInput is an input type that accepts GetClientMobileIoArray and GetClientMobileIoArrayOutput values.
+// You can construct a concrete instance of `GetClientMobileIoArrayInput` via:
+//
+//	GetClientMobileIoArray{ GetClientMobileIoArgs{...} }
+type GetClientMobileIoArrayInput interface {
+	pulumi.Input
+
+	ToGetClientMobileIoArrayOutput() GetClientMobileIoArrayOutput
+	ToGetClientMobileIoArrayOutputWithContext(context.Context) GetClientMobileIoArrayOutput
+}
+
+type GetClientMobileIoArray []GetClientMobileIoInput
+
+func (GetClientMobileIoArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetClientMobileIo)(nil)).Elem()
+}
+
+func (i GetClientMobileIoArray) ToGetClientMobileIoArrayOutput() GetClientMobileIoArrayOutput {
+	return i.ToGetClientMobileIoArrayOutputWithContext(context.Background())
+}
+
+func (i GetClientMobileIoArray) ToGetClientMobileIoArrayOutputWithContext(ctx context.Context) GetClientMobileIoArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetClientMobileIoArrayOutput)
+}
+
+type GetClientMobileIoOutput struct{ *pulumi.OutputState }
+
+func (GetClientMobileIoOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetClientMobileIo)(nil)).Elem()
+}
+
+func (o GetClientMobileIoOutput) ToGetClientMobileIoOutput() GetClientMobileIoOutput {
+	return o
+}
+
+func (o GetClientMobileIoOutput) ToGetClientMobileIoOutputWithContext(ctx context.Context) GetClientMobileIoOutput {
+	return o
+}
+
+func (o GetClientMobileIoOutput) AppBundleIdentifier() pulumi.StringOutput {
+	return o.ApplyT(func(v GetClientMobileIo) string { return v.AppBundleIdentifier }).(pulumi.StringOutput)
+}
+
+func (o GetClientMobileIoOutput) TeamId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetClientMobileIo) string { return v.TeamId }).(pulumi.StringOutput)
+}
+
+type GetClientMobileIoArrayOutput struct{ *pulumi.OutputState }
+
+func (GetClientMobileIoArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetClientMobileIo)(nil)).Elem()
+}
+
+func (o GetClientMobileIoArrayOutput) ToGetClientMobileIoArrayOutput() GetClientMobileIoArrayOutput {
+	return o
+}
+
+func (o GetClientMobileIoArrayOutput) ToGetClientMobileIoArrayOutputWithContext(ctx context.Context) GetClientMobileIoArrayOutput {
+	return o
+}
+
+func (o GetClientMobileIoArrayOutput) Index(i pulumi.IntInput) GetClientMobileIoOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetClientMobileIo {
+		return vs[0].([]GetClientMobileIo)[vs[1].(int)]
+	}).(GetClientMobileIoOutput)
+}
+
+type GetClientMyOrganizationConfiguration struct {
+	// The list of connection strategies that are allowed when creating organizations for this client (e.g. "okta", "samlp").
+	AllowedStrategies []string `pulumi:"allowedStrategies"`
+	// Controls the behavior when deleting connections associated with organizations for this client. Possible values: `allow`, `allowIfEmpty`.
+	ConnectionDeletionBehavior string `pulumi:"connectionDeletionBehavior"`
+	// The ID of the connection profile to use when creating organizations for this client.
+	ConnectionProfileId string `pulumi:"connectionProfileId"`
+	// When true, limits the permissions that organization admins can assign to members to only those held by the admin themselves. Requires the `myOrgMemberManagementEa` feature flag. Available in Early Access (EA).
+	EnforcePermissionCeiling bool `pulumi:"enforcePermissionCeiling"`
+	// When true, prevents organization admins from assigning permissions to themselves. Requires the `myOrgMemberManagementEa` feature flag. Available in Early Access (EA).
+	EnforceSelfAssignmentRestriction bool `pulumi:"enforceSelfAssignmentRestriction"`
+	// The client ID used as the invitation landing page when creating invitations through the My Organization API. Requires the tenant to have member management enabled, and the referenced client must allow organizations.
+	InvitationLandingClientId string `pulumi:"invitationLandingClientId"`
+	// Configures third-party client access to organizations created for this client through the My Organization API. Requires the `myOrgsThirdPartyClientSupport` 	 (EA Only)
+	ThirdPartyClientAccesses []GetClientMyOrganizationConfigurationThirdPartyClientAccess `pulumi:"thirdPartyClientAccesses"`
+	// The ID of the user attribute profile to use when creating organizations for this client.
+	UserAttributeProfileId string `pulumi:"userAttributeProfileId"`
+}
+
+// GetClientMyOrganizationConfigurationInput is an input type that accepts GetClientMyOrganizationConfigurationArgs and GetClientMyOrganizationConfigurationOutput values.
+// You can construct a concrete instance of `GetClientMyOrganizationConfigurationInput` via:
+//
+//	GetClientMyOrganizationConfigurationArgs{...}
+type GetClientMyOrganizationConfigurationInput interface {
+	pulumi.Input
+
+	ToGetClientMyOrganizationConfigurationOutput() GetClientMyOrganizationConfigurationOutput
+	ToGetClientMyOrganizationConfigurationOutputWithContext(context.Context) GetClientMyOrganizationConfigurationOutput
+}
+
+type GetClientMyOrganizationConfigurationArgs struct {
+	// The list of connection strategies that are allowed when creating organizations for this client (e.g. "okta", "samlp").
+	AllowedStrategies pulumi.StringArrayInput `pulumi:"allowedStrategies"`
+	// Controls the behavior when deleting connections associated with organizations for this client. Possible values: `allow`, `allowIfEmpty`.
+	ConnectionDeletionBehavior pulumi.StringInput `pulumi:"connectionDeletionBehavior"`
+	// The ID of the connection profile to use when creating organizations for this client.
+	ConnectionProfileId pulumi.StringInput `pulumi:"connectionProfileId"`
+	// When true, limits the permissions that organization admins can assign to members to only those held by the admin themselves. Requires the `myOrgMemberManagementEa` feature flag. Available in Early Access (EA).
+	EnforcePermissionCeiling pulumi.BoolInput `pulumi:"enforcePermissionCeiling"`
+	// When true, prevents organization admins from assigning permissions to themselves. Requires the `myOrgMemberManagementEa` feature flag. Available in Early Access (EA).
+	EnforceSelfAssignmentRestriction pulumi.BoolInput `pulumi:"enforceSelfAssignmentRestriction"`
+	// The client ID used as the invitation landing page when creating invitations through the My Organization API. Requires the tenant to have member management enabled, and the referenced client must allow organizations.
+	InvitationLandingClientId pulumi.StringInput `pulumi:"invitationLandingClientId"`
+	// Configures third-party client access to organizations created for this client through the My Organization API. Requires the `myOrgsThirdPartyClientSupport` 	 (EA Only)
+	ThirdPartyClientAccesses GetClientMyOrganizationConfigurationThirdPartyClientAccessArrayInput `pulumi:"thirdPartyClientAccesses"`
+	// The ID of the user attribute profile to use when creating organizations for this client.
+	UserAttributeProfileId pulumi.StringInput `pulumi:"userAttributeProfileId"`
+}
+
+func (GetClientMyOrganizationConfigurationArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetClientMyOrganizationConfiguration)(nil)).Elem()
+}
+
+func (i GetClientMyOrganizationConfigurationArgs) ToGetClientMyOrganizationConfigurationOutput() GetClientMyOrganizationConfigurationOutput {
+	return i.ToGetClientMyOrganizationConfigurationOutputWithContext(context.Background())
+}
+
+func (i GetClientMyOrganizationConfigurationArgs) ToGetClientMyOrganizationConfigurationOutputWithContext(ctx context.Context) GetClientMyOrganizationConfigurationOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetClientMyOrganizationConfigurationOutput)
+}
+
+// GetClientMyOrganizationConfigurationArrayInput is an input type that accepts GetClientMyOrganizationConfigurationArray and GetClientMyOrganizationConfigurationArrayOutput values.
+// You can construct a concrete instance of `GetClientMyOrganizationConfigurationArrayInput` via:
+//
+//	GetClientMyOrganizationConfigurationArray{ GetClientMyOrganizationConfigurationArgs{...} }
+type GetClientMyOrganizationConfigurationArrayInput interface {
+	pulumi.Input
+
+	ToGetClientMyOrganizationConfigurationArrayOutput() GetClientMyOrganizationConfigurationArrayOutput
+	ToGetClientMyOrganizationConfigurationArrayOutputWithContext(context.Context) GetClientMyOrganizationConfigurationArrayOutput
+}
+
+type GetClientMyOrganizationConfigurationArray []GetClientMyOrganizationConfigurationInput
+
+func (GetClientMyOrganizationConfigurationArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetClientMyOrganizationConfiguration)(nil)).Elem()
+}
+
+func (i GetClientMyOrganizationConfigurationArray) ToGetClientMyOrganizationConfigurationArrayOutput() GetClientMyOrganizationConfigurationArrayOutput {
+	return i.ToGetClientMyOrganizationConfigurationArrayOutputWithContext(context.Background())
+}
+
+func (i GetClientMyOrganizationConfigurationArray) ToGetClientMyOrganizationConfigurationArrayOutputWithContext(ctx context.Context) GetClientMyOrganizationConfigurationArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetClientMyOrganizationConfigurationArrayOutput)
+}
+
+type GetClientMyOrganizationConfigurationOutput struct{ *pulumi.OutputState }
+
+func (GetClientMyOrganizationConfigurationOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetClientMyOrganizationConfiguration)(nil)).Elem()
+}
+
+func (o GetClientMyOrganizationConfigurationOutput) ToGetClientMyOrganizationConfigurationOutput() GetClientMyOrganizationConfigurationOutput {
+	return o
+}
+
+func (o GetClientMyOrganizationConfigurationOutput) ToGetClientMyOrganizationConfigurationOutputWithContext(ctx context.Context) GetClientMyOrganizationConfigurationOutput {
+	return o
+}
+
+// The list of connection strategies that are allowed when creating organizations for this client (e.g. "okta", "samlp").
+func (o GetClientMyOrganizationConfigurationOutput) AllowedStrategies() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GetClientMyOrganizationConfiguration) []string { return v.AllowedStrategies }).(pulumi.StringArrayOutput)
+}
+
+// Controls the behavior when deleting connections associated with organizations for this client. Possible values: `allow`, `allowIfEmpty`.
+func (o GetClientMyOrganizationConfigurationOutput) ConnectionDeletionBehavior() pulumi.StringOutput {
+	return o.ApplyT(func(v GetClientMyOrganizationConfiguration) string { return v.ConnectionDeletionBehavior }).(pulumi.StringOutput)
+}
+
+// The ID of the connection profile to use when creating organizations for this client.
+func (o GetClientMyOrganizationConfigurationOutput) ConnectionProfileId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetClientMyOrganizationConfiguration) string { return v.ConnectionProfileId }).(pulumi.StringOutput)
+}
+
+// When true, limits the permissions that organization admins can assign to members to only those held by the admin themselves. Requires the `myOrgMemberManagementEa` feature flag. Available in Early Access (EA).
+func (o GetClientMyOrganizationConfigurationOutput) EnforcePermissionCeiling() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetClientMyOrganizationConfiguration) bool { return v.EnforcePermissionCeiling }).(pulumi.BoolOutput)
+}
+
+// When true, prevents organization admins from assigning permissions to themselves. Requires the `myOrgMemberManagementEa` feature flag. Available in Early Access (EA).
+func (o GetClientMyOrganizationConfigurationOutput) EnforceSelfAssignmentRestriction() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetClientMyOrganizationConfiguration) bool { return v.EnforceSelfAssignmentRestriction }).(pulumi.BoolOutput)
+}
+
+// The client ID used as the invitation landing page when creating invitations through the My Organization API. Requires the tenant to have member management enabled, and the referenced client must allow organizations.
+func (o GetClientMyOrganizationConfigurationOutput) InvitationLandingClientId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetClientMyOrganizationConfiguration) string { return v.InvitationLandingClientId }).(pulumi.StringOutput)
+}
+
+// Configures third-party client access to organizations created for this client through the My Organization API. Requires the `myOrgsThirdPartyClientSupport` 	 (EA Only)
+func (o GetClientMyOrganizationConfigurationOutput) ThirdPartyClientAccesses() GetClientMyOrganizationConfigurationThirdPartyClientAccessArrayOutput {
+	return o.ApplyT(func(v GetClientMyOrganizationConfiguration) []GetClientMyOrganizationConfigurationThirdPartyClientAccess {
+		return v.ThirdPartyClientAccesses
+	}).(GetClientMyOrganizationConfigurationThirdPartyClientAccessArrayOutput)
+}
+
+// The ID of the user attribute profile to use when creating organizations for this client.
+func (o GetClientMyOrganizationConfigurationOutput) UserAttributeProfileId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetClientMyOrganizationConfiguration) string { return v.UserAttributeProfileId }).(pulumi.StringOutput)
+}
+
+type GetClientMyOrganizationConfigurationArrayOutput struct{ *pulumi.OutputState }
+
+func (GetClientMyOrganizationConfigurationArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetClientMyOrganizationConfiguration)(nil)).Elem()
+}
+
+func (o GetClientMyOrganizationConfigurationArrayOutput) ToGetClientMyOrganizationConfigurationArrayOutput() GetClientMyOrganizationConfigurationArrayOutput {
+	return o
+}
+
+func (o GetClientMyOrganizationConfigurationArrayOutput) ToGetClientMyOrganizationConfigurationArrayOutputWithContext(ctx context.Context) GetClientMyOrganizationConfigurationArrayOutput {
+	return o
+}
+
+func (o GetClientMyOrganizationConfigurationArrayOutput) Index(i pulumi.IntInput) GetClientMyOrganizationConfigurationOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetClientMyOrganizationConfiguration {
+		return vs[0].([]GetClientMyOrganizationConfiguration)[vs[1].(int)]
+	}).(GetClientMyOrganizationConfigurationOutput)
+}
+
+type GetClientMyOrganizationConfigurationThirdPartyClientAccess struct {
+	// The third-party client access values that can be set on organizations created for this client through the My Organization API. Required whenever this block is set — the API rejects the block without it. Possible values: `allow`, `block`. Unlike `ConnectionProfile`'s `crossAppAccessResourceApp`, a single value is accepted here. (EA Only)
+	AllowedValues []string `pulumi:"allowedValues"`
+	// The default third-party client access value applied to organizations created for this client. The API currently only accepts "block"; "allow" is rejected with a 400 error, so this is exposed as computed-only rather than user-settable. (EA Only)
+	DefaultValue string `pulumi:"defaultValue"`
+}
+
+// GetClientMyOrganizationConfigurationThirdPartyClientAccessInput is an input type that accepts GetClientMyOrganizationConfigurationThirdPartyClientAccessArgs and GetClientMyOrganizationConfigurationThirdPartyClientAccessOutput values.
+// You can construct a concrete instance of `GetClientMyOrganizationConfigurationThirdPartyClientAccessInput` via:
+//
+//	GetClientMyOrganizationConfigurationThirdPartyClientAccessArgs{...}
+type GetClientMyOrganizationConfigurationThirdPartyClientAccessInput interface {
+	pulumi.Input
+
+	ToGetClientMyOrganizationConfigurationThirdPartyClientAccessOutput() GetClientMyOrganizationConfigurationThirdPartyClientAccessOutput
+	ToGetClientMyOrganizationConfigurationThirdPartyClientAccessOutputWithContext(context.Context) GetClientMyOrganizationConfigurationThirdPartyClientAccessOutput
+}
+
+type GetClientMyOrganizationConfigurationThirdPartyClientAccessArgs struct {
+	// The third-party client access values that can be set on organizations created for this client through the My Organization API. Required whenever this block is set — the API rejects the block without it. Possible values: `allow`, `block`. Unlike `ConnectionProfile`'s `crossAppAccessResourceApp`, a single value is accepted here. (EA Only)
+	AllowedValues pulumi.StringArrayInput `pulumi:"allowedValues"`
+	// The default third-party client access value applied to organizations created for this client. The API currently only accepts "block"; "allow" is rejected with a 400 error, so this is exposed as computed-only rather than user-settable. (EA Only)
+	DefaultValue pulumi.StringInput `pulumi:"defaultValue"`
+}
+
+func (GetClientMyOrganizationConfigurationThirdPartyClientAccessArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetClientMyOrganizationConfigurationThirdPartyClientAccess)(nil)).Elem()
+}
+
+func (i GetClientMyOrganizationConfigurationThirdPartyClientAccessArgs) ToGetClientMyOrganizationConfigurationThirdPartyClientAccessOutput() GetClientMyOrganizationConfigurationThirdPartyClientAccessOutput {
+	return i.ToGetClientMyOrganizationConfigurationThirdPartyClientAccessOutputWithContext(context.Background())
+}
+
+func (i GetClientMyOrganizationConfigurationThirdPartyClientAccessArgs) ToGetClientMyOrganizationConfigurationThirdPartyClientAccessOutputWithContext(ctx context.Context) GetClientMyOrganizationConfigurationThirdPartyClientAccessOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetClientMyOrganizationConfigurationThirdPartyClientAccessOutput)
+}
+
+// GetClientMyOrganizationConfigurationThirdPartyClientAccessArrayInput is an input type that accepts GetClientMyOrganizationConfigurationThirdPartyClientAccessArray and GetClientMyOrganizationConfigurationThirdPartyClientAccessArrayOutput values.
+// You can construct a concrete instance of `GetClientMyOrganizationConfigurationThirdPartyClientAccessArrayInput` via:
+//
+//	GetClientMyOrganizationConfigurationThirdPartyClientAccessArray{ GetClientMyOrganizationConfigurationThirdPartyClientAccessArgs{...} }
+type GetClientMyOrganizationConfigurationThirdPartyClientAccessArrayInput interface {
+	pulumi.Input
+
+	ToGetClientMyOrganizationConfigurationThirdPartyClientAccessArrayOutput() GetClientMyOrganizationConfigurationThirdPartyClientAccessArrayOutput
+	ToGetClientMyOrganizationConfigurationThirdPartyClientAccessArrayOutputWithContext(context.Context) GetClientMyOrganizationConfigurationThirdPartyClientAccessArrayOutput
+}
+
+type GetClientMyOrganizationConfigurationThirdPartyClientAccessArray []GetClientMyOrganizationConfigurationThirdPartyClientAccessInput
+
+func (GetClientMyOrganizationConfigurationThirdPartyClientAccessArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetClientMyOrganizationConfigurationThirdPartyClientAccess)(nil)).Elem()
+}
+
+func (i GetClientMyOrganizationConfigurationThirdPartyClientAccessArray) ToGetClientMyOrganizationConfigurationThirdPartyClientAccessArrayOutput() GetClientMyOrganizationConfigurationThirdPartyClientAccessArrayOutput {
+	return i.ToGetClientMyOrganizationConfigurationThirdPartyClientAccessArrayOutputWithContext(context.Background())
+}
+
+func (i GetClientMyOrganizationConfigurationThirdPartyClientAccessArray) ToGetClientMyOrganizationConfigurationThirdPartyClientAccessArrayOutputWithContext(ctx context.Context) GetClientMyOrganizationConfigurationThirdPartyClientAccessArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetClientMyOrganizationConfigurationThirdPartyClientAccessArrayOutput)
+}
+
+type GetClientMyOrganizationConfigurationThirdPartyClientAccessOutput struct{ *pulumi.OutputState }
+
+func (GetClientMyOrganizationConfigurationThirdPartyClientAccessOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetClientMyOrganizationConfigurationThirdPartyClientAccess)(nil)).Elem()
+}
+
+func (o GetClientMyOrganizationConfigurationThirdPartyClientAccessOutput) ToGetClientMyOrganizationConfigurationThirdPartyClientAccessOutput() GetClientMyOrganizationConfigurationThirdPartyClientAccessOutput {
+	return o
+}
+
+func (o GetClientMyOrganizationConfigurationThirdPartyClientAccessOutput) ToGetClientMyOrganizationConfigurationThirdPartyClientAccessOutputWithContext(ctx context.Context) GetClientMyOrganizationConfigurationThirdPartyClientAccessOutput {
+	return o
+}
+
+// The third-party client access values that can be set on organizations created for this client through the My Organization API. Required whenever this block is set — the API rejects the block without it. Possible values: `allow`, `block`. Unlike `ConnectionProfile`'s `crossAppAccessResourceApp`, a single value is accepted here. (EA Only)
+func (o GetClientMyOrganizationConfigurationThirdPartyClientAccessOutput) AllowedValues() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GetClientMyOrganizationConfigurationThirdPartyClientAccess) []string { return v.AllowedValues }).(pulumi.StringArrayOutput)
+}
+
+// The default third-party client access value applied to organizations created for this client. The API currently only accepts "block"; "allow" is rejected with a 400 error, so this is exposed as computed-only rather than user-settable. (EA Only)
+func (o GetClientMyOrganizationConfigurationThirdPartyClientAccessOutput) DefaultValue() pulumi.StringOutput {
+	return o.ApplyT(func(v GetClientMyOrganizationConfigurationThirdPartyClientAccess) string { return v.DefaultValue }).(pulumi.StringOutput)
+}
+
+type GetClientMyOrganizationConfigurationThirdPartyClientAccessArrayOutput struct{ *pulumi.OutputState }
+
+func (GetClientMyOrganizationConfigurationThirdPartyClientAccessArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetClientMyOrganizationConfigurationThirdPartyClientAccess)(nil)).Elem()
+}
+
+func (o GetClientMyOrganizationConfigurationThirdPartyClientAccessArrayOutput) ToGetClientMyOrganizationConfigurationThirdPartyClientAccessArrayOutput() GetClientMyOrganizationConfigurationThirdPartyClientAccessArrayOutput {
+	return o
+}
+
+func (o GetClientMyOrganizationConfigurationThirdPartyClientAccessArrayOutput) ToGetClientMyOrganizationConfigurationThirdPartyClientAccessArrayOutputWithContext(ctx context.Context) GetClientMyOrganizationConfigurationThirdPartyClientAccessArrayOutput {
+	return o
+}
+
+func (o GetClientMyOrganizationConfigurationThirdPartyClientAccessArrayOutput) Index(i pulumi.IntInput) GetClientMyOrganizationConfigurationThirdPartyClientAccessOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetClientMyOrganizationConfigurationThirdPartyClientAccess {
+		return vs[0].([]GetClientMyOrganizationConfigurationThirdPartyClientAccess)[vs[1].(int)]
+	}).(GetClientMyOrganizationConfigurationThirdPartyClientAccessOutput)
+}
+
+type GetClientNativeSocialLogin struct {
+	Apples    []GetClientNativeSocialLoginApple    `pulumi:"apples"`
+	Facebooks []GetClientNativeSocialLoginFacebook `pulumi:"facebooks"`
+	Googles   []GetClientNativeSocialLoginGoogle   `pulumi:"googles"`
+}
+
+// GetClientNativeSocialLoginInput is an input type that accepts GetClientNativeSocialLoginArgs and GetClientNativeSocialLoginOutput values.
+// You can construct a concrete instance of `GetClientNativeSocialLoginInput` via:
+//
+//	GetClientNativeSocialLoginArgs{...}
+type GetClientNativeSocialLoginInput interface {
+	pulumi.Input
+
+	ToGetClientNativeSocialLoginOutput() GetClientNativeSocialLoginOutput
+	ToGetClientNativeSocialLoginOutputWithContext(context.Context) GetClientNativeSocialLoginOutput
+}
+
+type GetClientNativeSocialLoginArgs struct {
+	Apples    GetClientNativeSocialLoginAppleArrayInput    `pulumi:"apples"`
+	Facebooks GetClientNativeSocialLoginFacebookArrayInput `pulumi:"facebooks"`
+	Googles   GetClientNativeSocialLoginGoogleArrayInput   `pulumi:"googles"`
+}
+
+func (GetClientNativeSocialLoginArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetClientNativeSocialLogin)(nil)).Elem()
+}
+
+func (i GetClientNativeSocialLoginArgs) ToGetClientNativeSocialLoginOutput() GetClientNativeSocialLoginOutput {
+	return i.ToGetClientNativeSocialLoginOutputWithContext(context.Background())
+}
+
+func (i GetClientNativeSocialLoginArgs) ToGetClientNativeSocialLoginOutputWithContext(ctx context.Context) GetClientNativeSocialLoginOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetClientNativeSocialLoginOutput)
+}
+
+// GetClientNativeSocialLoginArrayInput is an input type that accepts GetClientNativeSocialLoginArray and GetClientNativeSocialLoginArrayOutput values.
+// You can construct a concrete instance of `GetClientNativeSocialLoginArrayInput` via:
+//
+//	GetClientNativeSocialLoginArray{ GetClientNativeSocialLoginArgs{...} }
+type GetClientNativeSocialLoginArrayInput interface {
+	pulumi.Input
+
+	ToGetClientNativeSocialLoginArrayOutput() GetClientNativeSocialLoginArrayOutput
+	ToGetClientNativeSocialLoginArrayOutputWithContext(context.Context) GetClientNativeSocialLoginArrayOutput
+}
+
+type GetClientNativeSocialLoginArray []GetClientNativeSocialLoginInput
+
+func (GetClientNativeSocialLoginArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetClientNativeSocialLogin)(nil)).Elem()
+}
+
+func (i GetClientNativeSocialLoginArray) ToGetClientNativeSocialLoginArrayOutput() GetClientNativeSocialLoginArrayOutput {
+	return i.ToGetClientNativeSocialLoginArrayOutputWithContext(context.Background())
+}
+
+func (i GetClientNativeSocialLoginArray) ToGetClientNativeSocialLoginArrayOutputWithContext(ctx context.Context) GetClientNativeSocialLoginArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetClientNativeSocialLoginArrayOutput)
+}
+
+type GetClientNativeSocialLoginOutput struct{ *pulumi.OutputState }
+
+func (GetClientNativeSocialLoginOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetClientNativeSocialLogin)(nil)).Elem()
+}
+
+func (o GetClientNativeSocialLoginOutput) ToGetClientNativeSocialLoginOutput() GetClientNativeSocialLoginOutput {
+	return o
+}
+
+func (o GetClientNativeSocialLoginOutput) ToGetClientNativeSocialLoginOutputWithContext(ctx context.Context) GetClientNativeSocialLoginOutput {
+	return o
+}
+
+func (o GetClientNativeSocialLoginOutput) Apples() GetClientNativeSocialLoginAppleArrayOutput {
+	return o.ApplyT(func(v GetClientNativeSocialLogin) []GetClientNativeSocialLoginApple { return v.Apples }).(GetClientNativeSocialLoginAppleArrayOutput)
+}
+
+func (o GetClientNativeSocialLoginOutput) Facebooks() GetClientNativeSocialLoginFacebookArrayOutput {
+	return o.ApplyT(func(v GetClientNativeSocialLogin) []GetClientNativeSocialLoginFacebook { return v.Facebooks }).(GetClientNativeSocialLoginFacebookArrayOutput)
+}
+
+func (o GetClientNativeSocialLoginOutput) Googles() GetClientNativeSocialLoginGoogleArrayOutput {
+	return o.ApplyT(func(v GetClientNativeSocialLogin) []GetClientNativeSocialLoginGoogle { return v.Googles }).(GetClientNativeSocialLoginGoogleArrayOutput)
+}
+
+type GetClientNativeSocialLoginArrayOutput struct{ *pulumi.OutputState }
+
+func (GetClientNativeSocialLoginArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetClientNativeSocialLogin)(nil)).Elem()
+}
+
+func (o GetClientNativeSocialLoginArrayOutput) ToGetClientNativeSocialLoginArrayOutput() GetClientNativeSocialLoginArrayOutput {
+	return o
+}
+
+func (o GetClientNativeSocialLoginArrayOutput) ToGetClientNativeSocialLoginArrayOutputWithContext(ctx context.Context) GetClientNativeSocialLoginArrayOutput {
+	return o
+}
+
+func (o GetClientNativeSocialLoginArrayOutput) Index(i pulumi.IntInput) GetClientNativeSocialLoginOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetClientNativeSocialLogin {
+		return vs[0].([]GetClientNativeSocialLogin)[vs[1].(int)]
+	}).(GetClientNativeSocialLoginOutput)
+}
+
+type GetClientNativeSocialLoginApple struct {
+	Enabled bool `pulumi:"enabled"`
+}
+
+// GetClientNativeSocialLoginAppleInput is an input type that accepts GetClientNativeSocialLoginAppleArgs and GetClientNativeSocialLoginAppleOutput values.
+// You can construct a concrete instance of `GetClientNativeSocialLoginAppleInput` via:
+//
+//	GetClientNativeSocialLoginAppleArgs{...}
+type GetClientNativeSocialLoginAppleInput interface {
+	pulumi.Input
+
+	ToGetClientNativeSocialLoginAppleOutput() GetClientNativeSocialLoginAppleOutput
+	ToGetClientNativeSocialLoginAppleOutputWithContext(context.Context) GetClientNativeSocialLoginAppleOutput
+}
+
+type GetClientNativeSocialLoginAppleArgs struct {
+	Enabled pulumi.BoolInput `pulumi:"enabled"`
+}
+
+func (GetClientNativeSocialLoginAppleArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetClientNativeSocialLoginApple)(nil)).Elem()
+}
+
+func (i GetClientNativeSocialLoginAppleArgs) ToGetClientNativeSocialLoginAppleOutput() GetClientNativeSocialLoginAppleOutput {
+	return i.ToGetClientNativeSocialLoginAppleOutputWithContext(context.Background())
+}
+
+func (i GetClientNativeSocialLoginAppleArgs) ToGetClientNativeSocialLoginAppleOutputWithContext(ctx context.Context) GetClientNativeSocialLoginAppleOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetClientNativeSocialLoginAppleOutput)
+}
+
+// GetClientNativeSocialLoginAppleArrayInput is an input type that accepts GetClientNativeSocialLoginAppleArray and GetClientNativeSocialLoginAppleArrayOutput values.
+// You can construct a concrete instance of `GetClientNativeSocialLoginAppleArrayInput` via:
+//
+//	GetClientNativeSocialLoginAppleArray{ GetClientNativeSocialLoginAppleArgs{...} }
+type GetClientNativeSocialLoginAppleArrayInput interface {
+	pulumi.Input
+
+	ToGetClientNativeSocialLoginAppleArrayOutput() GetClientNativeSocialLoginAppleArrayOutput
+	ToGetClientNativeSocialLoginAppleArrayOutputWithContext(context.Context) GetClientNativeSocialLoginAppleArrayOutput
+}
+
+type GetClientNativeSocialLoginAppleArray []GetClientNativeSocialLoginAppleInput
+
+func (GetClientNativeSocialLoginAppleArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetClientNativeSocialLoginApple)(nil)).Elem()
+}
+
+func (i GetClientNativeSocialLoginAppleArray) ToGetClientNativeSocialLoginAppleArrayOutput() GetClientNativeSocialLoginAppleArrayOutput {
+	return i.ToGetClientNativeSocialLoginAppleArrayOutputWithContext(context.Background())
+}
+
+func (i GetClientNativeSocialLoginAppleArray) ToGetClientNativeSocialLoginAppleArrayOutputWithContext(ctx context.Context) GetClientNativeSocialLoginAppleArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetClientNativeSocialLoginAppleArrayOutput)
+}
+
+type GetClientNativeSocialLoginAppleOutput struct{ *pulumi.OutputState }
+
+func (GetClientNativeSocialLoginAppleOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetClientNativeSocialLoginApple)(nil)).Elem()
+}
+
+func (o GetClientNativeSocialLoginAppleOutput) ToGetClientNativeSocialLoginAppleOutput() GetClientNativeSocialLoginAppleOutput {
+	return o
+}
+
+func (o GetClientNativeSocialLoginAppleOutput) ToGetClientNativeSocialLoginAppleOutputWithContext(ctx context.Context) GetClientNativeSocialLoginAppleOutput {
+	return o
+}
+
+func (o GetClientNativeSocialLoginAppleOutput) Enabled() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetClientNativeSocialLoginApple) bool { return v.Enabled }).(pulumi.BoolOutput)
+}
+
+type GetClientNativeSocialLoginAppleArrayOutput struct{ *pulumi.OutputState }
+
+func (GetClientNativeSocialLoginAppleArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetClientNativeSocialLoginApple)(nil)).Elem()
+}
+
+func (o GetClientNativeSocialLoginAppleArrayOutput) ToGetClientNativeSocialLoginAppleArrayOutput() GetClientNativeSocialLoginAppleArrayOutput {
+	return o
+}
+
+func (o GetClientNativeSocialLoginAppleArrayOutput) ToGetClientNativeSocialLoginAppleArrayOutputWithContext(ctx context.Context) GetClientNativeSocialLoginAppleArrayOutput {
+	return o
+}
+
+func (o GetClientNativeSocialLoginAppleArrayOutput) Index(i pulumi.IntInput) GetClientNativeSocialLoginAppleOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetClientNativeSocialLoginApple {
+		return vs[0].([]GetClientNativeSocialLoginApple)[vs[1].(int)]
+	}).(GetClientNativeSocialLoginAppleOutput)
+}
+
+type GetClientNativeSocialLoginFacebook struct {
+	Enabled bool `pulumi:"enabled"`
+}
+
+// GetClientNativeSocialLoginFacebookInput is an input type that accepts GetClientNativeSocialLoginFacebookArgs and GetClientNativeSocialLoginFacebookOutput values.
+// You can construct a concrete instance of `GetClientNativeSocialLoginFacebookInput` via:
+//
+//	GetClientNativeSocialLoginFacebookArgs{...}
+type GetClientNativeSocialLoginFacebookInput interface {
+	pulumi.Input
+
+	ToGetClientNativeSocialLoginFacebookOutput() GetClientNativeSocialLoginFacebookOutput
+	ToGetClientNativeSocialLoginFacebookOutputWithContext(context.Context) GetClientNativeSocialLoginFacebookOutput
+}
+
+type GetClientNativeSocialLoginFacebookArgs struct {
+	Enabled pulumi.BoolInput `pulumi:"enabled"`
+}
+
+func (GetClientNativeSocialLoginFacebookArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetClientNativeSocialLoginFacebook)(nil)).Elem()
+}
+
+func (i GetClientNativeSocialLoginFacebookArgs) ToGetClientNativeSocialLoginFacebookOutput() GetClientNativeSocialLoginFacebookOutput {
+	return i.ToGetClientNativeSocialLoginFacebookOutputWithContext(context.Background())
+}
+
+func (i GetClientNativeSocialLoginFacebookArgs) ToGetClientNativeSocialLoginFacebookOutputWithContext(ctx context.Context) GetClientNativeSocialLoginFacebookOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetClientNativeSocialLoginFacebookOutput)
+}
+
+// GetClientNativeSocialLoginFacebookArrayInput is an input type that accepts GetClientNativeSocialLoginFacebookArray and GetClientNativeSocialLoginFacebookArrayOutput values.
+// You can construct a concrete instance of `GetClientNativeSocialLoginFacebookArrayInput` via:
+//
+//	GetClientNativeSocialLoginFacebookArray{ GetClientNativeSocialLoginFacebookArgs{...} }
+type GetClientNativeSocialLoginFacebookArrayInput interface {
+	pulumi.Input
+
+	ToGetClientNativeSocialLoginFacebookArrayOutput() GetClientNativeSocialLoginFacebookArrayOutput
+	ToGetClientNativeSocialLoginFacebookArrayOutputWithContext(context.Context) GetClientNativeSocialLoginFacebookArrayOutput
+}
+
+type GetClientNativeSocialLoginFacebookArray []GetClientNativeSocialLoginFacebookInput
+
+func (GetClientNativeSocialLoginFacebookArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetClientNativeSocialLoginFacebook)(nil)).Elem()
+}
+
+func (i GetClientNativeSocialLoginFacebookArray) ToGetClientNativeSocialLoginFacebookArrayOutput() GetClientNativeSocialLoginFacebookArrayOutput {
+	return i.ToGetClientNativeSocialLoginFacebookArrayOutputWithContext(context.Background())
+}
+
+func (i GetClientNativeSocialLoginFacebookArray) ToGetClientNativeSocialLoginFacebookArrayOutputWithContext(ctx context.Context) GetClientNativeSocialLoginFacebookArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetClientNativeSocialLoginFacebookArrayOutput)
+}
+
+type GetClientNativeSocialLoginFacebookOutput struct{ *pulumi.OutputState }
+
+func (GetClientNativeSocialLoginFacebookOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetClientNativeSocialLoginFacebook)(nil)).Elem()
+}
+
+func (o GetClientNativeSocialLoginFacebookOutput) ToGetClientNativeSocialLoginFacebookOutput() GetClientNativeSocialLoginFacebookOutput {
+	return o
+}
+
+func (o GetClientNativeSocialLoginFacebookOutput) ToGetClientNativeSocialLoginFacebookOutputWithContext(ctx context.Context) GetClientNativeSocialLoginFacebookOutput {
+	return o
+}
+
+func (o GetClientNativeSocialLoginFacebookOutput) Enabled() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetClientNativeSocialLoginFacebook) bool { return v.Enabled }).(pulumi.BoolOutput)
+}
+
+type GetClientNativeSocialLoginFacebookArrayOutput struct{ *pulumi.OutputState }
+
+func (GetClientNativeSocialLoginFacebookArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetClientNativeSocialLoginFacebook)(nil)).Elem()
+}
+
+func (o GetClientNativeSocialLoginFacebookArrayOutput) ToGetClientNativeSocialLoginFacebookArrayOutput() GetClientNativeSocialLoginFacebookArrayOutput {
+	return o
+}
+
+func (o GetClientNativeSocialLoginFacebookArrayOutput) ToGetClientNativeSocialLoginFacebookArrayOutputWithContext(ctx context.Context) GetClientNativeSocialLoginFacebookArrayOutput {
+	return o
+}
+
+func (o GetClientNativeSocialLoginFacebookArrayOutput) Index(i pulumi.IntInput) GetClientNativeSocialLoginFacebookOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetClientNativeSocialLoginFacebook {
+		return vs[0].([]GetClientNativeSocialLoginFacebook)[vs[1].(int)]
+	}).(GetClientNativeSocialLoginFacebookOutput)
+}
+
+type GetClientNativeSocialLoginGoogle struct {
+	Enabled bool `pulumi:"enabled"`
+}
+
+// GetClientNativeSocialLoginGoogleInput is an input type that accepts GetClientNativeSocialLoginGoogleArgs and GetClientNativeSocialLoginGoogleOutput values.
+// You can construct a concrete instance of `GetClientNativeSocialLoginGoogleInput` via:
+//
+//	GetClientNativeSocialLoginGoogleArgs{...}
+type GetClientNativeSocialLoginGoogleInput interface {
+	pulumi.Input
+
+	ToGetClientNativeSocialLoginGoogleOutput() GetClientNativeSocialLoginGoogleOutput
+	ToGetClientNativeSocialLoginGoogleOutputWithContext(context.Context) GetClientNativeSocialLoginGoogleOutput
+}
+
+type GetClientNativeSocialLoginGoogleArgs struct {
+	Enabled pulumi.BoolInput `pulumi:"enabled"`
+}
+
+func (GetClientNativeSocialLoginGoogleArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetClientNativeSocialLoginGoogle)(nil)).Elem()
+}
+
+func (i GetClientNativeSocialLoginGoogleArgs) ToGetClientNativeSocialLoginGoogleOutput() GetClientNativeSocialLoginGoogleOutput {
+	return i.ToGetClientNativeSocialLoginGoogleOutputWithContext(context.Background())
+}
+
+func (i GetClientNativeSocialLoginGoogleArgs) ToGetClientNativeSocialLoginGoogleOutputWithContext(ctx context.Context) GetClientNativeSocialLoginGoogleOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetClientNativeSocialLoginGoogleOutput)
+}
+
+// GetClientNativeSocialLoginGoogleArrayInput is an input type that accepts GetClientNativeSocialLoginGoogleArray and GetClientNativeSocialLoginGoogleArrayOutput values.
+// You can construct a concrete instance of `GetClientNativeSocialLoginGoogleArrayInput` via:
+//
+//	GetClientNativeSocialLoginGoogleArray{ GetClientNativeSocialLoginGoogleArgs{...} }
+type GetClientNativeSocialLoginGoogleArrayInput interface {
+	pulumi.Input
+
+	ToGetClientNativeSocialLoginGoogleArrayOutput() GetClientNativeSocialLoginGoogleArrayOutput
+	ToGetClientNativeSocialLoginGoogleArrayOutputWithContext(context.Context) GetClientNativeSocialLoginGoogleArrayOutput
+}
+
+type GetClientNativeSocialLoginGoogleArray []GetClientNativeSocialLoginGoogleInput
+
+func (GetClientNativeSocialLoginGoogleArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetClientNativeSocialLoginGoogle)(nil)).Elem()
+}
+
+func (i GetClientNativeSocialLoginGoogleArray) ToGetClientNativeSocialLoginGoogleArrayOutput() GetClientNativeSocialLoginGoogleArrayOutput {
+	return i.ToGetClientNativeSocialLoginGoogleArrayOutputWithContext(context.Background())
+}
+
+func (i GetClientNativeSocialLoginGoogleArray) ToGetClientNativeSocialLoginGoogleArrayOutputWithContext(ctx context.Context) GetClientNativeSocialLoginGoogleArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetClientNativeSocialLoginGoogleArrayOutput)
+}
+
+type GetClientNativeSocialLoginGoogleOutput struct{ *pulumi.OutputState }
+
+func (GetClientNativeSocialLoginGoogleOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetClientNativeSocialLoginGoogle)(nil)).Elem()
+}
+
+func (o GetClientNativeSocialLoginGoogleOutput) ToGetClientNativeSocialLoginGoogleOutput() GetClientNativeSocialLoginGoogleOutput {
+	return o
+}
+
+func (o GetClientNativeSocialLoginGoogleOutput) ToGetClientNativeSocialLoginGoogleOutputWithContext(ctx context.Context) GetClientNativeSocialLoginGoogleOutput {
+	return o
+}
+
+func (o GetClientNativeSocialLoginGoogleOutput) Enabled() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetClientNativeSocialLoginGoogle) bool { return v.Enabled }).(pulumi.BoolOutput)
+}
+
+type GetClientNativeSocialLoginGoogleArrayOutput struct{ *pulumi.OutputState }
+
+func (GetClientNativeSocialLoginGoogleArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetClientNativeSocialLoginGoogle)(nil)).Elem()
+}
+
+func (o GetClientNativeSocialLoginGoogleArrayOutput) ToGetClientNativeSocialLoginGoogleArrayOutput() GetClientNativeSocialLoginGoogleArrayOutput {
+	return o
+}
+
+func (o GetClientNativeSocialLoginGoogleArrayOutput) ToGetClientNativeSocialLoginGoogleArrayOutputWithContext(ctx context.Context) GetClientNativeSocialLoginGoogleArrayOutput {
+	return o
+}
+
+func (o GetClientNativeSocialLoginGoogleArrayOutput) Index(i pulumi.IntInput) GetClientNativeSocialLoginGoogleOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetClientNativeSocialLoginGoogle {
+		return vs[0].([]GetClientNativeSocialLoginGoogle)[vs[1].(int)]
+	}).(GetClientNativeSocialLoginGoogleOutput)
+}
+
+type GetClientOidcLogout struct {
+	// Configure OIDC logout initiators for the Client
+	BackchannelLogoutInitiators []GetClientOidcLogoutBackchannelLogoutInitiator `pulumi:"backchannelLogoutInitiators"`
+	// Controls whether session metadata is included in the logout token. Default value is null.
+	BackchannelLogoutSessionMetadatas []GetClientOidcLogoutBackchannelLogoutSessionMetadata `pulumi:"backchannelLogoutSessionMetadatas"`
+	// Set of URLs that are valid to call back from Auth0 for OIDC backchannel logout. Currently only one URL is allowed.
+	BackchannelLogoutUrls []string `pulumi:"backchannelLogoutUrls"`
+}
+
+// GetClientOidcLogoutInput is an input type that accepts GetClientOidcLogoutArgs and GetClientOidcLogoutOutput values.
+// You can construct a concrete instance of `GetClientOidcLogoutInput` via:
+//
+//	GetClientOidcLogoutArgs{...}
+type GetClientOidcLogoutInput interface {
+	pulumi.Input
+
+	ToGetClientOidcLogoutOutput() GetClientOidcLogoutOutput
+	ToGetClientOidcLogoutOutputWithContext(context.Context) GetClientOidcLogoutOutput
+}
+
+type GetClientOidcLogoutArgs struct {
+	// Configure OIDC logout initiators for the Client
+	BackchannelLogoutInitiators GetClientOidcLogoutBackchannelLogoutInitiatorArrayInput `pulumi:"backchannelLogoutInitiators"`
+	// Controls whether session metadata is included in the logout token. Default value is null.
+	BackchannelLogoutSessionMetadatas GetClientOidcLogoutBackchannelLogoutSessionMetadataArrayInput `pulumi:"backchannelLogoutSessionMetadatas"`
+	// Set of URLs that are valid to call back from Auth0 for OIDC backchannel logout. Currently only one URL is allowed.
+	BackchannelLogoutUrls pulumi.StringArrayInput `pulumi:"backchannelLogoutUrls"`
+}
+
+func (GetClientOidcLogoutArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetClientOidcLogout)(nil)).Elem()
+}
+
+func (i GetClientOidcLogoutArgs) ToGetClientOidcLogoutOutput() GetClientOidcLogoutOutput {
+	return i.ToGetClientOidcLogoutOutputWithContext(context.Background())
+}
+
+func (i GetClientOidcLogoutArgs) ToGetClientOidcLogoutOutputWithContext(ctx context.Context) GetClientOidcLogoutOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetClientOidcLogoutOutput)
+}
+
+// GetClientOidcLogoutArrayInput is an input type that accepts GetClientOidcLogoutArray and GetClientOidcLogoutArrayOutput values.
+// You can construct a concrete instance of `GetClientOidcLogoutArrayInput` via:
+//
+//	GetClientOidcLogoutArray{ GetClientOidcLogoutArgs{...} }
+type GetClientOidcLogoutArrayInput interface {
+	pulumi.Input
+
+	ToGetClientOidcLogoutArrayOutput() GetClientOidcLogoutArrayOutput
+	ToGetClientOidcLogoutArrayOutputWithContext(context.Context) GetClientOidcLogoutArrayOutput
+}
+
+type GetClientOidcLogoutArray []GetClientOidcLogoutInput
+
+func (GetClientOidcLogoutArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetClientOidcLogout)(nil)).Elem()
+}
+
+func (i GetClientOidcLogoutArray) ToGetClientOidcLogoutArrayOutput() GetClientOidcLogoutArrayOutput {
+	return i.ToGetClientOidcLogoutArrayOutputWithContext(context.Background())
+}
+
+func (i GetClientOidcLogoutArray) ToGetClientOidcLogoutArrayOutputWithContext(ctx context.Context) GetClientOidcLogoutArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetClientOidcLogoutArrayOutput)
+}
+
+type GetClientOidcLogoutOutput struct{ *pulumi.OutputState }
+
+func (GetClientOidcLogoutOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetClientOidcLogout)(nil)).Elem()
+}
+
+func (o GetClientOidcLogoutOutput) ToGetClientOidcLogoutOutput() GetClientOidcLogoutOutput {
+	return o
+}
+
+func (o GetClientOidcLogoutOutput) ToGetClientOidcLogoutOutputWithContext(ctx context.Context) GetClientOidcLogoutOutput {
+	return o
+}
+
+// Configure OIDC logout initiators for the Client
+func (o GetClientOidcLogoutOutput) BackchannelLogoutInitiators() GetClientOidcLogoutBackchannelLogoutInitiatorArrayOutput {
+	return o.ApplyT(func(v GetClientOidcLogout) []GetClientOidcLogoutBackchannelLogoutInitiator {
+		return v.BackchannelLogoutInitiators
+	}).(GetClientOidcLogoutBackchannelLogoutInitiatorArrayOutput)
+}
+
+// Controls whether session metadata is included in the logout token. Default value is null.
+func (o GetClientOidcLogoutOutput) BackchannelLogoutSessionMetadatas() GetClientOidcLogoutBackchannelLogoutSessionMetadataArrayOutput {
+	return o.ApplyT(func(v GetClientOidcLogout) []GetClientOidcLogoutBackchannelLogoutSessionMetadata {
+		return v.BackchannelLogoutSessionMetadatas
+	}).(GetClientOidcLogoutBackchannelLogoutSessionMetadataArrayOutput)
+}
+
+// Set of URLs that are valid to call back from Auth0 for OIDC backchannel logout. Currently only one URL is allowed.
+func (o GetClientOidcLogoutOutput) BackchannelLogoutUrls() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GetClientOidcLogout) []string { return v.BackchannelLogoutUrls }).(pulumi.StringArrayOutput)
+}
+
+type GetClientOidcLogoutArrayOutput struct{ *pulumi.OutputState }
+
+func (GetClientOidcLogoutArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetClientOidcLogout)(nil)).Elem()
+}
+
+func (o GetClientOidcLogoutArrayOutput) ToGetClientOidcLogoutArrayOutput() GetClientOidcLogoutArrayOutput {
+	return o
+}
+
+func (o GetClientOidcLogoutArrayOutput) ToGetClientOidcLogoutArrayOutputWithContext(ctx context.Context) GetClientOidcLogoutArrayOutput {
+	return o
+}
+
+func (o GetClientOidcLogoutArrayOutput) Index(i pulumi.IntInput) GetClientOidcLogoutOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetClientOidcLogout {
+		return vs[0].([]GetClientOidcLogout)[vs[1].(int)]
+	}).(GetClientOidcLogoutOutput)
+}
+
+type GetClientOidcLogoutBackchannelLogoutInitiator struct {
+	// Determines the configuration method for enabling initiators. `custom` enables only the initiators listed in the backchannelLogoutSelectedInitiators set, `all` enables all current and future initiators.
+	Mode string `pulumi:"mode"`
+	// Contains the list of initiators to be enabled for the given client.
+	SelectedInitiators []string `pulumi:"selectedInitiators"`
+}
+
+// GetClientOidcLogoutBackchannelLogoutInitiatorInput is an input type that accepts GetClientOidcLogoutBackchannelLogoutInitiatorArgs and GetClientOidcLogoutBackchannelLogoutInitiatorOutput values.
+// You can construct a concrete instance of `GetClientOidcLogoutBackchannelLogoutInitiatorInput` via:
+//
+//	GetClientOidcLogoutBackchannelLogoutInitiatorArgs{...}
+type GetClientOidcLogoutBackchannelLogoutInitiatorInput interface {
+	pulumi.Input
+
+	ToGetClientOidcLogoutBackchannelLogoutInitiatorOutput() GetClientOidcLogoutBackchannelLogoutInitiatorOutput
+	ToGetClientOidcLogoutBackchannelLogoutInitiatorOutputWithContext(context.Context) GetClientOidcLogoutBackchannelLogoutInitiatorOutput
+}
+
+type GetClientOidcLogoutBackchannelLogoutInitiatorArgs struct {
+	// Determines the configuration method for enabling initiators. `custom` enables only the initiators listed in the backchannelLogoutSelectedInitiators set, `all` enables all current and future initiators.
+	Mode pulumi.StringInput `pulumi:"mode"`
+	// Contains the list of initiators to be enabled for the given client.
+	SelectedInitiators pulumi.StringArrayInput `pulumi:"selectedInitiators"`
+}
+
+func (GetClientOidcLogoutBackchannelLogoutInitiatorArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetClientOidcLogoutBackchannelLogoutInitiator)(nil)).Elem()
+}
+
+func (i GetClientOidcLogoutBackchannelLogoutInitiatorArgs) ToGetClientOidcLogoutBackchannelLogoutInitiatorOutput() GetClientOidcLogoutBackchannelLogoutInitiatorOutput {
+	return i.ToGetClientOidcLogoutBackchannelLogoutInitiatorOutputWithContext(context.Background())
+}
+
+func (i GetClientOidcLogoutBackchannelLogoutInitiatorArgs) ToGetClientOidcLogoutBackchannelLogoutInitiatorOutputWithContext(ctx context.Context) GetClientOidcLogoutBackchannelLogoutInitiatorOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetClientOidcLogoutBackchannelLogoutInitiatorOutput)
+}
+
+// GetClientOidcLogoutBackchannelLogoutInitiatorArrayInput is an input type that accepts GetClientOidcLogoutBackchannelLogoutInitiatorArray and GetClientOidcLogoutBackchannelLogoutInitiatorArrayOutput values.
+// You can construct a concrete instance of `GetClientOidcLogoutBackchannelLogoutInitiatorArrayInput` via:
+//
+//	GetClientOidcLogoutBackchannelLogoutInitiatorArray{ GetClientOidcLogoutBackchannelLogoutInitiatorArgs{...} }
+type GetClientOidcLogoutBackchannelLogoutInitiatorArrayInput interface {
+	pulumi.Input
+
+	ToGetClientOidcLogoutBackchannelLogoutInitiatorArrayOutput() GetClientOidcLogoutBackchannelLogoutInitiatorArrayOutput
+	ToGetClientOidcLogoutBackchannelLogoutInitiatorArrayOutputWithContext(context.Context) GetClientOidcLogoutBackchannelLogoutInitiatorArrayOutput
+}
+
+type GetClientOidcLogoutBackchannelLogoutInitiatorArray []GetClientOidcLogoutBackchannelLogoutInitiatorInput
+
+func (GetClientOidcLogoutBackchannelLogoutInitiatorArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetClientOidcLogoutBackchannelLogoutInitiator)(nil)).Elem()
+}
+
+func (i GetClientOidcLogoutBackchannelLogoutInitiatorArray) ToGetClientOidcLogoutBackchannelLogoutInitiatorArrayOutput() GetClientOidcLogoutBackchannelLogoutInitiatorArrayOutput {
+	return i.ToGetClientOidcLogoutBackchannelLogoutInitiatorArrayOutputWithContext(context.Background())
+}
+
+func (i GetClientOidcLogoutBackchannelLogoutInitiatorArray) ToGetClientOidcLogoutBackchannelLogoutInitiatorArrayOutputWithContext(ctx context.Context) GetClientOidcLogoutBackchannelLogoutInitiatorArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetClientOidcLogoutBackchannelLogoutInitiatorArrayOutput)
+}
+
+type GetClientOidcLogoutBackchannelLogoutInitiatorOutput struct{ *pulumi.OutputState }
+
+func (GetClientOidcLogoutBackchannelLogoutInitiatorOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetClientOidcLogoutBackchannelLogoutInitiator)(nil)).Elem()
+}
+
+func (o GetClientOidcLogoutBackchannelLogoutInitiatorOutput) ToGetClientOidcLogoutBackchannelLogoutInitiatorOutput() GetClientOidcLogoutBackchannelLogoutInitiatorOutput {
+	return o
+}
+
+func (o GetClientOidcLogoutBackchannelLogoutInitiatorOutput) ToGetClientOidcLogoutBackchannelLogoutInitiatorOutputWithContext(ctx context.Context) GetClientOidcLogoutBackchannelLogoutInitiatorOutput {
+	return o
+}
+
+// Determines the configuration method for enabling initiators. `custom` enables only the initiators listed in the backchannelLogoutSelectedInitiators set, `all` enables all current and future initiators.
+func (o GetClientOidcLogoutBackchannelLogoutInitiatorOutput) Mode() pulumi.StringOutput {
+	return o.ApplyT(func(v GetClientOidcLogoutBackchannelLogoutInitiator) string { return v.Mode }).(pulumi.StringOutput)
+}
+
+// Contains the list of initiators to be enabled for the given client.
+func (o GetClientOidcLogoutBackchannelLogoutInitiatorOutput) SelectedInitiators() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GetClientOidcLogoutBackchannelLogoutInitiator) []string { return v.SelectedInitiators }).(pulumi.StringArrayOutput)
+}
+
+type GetClientOidcLogoutBackchannelLogoutInitiatorArrayOutput struct{ *pulumi.OutputState }
+
+func (GetClientOidcLogoutBackchannelLogoutInitiatorArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetClientOidcLogoutBackchannelLogoutInitiator)(nil)).Elem()
+}
+
+func (o GetClientOidcLogoutBackchannelLogoutInitiatorArrayOutput) ToGetClientOidcLogoutBackchannelLogoutInitiatorArrayOutput() GetClientOidcLogoutBackchannelLogoutInitiatorArrayOutput {
+	return o
+}
+
+func (o GetClientOidcLogoutBackchannelLogoutInitiatorArrayOutput) ToGetClientOidcLogoutBackchannelLogoutInitiatorArrayOutputWithContext(ctx context.Context) GetClientOidcLogoutBackchannelLogoutInitiatorArrayOutput {
+	return o
+}
+
+func (o GetClientOidcLogoutBackchannelLogoutInitiatorArrayOutput) Index(i pulumi.IntInput) GetClientOidcLogoutBackchannelLogoutInitiatorOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetClientOidcLogoutBackchannelLogoutInitiator {
+		return vs[0].([]GetClientOidcLogoutBackchannelLogoutInitiator)[vs[1].(int)]
+	}).(GetClientOidcLogoutBackchannelLogoutInitiatorOutput)
+}
+
+type GetClientOidcLogoutBackchannelLogoutSessionMetadata struct {
+	// The `include` property determines whether session metadata is included in the logout token.
+	Include bool `pulumi:"include"`
+}
+
+// GetClientOidcLogoutBackchannelLogoutSessionMetadataInput is an input type that accepts GetClientOidcLogoutBackchannelLogoutSessionMetadataArgs and GetClientOidcLogoutBackchannelLogoutSessionMetadataOutput values.
+// You can construct a concrete instance of `GetClientOidcLogoutBackchannelLogoutSessionMetadataInput` via:
+//
+//	GetClientOidcLogoutBackchannelLogoutSessionMetadataArgs{...}
+type GetClientOidcLogoutBackchannelLogoutSessionMetadataInput interface {
+	pulumi.Input
+
+	ToGetClientOidcLogoutBackchannelLogoutSessionMetadataOutput() GetClientOidcLogoutBackchannelLogoutSessionMetadataOutput
+	ToGetClientOidcLogoutBackchannelLogoutSessionMetadataOutputWithContext(context.Context) GetClientOidcLogoutBackchannelLogoutSessionMetadataOutput
+}
+
+type GetClientOidcLogoutBackchannelLogoutSessionMetadataArgs struct {
+	// The `include` property determines whether session metadata is included in the logout token.
+	Include pulumi.BoolInput `pulumi:"include"`
+}
+
+func (GetClientOidcLogoutBackchannelLogoutSessionMetadataArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetClientOidcLogoutBackchannelLogoutSessionMetadata)(nil)).Elem()
+}
+
+func (i GetClientOidcLogoutBackchannelLogoutSessionMetadataArgs) ToGetClientOidcLogoutBackchannelLogoutSessionMetadataOutput() GetClientOidcLogoutBackchannelLogoutSessionMetadataOutput {
+	return i.ToGetClientOidcLogoutBackchannelLogoutSessionMetadataOutputWithContext(context.Background())
+}
+
+func (i GetClientOidcLogoutBackchannelLogoutSessionMetadataArgs) ToGetClientOidcLogoutBackchannelLogoutSessionMetadataOutputWithContext(ctx context.Context) GetClientOidcLogoutBackchannelLogoutSessionMetadataOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetClientOidcLogoutBackchannelLogoutSessionMetadataOutput)
+}
+
+// GetClientOidcLogoutBackchannelLogoutSessionMetadataArrayInput is an input type that accepts GetClientOidcLogoutBackchannelLogoutSessionMetadataArray and GetClientOidcLogoutBackchannelLogoutSessionMetadataArrayOutput values.
+// You can construct a concrete instance of `GetClientOidcLogoutBackchannelLogoutSessionMetadataArrayInput` via:
+//
+//	GetClientOidcLogoutBackchannelLogoutSessionMetadataArray{ GetClientOidcLogoutBackchannelLogoutSessionMetadataArgs{...} }
+type GetClientOidcLogoutBackchannelLogoutSessionMetadataArrayInput interface {
+	pulumi.Input
+
+	ToGetClientOidcLogoutBackchannelLogoutSessionMetadataArrayOutput() GetClientOidcLogoutBackchannelLogoutSessionMetadataArrayOutput
+	ToGetClientOidcLogoutBackchannelLogoutSessionMetadataArrayOutputWithContext(context.Context) GetClientOidcLogoutBackchannelLogoutSessionMetadataArrayOutput
+}
+
+type GetClientOidcLogoutBackchannelLogoutSessionMetadataArray []GetClientOidcLogoutBackchannelLogoutSessionMetadataInput
+
+func (GetClientOidcLogoutBackchannelLogoutSessionMetadataArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetClientOidcLogoutBackchannelLogoutSessionMetadata)(nil)).Elem()
+}
+
+func (i GetClientOidcLogoutBackchannelLogoutSessionMetadataArray) ToGetClientOidcLogoutBackchannelLogoutSessionMetadataArrayOutput() GetClientOidcLogoutBackchannelLogoutSessionMetadataArrayOutput {
+	return i.ToGetClientOidcLogoutBackchannelLogoutSessionMetadataArrayOutputWithContext(context.Background())
+}
+
+func (i GetClientOidcLogoutBackchannelLogoutSessionMetadataArray) ToGetClientOidcLogoutBackchannelLogoutSessionMetadataArrayOutputWithContext(ctx context.Context) GetClientOidcLogoutBackchannelLogoutSessionMetadataArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetClientOidcLogoutBackchannelLogoutSessionMetadataArrayOutput)
+}
+
+type GetClientOidcLogoutBackchannelLogoutSessionMetadataOutput struct{ *pulumi.OutputState }
+
+func (GetClientOidcLogoutBackchannelLogoutSessionMetadataOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetClientOidcLogoutBackchannelLogoutSessionMetadata)(nil)).Elem()
+}
+
+func (o GetClientOidcLogoutBackchannelLogoutSessionMetadataOutput) ToGetClientOidcLogoutBackchannelLogoutSessionMetadataOutput() GetClientOidcLogoutBackchannelLogoutSessionMetadataOutput {
+	return o
+}
+
+func (o GetClientOidcLogoutBackchannelLogoutSessionMetadataOutput) ToGetClientOidcLogoutBackchannelLogoutSessionMetadataOutputWithContext(ctx context.Context) GetClientOidcLogoutBackchannelLogoutSessionMetadataOutput {
+	return o
+}
+
+// The `include` property determines whether session metadata is included in the logout token.
+func (o GetClientOidcLogoutBackchannelLogoutSessionMetadataOutput) Include() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetClientOidcLogoutBackchannelLogoutSessionMetadata) bool { return v.Include }).(pulumi.BoolOutput)
+}
+
+type GetClientOidcLogoutBackchannelLogoutSessionMetadataArrayOutput struct{ *pulumi.OutputState }
+
+func (GetClientOidcLogoutBackchannelLogoutSessionMetadataArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetClientOidcLogoutBackchannelLogoutSessionMetadata)(nil)).Elem()
+}
+
+func (o GetClientOidcLogoutBackchannelLogoutSessionMetadataArrayOutput) ToGetClientOidcLogoutBackchannelLogoutSessionMetadataArrayOutput() GetClientOidcLogoutBackchannelLogoutSessionMetadataArrayOutput {
+	return o
+}
+
+func (o GetClientOidcLogoutBackchannelLogoutSessionMetadataArrayOutput) ToGetClientOidcLogoutBackchannelLogoutSessionMetadataArrayOutputWithContext(ctx context.Context) GetClientOidcLogoutBackchannelLogoutSessionMetadataArrayOutput {
+	return o
+}
+
+func (o GetClientOidcLogoutBackchannelLogoutSessionMetadataArrayOutput) Index(i pulumi.IntInput) GetClientOidcLogoutBackchannelLogoutSessionMetadataOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetClientOidcLogoutBackchannelLogoutSessionMetadata {
+		return vs[0].([]GetClientOidcLogoutBackchannelLogoutSessionMetadata)[vs[1].(int)]
+	}).(GetClientOidcLogoutBackchannelLogoutSessionMetadataOutput)
+}
+
+type GetClientOidcSupport struct {
+	// Indicates whether the client may request all optional OIDC scopes. Conflicts with `allowedScopes`.
+	AllowAllScopes bool `pulumi:"allowAllScopes"`
+	// Optional OIDC scopes the client may request. Possible values: [profile email address phone]. The `openid` scope is implied and must not be listed. Conflicts with `allowAllScopes`.
+	AllowedScopes []string `pulumi:"allowedScopes"`
+	// Indicates whether the client may request optional OIDC scopes. When `false`, `allowedScopes` and `allowAllScopes` cannot be set.
+	IsAllowed bool `pulumi:"isAllowed"`
+}
+
+// GetClientOidcSupportInput is an input type that accepts GetClientOidcSupportArgs and GetClientOidcSupportOutput values.
+// You can construct a concrete instance of `GetClientOidcSupportInput` via:
+//
+//	GetClientOidcSupportArgs{...}
+type GetClientOidcSupportInput interface {
+	pulumi.Input
+
+	ToGetClientOidcSupportOutput() GetClientOidcSupportOutput
+	ToGetClientOidcSupportOutputWithContext(context.Context) GetClientOidcSupportOutput
+}
+
+type GetClientOidcSupportArgs struct {
+	// Indicates whether the client may request all optional OIDC scopes. Conflicts with `allowedScopes`.
+	AllowAllScopes pulumi.BoolInput `pulumi:"allowAllScopes"`
+	// Optional OIDC scopes the client may request. Possible values: [profile email address phone]. The `openid` scope is implied and must not be listed. Conflicts with `allowAllScopes`.
+	AllowedScopes pulumi.StringArrayInput `pulumi:"allowedScopes"`
+	// Indicates whether the client may request optional OIDC scopes. When `false`, `allowedScopes` and `allowAllScopes` cannot be set.
+	IsAllowed pulumi.BoolInput `pulumi:"isAllowed"`
+}
+
+func (GetClientOidcSupportArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetClientOidcSupport)(nil)).Elem()
+}
+
+func (i GetClientOidcSupportArgs) ToGetClientOidcSupportOutput() GetClientOidcSupportOutput {
+	return i.ToGetClientOidcSupportOutputWithContext(context.Background())
+}
+
+func (i GetClientOidcSupportArgs) ToGetClientOidcSupportOutputWithContext(ctx context.Context) GetClientOidcSupportOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetClientOidcSupportOutput)
+}
+
+// GetClientOidcSupportArrayInput is an input type that accepts GetClientOidcSupportArray and GetClientOidcSupportArrayOutput values.
+// You can construct a concrete instance of `GetClientOidcSupportArrayInput` via:
+//
+//	GetClientOidcSupportArray{ GetClientOidcSupportArgs{...} }
+type GetClientOidcSupportArrayInput interface {
+	pulumi.Input
+
+	ToGetClientOidcSupportArrayOutput() GetClientOidcSupportArrayOutput
+	ToGetClientOidcSupportArrayOutputWithContext(context.Context) GetClientOidcSupportArrayOutput
+}
+
+type GetClientOidcSupportArray []GetClientOidcSupportInput
+
+func (GetClientOidcSupportArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetClientOidcSupport)(nil)).Elem()
+}
+
+func (i GetClientOidcSupportArray) ToGetClientOidcSupportArrayOutput() GetClientOidcSupportArrayOutput {
+	return i.ToGetClientOidcSupportArrayOutputWithContext(context.Background())
+}
+
+func (i GetClientOidcSupportArray) ToGetClientOidcSupportArrayOutputWithContext(ctx context.Context) GetClientOidcSupportArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetClientOidcSupportArrayOutput)
+}
+
+type GetClientOidcSupportOutput struct{ *pulumi.OutputState }
+
+func (GetClientOidcSupportOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetClientOidcSupport)(nil)).Elem()
+}
+
+func (o GetClientOidcSupportOutput) ToGetClientOidcSupportOutput() GetClientOidcSupportOutput {
+	return o
+}
+
+func (o GetClientOidcSupportOutput) ToGetClientOidcSupportOutputWithContext(ctx context.Context) GetClientOidcSupportOutput {
+	return o
+}
+
+// Indicates whether the client may request all optional OIDC scopes. Conflicts with `allowedScopes`.
+func (o GetClientOidcSupportOutput) AllowAllScopes() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetClientOidcSupport) bool { return v.AllowAllScopes }).(pulumi.BoolOutput)
+}
+
+// Optional OIDC scopes the client may request. Possible values: [profile email address phone]. The `openid` scope is implied and must not be listed. Conflicts with `allowAllScopes`.
+func (o GetClientOidcSupportOutput) AllowedScopes() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GetClientOidcSupport) []string { return v.AllowedScopes }).(pulumi.StringArrayOutput)
+}
+
+// Indicates whether the client may request optional OIDC scopes. When `false`, `allowedScopes` and `allowAllScopes` cannot be set.
+func (o GetClientOidcSupportOutput) IsAllowed() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetClientOidcSupport) bool { return v.IsAllowed }).(pulumi.BoolOutput)
+}
+
+type GetClientOidcSupportArrayOutput struct{ *pulumi.OutputState }
+
+func (GetClientOidcSupportArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetClientOidcSupport)(nil)).Elem()
+}
+
+func (o GetClientOidcSupportArrayOutput) ToGetClientOidcSupportArrayOutput() GetClientOidcSupportArrayOutput {
+	return o
+}
+
+func (o GetClientOidcSupportArrayOutput) ToGetClientOidcSupportArrayOutputWithContext(ctx context.Context) GetClientOidcSupportArrayOutput {
+	return o
+}
+
+func (o GetClientOidcSupportArrayOutput) Index(i pulumi.IntInput) GetClientOidcSupportOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetClientOidcSupport {
+		return vs[0].([]GetClientOidcSupport)[vs[1].(int)]
+	}).(GetClientOidcSupportOutput)
+}
+
+type GetClientProfileApplyPolicy struct {
+	// The creator of the clients to match. Defaults to `client`, which means the client was registered dynamically. Possible values: [client].
+	ExternalMetadataCreatedBy string `pulumi:"externalMetadataCreatedBy"`
+	// The type of external metadata of the clients to match. Defaults to `cimd`. Possible values: [cimd].
+	ExternalMetadataType string `pulumi:"externalMetadataType"`
+}
+
+// GetClientProfileApplyPolicyInput is an input type that accepts GetClientProfileApplyPolicyArgs and GetClientProfileApplyPolicyOutput values.
+// You can construct a concrete instance of `GetClientProfileApplyPolicyInput` via:
+//
+//	GetClientProfileApplyPolicyArgs{...}
+type GetClientProfileApplyPolicyInput interface {
+	pulumi.Input
+
+	ToGetClientProfileApplyPolicyOutput() GetClientProfileApplyPolicyOutput
+	ToGetClientProfileApplyPolicyOutputWithContext(context.Context) GetClientProfileApplyPolicyOutput
+}
+
+type GetClientProfileApplyPolicyArgs struct {
+	// The creator of the clients to match. Defaults to `client`, which means the client was registered dynamically. Possible values: [client].
+	ExternalMetadataCreatedBy pulumi.StringInput `pulumi:"externalMetadataCreatedBy"`
+	// The type of external metadata of the clients to match. Defaults to `cimd`. Possible values: [cimd].
+	ExternalMetadataType pulumi.StringInput `pulumi:"externalMetadataType"`
+}
+
+func (GetClientProfileApplyPolicyArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetClientProfileApplyPolicy)(nil)).Elem()
+}
+
+func (i GetClientProfileApplyPolicyArgs) ToGetClientProfileApplyPolicyOutput() GetClientProfileApplyPolicyOutput {
+	return i.ToGetClientProfileApplyPolicyOutputWithContext(context.Background())
+}
+
+func (i GetClientProfileApplyPolicyArgs) ToGetClientProfileApplyPolicyOutputWithContext(ctx context.Context) GetClientProfileApplyPolicyOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetClientProfileApplyPolicyOutput)
+}
+
+// GetClientProfileApplyPolicyArrayInput is an input type that accepts GetClientProfileApplyPolicyArray and GetClientProfileApplyPolicyArrayOutput values.
+// You can construct a concrete instance of `GetClientProfileApplyPolicyArrayInput` via:
+//
+//	GetClientProfileApplyPolicyArray{ GetClientProfileApplyPolicyArgs{...} }
+type GetClientProfileApplyPolicyArrayInput interface {
+	pulumi.Input
+
+	ToGetClientProfileApplyPolicyArrayOutput() GetClientProfileApplyPolicyArrayOutput
+	ToGetClientProfileApplyPolicyArrayOutputWithContext(context.Context) GetClientProfileApplyPolicyArrayOutput
+}
+
+type GetClientProfileApplyPolicyArray []GetClientProfileApplyPolicyInput
+
+func (GetClientProfileApplyPolicyArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetClientProfileApplyPolicy)(nil)).Elem()
+}
+
+func (i GetClientProfileApplyPolicyArray) ToGetClientProfileApplyPolicyArrayOutput() GetClientProfileApplyPolicyArrayOutput {
+	return i.ToGetClientProfileApplyPolicyArrayOutputWithContext(context.Background())
+}
+
+func (i GetClientProfileApplyPolicyArray) ToGetClientProfileApplyPolicyArrayOutputWithContext(ctx context.Context) GetClientProfileApplyPolicyArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetClientProfileApplyPolicyArrayOutput)
+}
+
+type GetClientProfileApplyPolicyOutput struct{ *pulumi.OutputState }
+
+func (GetClientProfileApplyPolicyOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetClientProfileApplyPolicy)(nil)).Elem()
+}
+
+func (o GetClientProfileApplyPolicyOutput) ToGetClientProfileApplyPolicyOutput() GetClientProfileApplyPolicyOutput {
+	return o
+}
+
+func (o GetClientProfileApplyPolicyOutput) ToGetClientProfileApplyPolicyOutputWithContext(ctx context.Context) GetClientProfileApplyPolicyOutput {
+	return o
+}
+
+// The creator of the clients to match. Defaults to `client`, which means the client was registered dynamically. Possible values: [client].
+func (o GetClientProfileApplyPolicyOutput) ExternalMetadataCreatedBy() pulumi.StringOutput {
+	return o.ApplyT(func(v GetClientProfileApplyPolicy) string { return v.ExternalMetadataCreatedBy }).(pulumi.StringOutput)
+}
+
+// The type of external metadata of the clients to match. Defaults to `cimd`. Possible values: [cimd].
+func (o GetClientProfileApplyPolicyOutput) ExternalMetadataType() pulumi.StringOutput {
+	return o.ApplyT(func(v GetClientProfileApplyPolicy) string { return v.ExternalMetadataType }).(pulumi.StringOutput)
+}
+
+type GetClientProfileApplyPolicyArrayOutput struct{ *pulumi.OutputState }
+
+func (GetClientProfileApplyPolicyArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetClientProfileApplyPolicy)(nil)).Elem()
+}
+
+func (o GetClientProfileApplyPolicyArrayOutput) ToGetClientProfileApplyPolicyArrayOutput() GetClientProfileApplyPolicyArrayOutput {
+	return o
+}
+
+func (o GetClientProfileApplyPolicyArrayOutput) ToGetClientProfileApplyPolicyArrayOutputWithContext(ctx context.Context) GetClientProfileApplyPolicyArrayOutput {
+	return o
+}
+
+func (o GetClientProfileApplyPolicyArrayOutput) Index(i pulumi.IntInput) GetClientProfileApplyPolicyOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetClientProfileApplyPolicy {
+		return vs[0].([]GetClientProfileApplyPolicy)[vs[1].(int)]
+	}).(GetClientProfileApplyPolicyOutput)
+}
+
+type GetClientProfileClientConfiguration struct {
+	// OIDC support defaults applied to matched clients. Auth0 replaces this block as a whole, so removing it clears all of its settings.
+	OidcSupports []GetClientProfileClientConfigurationOidcSupport `pulumi:"oidcSupports"`
+	// Methods used to discover the organization during login. Requires the `organizationRequireBehavior` default value to be `preLoginPrompt`.
+	OrganizationDiscoveryMethods []GetClientProfileClientConfigurationOrganizationDiscoveryMethod `pulumi:"organizationDiscoveryMethods"`
+	// Defines how to proceed during an authentication transaction when the organization usage is `require`.
+	OrganizationRequireBehaviors []GetClientProfileClientConfigurationOrganizationRequireBehavior `pulumi:"organizationRequireBehaviors"`
+	// Whether matched clients can use organizations.
+	OrganizationUsages []GetClientProfileClientConfigurationOrganizationUsage `pulumi:"organizationUsages"`
+	// Refresh token settings applied to matched clients. Auth0 replaces this block as a whole, so removing it clears all of its settings.
+	RefreshTokens []GetClientProfileClientConfigurationRefreshToken `pulumi:"refreshTokens"`
+	// Whether matched clients must use proof of possession (DPoP) for their tokens.
+	RequireProofOfPossessions []GetClientProfileClientConfigurationRequireProofOfPossession `pulumi:"requireProofOfPossessions"`
+}
+
+// GetClientProfileClientConfigurationInput is an input type that accepts GetClientProfileClientConfigurationArgs and GetClientProfileClientConfigurationOutput values.
+// You can construct a concrete instance of `GetClientProfileClientConfigurationInput` via:
+//
+//	GetClientProfileClientConfigurationArgs{...}
+type GetClientProfileClientConfigurationInput interface {
+	pulumi.Input
+
+	ToGetClientProfileClientConfigurationOutput() GetClientProfileClientConfigurationOutput
+	ToGetClientProfileClientConfigurationOutputWithContext(context.Context) GetClientProfileClientConfigurationOutput
+}
+
+type GetClientProfileClientConfigurationArgs struct {
+	// OIDC support defaults applied to matched clients. Auth0 replaces this block as a whole, so removing it clears all of its settings.
+	OidcSupports GetClientProfileClientConfigurationOidcSupportArrayInput `pulumi:"oidcSupports"`
+	// Methods used to discover the organization during login. Requires the `organizationRequireBehavior` default value to be `preLoginPrompt`.
+	OrganizationDiscoveryMethods GetClientProfileClientConfigurationOrganizationDiscoveryMethodArrayInput `pulumi:"organizationDiscoveryMethods"`
+	// Defines how to proceed during an authentication transaction when the organization usage is `require`.
+	OrganizationRequireBehaviors GetClientProfileClientConfigurationOrganizationRequireBehaviorArrayInput `pulumi:"organizationRequireBehaviors"`
+	// Whether matched clients can use organizations.
+	OrganizationUsages GetClientProfileClientConfigurationOrganizationUsageArrayInput `pulumi:"organizationUsages"`
+	// Refresh token settings applied to matched clients. Auth0 replaces this block as a whole, so removing it clears all of its settings.
+	RefreshTokens GetClientProfileClientConfigurationRefreshTokenArrayInput `pulumi:"refreshTokens"`
+	// Whether matched clients must use proof of possession (DPoP) for their tokens.
+	RequireProofOfPossessions GetClientProfileClientConfigurationRequireProofOfPossessionArrayInput `pulumi:"requireProofOfPossessions"`
+}
+
+func (GetClientProfileClientConfigurationArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetClientProfileClientConfiguration)(nil)).Elem()
+}
+
+func (i GetClientProfileClientConfigurationArgs) ToGetClientProfileClientConfigurationOutput() GetClientProfileClientConfigurationOutput {
+	return i.ToGetClientProfileClientConfigurationOutputWithContext(context.Background())
+}
+
+func (i GetClientProfileClientConfigurationArgs) ToGetClientProfileClientConfigurationOutputWithContext(ctx context.Context) GetClientProfileClientConfigurationOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetClientProfileClientConfigurationOutput)
+}
+
+// GetClientProfileClientConfigurationArrayInput is an input type that accepts GetClientProfileClientConfigurationArray and GetClientProfileClientConfigurationArrayOutput values.
+// You can construct a concrete instance of `GetClientProfileClientConfigurationArrayInput` via:
+//
+//	GetClientProfileClientConfigurationArray{ GetClientProfileClientConfigurationArgs{...} }
+type GetClientProfileClientConfigurationArrayInput interface {
+	pulumi.Input
+
+	ToGetClientProfileClientConfigurationArrayOutput() GetClientProfileClientConfigurationArrayOutput
+	ToGetClientProfileClientConfigurationArrayOutputWithContext(context.Context) GetClientProfileClientConfigurationArrayOutput
+}
+
+type GetClientProfileClientConfigurationArray []GetClientProfileClientConfigurationInput
+
+func (GetClientProfileClientConfigurationArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetClientProfileClientConfiguration)(nil)).Elem()
+}
+
+func (i GetClientProfileClientConfigurationArray) ToGetClientProfileClientConfigurationArrayOutput() GetClientProfileClientConfigurationArrayOutput {
+	return i.ToGetClientProfileClientConfigurationArrayOutputWithContext(context.Background())
+}
+
+func (i GetClientProfileClientConfigurationArray) ToGetClientProfileClientConfigurationArrayOutputWithContext(ctx context.Context) GetClientProfileClientConfigurationArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetClientProfileClientConfigurationArrayOutput)
+}
+
+type GetClientProfileClientConfigurationOutput struct{ *pulumi.OutputState }
+
+func (GetClientProfileClientConfigurationOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetClientProfileClientConfiguration)(nil)).Elem()
+}
+
+func (o GetClientProfileClientConfigurationOutput) ToGetClientProfileClientConfigurationOutput() GetClientProfileClientConfigurationOutput {
+	return o
+}
+
+func (o GetClientProfileClientConfigurationOutput) ToGetClientProfileClientConfigurationOutputWithContext(ctx context.Context) GetClientProfileClientConfigurationOutput {
+	return o
+}
+
+// OIDC support defaults applied to matched clients. Auth0 replaces this block as a whole, so removing it clears all of its settings.
+func (o GetClientProfileClientConfigurationOutput) OidcSupports() GetClientProfileClientConfigurationOidcSupportArrayOutput {
+	return o.ApplyT(func(v GetClientProfileClientConfiguration) []GetClientProfileClientConfigurationOidcSupport {
+		return v.OidcSupports
+	}).(GetClientProfileClientConfigurationOidcSupportArrayOutput)
+}
+
+// Methods used to discover the organization during login. Requires the `organizationRequireBehavior` default value to be `preLoginPrompt`.
+func (o GetClientProfileClientConfigurationOutput) OrganizationDiscoveryMethods() GetClientProfileClientConfigurationOrganizationDiscoveryMethodArrayOutput {
+	return o.ApplyT(func(v GetClientProfileClientConfiguration) []GetClientProfileClientConfigurationOrganizationDiscoveryMethod {
+		return v.OrganizationDiscoveryMethods
+	}).(GetClientProfileClientConfigurationOrganizationDiscoveryMethodArrayOutput)
+}
+
+// Defines how to proceed during an authentication transaction when the organization usage is `require`.
+func (o GetClientProfileClientConfigurationOutput) OrganizationRequireBehaviors() GetClientProfileClientConfigurationOrganizationRequireBehaviorArrayOutput {
+	return o.ApplyT(func(v GetClientProfileClientConfiguration) []GetClientProfileClientConfigurationOrganizationRequireBehavior {
+		return v.OrganizationRequireBehaviors
+	}).(GetClientProfileClientConfigurationOrganizationRequireBehaviorArrayOutput)
+}
+
+// Whether matched clients can use organizations.
+func (o GetClientProfileClientConfigurationOutput) OrganizationUsages() GetClientProfileClientConfigurationOrganizationUsageArrayOutput {
+	return o.ApplyT(func(v GetClientProfileClientConfiguration) []GetClientProfileClientConfigurationOrganizationUsage {
+		return v.OrganizationUsages
+	}).(GetClientProfileClientConfigurationOrganizationUsageArrayOutput)
+}
+
+// Refresh token settings applied to matched clients. Auth0 replaces this block as a whole, so removing it clears all of its settings.
+func (o GetClientProfileClientConfigurationOutput) RefreshTokens() GetClientProfileClientConfigurationRefreshTokenArrayOutput {
+	return o.ApplyT(func(v GetClientProfileClientConfiguration) []GetClientProfileClientConfigurationRefreshToken {
+		return v.RefreshTokens
+	}).(GetClientProfileClientConfigurationRefreshTokenArrayOutput)
+}
+
+// Whether matched clients must use proof of possession (DPoP) for their tokens.
+func (o GetClientProfileClientConfigurationOutput) RequireProofOfPossessions() GetClientProfileClientConfigurationRequireProofOfPossessionArrayOutput {
+	return o.ApplyT(func(v GetClientProfileClientConfiguration) []GetClientProfileClientConfigurationRequireProofOfPossession {
+		return v.RequireProofOfPossessions
+	}).(GetClientProfileClientConfigurationRequireProofOfPossessionArrayOutput)
+}
+
+type GetClientProfileClientConfigurationArrayOutput struct{ *pulumi.OutputState }
+
+func (GetClientProfileClientConfigurationArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetClientProfileClientConfiguration)(nil)).Elem()
+}
+
+func (o GetClientProfileClientConfigurationArrayOutput) ToGetClientProfileClientConfigurationArrayOutput() GetClientProfileClientConfigurationArrayOutput {
+	return o
+}
+
+func (o GetClientProfileClientConfigurationArrayOutput) ToGetClientProfileClientConfigurationArrayOutputWithContext(ctx context.Context) GetClientProfileClientConfigurationArrayOutput {
+	return o
+}
+
+func (o GetClientProfileClientConfigurationArrayOutput) Index(i pulumi.IntInput) GetClientProfileClientConfigurationOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetClientProfileClientConfiguration {
+		return vs[0].([]GetClientProfileClientConfiguration)[vs[1].(int)]
+	}).(GetClientProfileClientConfigurationOutput)
+}
+
+type GetClientProfileClientConfigurationOidcSupport struct {
+	// The default OIDC support settings for matched clients.
+	DefaultValues []GetClientProfileClientConfigurationOidcSupportDefaultValue `pulumi:"defaultValues"`
+}
+
+// GetClientProfileClientConfigurationOidcSupportInput is an input type that accepts GetClientProfileClientConfigurationOidcSupportArgs and GetClientProfileClientConfigurationOidcSupportOutput values.
+// You can construct a concrete instance of `GetClientProfileClientConfigurationOidcSupportInput` via:
+//
+//	GetClientProfileClientConfigurationOidcSupportArgs{...}
+type GetClientProfileClientConfigurationOidcSupportInput interface {
+	pulumi.Input
+
+	ToGetClientProfileClientConfigurationOidcSupportOutput() GetClientProfileClientConfigurationOidcSupportOutput
+	ToGetClientProfileClientConfigurationOidcSupportOutputWithContext(context.Context) GetClientProfileClientConfigurationOidcSupportOutput
+}
+
+type GetClientProfileClientConfigurationOidcSupportArgs struct {
+	// The default OIDC support settings for matched clients.
+	DefaultValues GetClientProfileClientConfigurationOidcSupportDefaultValueArrayInput `pulumi:"defaultValues"`
+}
+
+func (GetClientProfileClientConfigurationOidcSupportArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetClientProfileClientConfigurationOidcSupport)(nil)).Elem()
+}
+
+func (i GetClientProfileClientConfigurationOidcSupportArgs) ToGetClientProfileClientConfigurationOidcSupportOutput() GetClientProfileClientConfigurationOidcSupportOutput {
+	return i.ToGetClientProfileClientConfigurationOidcSupportOutputWithContext(context.Background())
+}
+
+func (i GetClientProfileClientConfigurationOidcSupportArgs) ToGetClientProfileClientConfigurationOidcSupportOutputWithContext(ctx context.Context) GetClientProfileClientConfigurationOidcSupportOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetClientProfileClientConfigurationOidcSupportOutput)
+}
+
+// GetClientProfileClientConfigurationOidcSupportArrayInput is an input type that accepts GetClientProfileClientConfigurationOidcSupportArray and GetClientProfileClientConfigurationOidcSupportArrayOutput values.
+// You can construct a concrete instance of `GetClientProfileClientConfigurationOidcSupportArrayInput` via:
+//
+//	GetClientProfileClientConfigurationOidcSupportArray{ GetClientProfileClientConfigurationOidcSupportArgs{...} }
+type GetClientProfileClientConfigurationOidcSupportArrayInput interface {
+	pulumi.Input
+
+	ToGetClientProfileClientConfigurationOidcSupportArrayOutput() GetClientProfileClientConfigurationOidcSupportArrayOutput
+	ToGetClientProfileClientConfigurationOidcSupportArrayOutputWithContext(context.Context) GetClientProfileClientConfigurationOidcSupportArrayOutput
+}
+
+type GetClientProfileClientConfigurationOidcSupportArray []GetClientProfileClientConfigurationOidcSupportInput
+
+func (GetClientProfileClientConfigurationOidcSupportArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetClientProfileClientConfigurationOidcSupport)(nil)).Elem()
+}
+
+func (i GetClientProfileClientConfigurationOidcSupportArray) ToGetClientProfileClientConfigurationOidcSupportArrayOutput() GetClientProfileClientConfigurationOidcSupportArrayOutput {
+	return i.ToGetClientProfileClientConfigurationOidcSupportArrayOutputWithContext(context.Background())
+}
+
+func (i GetClientProfileClientConfigurationOidcSupportArray) ToGetClientProfileClientConfigurationOidcSupportArrayOutputWithContext(ctx context.Context) GetClientProfileClientConfigurationOidcSupportArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetClientProfileClientConfigurationOidcSupportArrayOutput)
+}
+
+type GetClientProfileClientConfigurationOidcSupportOutput struct{ *pulumi.OutputState }
+
+func (GetClientProfileClientConfigurationOidcSupportOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetClientProfileClientConfigurationOidcSupport)(nil)).Elem()
+}
+
+func (o GetClientProfileClientConfigurationOidcSupportOutput) ToGetClientProfileClientConfigurationOidcSupportOutput() GetClientProfileClientConfigurationOidcSupportOutput {
+	return o
+}
+
+func (o GetClientProfileClientConfigurationOidcSupportOutput) ToGetClientProfileClientConfigurationOidcSupportOutputWithContext(ctx context.Context) GetClientProfileClientConfigurationOidcSupportOutput {
+	return o
+}
+
+// The default OIDC support settings for matched clients.
+func (o GetClientProfileClientConfigurationOidcSupportOutput) DefaultValues() GetClientProfileClientConfigurationOidcSupportDefaultValueArrayOutput {
+	return o.ApplyT(func(v GetClientProfileClientConfigurationOidcSupport) []GetClientProfileClientConfigurationOidcSupportDefaultValue {
+		return v.DefaultValues
+	}).(GetClientProfileClientConfigurationOidcSupportDefaultValueArrayOutput)
+}
+
+type GetClientProfileClientConfigurationOidcSupportArrayOutput struct{ *pulumi.OutputState }
+
+func (GetClientProfileClientConfigurationOidcSupportArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetClientProfileClientConfigurationOidcSupport)(nil)).Elem()
+}
+
+func (o GetClientProfileClientConfigurationOidcSupportArrayOutput) ToGetClientProfileClientConfigurationOidcSupportArrayOutput() GetClientProfileClientConfigurationOidcSupportArrayOutput {
+	return o
+}
+
+func (o GetClientProfileClientConfigurationOidcSupportArrayOutput) ToGetClientProfileClientConfigurationOidcSupportArrayOutputWithContext(ctx context.Context) GetClientProfileClientConfigurationOidcSupportArrayOutput {
+	return o
+}
+
+func (o GetClientProfileClientConfigurationOidcSupportArrayOutput) Index(i pulumi.IntInput) GetClientProfileClientConfigurationOidcSupportOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetClientProfileClientConfigurationOidcSupport {
+		return vs[0].([]GetClientProfileClientConfigurationOidcSupport)[vs[1].(int)]
+	}).(GetClientProfileClientConfigurationOidcSupportOutput)
+}
+
+type GetClientProfileClientConfigurationOidcSupportDefaultValue struct {
+	// Indicates whether matched clients may request all optional OIDC scopes. Conflicts with `allowedScopes`.
+	AllowAllScopes bool `pulumi:"allowAllScopes"`
+	// Optional OIDC scopes matched clients may request. Possible values: [profile email address phone]. The `openid` scope is implied and must not be listed. Conflicts with `allowAllScopes`.
+	AllowedScopes []string `pulumi:"allowedScopes"`
+	// Indicates whether matched clients may use OIDC. When `false`, `allowedScopes` and `allowAllScopes` cannot be set.
+	IsAllowed bool `pulumi:"isAllowed"`
+}
+
+// GetClientProfileClientConfigurationOidcSupportDefaultValueInput is an input type that accepts GetClientProfileClientConfigurationOidcSupportDefaultValueArgs and GetClientProfileClientConfigurationOidcSupportDefaultValueOutput values.
+// You can construct a concrete instance of `GetClientProfileClientConfigurationOidcSupportDefaultValueInput` via:
+//
+//	GetClientProfileClientConfigurationOidcSupportDefaultValueArgs{...}
+type GetClientProfileClientConfigurationOidcSupportDefaultValueInput interface {
+	pulumi.Input
+
+	ToGetClientProfileClientConfigurationOidcSupportDefaultValueOutput() GetClientProfileClientConfigurationOidcSupportDefaultValueOutput
+	ToGetClientProfileClientConfigurationOidcSupportDefaultValueOutputWithContext(context.Context) GetClientProfileClientConfigurationOidcSupportDefaultValueOutput
+}
+
+type GetClientProfileClientConfigurationOidcSupportDefaultValueArgs struct {
+	// Indicates whether matched clients may request all optional OIDC scopes. Conflicts with `allowedScopes`.
+	AllowAllScopes pulumi.BoolInput `pulumi:"allowAllScopes"`
+	// Optional OIDC scopes matched clients may request. Possible values: [profile email address phone]. The `openid` scope is implied and must not be listed. Conflicts with `allowAllScopes`.
+	AllowedScopes pulumi.StringArrayInput `pulumi:"allowedScopes"`
+	// Indicates whether matched clients may use OIDC. When `false`, `allowedScopes` and `allowAllScopes` cannot be set.
+	IsAllowed pulumi.BoolInput `pulumi:"isAllowed"`
+}
+
+func (GetClientProfileClientConfigurationOidcSupportDefaultValueArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetClientProfileClientConfigurationOidcSupportDefaultValue)(nil)).Elem()
+}
+
+func (i GetClientProfileClientConfigurationOidcSupportDefaultValueArgs) ToGetClientProfileClientConfigurationOidcSupportDefaultValueOutput() GetClientProfileClientConfigurationOidcSupportDefaultValueOutput {
+	return i.ToGetClientProfileClientConfigurationOidcSupportDefaultValueOutputWithContext(context.Background())
+}
+
+func (i GetClientProfileClientConfigurationOidcSupportDefaultValueArgs) ToGetClientProfileClientConfigurationOidcSupportDefaultValueOutputWithContext(ctx context.Context) GetClientProfileClientConfigurationOidcSupportDefaultValueOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetClientProfileClientConfigurationOidcSupportDefaultValueOutput)
+}
+
+// GetClientProfileClientConfigurationOidcSupportDefaultValueArrayInput is an input type that accepts GetClientProfileClientConfigurationOidcSupportDefaultValueArray and GetClientProfileClientConfigurationOidcSupportDefaultValueArrayOutput values.
+// You can construct a concrete instance of `GetClientProfileClientConfigurationOidcSupportDefaultValueArrayInput` via:
+//
+//	GetClientProfileClientConfigurationOidcSupportDefaultValueArray{ GetClientProfileClientConfigurationOidcSupportDefaultValueArgs{...} }
+type GetClientProfileClientConfigurationOidcSupportDefaultValueArrayInput interface {
+	pulumi.Input
+
+	ToGetClientProfileClientConfigurationOidcSupportDefaultValueArrayOutput() GetClientProfileClientConfigurationOidcSupportDefaultValueArrayOutput
+	ToGetClientProfileClientConfigurationOidcSupportDefaultValueArrayOutputWithContext(context.Context) GetClientProfileClientConfigurationOidcSupportDefaultValueArrayOutput
+}
+
+type GetClientProfileClientConfigurationOidcSupportDefaultValueArray []GetClientProfileClientConfigurationOidcSupportDefaultValueInput
+
+func (GetClientProfileClientConfigurationOidcSupportDefaultValueArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetClientProfileClientConfigurationOidcSupportDefaultValue)(nil)).Elem()
+}
+
+func (i GetClientProfileClientConfigurationOidcSupportDefaultValueArray) ToGetClientProfileClientConfigurationOidcSupportDefaultValueArrayOutput() GetClientProfileClientConfigurationOidcSupportDefaultValueArrayOutput {
+	return i.ToGetClientProfileClientConfigurationOidcSupportDefaultValueArrayOutputWithContext(context.Background())
+}
+
+func (i GetClientProfileClientConfigurationOidcSupportDefaultValueArray) ToGetClientProfileClientConfigurationOidcSupportDefaultValueArrayOutputWithContext(ctx context.Context) GetClientProfileClientConfigurationOidcSupportDefaultValueArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetClientProfileClientConfigurationOidcSupportDefaultValueArrayOutput)
+}
+
+type GetClientProfileClientConfigurationOidcSupportDefaultValueOutput struct{ *pulumi.OutputState }
+
+func (GetClientProfileClientConfigurationOidcSupportDefaultValueOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetClientProfileClientConfigurationOidcSupportDefaultValue)(nil)).Elem()
+}
+
+func (o GetClientProfileClientConfigurationOidcSupportDefaultValueOutput) ToGetClientProfileClientConfigurationOidcSupportDefaultValueOutput() GetClientProfileClientConfigurationOidcSupportDefaultValueOutput {
+	return o
+}
+
+func (o GetClientProfileClientConfigurationOidcSupportDefaultValueOutput) ToGetClientProfileClientConfigurationOidcSupportDefaultValueOutputWithContext(ctx context.Context) GetClientProfileClientConfigurationOidcSupportDefaultValueOutput {
+	return o
+}
+
+// Indicates whether matched clients may request all optional OIDC scopes. Conflicts with `allowedScopes`.
+func (o GetClientProfileClientConfigurationOidcSupportDefaultValueOutput) AllowAllScopes() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetClientProfileClientConfigurationOidcSupportDefaultValue) bool { return v.AllowAllScopes }).(pulumi.BoolOutput)
+}
+
+// Optional OIDC scopes matched clients may request. Possible values: [profile email address phone]. The `openid` scope is implied and must not be listed. Conflicts with `allowAllScopes`.
+func (o GetClientProfileClientConfigurationOidcSupportDefaultValueOutput) AllowedScopes() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GetClientProfileClientConfigurationOidcSupportDefaultValue) []string { return v.AllowedScopes }).(pulumi.StringArrayOutput)
+}
+
+// Indicates whether matched clients may use OIDC. When `false`, `allowedScopes` and `allowAllScopes` cannot be set.
+func (o GetClientProfileClientConfigurationOidcSupportDefaultValueOutput) IsAllowed() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetClientProfileClientConfigurationOidcSupportDefaultValue) bool { return v.IsAllowed }).(pulumi.BoolOutput)
+}
+
+type GetClientProfileClientConfigurationOidcSupportDefaultValueArrayOutput struct{ *pulumi.OutputState }
+
+func (GetClientProfileClientConfigurationOidcSupportDefaultValueArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetClientProfileClientConfigurationOidcSupportDefaultValue)(nil)).Elem()
+}
+
+func (o GetClientProfileClientConfigurationOidcSupportDefaultValueArrayOutput) ToGetClientProfileClientConfigurationOidcSupportDefaultValueArrayOutput() GetClientProfileClientConfigurationOidcSupportDefaultValueArrayOutput {
+	return o
+}
+
+func (o GetClientProfileClientConfigurationOidcSupportDefaultValueArrayOutput) ToGetClientProfileClientConfigurationOidcSupportDefaultValueArrayOutputWithContext(ctx context.Context) GetClientProfileClientConfigurationOidcSupportDefaultValueArrayOutput {
+	return o
+}
+
+func (o GetClientProfileClientConfigurationOidcSupportDefaultValueArrayOutput) Index(i pulumi.IntInput) GetClientProfileClientConfigurationOidcSupportDefaultValueOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetClientProfileClientConfigurationOidcSupportDefaultValue {
+		return vs[0].([]GetClientProfileClientConfigurationOidcSupportDefaultValue)[vs[1].(int)]
+	}).(GetClientProfileClientConfigurationOidcSupportDefaultValueOutput)
+}
+
+type GetClientProfileClientConfigurationOrganizationDiscoveryMethod struct {
+	// Possible values: [email organizationName].
+	DefaultValues []string `pulumi:"defaultValues"`
+}
+
+// GetClientProfileClientConfigurationOrganizationDiscoveryMethodInput is an input type that accepts GetClientProfileClientConfigurationOrganizationDiscoveryMethodArgs and GetClientProfileClientConfigurationOrganizationDiscoveryMethodOutput values.
+// You can construct a concrete instance of `GetClientProfileClientConfigurationOrganizationDiscoveryMethodInput` via:
+//
+//	GetClientProfileClientConfigurationOrganizationDiscoveryMethodArgs{...}
+type GetClientProfileClientConfigurationOrganizationDiscoveryMethodInput interface {
+	pulumi.Input
+
+	ToGetClientProfileClientConfigurationOrganizationDiscoveryMethodOutput() GetClientProfileClientConfigurationOrganizationDiscoveryMethodOutput
+	ToGetClientProfileClientConfigurationOrganizationDiscoveryMethodOutputWithContext(context.Context) GetClientProfileClientConfigurationOrganizationDiscoveryMethodOutput
+}
+
+type GetClientProfileClientConfigurationOrganizationDiscoveryMethodArgs struct {
+	// Possible values: [email organizationName].
+	DefaultValues pulumi.StringArrayInput `pulumi:"defaultValues"`
+}
+
+func (GetClientProfileClientConfigurationOrganizationDiscoveryMethodArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetClientProfileClientConfigurationOrganizationDiscoveryMethod)(nil)).Elem()
+}
+
+func (i GetClientProfileClientConfigurationOrganizationDiscoveryMethodArgs) ToGetClientProfileClientConfigurationOrganizationDiscoveryMethodOutput() GetClientProfileClientConfigurationOrganizationDiscoveryMethodOutput {
+	return i.ToGetClientProfileClientConfigurationOrganizationDiscoveryMethodOutputWithContext(context.Background())
+}
+
+func (i GetClientProfileClientConfigurationOrganizationDiscoveryMethodArgs) ToGetClientProfileClientConfigurationOrganizationDiscoveryMethodOutputWithContext(ctx context.Context) GetClientProfileClientConfigurationOrganizationDiscoveryMethodOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetClientProfileClientConfigurationOrganizationDiscoveryMethodOutput)
+}
+
+// GetClientProfileClientConfigurationOrganizationDiscoveryMethodArrayInput is an input type that accepts GetClientProfileClientConfigurationOrganizationDiscoveryMethodArray and GetClientProfileClientConfigurationOrganizationDiscoveryMethodArrayOutput values.
+// You can construct a concrete instance of `GetClientProfileClientConfigurationOrganizationDiscoveryMethodArrayInput` via:
+//
+//	GetClientProfileClientConfigurationOrganizationDiscoveryMethodArray{ GetClientProfileClientConfigurationOrganizationDiscoveryMethodArgs{...} }
+type GetClientProfileClientConfigurationOrganizationDiscoveryMethodArrayInput interface {
+	pulumi.Input
+
+	ToGetClientProfileClientConfigurationOrganizationDiscoveryMethodArrayOutput() GetClientProfileClientConfigurationOrganizationDiscoveryMethodArrayOutput
+	ToGetClientProfileClientConfigurationOrganizationDiscoveryMethodArrayOutputWithContext(context.Context) GetClientProfileClientConfigurationOrganizationDiscoveryMethodArrayOutput
+}
+
+type GetClientProfileClientConfigurationOrganizationDiscoveryMethodArray []GetClientProfileClientConfigurationOrganizationDiscoveryMethodInput
+
+func (GetClientProfileClientConfigurationOrganizationDiscoveryMethodArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetClientProfileClientConfigurationOrganizationDiscoveryMethod)(nil)).Elem()
+}
+
+func (i GetClientProfileClientConfigurationOrganizationDiscoveryMethodArray) ToGetClientProfileClientConfigurationOrganizationDiscoveryMethodArrayOutput() GetClientProfileClientConfigurationOrganizationDiscoveryMethodArrayOutput {
+	return i.ToGetClientProfileClientConfigurationOrganizationDiscoveryMethodArrayOutputWithContext(context.Background())
+}
+
+func (i GetClientProfileClientConfigurationOrganizationDiscoveryMethodArray) ToGetClientProfileClientConfigurationOrganizationDiscoveryMethodArrayOutputWithContext(ctx context.Context) GetClientProfileClientConfigurationOrganizationDiscoveryMethodArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetClientProfileClientConfigurationOrganizationDiscoveryMethodArrayOutput)
+}
+
+type GetClientProfileClientConfigurationOrganizationDiscoveryMethodOutput struct{ *pulumi.OutputState }
+
+func (GetClientProfileClientConfigurationOrganizationDiscoveryMethodOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetClientProfileClientConfigurationOrganizationDiscoveryMethod)(nil)).Elem()
+}
+
+func (o GetClientProfileClientConfigurationOrganizationDiscoveryMethodOutput) ToGetClientProfileClientConfigurationOrganizationDiscoveryMethodOutput() GetClientProfileClientConfigurationOrganizationDiscoveryMethodOutput {
+	return o
+}
+
+func (o GetClientProfileClientConfigurationOrganizationDiscoveryMethodOutput) ToGetClientProfileClientConfigurationOrganizationDiscoveryMethodOutputWithContext(ctx context.Context) GetClientProfileClientConfigurationOrganizationDiscoveryMethodOutput {
+	return o
+}
+
+// Possible values: [email organizationName].
+func (o GetClientProfileClientConfigurationOrganizationDiscoveryMethodOutput) DefaultValues() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GetClientProfileClientConfigurationOrganizationDiscoveryMethod) []string {
+		return v.DefaultValues
+	}).(pulumi.StringArrayOutput)
+}
+
+type GetClientProfileClientConfigurationOrganizationDiscoveryMethodArrayOutput struct{ *pulumi.OutputState }
+
+func (GetClientProfileClientConfigurationOrganizationDiscoveryMethodArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetClientProfileClientConfigurationOrganizationDiscoveryMethod)(nil)).Elem()
+}
+
+func (o GetClientProfileClientConfigurationOrganizationDiscoveryMethodArrayOutput) ToGetClientProfileClientConfigurationOrganizationDiscoveryMethodArrayOutput() GetClientProfileClientConfigurationOrganizationDiscoveryMethodArrayOutput {
+	return o
+}
+
+func (o GetClientProfileClientConfigurationOrganizationDiscoveryMethodArrayOutput) ToGetClientProfileClientConfigurationOrganizationDiscoveryMethodArrayOutputWithContext(ctx context.Context) GetClientProfileClientConfigurationOrganizationDiscoveryMethodArrayOutput {
+	return o
+}
+
+func (o GetClientProfileClientConfigurationOrganizationDiscoveryMethodArrayOutput) Index(i pulumi.IntInput) GetClientProfileClientConfigurationOrganizationDiscoveryMethodOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetClientProfileClientConfigurationOrganizationDiscoveryMethod {
+		return vs[0].([]GetClientProfileClientConfigurationOrganizationDiscoveryMethod)[vs[1].(int)]
+	}).(GetClientProfileClientConfigurationOrganizationDiscoveryMethodOutput)
+}
+
+type GetClientProfileClientConfigurationOrganizationRequireBehavior struct {
+	// Possible values: [noPrompt pre_login_prompt postLoginPrompt].
+	DefaultValue string `pulumi:"defaultValue"`
+}
+
+// GetClientProfileClientConfigurationOrganizationRequireBehaviorInput is an input type that accepts GetClientProfileClientConfigurationOrganizationRequireBehaviorArgs and GetClientProfileClientConfigurationOrganizationRequireBehaviorOutput values.
+// You can construct a concrete instance of `GetClientProfileClientConfigurationOrganizationRequireBehaviorInput` via:
+//
+//	GetClientProfileClientConfigurationOrganizationRequireBehaviorArgs{...}
+type GetClientProfileClientConfigurationOrganizationRequireBehaviorInput interface {
+	pulumi.Input
+
+	ToGetClientProfileClientConfigurationOrganizationRequireBehaviorOutput() GetClientProfileClientConfigurationOrganizationRequireBehaviorOutput
+	ToGetClientProfileClientConfigurationOrganizationRequireBehaviorOutputWithContext(context.Context) GetClientProfileClientConfigurationOrganizationRequireBehaviorOutput
+}
+
+type GetClientProfileClientConfigurationOrganizationRequireBehaviorArgs struct {
+	// Possible values: [noPrompt pre_login_prompt postLoginPrompt].
+	DefaultValue pulumi.StringInput `pulumi:"defaultValue"`
+}
+
+func (GetClientProfileClientConfigurationOrganizationRequireBehaviorArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetClientProfileClientConfigurationOrganizationRequireBehavior)(nil)).Elem()
+}
+
+func (i GetClientProfileClientConfigurationOrganizationRequireBehaviorArgs) ToGetClientProfileClientConfigurationOrganizationRequireBehaviorOutput() GetClientProfileClientConfigurationOrganizationRequireBehaviorOutput {
+	return i.ToGetClientProfileClientConfigurationOrganizationRequireBehaviorOutputWithContext(context.Background())
+}
+
+func (i GetClientProfileClientConfigurationOrganizationRequireBehaviorArgs) ToGetClientProfileClientConfigurationOrganizationRequireBehaviorOutputWithContext(ctx context.Context) GetClientProfileClientConfigurationOrganizationRequireBehaviorOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetClientProfileClientConfigurationOrganizationRequireBehaviorOutput)
+}
+
+// GetClientProfileClientConfigurationOrganizationRequireBehaviorArrayInput is an input type that accepts GetClientProfileClientConfigurationOrganizationRequireBehaviorArray and GetClientProfileClientConfigurationOrganizationRequireBehaviorArrayOutput values.
+// You can construct a concrete instance of `GetClientProfileClientConfigurationOrganizationRequireBehaviorArrayInput` via:
+//
+//	GetClientProfileClientConfigurationOrganizationRequireBehaviorArray{ GetClientProfileClientConfigurationOrganizationRequireBehaviorArgs{...} }
+type GetClientProfileClientConfigurationOrganizationRequireBehaviorArrayInput interface {
+	pulumi.Input
+
+	ToGetClientProfileClientConfigurationOrganizationRequireBehaviorArrayOutput() GetClientProfileClientConfigurationOrganizationRequireBehaviorArrayOutput
+	ToGetClientProfileClientConfigurationOrganizationRequireBehaviorArrayOutputWithContext(context.Context) GetClientProfileClientConfigurationOrganizationRequireBehaviorArrayOutput
+}
+
+type GetClientProfileClientConfigurationOrganizationRequireBehaviorArray []GetClientProfileClientConfigurationOrganizationRequireBehaviorInput
+
+func (GetClientProfileClientConfigurationOrganizationRequireBehaviorArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetClientProfileClientConfigurationOrganizationRequireBehavior)(nil)).Elem()
+}
+
+func (i GetClientProfileClientConfigurationOrganizationRequireBehaviorArray) ToGetClientProfileClientConfigurationOrganizationRequireBehaviorArrayOutput() GetClientProfileClientConfigurationOrganizationRequireBehaviorArrayOutput {
+	return i.ToGetClientProfileClientConfigurationOrganizationRequireBehaviorArrayOutputWithContext(context.Background())
+}
+
+func (i GetClientProfileClientConfigurationOrganizationRequireBehaviorArray) ToGetClientProfileClientConfigurationOrganizationRequireBehaviorArrayOutputWithContext(ctx context.Context) GetClientProfileClientConfigurationOrganizationRequireBehaviorArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetClientProfileClientConfigurationOrganizationRequireBehaviorArrayOutput)
+}
+
+type GetClientProfileClientConfigurationOrganizationRequireBehaviorOutput struct{ *pulumi.OutputState }
+
+func (GetClientProfileClientConfigurationOrganizationRequireBehaviorOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetClientProfileClientConfigurationOrganizationRequireBehavior)(nil)).Elem()
+}
+
+func (o GetClientProfileClientConfigurationOrganizationRequireBehaviorOutput) ToGetClientProfileClientConfigurationOrganizationRequireBehaviorOutput() GetClientProfileClientConfigurationOrganizationRequireBehaviorOutput {
+	return o
+}
+
+func (o GetClientProfileClientConfigurationOrganizationRequireBehaviorOutput) ToGetClientProfileClientConfigurationOrganizationRequireBehaviorOutputWithContext(ctx context.Context) GetClientProfileClientConfigurationOrganizationRequireBehaviorOutput {
+	return o
+}
+
+// Possible values: [noPrompt pre_login_prompt postLoginPrompt].
+func (o GetClientProfileClientConfigurationOrganizationRequireBehaviorOutput) DefaultValue() pulumi.StringOutput {
+	return o.ApplyT(func(v GetClientProfileClientConfigurationOrganizationRequireBehavior) string { return v.DefaultValue }).(pulumi.StringOutput)
+}
+
+type GetClientProfileClientConfigurationOrganizationRequireBehaviorArrayOutput struct{ *pulumi.OutputState }
+
+func (GetClientProfileClientConfigurationOrganizationRequireBehaviorArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetClientProfileClientConfigurationOrganizationRequireBehavior)(nil)).Elem()
+}
+
+func (o GetClientProfileClientConfigurationOrganizationRequireBehaviorArrayOutput) ToGetClientProfileClientConfigurationOrganizationRequireBehaviorArrayOutput() GetClientProfileClientConfigurationOrganizationRequireBehaviorArrayOutput {
+	return o
+}
+
+func (o GetClientProfileClientConfigurationOrganizationRequireBehaviorArrayOutput) ToGetClientProfileClientConfigurationOrganizationRequireBehaviorArrayOutputWithContext(ctx context.Context) GetClientProfileClientConfigurationOrganizationRequireBehaviorArrayOutput {
+	return o
+}
+
+func (o GetClientProfileClientConfigurationOrganizationRequireBehaviorArrayOutput) Index(i pulumi.IntInput) GetClientProfileClientConfigurationOrganizationRequireBehaviorOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetClientProfileClientConfigurationOrganizationRequireBehavior {
+		return vs[0].([]GetClientProfileClientConfigurationOrganizationRequireBehavior)[vs[1].(int)]
+	}).(GetClientProfileClientConfigurationOrganizationRequireBehaviorOutput)
+}
+
 type GetClientProfileClientConfigurationOrganizationUsage struct {
 	// Possible values: [deny allow require].
 	DefaultValue string `pulumi:"defaultValue"`
@@ -11715,6 +16707,103 @@ func (o GetConnectionProfileCrossAppAccessResourceAppStatusArrayOutput) Index(i 
 	}).(GetConnectionProfileCrossAppAccessResourceAppStatusOutput)
 }
 
+type GetConnectionProfileDomainAliasesConfig struct {
+	// How the domains of the aliases are verified. Possible values: `none`, `optional`, `required`.
+	DomainVerification string `pulumi:"domainVerification"`
+}
+
+// GetConnectionProfileDomainAliasesConfigInput is an input type that accepts GetConnectionProfileDomainAliasesConfigArgs and GetConnectionProfileDomainAliasesConfigOutput values.
+// You can construct a concrete instance of `GetConnectionProfileDomainAliasesConfigInput` via:
+//
+//	GetConnectionProfileDomainAliasesConfigArgs{...}
+type GetConnectionProfileDomainAliasesConfigInput interface {
+	pulumi.Input
+
+	ToGetConnectionProfileDomainAliasesConfigOutput() GetConnectionProfileDomainAliasesConfigOutput
+	ToGetConnectionProfileDomainAliasesConfigOutputWithContext(context.Context) GetConnectionProfileDomainAliasesConfigOutput
+}
+
+type GetConnectionProfileDomainAliasesConfigArgs struct {
+	// How the domains of the aliases are verified. Possible values: `none`, `optional`, `required`.
+	DomainVerification pulumi.StringInput `pulumi:"domainVerification"`
+}
+
+func (GetConnectionProfileDomainAliasesConfigArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetConnectionProfileDomainAliasesConfig)(nil)).Elem()
+}
+
+func (i GetConnectionProfileDomainAliasesConfigArgs) ToGetConnectionProfileDomainAliasesConfigOutput() GetConnectionProfileDomainAliasesConfigOutput {
+	return i.ToGetConnectionProfileDomainAliasesConfigOutputWithContext(context.Background())
+}
+
+func (i GetConnectionProfileDomainAliasesConfigArgs) ToGetConnectionProfileDomainAliasesConfigOutputWithContext(ctx context.Context) GetConnectionProfileDomainAliasesConfigOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetConnectionProfileDomainAliasesConfigOutput)
+}
+
+// GetConnectionProfileDomainAliasesConfigArrayInput is an input type that accepts GetConnectionProfileDomainAliasesConfigArray and GetConnectionProfileDomainAliasesConfigArrayOutput values.
+// You can construct a concrete instance of `GetConnectionProfileDomainAliasesConfigArrayInput` via:
+//
+//	GetConnectionProfileDomainAliasesConfigArray{ GetConnectionProfileDomainAliasesConfigArgs{...} }
+type GetConnectionProfileDomainAliasesConfigArrayInput interface {
+	pulumi.Input
+
+	ToGetConnectionProfileDomainAliasesConfigArrayOutput() GetConnectionProfileDomainAliasesConfigArrayOutput
+	ToGetConnectionProfileDomainAliasesConfigArrayOutputWithContext(context.Context) GetConnectionProfileDomainAliasesConfigArrayOutput
+}
+
+type GetConnectionProfileDomainAliasesConfigArray []GetConnectionProfileDomainAliasesConfigInput
+
+func (GetConnectionProfileDomainAliasesConfigArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetConnectionProfileDomainAliasesConfig)(nil)).Elem()
+}
+
+func (i GetConnectionProfileDomainAliasesConfigArray) ToGetConnectionProfileDomainAliasesConfigArrayOutput() GetConnectionProfileDomainAliasesConfigArrayOutput {
+	return i.ToGetConnectionProfileDomainAliasesConfigArrayOutputWithContext(context.Background())
+}
+
+func (i GetConnectionProfileDomainAliasesConfigArray) ToGetConnectionProfileDomainAliasesConfigArrayOutputWithContext(ctx context.Context) GetConnectionProfileDomainAliasesConfigArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetConnectionProfileDomainAliasesConfigArrayOutput)
+}
+
+type GetConnectionProfileDomainAliasesConfigOutput struct{ *pulumi.OutputState }
+
+func (GetConnectionProfileDomainAliasesConfigOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetConnectionProfileDomainAliasesConfig)(nil)).Elem()
+}
+
+func (o GetConnectionProfileDomainAliasesConfigOutput) ToGetConnectionProfileDomainAliasesConfigOutput() GetConnectionProfileDomainAliasesConfigOutput {
+	return o
+}
+
+func (o GetConnectionProfileDomainAliasesConfigOutput) ToGetConnectionProfileDomainAliasesConfigOutputWithContext(ctx context.Context) GetConnectionProfileDomainAliasesConfigOutput {
+	return o
+}
+
+// How the domains of the aliases are verified. Possible values: `none`, `optional`, `required`.
+func (o GetConnectionProfileDomainAliasesConfigOutput) DomainVerification() pulumi.StringOutput {
+	return o.ApplyT(func(v GetConnectionProfileDomainAliasesConfig) string { return v.DomainVerification }).(pulumi.StringOutput)
+}
+
+type GetConnectionProfileDomainAliasesConfigArrayOutput struct{ *pulumi.OutputState }
+
+func (GetConnectionProfileDomainAliasesConfigArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetConnectionProfileDomainAliasesConfig)(nil)).Elem()
+}
+
+func (o GetConnectionProfileDomainAliasesConfigArrayOutput) ToGetConnectionProfileDomainAliasesConfigArrayOutput() GetConnectionProfileDomainAliasesConfigArrayOutput {
+	return o
+}
+
+func (o GetConnectionProfileDomainAliasesConfigArrayOutput) ToGetConnectionProfileDomainAliasesConfigArrayOutputWithContext(ctx context.Context) GetConnectionProfileDomainAliasesConfigArrayOutput {
+	return o
+}
+
+func (o GetConnectionProfileDomainAliasesConfigArrayOutput) Index(i pulumi.IntInput) GetConnectionProfileDomainAliasesConfigOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetConnectionProfileDomainAliasesConfig {
+		return vs[0].([]GetConnectionProfileDomainAliasesConfig)[vs[1].(int)]
+	}).(GetConnectionProfileDomainAliasesConfigOutput)
+}
+
 type GetConnectionProfileOrganization struct {
 	// Whether to assign membership on login.
 	AssignMembershipOnLogin string `pulumi:"assignMembershipOnLogin"`
@@ -11819,6 +16908,425 @@ func (o GetConnectionProfileOrganizationArrayOutput) Index(i pulumi.IntInput) Ge
 	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetConnectionProfileOrganization {
 		return vs[0].([]GetConnectionProfileOrganization)[vs[1].(int)]
 	}).(GetConnectionProfileOrganizationOutput)
+}
+
+type GetConnectionProfileProvisioning struct {
+	// The Google Workspace provisioning settings.
+	GoogleWorkspaces []GetConnectionProfileProvisioningGoogleWorkspace `pulumi:"googleWorkspaces"`
+	// The SCIM provisioning settings.
+	Scims []GetConnectionProfileProvisioningScim `pulumi:"scims"`
+}
+
+// GetConnectionProfileProvisioningInput is an input type that accepts GetConnectionProfileProvisioningArgs and GetConnectionProfileProvisioningOutput values.
+// You can construct a concrete instance of `GetConnectionProfileProvisioningInput` via:
+//
+//	GetConnectionProfileProvisioningArgs{...}
+type GetConnectionProfileProvisioningInput interface {
+	pulumi.Input
+
+	ToGetConnectionProfileProvisioningOutput() GetConnectionProfileProvisioningOutput
+	ToGetConnectionProfileProvisioningOutputWithContext(context.Context) GetConnectionProfileProvisioningOutput
+}
+
+type GetConnectionProfileProvisioningArgs struct {
+	// The Google Workspace provisioning settings.
+	GoogleWorkspaces GetConnectionProfileProvisioningGoogleWorkspaceArrayInput `pulumi:"googleWorkspaces"`
+	// The SCIM provisioning settings.
+	Scims GetConnectionProfileProvisioningScimArrayInput `pulumi:"scims"`
+}
+
+func (GetConnectionProfileProvisioningArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetConnectionProfileProvisioning)(nil)).Elem()
+}
+
+func (i GetConnectionProfileProvisioningArgs) ToGetConnectionProfileProvisioningOutput() GetConnectionProfileProvisioningOutput {
+	return i.ToGetConnectionProfileProvisioningOutputWithContext(context.Background())
+}
+
+func (i GetConnectionProfileProvisioningArgs) ToGetConnectionProfileProvisioningOutputWithContext(ctx context.Context) GetConnectionProfileProvisioningOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetConnectionProfileProvisioningOutput)
+}
+
+// GetConnectionProfileProvisioningArrayInput is an input type that accepts GetConnectionProfileProvisioningArray and GetConnectionProfileProvisioningArrayOutput values.
+// You can construct a concrete instance of `GetConnectionProfileProvisioningArrayInput` via:
+//
+//	GetConnectionProfileProvisioningArray{ GetConnectionProfileProvisioningArgs{...} }
+type GetConnectionProfileProvisioningArrayInput interface {
+	pulumi.Input
+
+	ToGetConnectionProfileProvisioningArrayOutput() GetConnectionProfileProvisioningArrayOutput
+	ToGetConnectionProfileProvisioningArrayOutputWithContext(context.Context) GetConnectionProfileProvisioningArrayOutput
+}
+
+type GetConnectionProfileProvisioningArray []GetConnectionProfileProvisioningInput
+
+func (GetConnectionProfileProvisioningArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetConnectionProfileProvisioning)(nil)).Elem()
+}
+
+func (i GetConnectionProfileProvisioningArray) ToGetConnectionProfileProvisioningArrayOutput() GetConnectionProfileProvisioningArrayOutput {
+	return i.ToGetConnectionProfileProvisioningArrayOutputWithContext(context.Background())
+}
+
+func (i GetConnectionProfileProvisioningArray) ToGetConnectionProfileProvisioningArrayOutputWithContext(ctx context.Context) GetConnectionProfileProvisioningArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetConnectionProfileProvisioningArrayOutput)
+}
+
+type GetConnectionProfileProvisioningOutput struct{ *pulumi.OutputState }
+
+func (GetConnectionProfileProvisioningOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetConnectionProfileProvisioning)(nil)).Elem()
+}
+
+func (o GetConnectionProfileProvisioningOutput) ToGetConnectionProfileProvisioningOutput() GetConnectionProfileProvisioningOutput {
+	return o
+}
+
+func (o GetConnectionProfileProvisioningOutput) ToGetConnectionProfileProvisioningOutputWithContext(ctx context.Context) GetConnectionProfileProvisioningOutput {
+	return o
+}
+
+// The Google Workspace provisioning settings.
+func (o GetConnectionProfileProvisioningOutput) GoogleWorkspaces() GetConnectionProfileProvisioningGoogleWorkspaceArrayOutput {
+	return o.ApplyT(func(v GetConnectionProfileProvisioning) []GetConnectionProfileProvisioningGoogleWorkspace {
+		return v.GoogleWorkspaces
+	}).(GetConnectionProfileProvisioningGoogleWorkspaceArrayOutput)
+}
+
+// The SCIM provisioning settings.
+func (o GetConnectionProfileProvisioningOutput) Scims() GetConnectionProfileProvisioningScimArrayOutput {
+	return o.ApplyT(func(v GetConnectionProfileProvisioning) []GetConnectionProfileProvisioningScim { return v.Scims }).(GetConnectionProfileProvisioningScimArrayOutput)
+}
+
+type GetConnectionProfileProvisioningArrayOutput struct{ *pulumi.OutputState }
+
+func (GetConnectionProfileProvisioningArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetConnectionProfileProvisioning)(nil)).Elem()
+}
+
+func (o GetConnectionProfileProvisioningArrayOutput) ToGetConnectionProfileProvisioningArrayOutput() GetConnectionProfileProvisioningArrayOutput {
+	return o
+}
+
+func (o GetConnectionProfileProvisioningArrayOutput) ToGetConnectionProfileProvisioningArrayOutputWithContext(ctx context.Context) GetConnectionProfileProvisioningArrayOutput {
+	return o
+}
+
+func (o GetConnectionProfileProvisioningArrayOutput) Index(i pulumi.IntInput) GetConnectionProfileProvisioningOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetConnectionProfileProvisioning {
+		return vs[0].([]GetConnectionProfileProvisioning)[vs[1].(int)]
+	}).(GetConnectionProfileProvisioningOutput)
+}
+
+type GetConnectionProfileProvisioningGoogleWorkspace struct {
+	// Whether to sync the users of Google Workspace.
+	SyncUsers bool `pulumi:"syncUsers"`
+}
+
+// GetConnectionProfileProvisioningGoogleWorkspaceInput is an input type that accepts GetConnectionProfileProvisioningGoogleWorkspaceArgs and GetConnectionProfileProvisioningGoogleWorkspaceOutput values.
+// You can construct a concrete instance of `GetConnectionProfileProvisioningGoogleWorkspaceInput` via:
+//
+//	GetConnectionProfileProvisioningGoogleWorkspaceArgs{...}
+type GetConnectionProfileProvisioningGoogleWorkspaceInput interface {
+	pulumi.Input
+
+	ToGetConnectionProfileProvisioningGoogleWorkspaceOutput() GetConnectionProfileProvisioningGoogleWorkspaceOutput
+	ToGetConnectionProfileProvisioningGoogleWorkspaceOutputWithContext(context.Context) GetConnectionProfileProvisioningGoogleWorkspaceOutput
+}
+
+type GetConnectionProfileProvisioningGoogleWorkspaceArgs struct {
+	// Whether to sync the users of Google Workspace.
+	SyncUsers pulumi.BoolInput `pulumi:"syncUsers"`
+}
+
+func (GetConnectionProfileProvisioningGoogleWorkspaceArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetConnectionProfileProvisioningGoogleWorkspace)(nil)).Elem()
+}
+
+func (i GetConnectionProfileProvisioningGoogleWorkspaceArgs) ToGetConnectionProfileProvisioningGoogleWorkspaceOutput() GetConnectionProfileProvisioningGoogleWorkspaceOutput {
+	return i.ToGetConnectionProfileProvisioningGoogleWorkspaceOutputWithContext(context.Background())
+}
+
+func (i GetConnectionProfileProvisioningGoogleWorkspaceArgs) ToGetConnectionProfileProvisioningGoogleWorkspaceOutputWithContext(ctx context.Context) GetConnectionProfileProvisioningGoogleWorkspaceOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetConnectionProfileProvisioningGoogleWorkspaceOutput)
+}
+
+// GetConnectionProfileProvisioningGoogleWorkspaceArrayInput is an input type that accepts GetConnectionProfileProvisioningGoogleWorkspaceArray and GetConnectionProfileProvisioningGoogleWorkspaceArrayOutput values.
+// You can construct a concrete instance of `GetConnectionProfileProvisioningGoogleWorkspaceArrayInput` via:
+//
+//	GetConnectionProfileProvisioningGoogleWorkspaceArray{ GetConnectionProfileProvisioningGoogleWorkspaceArgs{...} }
+type GetConnectionProfileProvisioningGoogleWorkspaceArrayInput interface {
+	pulumi.Input
+
+	ToGetConnectionProfileProvisioningGoogleWorkspaceArrayOutput() GetConnectionProfileProvisioningGoogleWorkspaceArrayOutput
+	ToGetConnectionProfileProvisioningGoogleWorkspaceArrayOutputWithContext(context.Context) GetConnectionProfileProvisioningGoogleWorkspaceArrayOutput
+}
+
+type GetConnectionProfileProvisioningGoogleWorkspaceArray []GetConnectionProfileProvisioningGoogleWorkspaceInput
+
+func (GetConnectionProfileProvisioningGoogleWorkspaceArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetConnectionProfileProvisioningGoogleWorkspace)(nil)).Elem()
+}
+
+func (i GetConnectionProfileProvisioningGoogleWorkspaceArray) ToGetConnectionProfileProvisioningGoogleWorkspaceArrayOutput() GetConnectionProfileProvisioningGoogleWorkspaceArrayOutput {
+	return i.ToGetConnectionProfileProvisioningGoogleWorkspaceArrayOutputWithContext(context.Background())
+}
+
+func (i GetConnectionProfileProvisioningGoogleWorkspaceArray) ToGetConnectionProfileProvisioningGoogleWorkspaceArrayOutputWithContext(ctx context.Context) GetConnectionProfileProvisioningGoogleWorkspaceArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetConnectionProfileProvisioningGoogleWorkspaceArrayOutput)
+}
+
+type GetConnectionProfileProvisioningGoogleWorkspaceOutput struct{ *pulumi.OutputState }
+
+func (GetConnectionProfileProvisioningGoogleWorkspaceOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetConnectionProfileProvisioningGoogleWorkspace)(nil)).Elem()
+}
+
+func (o GetConnectionProfileProvisioningGoogleWorkspaceOutput) ToGetConnectionProfileProvisioningGoogleWorkspaceOutput() GetConnectionProfileProvisioningGoogleWorkspaceOutput {
+	return o
+}
+
+func (o GetConnectionProfileProvisioningGoogleWorkspaceOutput) ToGetConnectionProfileProvisioningGoogleWorkspaceOutputWithContext(ctx context.Context) GetConnectionProfileProvisioningGoogleWorkspaceOutput {
+	return o
+}
+
+// Whether to sync the users of Google Workspace.
+func (o GetConnectionProfileProvisioningGoogleWorkspaceOutput) SyncUsers() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetConnectionProfileProvisioningGoogleWorkspace) bool { return v.SyncUsers }).(pulumi.BoolOutput)
+}
+
+type GetConnectionProfileProvisioningGoogleWorkspaceArrayOutput struct{ *pulumi.OutputState }
+
+func (GetConnectionProfileProvisioningGoogleWorkspaceArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetConnectionProfileProvisioningGoogleWorkspace)(nil)).Elem()
+}
+
+func (o GetConnectionProfileProvisioningGoogleWorkspaceArrayOutput) ToGetConnectionProfileProvisioningGoogleWorkspaceArrayOutput() GetConnectionProfileProvisioningGoogleWorkspaceArrayOutput {
+	return o
+}
+
+func (o GetConnectionProfileProvisioningGoogleWorkspaceArrayOutput) ToGetConnectionProfileProvisioningGoogleWorkspaceArrayOutputWithContext(ctx context.Context) GetConnectionProfileProvisioningGoogleWorkspaceArrayOutput {
+	return o
+}
+
+func (o GetConnectionProfileProvisioningGoogleWorkspaceArrayOutput) Index(i pulumi.IntInput) GetConnectionProfileProvisioningGoogleWorkspaceOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetConnectionProfileProvisioningGoogleWorkspace {
+		return vs[0].([]GetConnectionProfileProvisioningGoogleWorkspace)[vs[1].(int)]
+	}).(GetConnectionProfileProvisioningGoogleWorkspaceOutput)
+}
+
+type GetConnectionProfileProvisioningScim struct {
+	// The settings of the SCIM tokens.
+	Tokens []GetConnectionProfileProvisioningScimToken `pulumi:"tokens"`
+}
+
+// GetConnectionProfileProvisioningScimInput is an input type that accepts GetConnectionProfileProvisioningScimArgs and GetConnectionProfileProvisioningScimOutput values.
+// You can construct a concrete instance of `GetConnectionProfileProvisioningScimInput` via:
+//
+//	GetConnectionProfileProvisioningScimArgs{...}
+type GetConnectionProfileProvisioningScimInput interface {
+	pulumi.Input
+
+	ToGetConnectionProfileProvisioningScimOutput() GetConnectionProfileProvisioningScimOutput
+	ToGetConnectionProfileProvisioningScimOutputWithContext(context.Context) GetConnectionProfileProvisioningScimOutput
+}
+
+type GetConnectionProfileProvisioningScimArgs struct {
+	// The settings of the SCIM tokens.
+	Tokens GetConnectionProfileProvisioningScimTokenArrayInput `pulumi:"tokens"`
+}
+
+func (GetConnectionProfileProvisioningScimArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetConnectionProfileProvisioningScim)(nil)).Elem()
+}
+
+func (i GetConnectionProfileProvisioningScimArgs) ToGetConnectionProfileProvisioningScimOutput() GetConnectionProfileProvisioningScimOutput {
+	return i.ToGetConnectionProfileProvisioningScimOutputWithContext(context.Background())
+}
+
+func (i GetConnectionProfileProvisioningScimArgs) ToGetConnectionProfileProvisioningScimOutputWithContext(ctx context.Context) GetConnectionProfileProvisioningScimOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetConnectionProfileProvisioningScimOutput)
+}
+
+// GetConnectionProfileProvisioningScimArrayInput is an input type that accepts GetConnectionProfileProvisioningScimArray and GetConnectionProfileProvisioningScimArrayOutput values.
+// You can construct a concrete instance of `GetConnectionProfileProvisioningScimArrayInput` via:
+//
+//	GetConnectionProfileProvisioningScimArray{ GetConnectionProfileProvisioningScimArgs{...} }
+type GetConnectionProfileProvisioningScimArrayInput interface {
+	pulumi.Input
+
+	ToGetConnectionProfileProvisioningScimArrayOutput() GetConnectionProfileProvisioningScimArrayOutput
+	ToGetConnectionProfileProvisioningScimArrayOutputWithContext(context.Context) GetConnectionProfileProvisioningScimArrayOutput
+}
+
+type GetConnectionProfileProvisioningScimArray []GetConnectionProfileProvisioningScimInput
+
+func (GetConnectionProfileProvisioningScimArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetConnectionProfileProvisioningScim)(nil)).Elem()
+}
+
+func (i GetConnectionProfileProvisioningScimArray) ToGetConnectionProfileProvisioningScimArrayOutput() GetConnectionProfileProvisioningScimArrayOutput {
+	return i.ToGetConnectionProfileProvisioningScimArrayOutputWithContext(context.Background())
+}
+
+func (i GetConnectionProfileProvisioningScimArray) ToGetConnectionProfileProvisioningScimArrayOutputWithContext(ctx context.Context) GetConnectionProfileProvisioningScimArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetConnectionProfileProvisioningScimArrayOutput)
+}
+
+type GetConnectionProfileProvisioningScimOutput struct{ *pulumi.OutputState }
+
+func (GetConnectionProfileProvisioningScimOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetConnectionProfileProvisioningScim)(nil)).Elem()
+}
+
+func (o GetConnectionProfileProvisioningScimOutput) ToGetConnectionProfileProvisioningScimOutput() GetConnectionProfileProvisioningScimOutput {
+	return o
+}
+
+func (o GetConnectionProfileProvisioningScimOutput) ToGetConnectionProfileProvisioningScimOutputWithContext(ctx context.Context) GetConnectionProfileProvisioningScimOutput {
+	return o
+}
+
+// The settings of the SCIM tokens.
+func (o GetConnectionProfileProvisioningScimOutput) Tokens() GetConnectionProfileProvisioningScimTokenArrayOutput {
+	return o.ApplyT(func(v GetConnectionProfileProvisioningScim) []GetConnectionProfileProvisioningScimToken {
+		return v.Tokens
+	}).(GetConnectionProfileProvisioningScimTokenArrayOutput)
+}
+
+type GetConnectionProfileProvisioningScimArrayOutput struct{ *pulumi.OutputState }
+
+func (GetConnectionProfileProvisioningScimArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetConnectionProfileProvisioningScim)(nil)).Elem()
+}
+
+func (o GetConnectionProfileProvisioningScimArrayOutput) ToGetConnectionProfileProvisioningScimArrayOutput() GetConnectionProfileProvisioningScimArrayOutput {
+	return o
+}
+
+func (o GetConnectionProfileProvisioningScimArrayOutput) ToGetConnectionProfileProvisioningScimArrayOutputWithContext(ctx context.Context) GetConnectionProfileProvisioningScimArrayOutput {
+	return o
+}
+
+func (o GetConnectionProfileProvisioningScimArrayOutput) Index(i pulumi.IntInput) GetConnectionProfileProvisioningScimOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetConnectionProfileProvisioningScim {
+		return vs[0].([]GetConnectionProfileProvisioningScim)[vs[1].(int)]
+	}).(GetConnectionProfileProvisioningScimOutput)
+}
+
+type GetConnectionProfileProvisioningScimToken struct {
+	// The default expiry of the SCIM tokens, in seconds. The minimum is 900.
+	DefaultExpiry int `pulumi:"defaultExpiry"`
+	// The maximum expiry of the SCIM tokens, in seconds. The minimum is 900.
+	MaxAllowedExpiry int `pulumi:"maxAllowedExpiry"`
+	// The scopes that the SCIM tokens get. Possible values: `get:users`, `post:users`, `patch:users`, `delete:users`, `put:users`.
+	Scopes []string `pulumi:"scopes"`
+}
+
+// GetConnectionProfileProvisioningScimTokenInput is an input type that accepts GetConnectionProfileProvisioningScimTokenArgs and GetConnectionProfileProvisioningScimTokenOutput values.
+// You can construct a concrete instance of `GetConnectionProfileProvisioningScimTokenInput` via:
+//
+//	GetConnectionProfileProvisioningScimTokenArgs{...}
+type GetConnectionProfileProvisioningScimTokenInput interface {
+	pulumi.Input
+
+	ToGetConnectionProfileProvisioningScimTokenOutput() GetConnectionProfileProvisioningScimTokenOutput
+	ToGetConnectionProfileProvisioningScimTokenOutputWithContext(context.Context) GetConnectionProfileProvisioningScimTokenOutput
+}
+
+type GetConnectionProfileProvisioningScimTokenArgs struct {
+	// The default expiry of the SCIM tokens, in seconds. The minimum is 900.
+	DefaultExpiry pulumi.IntInput `pulumi:"defaultExpiry"`
+	// The maximum expiry of the SCIM tokens, in seconds. The minimum is 900.
+	MaxAllowedExpiry pulumi.IntInput `pulumi:"maxAllowedExpiry"`
+	// The scopes that the SCIM tokens get. Possible values: `get:users`, `post:users`, `patch:users`, `delete:users`, `put:users`.
+	Scopes pulumi.StringArrayInput `pulumi:"scopes"`
+}
+
+func (GetConnectionProfileProvisioningScimTokenArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetConnectionProfileProvisioningScimToken)(nil)).Elem()
+}
+
+func (i GetConnectionProfileProvisioningScimTokenArgs) ToGetConnectionProfileProvisioningScimTokenOutput() GetConnectionProfileProvisioningScimTokenOutput {
+	return i.ToGetConnectionProfileProvisioningScimTokenOutputWithContext(context.Background())
+}
+
+func (i GetConnectionProfileProvisioningScimTokenArgs) ToGetConnectionProfileProvisioningScimTokenOutputWithContext(ctx context.Context) GetConnectionProfileProvisioningScimTokenOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetConnectionProfileProvisioningScimTokenOutput)
+}
+
+// GetConnectionProfileProvisioningScimTokenArrayInput is an input type that accepts GetConnectionProfileProvisioningScimTokenArray and GetConnectionProfileProvisioningScimTokenArrayOutput values.
+// You can construct a concrete instance of `GetConnectionProfileProvisioningScimTokenArrayInput` via:
+//
+//	GetConnectionProfileProvisioningScimTokenArray{ GetConnectionProfileProvisioningScimTokenArgs{...} }
+type GetConnectionProfileProvisioningScimTokenArrayInput interface {
+	pulumi.Input
+
+	ToGetConnectionProfileProvisioningScimTokenArrayOutput() GetConnectionProfileProvisioningScimTokenArrayOutput
+	ToGetConnectionProfileProvisioningScimTokenArrayOutputWithContext(context.Context) GetConnectionProfileProvisioningScimTokenArrayOutput
+}
+
+type GetConnectionProfileProvisioningScimTokenArray []GetConnectionProfileProvisioningScimTokenInput
+
+func (GetConnectionProfileProvisioningScimTokenArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetConnectionProfileProvisioningScimToken)(nil)).Elem()
+}
+
+func (i GetConnectionProfileProvisioningScimTokenArray) ToGetConnectionProfileProvisioningScimTokenArrayOutput() GetConnectionProfileProvisioningScimTokenArrayOutput {
+	return i.ToGetConnectionProfileProvisioningScimTokenArrayOutputWithContext(context.Background())
+}
+
+func (i GetConnectionProfileProvisioningScimTokenArray) ToGetConnectionProfileProvisioningScimTokenArrayOutputWithContext(ctx context.Context) GetConnectionProfileProvisioningScimTokenArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetConnectionProfileProvisioningScimTokenArrayOutput)
+}
+
+type GetConnectionProfileProvisioningScimTokenOutput struct{ *pulumi.OutputState }
+
+func (GetConnectionProfileProvisioningScimTokenOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetConnectionProfileProvisioningScimToken)(nil)).Elem()
+}
+
+func (o GetConnectionProfileProvisioningScimTokenOutput) ToGetConnectionProfileProvisioningScimTokenOutput() GetConnectionProfileProvisioningScimTokenOutput {
+	return o
+}
+
+func (o GetConnectionProfileProvisioningScimTokenOutput) ToGetConnectionProfileProvisioningScimTokenOutputWithContext(ctx context.Context) GetConnectionProfileProvisioningScimTokenOutput {
+	return o
+}
+
+// The default expiry of the SCIM tokens, in seconds. The minimum is 900.
+func (o GetConnectionProfileProvisioningScimTokenOutput) DefaultExpiry() pulumi.IntOutput {
+	return o.ApplyT(func(v GetConnectionProfileProvisioningScimToken) int { return v.DefaultExpiry }).(pulumi.IntOutput)
+}
+
+// The maximum expiry of the SCIM tokens, in seconds. The minimum is 900.
+func (o GetConnectionProfileProvisioningScimTokenOutput) MaxAllowedExpiry() pulumi.IntOutput {
+	return o.ApplyT(func(v GetConnectionProfileProvisioningScimToken) int { return v.MaxAllowedExpiry }).(pulumi.IntOutput)
+}
+
+// The scopes that the SCIM tokens get. Possible values: `get:users`, `post:users`, `patch:users`, `delete:users`, `put:users`.
+func (o GetConnectionProfileProvisioningScimTokenOutput) Scopes() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GetConnectionProfileProvisioningScimToken) []string { return v.Scopes }).(pulumi.StringArrayOutput)
+}
+
+type GetConnectionProfileProvisioningScimTokenArrayOutput struct{ *pulumi.OutputState }
+
+func (GetConnectionProfileProvisioningScimTokenArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetConnectionProfileProvisioningScimToken)(nil)).Elem()
+}
+
+func (o GetConnectionProfileProvisioningScimTokenArrayOutput) ToGetConnectionProfileProvisioningScimTokenArrayOutput() GetConnectionProfileProvisioningScimTokenArrayOutput {
+	return o
+}
+
+func (o GetConnectionProfileProvisioningScimTokenArrayOutput) ToGetConnectionProfileProvisioningScimTokenArrayOutputWithContext(ctx context.Context) GetConnectionProfileProvisioningScimTokenArrayOutput {
+	return o
+}
+
+func (o GetConnectionProfileProvisioningScimTokenArrayOutput) Index(i pulumi.IntInput) GetConnectionProfileProvisioningScimTokenOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetConnectionProfileProvisioningScimToken {
+		return vs[0].([]GetConnectionProfileProvisioningScimToken)[vs[1].(int)]
+	}).(GetConnectionProfileProvisioningScimTokenOutput)
 }
 
 type GetConnectionProfileStrategyOverride struct {
@@ -11988,8 +17496,10 @@ func (o GetConnectionProfileStrategyOverrideArrayOutput) Index(i pulumi.IntInput
 type GetConnectionProfileStrategyOverrideAd struct {
 	// Connection config for the strategy override.
 	ConnectionConfig GetConnectionProfileStrategyOverrideAdConnectionConfig `pulumi:"connectionConfig"`
-	// Enabled features for the strategy override.
+	// Enabled features for the strategy override. Possible values: `scim`, `universalLogout`, `directorySync`.
 	EnabledFeatures []string `pulumi:"enabledFeatures"`
+	// The provisioning settings for the strategy override. An empty block is sent as an empty object.
+	Provisionings []GetConnectionProfileStrategyOverrideAdProvisioning `pulumi:"provisionings"`
 }
 
 // GetConnectionProfileStrategyOverrideAdInput is an input type that accepts GetConnectionProfileStrategyOverrideAdArgs and GetConnectionProfileStrategyOverrideAdOutput values.
@@ -12006,8 +17516,10 @@ type GetConnectionProfileStrategyOverrideAdInput interface {
 type GetConnectionProfileStrategyOverrideAdArgs struct {
 	// Connection config for the strategy override.
 	ConnectionConfig GetConnectionProfileStrategyOverrideAdConnectionConfigInput `pulumi:"connectionConfig"`
-	// Enabled features for the strategy override.
+	// Enabled features for the strategy override. Possible values: `scim`, `universalLogout`, `directorySync`.
 	EnabledFeatures pulumi.StringArrayInput `pulumi:"enabledFeatures"`
+	// The provisioning settings for the strategy override. An empty block is sent as an empty object.
+	Provisionings GetConnectionProfileStrategyOverrideAdProvisioningArrayInput `pulumi:"provisionings"`
 }
 
 func (GetConnectionProfileStrategyOverrideAdArgs) ElementType() reflect.Type {
@@ -12043,9 +17555,16 @@ func (o GetConnectionProfileStrategyOverrideAdOutput) ConnectionConfig() GetConn
 	}).(GetConnectionProfileStrategyOverrideAdConnectionConfigOutput)
 }
 
-// Enabled features for the strategy override.
+// Enabled features for the strategy override. Possible values: `scim`, `universalLogout`, `directorySync`.
 func (o GetConnectionProfileStrategyOverrideAdOutput) EnabledFeatures() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetConnectionProfileStrategyOverrideAd) []string { return v.EnabledFeatures }).(pulumi.StringArrayOutput)
+}
+
+// The provisioning settings for the strategy override. An empty block is sent as an empty object.
+func (o GetConnectionProfileStrategyOverrideAdOutput) Provisionings() GetConnectionProfileStrategyOverrideAdProvisioningArrayOutput {
+	return o.ApplyT(func(v GetConnectionProfileStrategyOverrideAd) []GetConnectionProfileStrategyOverrideAdProvisioning {
+		return v.Provisionings
+	}).(GetConnectionProfileStrategyOverrideAdProvisioningArrayOutput)
 }
 
 type GetConnectionProfileStrategyOverrideAdConnectionConfig struct {
@@ -12091,11 +17610,434 @@ func (o GetConnectionProfileStrategyOverrideAdConnectionConfigOutput) ToGetConne
 	return o
 }
 
+type GetConnectionProfileStrategyOverrideAdProvisioning struct {
+	// The Google Workspace provisioning settings.
+	GoogleWorkspaces []GetConnectionProfileStrategyOverrideAdProvisioningGoogleWorkspace `pulumi:"googleWorkspaces"`
+	// The SCIM provisioning settings.
+	Scims []GetConnectionProfileStrategyOverrideAdProvisioningScim `pulumi:"scims"`
+}
+
+// GetConnectionProfileStrategyOverrideAdProvisioningInput is an input type that accepts GetConnectionProfileStrategyOverrideAdProvisioningArgs and GetConnectionProfileStrategyOverrideAdProvisioningOutput values.
+// You can construct a concrete instance of `GetConnectionProfileStrategyOverrideAdProvisioningInput` via:
+//
+//	GetConnectionProfileStrategyOverrideAdProvisioningArgs{...}
+type GetConnectionProfileStrategyOverrideAdProvisioningInput interface {
+	pulumi.Input
+
+	ToGetConnectionProfileStrategyOverrideAdProvisioningOutput() GetConnectionProfileStrategyOverrideAdProvisioningOutput
+	ToGetConnectionProfileStrategyOverrideAdProvisioningOutputWithContext(context.Context) GetConnectionProfileStrategyOverrideAdProvisioningOutput
+}
+
+type GetConnectionProfileStrategyOverrideAdProvisioningArgs struct {
+	// The Google Workspace provisioning settings.
+	GoogleWorkspaces GetConnectionProfileStrategyOverrideAdProvisioningGoogleWorkspaceArrayInput `pulumi:"googleWorkspaces"`
+	// The SCIM provisioning settings.
+	Scims GetConnectionProfileStrategyOverrideAdProvisioningScimArrayInput `pulumi:"scims"`
+}
+
+func (GetConnectionProfileStrategyOverrideAdProvisioningArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetConnectionProfileStrategyOverrideAdProvisioning)(nil)).Elem()
+}
+
+func (i GetConnectionProfileStrategyOverrideAdProvisioningArgs) ToGetConnectionProfileStrategyOverrideAdProvisioningOutput() GetConnectionProfileStrategyOverrideAdProvisioningOutput {
+	return i.ToGetConnectionProfileStrategyOverrideAdProvisioningOutputWithContext(context.Background())
+}
+
+func (i GetConnectionProfileStrategyOverrideAdProvisioningArgs) ToGetConnectionProfileStrategyOverrideAdProvisioningOutputWithContext(ctx context.Context) GetConnectionProfileStrategyOverrideAdProvisioningOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetConnectionProfileStrategyOverrideAdProvisioningOutput)
+}
+
+// GetConnectionProfileStrategyOverrideAdProvisioningArrayInput is an input type that accepts GetConnectionProfileStrategyOverrideAdProvisioningArray and GetConnectionProfileStrategyOverrideAdProvisioningArrayOutput values.
+// You can construct a concrete instance of `GetConnectionProfileStrategyOverrideAdProvisioningArrayInput` via:
+//
+//	GetConnectionProfileStrategyOverrideAdProvisioningArray{ GetConnectionProfileStrategyOverrideAdProvisioningArgs{...} }
+type GetConnectionProfileStrategyOverrideAdProvisioningArrayInput interface {
+	pulumi.Input
+
+	ToGetConnectionProfileStrategyOverrideAdProvisioningArrayOutput() GetConnectionProfileStrategyOverrideAdProvisioningArrayOutput
+	ToGetConnectionProfileStrategyOverrideAdProvisioningArrayOutputWithContext(context.Context) GetConnectionProfileStrategyOverrideAdProvisioningArrayOutput
+}
+
+type GetConnectionProfileStrategyOverrideAdProvisioningArray []GetConnectionProfileStrategyOverrideAdProvisioningInput
+
+func (GetConnectionProfileStrategyOverrideAdProvisioningArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetConnectionProfileStrategyOverrideAdProvisioning)(nil)).Elem()
+}
+
+func (i GetConnectionProfileStrategyOverrideAdProvisioningArray) ToGetConnectionProfileStrategyOverrideAdProvisioningArrayOutput() GetConnectionProfileStrategyOverrideAdProvisioningArrayOutput {
+	return i.ToGetConnectionProfileStrategyOverrideAdProvisioningArrayOutputWithContext(context.Background())
+}
+
+func (i GetConnectionProfileStrategyOverrideAdProvisioningArray) ToGetConnectionProfileStrategyOverrideAdProvisioningArrayOutputWithContext(ctx context.Context) GetConnectionProfileStrategyOverrideAdProvisioningArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetConnectionProfileStrategyOverrideAdProvisioningArrayOutput)
+}
+
+type GetConnectionProfileStrategyOverrideAdProvisioningOutput struct{ *pulumi.OutputState }
+
+func (GetConnectionProfileStrategyOverrideAdProvisioningOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetConnectionProfileStrategyOverrideAdProvisioning)(nil)).Elem()
+}
+
+func (o GetConnectionProfileStrategyOverrideAdProvisioningOutput) ToGetConnectionProfileStrategyOverrideAdProvisioningOutput() GetConnectionProfileStrategyOverrideAdProvisioningOutput {
+	return o
+}
+
+func (o GetConnectionProfileStrategyOverrideAdProvisioningOutput) ToGetConnectionProfileStrategyOverrideAdProvisioningOutputWithContext(ctx context.Context) GetConnectionProfileStrategyOverrideAdProvisioningOutput {
+	return o
+}
+
+// The Google Workspace provisioning settings.
+func (o GetConnectionProfileStrategyOverrideAdProvisioningOutput) GoogleWorkspaces() GetConnectionProfileStrategyOverrideAdProvisioningGoogleWorkspaceArrayOutput {
+	return o.ApplyT(func(v GetConnectionProfileStrategyOverrideAdProvisioning) []GetConnectionProfileStrategyOverrideAdProvisioningGoogleWorkspace {
+		return v.GoogleWorkspaces
+	}).(GetConnectionProfileStrategyOverrideAdProvisioningGoogleWorkspaceArrayOutput)
+}
+
+// The SCIM provisioning settings.
+func (o GetConnectionProfileStrategyOverrideAdProvisioningOutput) Scims() GetConnectionProfileStrategyOverrideAdProvisioningScimArrayOutput {
+	return o.ApplyT(func(v GetConnectionProfileStrategyOverrideAdProvisioning) []GetConnectionProfileStrategyOverrideAdProvisioningScim {
+		return v.Scims
+	}).(GetConnectionProfileStrategyOverrideAdProvisioningScimArrayOutput)
+}
+
+type GetConnectionProfileStrategyOverrideAdProvisioningArrayOutput struct{ *pulumi.OutputState }
+
+func (GetConnectionProfileStrategyOverrideAdProvisioningArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetConnectionProfileStrategyOverrideAdProvisioning)(nil)).Elem()
+}
+
+func (o GetConnectionProfileStrategyOverrideAdProvisioningArrayOutput) ToGetConnectionProfileStrategyOverrideAdProvisioningArrayOutput() GetConnectionProfileStrategyOverrideAdProvisioningArrayOutput {
+	return o
+}
+
+func (o GetConnectionProfileStrategyOverrideAdProvisioningArrayOutput) ToGetConnectionProfileStrategyOverrideAdProvisioningArrayOutputWithContext(ctx context.Context) GetConnectionProfileStrategyOverrideAdProvisioningArrayOutput {
+	return o
+}
+
+func (o GetConnectionProfileStrategyOverrideAdProvisioningArrayOutput) Index(i pulumi.IntInput) GetConnectionProfileStrategyOverrideAdProvisioningOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetConnectionProfileStrategyOverrideAdProvisioning {
+		return vs[0].([]GetConnectionProfileStrategyOverrideAdProvisioning)[vs[1].(int)]
+	}).(GetConnectionProfileStrategyOverrideAdProvisioningOutput)
+}
+
+type GetConnectionProfileStrategyOverrideAdProvisioningGoogleWorkspace struct {
+	// Whether to sync the users of Google Workspace.
+	SyncUsers bool `pulumi:"syncUsers"`
+}
+
+// GetConnectionProfileStrategyOverrideAdProvisioningGoogleWorkspaceInput is an input type that accepts GetConnectionProfileStrategyOverrideAdProvisioningGoogleWorkspaceArgs and GetConnectionProfileStrategyOverrideAdProvisioningGoogleWorkspaceOutput values.
+// You can construct a concrete instance of `GetConnectionProfileStrategyOverrideAdProvisioningGoogleWorkspaceInput` via:
+//
+//	GetConnectionProfileStrategyOverrideAdProvisioningGoogleWorkspaceArgs{...}
+type GetConnectionProfileStrategyOverrideAdProvisioningGoogleWorkspaceInput interface {
+	pulumi.Input
+
+	ToGetConnectionProfileStrategyOverrideAdProvisioningGoogleWorkspaceOutput() GetConnectionProfileStrategyOverrideAdProvisioningGoogleWorkspaceOutput
+	ToGetConnectionProfileStrategyOverrideAdProvisioningGoogleWorkspaceOutputWithContext(context.Context) GetConnectionProfileStrategyOverrideAdProvisioningGoogleWorkspaceOutput
+}
+
+type GetConnectionProfileStrategyOverrideAdProvisioningGoogleWorkspaceArgs struct {
+	// Whether to sync the users of Google Workspace.
+	SyncUsers pulumi.BoolInput `pulumi:"syncUsers"`
+}
+
+func (GetConnectionProfileStrategyOverrideAdProvisioningGoogleWorkspaceArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetConnectionProfileStrategyOverrideAdProvisioningGoogleWorkspace)(nil)).Elem()
+}
+
+func (i GetConnectionProfileStrategyOverrideAdProvisioningGoogleWorkspaceArgs) ToGetConnectionProfileStrategyOverrideAdProvisioningGoogleWorkspaceOutput() GetConnectionProfileStrategyOverrideAdProvisioningGoogleWorkspaceOutput {
+	return i.ToGetConnectionProfileStrategyOverrideAdProvisioningGoogleWorkspaceOutputWithContext(context.Background())
+}
+
+func (i GetConnectionProfileStrategyOverrideAdProvisioningGoogleWorkspaceArgs) ToGetConnectionProfileStrategyOverrideAdProvisioningGoogleWorkspaceOutputWithContext(ctx context.Context) GetConnectionProfileStrategyOverrideAdProvisioningGoogleWorkspaceOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetConnectionProfileStrategyOverrideAdProvisioningGoogleWorkspaceOutput)
+}
+
+// GetConnectionProfileStrategyOverrideAdProvisioningGoogleWorkspaceArrayInput is an input type that accepts GetConnectionProfileStrategyOverrideAdProvisioningGoogleWorkspaceArray and GetConnectionProfileStrategyOverrideAdProvisioningGoogleWorkspaceArrayOutput values.
+// You can construct a concrete instance of `GetConnectionProfileStrategyOverrideAdProvisioningGoogleWorkspaceArrayInput` via:
+//
+//	GetConnectionProfileStrategyOverrideAdProvisioningGoogleWorkspaceArray{ GetConnectionProfileStrategyOverrideAdProvisioningGoogleWorkspaceArgs{...} }
+type GetConnectionProfileStrategyOverrideAdProvisioningGoogleWorkspaceArrayInput interface {
+	pulumi.Input
+
+	ToGetConnectionProfileStrategyOverrideAdProvisioningGoogleWorkspaceArrayOutput() GetConnectionProfileStrategyOverrideAdProvisioningGoogleWorkspaceArrayOutput
+	ToGetConnectionProfileStrategyOverrideAdProvisioningGoogleWorkspaceArrayOutputWithContext(context.Context) GetConnectionProfileStrategyOverrideAdProvisioningGoogleWorkspaceArrayOutput
+}
+
+type GetConnectionProfileStrategyOverrideAdProvisioningGoogleWorkspaceArray []GetConnectionProfileStrategyOverrideAdProvisioningGoogleWorkspaceInput
+
+func (GetConnectionProfileStrategyOverrideAdProvisioningGoogleWorkspaceArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetConnectionProfileStrategyOverrideAdProvisioningGoogleWorkspace)(nil)).Elem()
+}
+
+func (i GetConnectionProfileStrategyOverrideAdProvisioningGoogleWorkspaceArray) ToGetConnectionProfileStrategyOverrideAdProvisioningGoogleWorkspaceArrayOutput() GetConnectionProfileStrategyOverrideAdProvisioningGoogleWorkspaceArrayOutput {
+	return i.ToGetConnectionProfileStrategyOverrideAdProvisioningGoogleWorkspaceArrayOutputWithContext(context.Background())
+}
+
+func (i GetConnectionProfileStrategyOverrideAdProvisioningGoogleWorkspaceArray) ToGetConnectionProfileStrategyOverrideAdProvisioningGoogleWorkspaceArrayOutputWithContext(ctx context.Context) GetConnectionProfileStrategyOverrideAdProvisioningGoogleWorkspaceArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetConnectionProfileStrategyOverrideAdProvisioningGoogleWorkspaceArrayOutput)
+}
+
+type GetConnectionProfileStrategyOverrideAdProvisioningGoogleWorkspaceOutput struct{ *pulumi.OutputState }
+
+func (GetConnectionProfileStrategyOverrideAdProvisioningGoogleWorkspaceOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetConnectionProfileStrategyOverrideAdProvisioningGoogleWorkspace)(nil)).Elem()
+}
+
+func (o GetConnectionProfileStrategyOverrideAdProvisioningGoogleWorkspaceOutput) ToGetConnectionProfileStrategyOverrideAdProvisioningGoogleWorkspaceOutput() GetConnectionProfileStrategyOverrideAdProvisioningGoogleWorkspaceOutput {
+	return o
+}
+
+func (o GetConnectionProfileStrategyOverrideAdProvisioningGoogleWorkspaceOutput) ToGetConnectionProfileStrategyOverrideAdProvisioningGoogleWorkspaceOutputWithContext(ctx context.Context) GetConnectionProfileStrategyOverrideAdProvisioningGoogleWorkspaceOutput {
+	return o
+}
+
+// Whether to sync the users of Google Workspace.
+func (o GetConnectionProfileStrategyOverrideAdProvisioningGoogleWorkspaceOutput) SyncUsers() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetConnectionProfileStrategyOverrideAdProvisioningGoogleWorkspace) bool { return v.SyncUsers }).(pulumi.BoolOutput)
+}
+
+type GetConnectionProfileStrategyOverrideAdProvisioningGoogleWorkspaceArrayOutput struct{ *pulumi.OutputState }
+
+func (GetConnectionProfileStrategyOverrideAdProvisioningGoogleWorkspaceArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetConnectionProfileStrategyOverrideAdProvisioningGoogleWorkspace)(nil)).Elem()
+}
+
+func (o GetConnectionProfileStrategyOverrideAdProvisioningGoogleWorkspaceArrayOutput) ToGetConnectionProfileStrategyOverrideAdProvisioningGoogleWorkspaceArrayOutput() GetConnectionProfileStrategyOverrideAdProvisioningGoogleWorkspaceArrayOutput {
+	return o
+}
+
+func (o GetConnectionProfileStrategyOverrideAdProvisioningGoogleWorkspaceArrayOutput) ToGetConnectionProfileStrategyOverrideAdProvisioningGoogleWorkspaceArrayOutputWithContext(ctx context.Context) GetConnectionProfileStrategyOverrideAdProvisioningGoogleWorkspaceArrayOutput {
+	return o
+}
+
+func (o GetConnectionProfileStrategyOverrideAdProvisioningGoogleWorkspaceArrayOutput) Index(i pulumi.IntInput) GetConnectionProfileStrategyOverrideAdProvisioningGoogleWorkspaceOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetConnectionProfileStrategyOverrideAdProvisioningGoogleWorkspace {
+		return vs[0].([]GetConnectionProfileStrategyOverrideAdProvisioningGoogleWorkspace)[vs[1].(int)]
+	}).(GetConnectionProfileStrategyOverrideAdProvisioningGoogleWorkspaceOutput)
+}
+
+type GetConnectionProfileStrategyOverrideAdProvisioningScim struct {
+	// The settings of the SCIM tokens.
+	Tokens []GetConnectionProfileStrategyOverrideAdProvisioningScimToken `pulumi:"tokens"`
+}
+
+// GetConnectionProfileStrategyOverrideAdProvisioningScimInput is an input type that accepts GetConnectionProfileStrategyOverrideAdProvisioningScimArgs and GetConnectionProfileStrategyOverrideAdProvisioningScimOutput values.
+// You can construct a concrete instance of `GetConnectionProfileStrategyOverrideAdProvisioningScimInput` via:
+//
+//	GetConnectionProfileStrategyOverrideAdProvisioningScimArgs{...}
+type GetConnectionProfileStrategyOverrideAdProvisioningScimInput interface {
+	pulumi.Input
+
+	ToGetConnectionProfileStrategyOverrideAdProvisioningScimOutput() GetConnectionProfileStrategyOverrideAdProvisioningScimOutput
+	ToGetConnectionProfileStrategyOverrideAdProvisioningScimOutputWithContext(context.Context) GetConnectionProfileStrategyOverrideAdProvisioningScimOutput
+}
+
+type GetConnectionProfileStrategyOverrideAdProvisioningScimArgs struct {
+	// The settings of the SCIM tokens.
+	Tokens GetConnectionProfileStrategyOverrideAdProvisioningScimTokenArrayInput `pulumi:"tokens"`
+}
+
+func (GetConnectionProfileStrategyOverrideAdProvisioningScimArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetConnectionProfileStrategyOverrideAdProvisioningScim)(nil)).Elem()
+}
+
+func (i GetConnectionProfileStrategyOverrideAdProvisioningScimArgs) ToGetConnectionProfileStrategyOverrideAdProvisioningScimOutput() GetConnectionProfileStrategyOverrideAdProvisioningScimOutput {
+	return i.ToGetConnectionProfileStrategyOverrideAdProvisioningScimOutputWithContext(context.Background())
+}
+
+func (i GetConnectionProfileStrategyOverrideAdProvisioningScimArgs) ToGetConnectionProfileStrategyOverrideAdProvisioningScimOutputWithContext(ctx context.Context) GetConnectionProfileStrategyOverrideAdProvisioningScimOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetConnectionProfileStrategyOverrideAdProvisioningScimOutput)
+}
+
+// GetConnectionProfileStrategyOverrideAdProvisioningScimArrayInput is an input type that accepts GetConnectionProfileStrategyOverrideAdProvisioningScimArray and GetConnectionProfileStrategyOverrideAdProvisioningScimArrayOutput values.
+// You can construct a concrete instance of `GetConnectionProfileStrategyOverrideAdProvisioningScimArrayInput` via:
+//
+//	GetConnectionProfileStrategyOverrideAdProvisioningScimArray{ GetConnectionProfileStrategyOverrideAdProvisioningScimArgs{...} }
+type GetConnectionProfileStrategyOverrideAdProvisioningScimArrayInput interface {
+	pulumi.Input
+
+	ToGetConnectionProfileStrategyOverrideAdProvisioningScimArrayOutput() GetConnectionProfileStrategyOverrideAdProvisioningScimArrayOutput
+	ToGetConnectionProfileStrategyOverrideAdProvisioningScimArrayOutputWithContext(context.Context) GetConnectionProfileStrategyOverrideAdProvisioningScimArrayOutput
+}
+
+type GetConnectionProfileStrategyOverrideAdProvisioningScimArray []GetConnectionProfileStrategyOverrideAdProvisioningScimInput
+
+func (GetConnectionProfileStrategyOverrideAdProvisioningScimArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetConnectionProfileStrategyOverrideAdProvisioningScim)(nil)).Elem()
+}
+
+func (i GetConnectionProfileStrategyOverrideAdProvisioningScimArray) ToGetConnectionProfileStrategyOverrideAdProvisioningScimArrayOutput() GetConnectionProfileStrategyOverrideAdProvisioningScimArrayOutput {
+	return i.ToGetConnectionProfileStrategyOverrideAdProvisioningScimArrayOutputWithContext(context.Background())
+}
+
+func (i GetConnectionProfileStrategyOverrideAdProvisioningScimArray) ToGetConnectionProfileStrategyOverrideAdProvisioningScimArrayOutputWithContext(ctx context.Context) GetConnectionProfileStrategyOverrideAdProvisioningScimArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetConnectionProfileStrategyOverrideAdProvisioningScimArrayOutput)
+}
+
+type GetConnectionProfileStrategyOverrideAdProvisioningScimOutput struct{ *pulumi.OutputState }
+
+func (GetConnectionProfileStrategyOverrideAdProvisioningScimOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetConnectionProfileStrategyOverrideAdProvisioningScim)(nil)).Elem()
+}
+
+func (o GetConnectionProfileStrategyOverrideAdProvisioningScimOutput) ToGetConnectionProfileStrategyOverrideAdProvisioningScimOutput() GetConnectionProfileStrategyOverrideAdProvisioningScimOutput {
+	return o
+}
+
+func (o GetConnectionProfileStrategyOverrideAdProvisioningScimOutput) ToGetConnectionProfileStrategyOverrideAdProvisioningScimOutputWithContext(ctx context.Context) GetConnectionProfileStrategyOverrideAdProvisioningScimOutput {
+	return o
+}
+
+// The settings of the SCIM tokens.
+func (o GetConnectionProfileStrategyOverrideAdProvisioningScimOutput) Tokens() GetConnectionProfileStrategyOverrideAdProvisioningScimTokenArrayOutput {
+	return o.ApplyT(func(v GetConnectionProfileStrategyOverrideAdProvisioningScim) []GetConnectionProfileStrategyOverrideAdProvisioningScimToken {
+		return v.Tokens
+	}).(GetConnectionProfileStrategyOverrideAdProvisioningScimTokenArrayOutput)
+}
+
+type GetConnectionProfileStrategyOverrideAdProvisioningScimArrayOutput struct{ *pulumi.OutputState }
+
+func (GetConnectionProfileStrategyOverrideAdProvisioningScimArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetConnectionProfileStrategyOverrideAdProvisioningScim)(nil)).Elem()
+}
+
+func (o GetConnectionProfileStrategyOverrideAdProvisioningScimArrayOutput) ToGetConnectionProfileStrategyOverrideAdProvisioningScimArrayOutput() GetConnectionProfileStrategyOverrideAdProvisioningScimArrayOutput {
+	return o
+}
+
+func (o GetConnectionProfileStrategyOverrideAdProvisioningScimArrayOutput) ToGetConnectionProfileStrategyOverrideAdProvisioningScimArrayOutputWithContext(ctx context.Context) GetConnectionProfileStrategyOverrideAdProvisioningScimArrayOutput {
+	return o
+}
+
+func (o GetConnectionProfileStrategyOverrideAdProvisioningScimArrayOutput) Index(i pulumi.IntInput) GetConnectionProfileStrategyOverrideAdProvisioningScimOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetConnectionProfileStrategyOverrideAdProvisioningScim {
+		return vs[0].([]GetConnectionProfileStrategyOverrideAdProvisioningScim)[vs[1].(int)]
+	}).(GetConnectionProfileStrategyOverrideAdProvisioningScimOutput)
+}
+
+type GetConnectionProfileStrategyOverrideAdProvisioningScimToken struct {
+	// The default expiry of the SCIM tokens, in seconds. The minimum is 900.
+	DefaultExpiry int `pulumi:"defaultExpiry"`
+	// The maximum expiry of the SCIM tokens, in seconds. The minimum is 900.
+	MaxAllowedExpiry int `pulumi:"maxAllowedExpiry"`
+	// The scopes that the SCIM tokens get. Possible values: `get:users`, `post:users`, `patch:users`, `delete:users`, `put:users`.
+	Scopes []string `pulumi:"scopes"`
+}
+
+// GetConnectionProfileStrategyOverrideAdProvisioningScimTokenInput is an input type that accepts GetConnectionProfileStrategyOverrideAdProvisioningScimTokenArgs and GetConnectionProfileStrategyOverrideAdProvisioningScimTokenOutput values.
+// You can construct a concrete instance of `GetConnectionProfileStrategyOverrideAdProvisioningScimTokenInput` via:
+//
+//	GetConnectionProfileStrategyOverrideAdProvisioningScimTokenArgs{...}
+type GetConnectionProfileStrategyOverrideAdProvisioningScimTokenInput interface {
+	pulumi.Input
+
+	ToGetConnectionProfileStrategyOverrideAdProvisioningScimTokenOutput() GetConnectionProfileStrategyOverrideAdProvisioningScimTokenOutput
+	ToGetConnectionProfileStrategyOverrideAdProvisioningScimTokenOutputWithContext(context.Context) GetConnectionProfileStrategyOverrideAdProvisioningScimTokenOutput
+}
+
+type GetConnectionProfileStrategyOverrideAdProvisioningScimTokenArgs struct {
+	// The default expiry of the SCIM tokens, in seconds. The minimum is 900.
+	DefaultExpiry pulumi.IntInput `pulumi:"defaultExpiry"`
+	// The maximum expiry of the SCIM tokens, in seconds. The minimum is 900.
+	MaxAllowedExpiry pulumi.IntInput `pulumi:"maxAllowedExpiry"`
+	// The scopes that the SCIM tokens get. Possible values: `get:users`, `post:users`, `patch:users`, `delete:users`, `put:users`.
+	Scopes pulumi.StringArrayInput `pulumi:"scopes"`
+}
+
+func (GetConnectionProfileStrategyOverrideAdProvisioningScimTokenArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetConnectionProfileStrategyOverrideAdProvisioningScimToken)(nil)).Elem()
+}
+
+func (i GetConnectionProfileStrategyOverrideAdProvisioningScimTokenArgs) ToGetConnectionProfileStrategyOverrideAdProvisioningScimTokenOutput() GetConnectionProfileStrategyOverrideAdProvisioningScimTokenOutput {
+	return i.ToGetConnectionProfileStrategyOverrideAdProvisioningScimTokenOutputWithContext(context.Background())
+}
+
+func (i GetConnectionProfileStrategyOverrideAdProvisioningScimTokenArgs) ToGetConnectionProfileStrategyOverrideAdProvisioningScimTokenOutputWithContext(ctx context.Context) GetConnectionProfileStrategyOverrideAdProvisioningScimTokenOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetConnectionProfileStrategyOverrideAdProvisioningScimTokenOutput)
+}
+
+// GetConnectionProfileStrategyOverrideAdProvisioningScimTokenArrayInput is an input type that accepts GetConnectionProfileStrategyOverrideAdProvisioningScimTokenArray and GetConnectionProfileStrategyOverrideAdProvisioningScimTokenArrayOutput values.
+// You can construct a concrete instance of `GetConnectionProfileStrategyOverrideAdProvisioningScimTokenArrayInput` via:
+//
+//	GetConnectionProfileStrategyOverrideAdProvisioningScimTokenArray{ GetConnectionProfileStrategyOverrideAdProvisioningScimTokenArgs{...} }
+type GetConnectionProfileStrategyOverrideAdProvisioningScimTokenArrayInput interface {
+	pulumi.Input
+
+	ToGetConnectionProfileStrategyOverrideAdProvisioningScimTokenArrayOutput() GetConnectionProfileStrategyOverrideAdProvisioningScimTokenArrayOutput
+	ToGetConnectionProfileStrategyOverrideAdProvisioningScimTokenArrayOutputWithContext(context.Context) GetConnectionProfileStrategyOverrideAdProvisioningScimTokenArrayOutput
+}
+
+type GetConnectionProfileStrategyOverrideAdProvisioningScimTokenArray []GetConnectionProfileStrategyOverrideAdProvisioningScimTokenInput
+
+func (GetConnectionProfileStrategyOverrideAdProvisioningScimTokenArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetConnectionProfileStrategyOverrideAdProvisioningScimToken)(nil)).Elem()
+}
+
+func (i GetConnectionProfileStrategyOverrideAdProvisioningScimTokenArray) ToGetConnectionProfileStrategyOverrideAdProvisioningScimTokenArrayOutput() GetConnectionProfileStrategyOverrideAdProvisioningScimTokenArrayOutput {
+	return i.ToGetConnectionProfileStrategyOverrideAdProvisioningScimTokenArrayOutputWithContext(context.Background())
+}
+
+func (i GetConnectionProfileStrategyOverrideAdProvisioningScimTokenArray) ToGetConnectionProfileStrategyOverrideAdProvisioningScimTokenArrayOutputWithContext(ctx context.Context) GetConnectionProfileStrategyOverrideAdProvisioningScimTokenArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetConnectionProfileStrategyOverrideAdProvisioningScimTokenArrayOutput)
+}
+
+type GetConnectionProfileStrategyOverrideAdProvisioningScimTokenOutput struct{ *pulumi.OutputState }
+
+func (GetConnectionProfileStrategyOverrideAdProvisioningScimTokenOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetConnectionProfileStrategyOverrideAdProvisioningScimToken)(nil)).Elem()
+}
+
+func (o GetConnectionProfileStrategyOverrideAdProvisioningScimTokenOutput) ToGetConnectionProfileStrategyOverrideAdProvisioningScimTokenOutput() GetConnectionProfileStrategyOverrideAdProvisioningScimTokenOutput {
+	return o
+}
+
+func (o GetConnectionProfileStrategyOverrideAdProvisioningScimTokenOutput) ToGetConnectionProfileStrategyOverrideAdProvisioningScimTokenOutputWithContext(ctx context.Context) GetConnectionProfileStrategyOverrideAdProvisioningScimTokenOutput {
+	return o
+}
+
+// The default expiry of the SCIM tokens, in seconds. The minimum is 900.
+func (o GetConnectionProfileStrategyOverrideAdProvisioningScimTokenOutput) DefaultExpiry() pulumi.IntOutput {
+	return o.ApplyT(func(v GetConnectionProfileStrategyOverrideAdProvisioningScimToken) int { return v.DefaultExpiry }).(pulumi.IntOutput)
+}
+
+// The maximum expiry of the SCIM tokens, in seconds. The minimum is 900.
+func (o GetConnectionProfileStrategyOverrideAdProvisioningScimTokenOutput) MaxAllowedExpiry() pulumi.IntOutput {
+	return o.ApplyT(func(v GetConnectionProfileStrategyOverrideAdProvisioningScimToken) int { return v.MaxAllowedExpiry }).(pulumi.IntOutput)
+}
+
+// The scopes that the SCIM tokens get. Possible values: `get:users`, `post:users`, `patch:users`, `delete:users`, `put:users`.
+func (o GetConnectionProfileStrategyOverrideAdProvisioningScimTokenOutput) Scopes() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GetConnectionProfileStrategyOverrideAdProvisioningScimToken) []string { return v.Scopes }).(pulumi.StringArrayOutput)
+}
+
+type GetConnectionProfileStrategyOverrideAdProvisioningScimTokenArrayOutput struct{ *pulumi.OutputState }
+
+func (GetConnectionProfileStrategyOverrideAdProvisioningScimTokenArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetConnectionProfileStrategyOverrideAdProvisioningScimToken)(nil)).Elem()
+}
+
+func (o GetConnectionProfileStrategyOverrideAdProvisioningScimTokenArrayOutput) ToGetConnectionProfileStrategyOverrideAdProvisioningScimTokenArrayOutput() GetConnectionProfileStrategyOverrideAdProvisioningScimTokenArrayOutput {
+	return o
+}
+
+func (o GetConnectionProfileStrategyOverrideAdProvisioningScimTokenArrayOutput) ToGetConnectionProfileStrategyOverrideAdProvisioningScimTokenArrayOutputWithContext(ctx context.Context) GetConnectionProfileStrategyOverrideAdProvisioningScimTokenArrayOutput {
+	return o
+}
+
+func (o GetConnectionProfileStrategyOverrideAdProvisioningScimTokenArrayOutput) Index(i pulumi.IntInput) GetConnectionProfileStrategyOverrideAdProvisioningScimTokenOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetConnectionProfileStrategyOverrideAdProvisioningScimToken {
+		return vs[0].([]GetConnectionProfileStrategyOverrideAdProvisioningScimToken)[vs[1].(int)]
+	}).(GetConnectionProfileStrategyOverrideAdProvisioningScimTokenOutput)
+}
+
 type GetConnectionProfileStrategyOverrideAdfs struct {
 	// Connection config for the strategy override.
 	ConnectionConfig GetConnectionProfileStrategyOverrideAdfsConnectionConfig `pulumi:"connectionConfig"`
-	// Enabled features for the strategy override.
+	// Enabled features for the strategy override. Possible values: `scim`, `universalLogout`, `directorySync`.
 	EnabledFeatures []string `pulumi:"enabledFeatures"`
+	// The provisioning settings for the strategy override. An empty block is sent as an empty object.
+	Provisionings []GetConnectionProfileStrategyOverrideAdfsProvisioning `pulumi:"provisionings"`
 }
 
 // GetConnectionProfileStrategyOverrideAdfsInput is an input type that accepts GetConnectionProfileStrategyOverrideAdfsArgs and GetConnectionProfileStrategyOverrideAdfsOutput values.
@@ -12112,8 +18054,10 @@ type GetConnectionProfileStrategyOverrideAdfsInput interface {
 type GetConnectionProfileStrategyOverrideAdfsArgs struct {
 	// Connection config for the strategy override.
 	ConnectionConfig GetConnectionProfileStrategyOverrideAdfsConnectionConfigInput `pulumi:"connectionConfig"`
-	// Enabled features for the strategy override.
+	// Enabled features for the strategy override. Possible values: `scim`, `universalLogout`, `directorySync`.
 	EnabledFeatures pulumi.StringArrayInput `pulumi:"enabledFeatures"`
+	// The provisioning settings for the strategy override. An empty block is sent as an empty object.
+	Provisionings GetConnectionProfileStrategyOverrideAdfsProvisioningArrayInput `pulumi:"provisionings"`
 }
 
 func (GetConnectionProfileStrategyOverrideAdfsArgs) ElementType() reflect.Type {
@@ -12149,9 +18093,16 @@ func (o GetConnectionProfileStrategyOverrideAdfsOutput) ConnectionConfig() GetCo
 	}).(GetConnectionProfileStrategyOverrideAdfsConnectionConfigOutput)
 }
 
-// Enabled features for the strategy override.
+// Enabled features for the strategy override. Possible values: `scim`, `universalLogout`, `directorySync`.
 func (o GetConnectionProfileStrategyOverrideAdfsOutput) EnabledFeatures() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetConnectionProfileStrategyOverrideAdfs) []string { return v.EnabledFeatures }).(pulumi.StringArrayOutput)
+}
+
+// The provisioning settings for the strategy override. An empty block is sent as an empty object.
+func (o GetConnectionProfileStrategyOverrideAdfsOutput) Provisionings() GetConnectionProfileStrategyOverrideAdfsProvisioningArrayOutput {
+	return o.ApplyT(func(v GetConnectionProfileStrategyOverrideAdfs) []GetConnectionProfileStrategyOverrideAdfsProvisioning {
+		return v.Provisionings
+	}).(GetConnectionProfileStrategyOverrideAdfsProvisioningArrayOutput)
 }
 
 type GetConnectionProfileStrategyOverrideAdfsConnectionConfig struct {
@@ -12197,11 +18148,434 @@ func (o GetConnectionProfileStrategyOverrideAdfsConnectionConfigOutput) ToGetCon
 	return o
 }
 
+type GetConnectionProfileStrategyOverrideAdfsProvisioning struct {
+	// The Google Workspace provisioning settings.
+	GoogleWorkspaces []GetConnectionProfileStrategyOverrideAdfsProvisioningGoogleWorkspace `pulumi:"googleWorkspaces"`
+	// The SCIM provisioning settings.
+	Scims []GetConnectionProfileStrategyOverrideAdfsProvisioningScim `pulumi:"scims"`
+}
+
+// GetConnectionProfileStrategyOverrideAdfsProvisioningInput is an input type that accepts GetConnectionProfileStrategyOverrideAdfsProvisioningArgs and GetConnectionProfileStrategyOverrideAdfsProvisioningOutput values.
+// You can construct a concrete instance of `GetConnectionProfileStrategyOverrideAdfsProvisioningInput` via:
+//
+//	GetConnectionProfileStrategyOverrideAdfsProvisioningArgs{...}
+type GetConnectionProfileStrategyOverrideAdfsProvisioningInput interface {
+	pulumi.Input
+
+	ToGetConnectionProfileStrategyOverrideAdfsProvisioningOutput() GetConnectionProfileStrategyOverrideAdfsProvisioningOutput
+	ToGetConnectionProfileStrategyOverrideAdfsProvisioningOutputWithContext(context.Context) GetConnectionProfileStrategyOverrideAdfsProvisioningOutput
+}
+
+type GetConnectionProfileStrategyOverrideAdfsProvisioningArgs struct {
+	// The Google Workspace provisioning settings.
+	GoogleWorkspaces GetConnectionProfileStrategyOverrideAdfsProvisioningGoogleWorkspaceArrayInput `pulumi:"googleWorkspaces"`
+	// The SCIM provisioning settings.
+	Scims GetConnectionProfileStrategyOverrideAdfsProvisioningScimArrayInput `pulumi:"scims"`
+}
+
+func (GetConnectionProfileStrategyOverrideAdfsProvisioningArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetConnectionProfileStrategyOverrideAdfsProvisioning)(nil)).Elem()
+}
+
+func (i GetConnectionProfileStrategyOverrideAdfsProvisioningArgs) ToGetConnectionProfileStrategyOverrideAdfsProvisioningOutput() GetConnectionProfileStrategyOverrideAdfsProvisioningOutput {
+	return i.ToGetConnectionProfileStrategyOverrideAdfsProvisioningOutputWithContext(context.Background())
+}
+
+func (i GetConnectionProfileStrategyOverrideAdfsProvisioningArgs) ToGetConnectionProfileStrategyOverrideAdfsProvisioningOutputWithContext(ctx context.Context) GetConnectionProfileStrategyOverrideAdfsProvisioningOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetConnectionProfileStrategyOverrideAdfsProvisioningOutput)
+}
+
+// GetConnectionProfileStrategyOverrideAdfsProvisioningArrayInput is an input type that accepts GetConnectionProfileStrategyOverrideAdfsProvisioningArray and GetConnectionProfileStrategyOverrideAdfsProvisioningArrayOutput values.
+// You can construct a concrete instance of `GetConnectionProfileStrategyOverrideAdfsProvisioningArrayInput` via:
+//
+//	GetConnectionProfileStrategyOverrideAdfsProvisioningArray{ GetConnectionProfileStrategyOverrideAdfsProvisioningArgs{...} }
+type GetConnectionProfileStrategyOverrideAdfsProvisioningArrayInput interface {
+	pulumi.Input
+
+	ToGetConnectionProfileStrategyOverrideAdfsProvisioningArrayOutput() GetConnectionProfileStrategyOverrideAdfsProvisioningArrayOutput
+	ToGetConnectionProfileStrategyOverrideAdfsProvisioningArrayOutputWithContext(context.Context) GetConnectionProfileStrategyOverrideAdfsProvisioningArrayOutput
+}
+
+type GetConnectionProfileStrategyOverrideAdfsProvisioningArray []GetConnectionProfileStrategyOverrideAdfsProvisioningInput
+
+func (GetConnectionProfileStrategyOverrideAdfsProvisioningArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetConnectionProfileStrategyOverrideAdfsProvisioning)(nil)).Elem()
+}
+
+func (i GetConnectionProfileStrategyOverrideAdfsProvisioningArray) ToGetConnectionProfileStrategyOverrideAdfsProvisioningArrayOutput() GetConnectionProfileStrategyOverrideAdfsProvisioningArrayOutput {
+	return i.ToGetConnectionProfileStrategyOverrideAdfsProvisioningArrayOutputWithContext(context.Background())
+}
+
+func (i GetConnectionProfileStrategyOverrideAdfsProvisioningArray) ToGetConnectionProfileStrategyOverrideAdfsProvisioningArrayOutputWithContext(ctx context.Context) GetConnectionProfileStrategyOverrideAdfsProvisioningArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetConnectionProfileStrategyOverrideAdfsProvisioningArrayOutput)
+}
+
+type GetConnectionProfileStrategyOverrideAdfsProvisioningOutput struct{ *pulumi.OutputState }
+
+func (GetConnectionProfileStrategyOverrideAdfsProvisioningOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetConnectionProfileStrategyOverrideAdfsProvisioning)(nil)).Elem()
+}
+
+func (o GetConnectionProfileStrategyOverrideAdfsProvisioningOutput) ToGetConnectionProfileStrategyOverrideAdfsProvisioningOutput() GetConnectionProfileStrategyOverrideAdfsProvisioningOutput {
+	return o
+}
+
+func (o GetConnectionProfileStrategyOverrideAdfsProvisioningOutput) ToGetConnectionProfileStrategyOverrideAdfsProvisioningOutputWithContext(ctx context.Context) GetConnectionProfileStrategyOverrideAdfsProvisioningOutput {
+	return o
+}
+
+// The Google Workspace provisioning settings.
+func (o GetConnectionProfileStrategyOverrideAdfsProvisioningOutput) GoogleWorkspaces() GetConnectionProfileStrategyOverrideAdfsProvisioningGoogleWorkspaceArrayOutput {
+	return o.ApplyT(func(v GetConnectionProfileStrategyOverrideAdfsProvisioning) []GetConnectionProfileStrategyOverrideAdfsProvisioningGoogleWorkspace {
+		return v.GoogleWorkspaces
+	}).(GetConnectionProfileStrategyOverrideAdfsProvisioningGoogleWorkspaceArrayOutput)
+}
+
+// The SCIM provisioning settings.
+func (o GetConnectionProfileStrategyOverrideAdfsProvisioningOutput) Scims() GetConnectionProfileStrategyOverrideAdfsProvisioningScimArrayOutput {
+	return o.ApplyT(func(v GetConnectionProfileStrategyOverrideAdfsProvisioning) []GetConnectionProfileStrategyOverrideAdfsProvisioningScim {
+		return v.Scims
+	}).(GetConnectionProfileStrategyOverrideAdfsProvisioningScimArrayOutput)
+}
+
+type GetConnectionProfileStrategyOverrideAdfsProvisioningArrayOutput struct{ *pulumi.OutputState }
+
+func (GetConnectionProfileStrategyOverrideAdfsProvisioningArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetConnectionProfileStrategyOverrideAdfsProvisioning)(nil)).Elem()
+}
+
+func (o GetConnectionProfileStrategyOverrideAdfsProvisioningArrayOutput) ToGetConnectionProfileStrategyOverrideAdfsProvisioningArrayOutput() GetConnectionProfileStrategyOverrideAdfsProvisioningArrayOutput {
+	return o
+}
+
+func (o GetConnectionProfileStrategyOverrideAdfsProvisioningArrayOutput) ToGetConnectionProfileStrategyOverrideAdfsProvisioningArrayOutputWithContext(ctx context.Context) GetConnectionProfileStrategyOverrideAdfsProvisioningArrayOutput {
+	return o
+}
+
+func (o GetConnectionProfileStrategyOverrideAdfsProvisioningArrayOutput) Index(i pulumi.IntInput) GetConnectionProfileStrategyOverrideAdfsProvisioningOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetConnectionProfileStrategyOverrideAdfsProvisioning {
+		return vs[0].([]GetConnectionProfileStrategyOverrideAdfsProvisioning)[vs[1].(int)]
+	}).(GetConnectionProfileStrategyOverrideAdfsProvisioningOutput)
+}
+
+type GetConnectionProfileStrategyOverrideAdfsProvisioningGoogleWorkspace struct {
+	// Whether to sync the users of Google Workspace.
+	SyncUsers bool `pulumi:"syncUsers"`
+}
+
+// GetConnectionProfileStrategyOverrideAdfsProvisioningGoogleWorkspaceInput is an input type that accepts GetConnectionProfileStrategyOverrideAdfsProvisioningGoogleWorkspaceArgs and GetConnectionProfileStrategyOverrideAdfsProvisioningGoogleWorkspaceOutput values.
+// You can construct a concrete instance of `GetConnectionProfileStrategyOverrideAdfsProvisioningGoogleWorkspaceInput` via:
+//
+//	GetConnectionProfileStrategyOverrideAdfsProvisioningGoogleWorkspaceArgs{...}
+type GetConnectionProfileStrategyOverrideAdfsProvisioningGoogleWorkspaceInput interface {
+	pulumi.Input
+
+	ToGetConnectionProfileStrategyOverrideAdfsProvisioningGoogleWorkspaceOutput() GetConnectionProfileStrategyOverrideAdfsProvisioningGoogleWorkspaceOutput
+	ToGetConnectionProfileStrategyOverrideAdfsProvisioningGoogleWorkspaceOutputWithContext(context.Context) GetConnectionProfileStrategyOverrideAdfsProvisioningGoogleWorkspaceOutput
+}
+
+type GetConnectionProfileStrategyOverrideAdfsProvisioningGoogleWorkspaceArgs struct {
+	// Whether to sync the users of Google Workspace.
+	SyncUsers pulumi.BoolInput `pulumi:"syncUsers"`
+}
+
+func (GetConnectionProfileStrategyOverrideAdfsProvisioningGoogleWorkspaceArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetConnectionProfileStrategyOverrideAdfsProvisioningGoogleWorkspace)(nil)).Elem()
+}
+
+func (i GetConnectionProfileStrategyOverrideAdfsProvisioningGoogleWorkspaceArgs) ToGetConnectionProfileStrategyOverrideAdfsProvisioningGoogleWorkspaceOutput() GetConnectionProfileStrategyOverrideAdfsProvisioningGoogleWorkspaceOutput {
+	return i.ToGetConnectionProfileStrategyOverrideAdfsProvisioningGoogleWorkspaceOutputWithContext(context.Background())
+}
+
+func (i GetConnectionProfileStrategyOverrideAdfsProvisioningGoogleWorkspaceArgs) ToGetConnectionProfileStrategyOverrideAdfsProvisioningGoogleWorkspaceOutputWithContext(ctx context.Context) GetConnectionProfileStrategyOverrideAdfsProvisioningGoogleWorkspaceOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetConnectionProfileStrategyOverrideAdfsProvisioningGoogleWorkspaceOutput)
+}
+
+// GetConnectionProfileStrategyOverrideAdfsProvisioningGoogleWorkspaceArrayInput is an input type that accepts GetConnectionProfileStrategyOverrideAdfsProvisioningGoogleWorkspaceArray and GetConnectionProfileStrategyOverrideAdfsProvisioningGoogleWorkspaceArrayOutput values.
+// You can construct a concrete instance of `GetConnectionProfileStrategyOverrideAdfsProvisioningGoogleWorkspaceArrayInput` via:
+//
+//	GetConnectionProfileStrategyOverrideAdfsProvisioningGoogleWorkspaceArray{ GetConnectionProfileStrategyOverrideAdfsProvisioningGoogleWorkspaceArgs{...} }
+type GetConnectionProfileStrategyOverrideAdfsProvisioningGoogleWorkspaceArrayInput interface {
+	pulumi.Input
+
+	ToGetConnectionProfileStrategyOverrideAdfsProvisioningGoogleWorkspaceArrayOutput() GetConnectionProfileStrategyOverrideAdfsProvisioningGoogleWorkspaceArrayOutput
+	ToGetConnectionProfileStrategyOverrideAdfsProvisioningGoogleWorkspaceArrayOutputWithContext(context.Context) GetConnectionProfileStrategyOverrideAdfsProvisioningGoogleWorkspaceArrayOutput
+}
+
+type GetConnectionProfileStrategyOverrideAdfsProvisioningGoogleWorkspaceArray []GetConnectionProfileStrategyOverrideAdfsProvisioningGoogleWorkspaceInput
+
+func (GetConnectionProfileStrategyOverrideAdfsProvisioningGoogleWorkspaceArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetConnectionProfileStrategyOverrideAdfsProvisioningGoogleWorkspace)(nil)).Elem()
+}
+
+func (i GetConnectionProfileStrategyOverrideAdfsProvisioningGoogleWorkspaceArray) ToGetConnectionProfileStrategyOverrideAdfsProvisioningGoogleWorkspaceArrayOutput() GetConnectionProfileStrategyOverrideAdfsProvisioningGoogleWorkspaceArrayOutput {
+	return i.ToGetConnectionProfileStrategyOverrideAdfsProvisioningGoogleWorkspaceArrayOutputWithContext(context.Background())
+}
+
+func (i GetConnectionProfileStrategyOverrideAdfsProvisioningGoogleWorkspaceArray) ToGetConnectionProfileStrategyOverrideAdfsProvisioningGoogleWorkspaceArrayOutputWithContext(ctx context.Context) GetConnectionProfileStrategyOverrideAdfsProvisioningGoogleWorkspaceArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetConnectionProfileStrategyOverrideAdfsProvisioningGoogleWorkspaceArrayOutput)
+}
+
+type GetConnectionProfileStrategyOverrideAdfsProvisioningGoogleWorkspaceOutput struct{ *pulumi.OutputState }
+
+func (GetConnectionProfileStrategyOverrideAdfsProvisioningGoogleWorkspaceOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetConnectionProfileStrategyOverrideAdfsProvisioningGoogleWorkspace)(nil)).Elem()
+}
+
+func (o GetConnectionProfileStrategyOverrideAdfsProvisioningGoogleWorkspaceOutput) ToGetConnectionProfileStrategyOverrideAdfsProvisioningGoogleWorkspaceOutput() GetConnectionProfileStrategyOverrideAdfsProvisioningGoogleWorkspaceOutput {
+	return o
+}
+
+func (o GetConnectionProfileStrategyOverrideAdfsProvisioningGoogleWorkspaceOutput) ToGetConnectionProfileStrategyOverrideAdfsProvisioningGoogleWorkspaceOutputWithContext(ctx context.Context) GetConnectionProfileStrategyOverrideAdfsProvisioningGoogleWorkspaceOutput {
+	return o
+}
+
+// Whether to sync the users of Google Workspace.
+func (o GetConnectionProfileStrategyOverrideAdfsProvisioningGoogleWorkspaceOutput) SyncUsers() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetConnectionProfileStrategyOverrideAdfsProvisioningGoogleWorkspace) bool { return v.SyncUsers }).(pulumi.BoolOutput)
+}
+
+type GetConnectionProfileStrategyOverrideAdfsProvisioningGoogleWorkspaceArrayOutput struct{ *pulumi.OutputState }
+
+func (GetConnectionProfileStrategyOverrideAdfsProvisioningGoogleWorkspaceArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetConnectionProfileStrategyOverrideAdfsProvisioningGoogleWorkspace)(nil)).Elem()
+}
+
+func (o GetConnectionProfileStrategyOverrideAdfsProvisioningGoogleWorkspaceArrayOutput) ToGetConnectionProfileStrategyOverrideAdfsProvisioningGoogleWorkspaceArrayOutput() GetConnectionProfileStrategyOverrideAdfsProvisioningGoogleWorkspaceArrayOutput {
+	return o
+}
+
+func (o GetConnectionProfileStrategyOverrideAdfsProvisioningGoogleWorkspaceArrayOutput) ToGetConnectionProfileStrategyOverrideAdfsProvisioningGoogleWorkspaceArrayOutputWithContext(ctx context.Context) GetConnectionProfileStrategyOverrideAdfsProvisioningGoogleWorkspaceArrayOutput {
+	return o
+}
+
+func (o GetConnectionProfileStrategyOverrideAdfsProvisioningGoogleWorkspaceArrayOutput) Index(i pulumi.IntInput) GetConnectionProfileStrategyOverrideAdfsProvisioningGoogleWorkspaceOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetConnectionProfileStrategyOverrideAdfsProvisioningGoogleWorkspace {
+		return vs[0].([]GetConnectionProfileStrategyOverrideAdfsProvisioningGoogleWorkspace)[vs[1].(int)]
+	}).(GetConnectionProfileStrategyOverrideAdfsProvisioningGoogleWorkspaceOutput)
+}
+
+type GetConnectionProfileStrategyOverrideAdfsProvisioningScim struct {
+	// The settings of the SCIM tokens.
+	Tokens []GetConnectionProfileStrategyOverrideAdfsProvisioningScimToken `pulumi:"tokens"`
+}
+
+// GetConnectionProfileStrategyOverrideAdfsProvisioningScimInput is an input type that accepts GetConnectionProfileStrategyOverrideAdfsProvisioningScimArgs and GetConnectionProfileStrategyOverrideAdfsProvisioningScimOutput values.
+// You can construct a concrete instance of `GetConnectionProfileStrategyOverrideAdfsProvisioningScimInput` via:
+//
+//	GetConnectionProfileStrategyOverrideAdfsProvisioningScimArgs{...}
+type GetConnectionProfileStrategyOverrideAdfsProvisioningScimInput interface {
+	pulumi.Input
+
+	ToGetConnectionProfileStrategyOverrideAdfsProvisioningScimOutput() GetConnectionProfileStrategyOverrideAdfsProvisioningScimOutput
+	ToGetConnectionProfileStrategyOverrideAdfsProvisioningScimOutputWithContext(context.Context) GetConnectionProfileStrategyOverrideAdfsProvisioningScimOutput
+}
+
+type GetConnectionProfileStrategyOverrideAdfsProvisioningScimArgs struct {
+	// The settings of the SCIM tokens.
+	Tokens GetConnectionProfileStrategyOverrideAdfsProvisioningScimTokenArrayInput `pulumi:"tokens"`
+}
+
+func (GetConnectionProfileStrategyOverrideAdfsProvisioningScimArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetConnectionProfileStrategyOverrideAdfsProvisioningScim)(nil)).Elem()
+}
+
+func (i GetConnectionProfileStrategyOverrideAdfsProvisioningScimArgs) ToGetConnectionProfileStrategyOverrideAdfsProvisioningScimOutput() GetConnectionProfileStrategyOverrideAdfsProvisioningScimOutput {
+	return i.ToGetConnectionProfileStrategyOverrideAdfsProvisioningScimOutputWithContext(context.Background())
+}
+
+func (i GetConnectionProfileStrategyOverrideAdfsProvisioningScimArgs) ToGetConnectionProfileStrategyOverrideAdfsProvisioningScimOutputWithContext(ctx context.Context) GetConnectionProfileStrategyOverrideAdfsProvisioningScimOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetConnectionProfileStrategyOverrideAdfsProvisioningScimOutput)
+}
+
+// GetConnectionProfileStrategyOverrideAdfsProvisioningScimArrayInput is an input type that accepts GetConnectionProfileStrategyOverrideAdfsProvisioningScimArray and GetConnectionProfileStrategyOverrideAdfsProvisioningScimArrayOutput values.
+// You can construct a concrete instance of `GetConnectionProfileStrategyOverrideAdfsProvisioningScimArrayInput` via:
+//
+//	GetConnectionProfileStrategyOverrideAdfsProvisioningScimArray{ GetConnectionProfileStrategyOverrideAdfsProvisioningScimArgs{...} }
+type GetConnectionProfileStrategyOverrideAdfsProvisioningScimArrayInput interface {
+	pulumi.Input
+
+	ToGetConnectionProfileStrategyOverrideAdfsProvisioningScimArrayOutput() GetConnectionProfileStrategyOverrideAdfsProvisioningScimArrayOutput
+	ToGetConnectionProfileStrategyOverrideAdfsProvisioningScimArrayOutputWithContext(context.Context) GetConnectionProfileStrategyOverrideAdfsProvisioningScimArrayOutput
+}
+
+type GetConnectionProfileStrategyOverrideAdfsProvisioningScimArray []GetConnectionProfileStrategyOverrideAdfsProvisioningScimInput
+
+func (GetConnectionProfileStrategyOverrideAdfsProvisioningScimArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetConnectionProfileStrategyOverrideAdfsProvisioningScim)(nil)).Elem()
+}
+
+func (i GetConnectionProfileStrategyOverrideAdfsProvisioningScimArray) ToGetConnectionProfileStrategyOverrideAdfsProvisioningScimArrayOutput() GetConnectionProfileStrategyOverrideAdfsProvisioningScimArrayOutput {
+	return i.ToGetConnectionProfileStrategyOverrideAdfsProvisioningScimArrayOutputWithContext(context.Background())
+}
+
+func (i GetConnectionProfileStrategyOverrideAdfsProvisioningScimArray) ToGetConnectionProfileStrategyOverrideAdfsProvisioningScimArrayOutputWithContext(ctx context.Context) GetConnectionProfileStrategyOverrideAdfsProvisioningScimArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetConnectionProfileStrategyOverrideAdfsProvisioningScimArrayOutput)
+}
+
+type GetConnectionProfileStrategyOverrideAdfsProvisioningScimOutput struct{ *pulumi.OutputState }
+
+func (GetConnectionProfileStrategyOverrideAdfsProvisioningScimOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetConnectionProfileStrategyOverrideAdfsProvisioningScim)(nil)).Elem()
+}
+
+func (o GetConnectionProfileStrategyOverrideAdfsProvisioningScimOutput) ToGetConnectionProfileStrategyOverrideAdfsProvisioningScimOutput() GetConnectionProfileStrategyOverrideAdfsProvisioningScimOutput {
+	return o
+}
+
+func (o GetConnectionProfileStrategyOverrideAdfsProvisioningScimOutput) ToGetConnectionProfileStrategyOverrideAdfsProvisioningScimOutputWithContext(ctx context.Context) GetConnectionProfileStrategyOverrideAdfsProvisioningScimOutput {
+	return o
+}
+
+// The settings of the SCIM tokens.
+func (o GetConnectionProfileStrategyOverrideAdfsProvisioningScimOutput) Tokens() GetConnectionProfileStrategyOverrideAdfsProvisioningScimTokenArrayOutput {
+	return o.ApplyT(func(v GetConnectionProfileStrategyOverrideAdfsProvisioningScim) []GetConnectionProfileStrategyOverrideAdfsProvisioningScimToken {
+		return v.Tokens
+	}).(GetConnectionProfileStrategyOverrideAdfsProvisioningScimTokenArrayOutput)
+}
+
+type GetConnectionProfileStrategyOverrideAdfsProvisioningScimArrayOutput struct{ *pulumi.OutputState }
+
+func (GetConnectionProfileStrategyOverrideAdfsProvisioningScimArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetConnectionProfileStrategyOverrideAdfsProvisioningScim)(nil)).Elem()
+}
+
+func (o GetConnectionProfileStrategyOverrideAdfsProvisioningScimArrayOutput) ToGetConnectionProfileStrategyOverrideAdfsProvisioningScimArrayOutput() GetConnectionProfileStrategyOverrideAdfsProvisioningScimArrayOutput {
+	return o
+}
+
+func (o GetConnectionProfileStrategyOverrideAdfsProvisioningScimArrayOutput) ToGetConnectionProfileStrategyOverrideAdfsProvisioningScimArrayOutputWithContext(ctx context.Context) GetConnectionProfileStrategyOverrideAdfsProvisioningScimArrayOutput {
+	return o
+}
+
+func (o GetConnectionProfileStrategyOverrideAdfsProvisioningScimArrayOutput) Index(i pulumi.IntInput) GetConnectionProfileStrategyOverrideAdfsProvisioningScimOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetConnectionProfileStrategyOverrideAdfsProvisioningScim {
+		return vs[0].([]GetConnectionProfileStrategyOverrideAdfsProvisioningScim)[vs[1].(int)]
+	}).(GetConnectionProfileStrategyOverrideAdfsProvisioningScimOutput)
+}
+
+type GetConnectionProfileStrategyOverrideAdfsProvisioningScimToken struct {
+	// The default expiry of the SCIM tokens, in seconds. The minimum is 900.
+	DefaultExpiry int `pulumi:"defaultExpiry"`
+	// The maximum expiry of the SCIM tokens, in seconds. The minimum is 900.
+	MaxAllowedExpiry int `pulumi:"maxAllowedExpiry"`
+	// The scopes that the SCIM tokens get. Possible values: `get:users`, `post:users`, `patch:users`, `delete:users`, `put:users`.
+	Scopes []string `pulumi:"scopes"`
+}
+
+// GetConnectionProfileStrategyOverrideAdfsProvisioningScimTokenInput is an input type that accepts GetConnectionProfileStrategyOverrideAdfsProvisioningScimTokenArgs and GetConnectionProfileStrategyOverrideAdfsProvisioningScimTokenOutput values.
+// You can construct a concrete instance of `GetConnectionProfileStrategyOverrideAdfsProvisioningScimTokenInput` via:
+//
+//	GetConnectionProfileStrategyOverrideAdfsProvisioningScimTokenArgs{...}
+type GetConnectionProfileStrategyOverrideAdfsProvisioningScimTokenInput interface {
+	pulumi.Input
+
+	ToGetConnectionProfileStrategyOverrideAdfsProvisioningScimTokenOutput() GetConnectionProfileStrategyOverrideAdfsProvisioningScimTokenOutput
+	ToGetConnectionProfileStrategyOverrideAdfsProvisioningScimTokenOutputWithContext(context.Context) GetConnectionProfileStrategyOverrideAdfsProvisioningScimTokenOutput
+}
+
+type GetConnectionProfileStrategyOverrideAdfsProvisioningScimTokenArgs struct {
+	// The default expiry of the SCIM tokens, in seconds. The minimum is 900.
+	DefaultExpiry pulumi.IntInput `pulumi:"defaultExpiry"`
+	// The maximum expiry of the SCIM tokens, in seconds. The minimum is 900.
+	MaxAllowedExpiry pulumi.IntInput `pulumi:"maxAllowedExpiry"`
+	// The scopes that the SCIM tokens get. Possible values: `get:users`, `post:users`, `patch:users`, `delete:users`, `put:users`.
+	Scopes pulumi.StringArrayInput `pulumi:"scopes"`
+}
+
+func (GetConnectionProfileStrategyOverrideAdfsProvisioningScimTokenArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetConnectionProfileStrategyOverrideAdfsProvisioningScimToken)(nil)).Elem()
+}
+
+func (i GetConnectionProfileStrategyOverrideAdfsProvisioningScimTokenArgs) ToGetConnectionProfileStrategyOverrideAdfsProvisioningScimTokenOutput() GetConnectionProfileStrategyOverrideAdfsProvisioningScimTokenOutput {
+	return i.ToGetConnectionProfileStrategyOverrideAdfsProvisioningScimTokenOutputWithContext(context.Background())
+}
+
+func (i GetConnectionProfileStrategyOverrideAdfsProvisioningScimTokenArgs) ToGetConnectionProfileStrategyOverrideAdfsProvisioningScimTokenOutputWithContext(ctx context.Context) GetConnectionProfileStrategyOverrideAdfsProvisioningScimTokenOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetConnectionProfileStrategyOverrideAdfsProvisioningScimTokenOutput)
+}
+
+// GetConnectionProfileStrategyOverrideAdfsProvisioningScimTokenArrayInput is an input type that accepts GetConnectionProfileStrategyOverrideAdfsProvisioningScimTokenArray and GetConnectionProfileStrategyOverrideAdfsProvisioningScimTokenArrayOutput values.
+// You can construct a concrete instance of `GetConnectionProfileStrategyOverrideAdfsProvisioningScimTokenArrayInput` via:
+//
+//	GetConnectionProfileStrategyOverrideAdfsProvisioningScimTokenArray{ GetConnectionProfileStrategyOverrideAdfsProvisioningScimTokenArgs{...} }
+type GetConnectionProfileStrategyOverrideAdfsProvisioningScimTokenArrayInput interface {
+	pulumi.Input
+
+	ToGetConnectionProfileStrategyOverrideAdfsProvisioningScimTokenArrayOutput() GetConnectionProfileStrategyOverrideAdfsProvisioningScimTokenArrayOutput
+	ToGetConnectionProfileStrategyOverrideAdfsProvisioningScimTokenArrayOutputWithContext(context.Context) GetConnectionProfileStrategyOverrideAdfsProvisioningScimTokenArrayOutput
+}
+
+type GetConnectionProfileStrategyOverrideAdfsProvisioningScimTokenArray []GetConnectionProfileStrategyOverrideAdfsProvisioningScimTokenInput
+
+func (GetConnectionProfileStrategyOverrideAdfsProvisioningScimTokenArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetConnectionProfileStrategyOverrideAdfsProvisioningScimToken)(nil)).Elem()
+}
+
+func (i GetConnectionProfileStrategyOverrideAdfsProvisioningScimTokenArray) ToGetConnectionProfileStrategyOverrideAdfsProvisioningScimTokenArrayOutput() GetConnectionProfileStrategyOverrideAdfsProvisioningScimTokenArrayOutput {
+	return i.ToGetConnectionProfileStrategyOverrideAdfsProvisioningScimTokenArrayOutputWithContext(context.Background())
+}
+
+func (i GetConnectionProfileStrategyOverrideAdfsProvisioningScimTokenArray) ToGetConnectionProfileStrategyOverrideAdfsProvisioningScimTokenArrayOutputWithContext(ctx context.Context) GetConnectionProfileStrategyOverrideAdfsProvisioningScimTokenArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetConnectionProfileStrategyOverrideAdfsProvisioningScimTokenArrayOutput)
+}
+
+type GetConnectionProfileStrategyOverrideAdfsProvisioningScimTokenOutput struct{ *pulumi.OutputState }
+
+func (GetConnectionProfileStrategyOverrideAdfsProvisioningScimTokenOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetConnectionProfileStrategyOverrideAdfsProvisioningScimToken)(nil)).Elem()
+}
+
+func (o GetConnectionProfileStrategyOverrideAdfsProvisioningScimTokenOutput) ToGetConnectionProfileStrategyOverrideAdfsProvisioningScimTokenOutput() GetConnectionProfileStrategyOverrideAdfsProvisioningScimTokenOutput {
+	return o
+}
+
+func (o GetConnectionProfileStrategyOverrideAdfsProvisioningScimTokenOutput) ToGetConnectionProfileStrategyOverrideAdfsProvisioningScimTokenOutputWithContext(ctx context.Context) GetConnectionProfileStrategyOverrideAdfsProvisioningScimTokenOutput {
+	return o
+}
+
+// The default expiry of the SCIM tokens, in seconds. The minimum is 900.
+func (o GetConnectionProfileStrategyOverrideAdfsProvisioningScimTokenOutput) DefaultExpiry() pulumi.IntOutput {
+	return o.ApplyT(func(v GetConnectionProfileStrategyOverrideAdfsProvisioningScimToken) int { return v.DefaultExpiry }).(pulumi.IntOutput)
+}
+
+// The maximum expiry of the SCIM tokens, in seconds. The minimum is 900.
+func (o GetConnectionProfileStrategyOverrideAdfsProvisioningScimTokenOutput) MaxAllowedExpiry() pulumi.IntOutput {
+	return o.ApplyT(func(v GetConnectionProfileStrategyOverrideAdfsProvisioningScimToken) int { return v.MaxAllowedExpiry }).(pulumi.IntOutput)
+}
+
+// The scopes that the SCIM tokens get. Possible values: `get:users`, `post:users`, `patch:users`, `delete:users`, `put:users`.
+func (o GetConnectionProfileStrategyOverrideAdfsProvisioningScimTokenOutput) Scopes() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GetConnectionProfileStrategyOverrideAdfsProvisioningScimToken) []string { return v.Scopes }).(pulumi.StringArrayOutput)
+}
+
+type GetConnectionProfileStrategyOverrideAdfsProvisioningScimTokenArrayOutput struct{ *pulumi.OutputState }
+
+func (GetConnectionProfileStrategyOverrideAdfsProvisioningScimTokenArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetConnectionProfileStrategyOverrideAdfsProvisioningScimToken)(nil)).Elem()
+}
+
+func (o GetConnectionProfileStrategyOverrideAdfsProvisioningScimTokenArrayOutput) ToGetConnectionProfileStrategyOverrideAdfsProvisioningScimTokenArrayOutput() GetConnectionProfileStrategyOverrideAdfsProvisioningScimTokenArrayOutput {
+	return o
+}
+
+func (o GetConnectionProfileStrategyOverrideAdfsProvisioningScimTokenArrayOutput) ToGetConnectionProfileStrategyOverrideAdfsProvisioningScimTokenArrayOutputWithContext(ctx context.Context) GetConnectionProfileStrategyOverrideAdfsProvisioningScimTokenArrayOutput {
+	return o
+}
+
+func (o GetConnectionProfileStrategyOverrideAdfsProvisioningScimTokenArrayOutput) Index(i pulumi.IntInput) GetConnectionProfileStrategyOverrideAdfsProvisioningScimTokenOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetConnectionProfileStrategyOverrideAdfsProvisioningScimToken {
+		return vs[0].([]GetConnectionProfileStrategyOverrideAdfsProvisioningScimToken)[vs[1].(int)]
+	}).(GetConnectionProfileStrategyOverrideAdfsProvisioningScimTokenOutput)
+}
+
 type GetConnectionProfileStrategyOverrideGoogleApps struct {
 	// Connection config for the strategy override.
 	ConnectionConfig GetConnectionProfileStrategyOverrideGoogleAppsConnectionConfig `pulumi:"connectionConfig"`
-	// Enabled features for the strategy override.
+	// Enabled features for the strategy override. Possible values: `scim`, `universalLogout`, `directorySync`.
 	EnabledFeatures []string `pulumi:"enabledFeatures"`
+	// The provisioning settings for the strategy override. An empty block is sent as an empty object.
+	Provisionings []GetConnectionProfileStrategyOverrideGoogleAppsProvisioning `pulumi:"provisionings"`
 }
 
 // GetConnectionProfileStrategyOverrideGoogleAppsInput is an input type that accepts GetConnectionProfileStrategyOverrideGoogleAppsArgs and GetConnectionProfileStrategyOverrideGoogleAppsOutput values.
@@ -12218,8 +18592,10 @@ type GetConnectionProfileStrategyOverrideGoogleAppsInput interface {
 type GetConnectionProfileStrategyOverrideGoogleAppsArgs struct {
 	// Connection config for the strategy override.
 	ConnectionConfig GetConnectionProfileStrategyOverrideGoogleAppsConnectionConfigInput `pulumi:"connectionConfig"`
-	// Enabled features for the strategy override.
+	// Enabled features for the strategy override. Possible values: `scim`, `universalLogout`, `directorySync`.
 	EnabledFeatures pulumi.StringArrayInput `pulumi:"enabledFeatures"`
+	// The provisioning settings for the strategy override. An empty block is sent as an empty object.
+	Provisionings GetConnectionProfileStrategyOverrideGoogleAppsProvisioningArrayInput `pulumi:"provisionings"`
 }
 
 func (GetConnectionProfileStrategyOverrideGoogleAppsArgs) ElementType() reflect.Type {
@@ -12255,9 +18631,16 @@ func (o GetConnectionProfileStrategyOverrideGoogleAppsOutput) ConnectionConfig()
 	}).(GetConnectionProfileStrategyOverrideGoogleAppsConnectionConfigOutput)
 }
 
-// Enabled features for the strategy override.
+// Enabled features for the strategy override. Possible values: `scim`, `universalLogout`, `directorySync`.
 func (o GetConnectionProfileStrategyOverrideGoogleAppsOutput) EnabledFeatures() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetConnectionProfileStrategyOverrideGoogleApps) []string { return v.EnabledFeatures }).(pulumi.StringArrayOutput)
+}
+
+// The provisioning settings for the strategy override. An empty block is sent as an empty object.
+func (o GetConnectionProfileStrategyOverrideGoogleAppsOutput) Provisionings() GetConnectionProfileStrategyOverrideGoogleAppsProvisioningArrayOutput {
+	return o.ApplyT(func(v GetConnectionProfileStrategyOverrideGoogleApps) []GetConnectionProfileStrategyOverrideGoogleAppsProvisioning {
+		return v.Provisionings
+	}).(GetConnectionProfileStrategyOverrideGoogleAppsProvisioningArrayOutput)
 }
 
 type GetConnectionProfileStrategyOverrideGoogleAppsConnectionConfig struct {
@@ -12303,11 +18686,440 @@ func (o GetConnectionProfileStrategyOverrideGoogleAppsConnectionConfigOutput) To
 	return o
 }
 
+type GetConnectionProfileStrategyOverrideGoogleAppsProvisioning struct {
+	// The Google Workspace provisioning settings.
+	GoogleWorkspaces []GetConnectionProfileStrategyOverrideGoogleAppsProvisioningGoogleWorkspace `pulumi:"googleWorkspaces"`
+	// The SCIM provisioning settings.
+	Scims []GetConnectionProfileStrategyOverrideGoogleAppsProvisioningScim `pulumi:"scims"`
+}
+
+// GetConnectionProfileStrategyOverrideGoogleAppsProvisioningInput is an input type that accepts GetConnectionProfileStrategyOverrideGoogleAppsProvisioningArgs and GetConnectionProfileStrategyOverrideGoogleAppsProvisioningOutput values.
+// You can construct a concrete instance of `GetConnectionProfileStrategyOverrideGoogleAppsProvisioningInput` via:
+//
+//	GetConnectionProfileStrategyOverrideGoogleAppsProvisioningArgs{...}
+type GetConnectionProfileStrategyOverrideGoogleAppsProvisioningInput interface {
+	pulumi.Input
+
+	ToGetConnectionProfileStrategyOverrideGoogleAppsProvisioningOutput() GetConnectionProfileStrategyOverrideGoogleAppsProvisioningOutput
+	ToGetConnectionProfileStrategyOverrideGoogleAppsProvisioningOutputWithContext(context.Context) GetConnectionProfileStrategyOverrideGoogleAppsProvisioningOutput
+}
+
+type GetConnectionProfileStrategyOverrideGoogleAppsProvisioningArgs struct {
+	// The Google Workspace provisioning settings.
+	GoogleWorkspaces GetConnectionProfileStrategyOverrideGoogleAppsProvisioningGoogleWorkspaceArrayInput `pulumi:"googleWorkspaces"`
+	// The SCIM provisioning settings.
+	Scims GetConnectionProfileStrategyOverrideGoogleAppsProvisioningScimArrayInput `pulumi:"scims"`
+}
+
+func (GetConnectionProfileStrategyOverrideGoogleAppsProvisioningArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetConnectionProfileStrategyOverrideGoogleAppsProvisioning)(nil)).Elem()
+}
+
+func (i GetConnectionProfileStrategyOverrideGoogleAppsProvisioningArgs) ToGetConnectionProfileStrategyOverrideGoogleAppsProvisioningOutput() GetConnectionProfileStrategyOverrideGoogleAppsProvisioningOutput {
+	return i.ToGetConnectionProfileStrategyOverrideGoogleAppsProvisioningOutputWithContext(context.Background())
+}
+
+func (i GetConnectionProfileStrategyOverrideGoogleAppsProvisioningArgs) ToGetConnectionProfileStrategyOverrideGoogleAppsProvisioningOutputWithContext(ctx context.Context) GetConnectionProfileStrategyOverrideGoogleAppsProvisioningOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetConnectionProfileStrategyOverrideGoogleAppsProvisioningOutput)
+}
+
+// GetConnectionProfileStrategyOverrideGoogleAppsProvisioningArrayInput is an input type that accepts GetConnectionProfileStrategyOverrideGoogleAppsProvisioningArray and GetConnectionProfileStrategyOverrideGoogleAppsProvisioningArrayOutput values.
+// You can construct a concrete instance of `GetConnectionProfileStrategyOverrideGoogleAppsProvisioningArrayInput` via:
+//
+//	GetConnectionProfileStrategyOverrideGoogleAppsProvisioningArray{ GetConnectionProfileStrategyOverrideGoogleAppsProvisioningArgs{...} }
+type GetConnectionProfileStrategyOverrideGoogleAppsProvisioningArrayInput interface {
+	pulumi.Input
+
+	ToGetConnectionProfileStrategyOverrideGoogleAppsProvisioningArrayOutput() GetConnectionProfileStrategyOverrideGoogleAppsProvisioningArrayOutput
+	ToGetConnectionProfileStrategyOverrideGoogleAppsProvisioningArrayOutputWithContext(context.Context) GetConnectionProfileStrategyOverrideGoogleAppsProvisioningArrayOutput
+}
+
+type GetConnectionProfileStrategyOverrideGoogleAppsProvisioningArray []GetConnectionProfileStrategyOverrideGoogleAppsProvisioningInput
+
+func (GetConnectionProfileStrategyOverrideGoogleAppsProvisioningArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetConnectionProfileStrategyOverrideGoogleAppsProvisioning)(nil)).Elem()
+}
+
+func (i GetConnectionProfileStrategyOverrideGoogleAppsProvisioningArray) ToGetConnectionProfileStrategyOverrideGoogleAppsProvisioningArrayOutput() GetConnectionProfileStrategyOverrideGoogleAppsProvisioningArrayOutput {
+	return i.ToGetConnectionProfileStrategyOverrideGoogleAppsProvisioningArrayOutputWithContext(context.Background())
+}
+
+func (i GetConnectionProfileStrategyOverrideGoogleAppsProvisioningArray) ToGetConnectionProfileStrategyOverrideGoogleAppsProvisioningArrayOutputWithContext(ctx context.Context) GetConnectionProfileStrategyOverrideGoogleAppsProvisioningArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetConnectionProfileStrategyOverrideGoogleAppsProvisioningArrayOutput)
+}
+
+type GetConnectionProfileStrategyOverrideGoogleAppsProvisioningOutput struct{ *pulumi.OutputState }
+
+func (GetConnectionProfileStrategyOverrideGoogleAppsProvisioningOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetConnectionProfileStrategyOverrideGoogleAppsProvisioning)(nil)).Elem()
+}
+
+func (o GetConnectionProfileStrategyOverrideGoogleAppsProvisioningOutput) ToGetConnectionProfileStrategyOverrideGoogleAppsProvisioningOutput() GetConnectionProfileStrategyOverrideGoogleAppsProvisioningOutput {
+	return o
+}
+
+func (o GetConnectionProfileStrategyOverrideGoogleAppsProvisioningOutput) ToGetConnectionProfileStrategyOverrideGoogleAppsProvisioningOutputWithContext(ctx context.Context) GetConnectionProfileStrategyOverrideGoogleAppsProvisioningOutput {
+	return o
+}
+
+// The Google Workspace provisioning settings.
+func (o GetConnectionProfileStrategyOverrideGoogleAppsProvisioningOutput) GoogleWorkspaces() GetConnectionProfileStrategyOverrideGoogleAppsProvisioningGoogleWorkspaceArrayOutput {
+	return o.ApplyT(func(v GetConnectionProfileStrategyOverrideGoogleAppsProvisioning) []GetConnectionProfileStrategyOverrideGoogleAppsProvisioningGoogleWorkspace {
+		return v.GoogleWorkspaces
+	}).(GetConnectionProfileStrategyOverrideGoogleAppsProvisioningGoogleWorkspaceArrayOutput)
+}
+
+// The SCIM provisioning settings.
+func (o GetConnectionProfileStrategyOverrideGoogleAppsProvisioningOutput) Scims() GetConnectionProfileStrategyOverrideGoogleAppsProvisioningScimArrayOutput {
+	return o.ApplyT(func(v GetConnectionProfileStrategyOverrideGoogleAppsProvisioning) []GetConnectionProfileStrategyOverrideGoogleAppsProvisioningScim {
+		return v.Scims
+	}).(GetConnectionProfileStrategyOverrideGoogleAppsProvisioningScimArrayOutput)
+}
+
+type GetConnectionProfileStrategyOverrideGoogleAppsProvisioningArrayOutput struct{ *pulumi.OutputState }
+
+func (GetConnectionProfileStrategyOverrideGoogleAppsProvisioningArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetConnectionProfileStrategyOverrideGoogleAppsProvisioning)(nil)).Elem()
+}
+
+func (o GetConnectionProfileStrategyOverrideGoogleAppsProvisioningArrayOutput) ToGetConnectionProfileStrategyOverrideGoogleAppsProvisioningArrayOutput() GetConnectionProfileStrategyOverrideGoogleAppsProvisioningArrayOutput {
+	return o
+}
+
+func (o GetConnectionProfileStrategyOverrideGoogleAppsProvisioningArrayOutput) ToGetConnectionProfileStrategyOverrideGoogleAppsProvisioningArrayOutputWithContext(ctx context.Context) GetConnectionProfileStrategyOverrideGoogleAppsProvisioningArrayOutput {
+	return o
+}
+
+func (o GetConnectionProfileStrategyOverrideGoogleAppsProvisioningArrayOutput) Index(i pulumi.IntInput) GetConnectionProfileStrategyOverrideGoogleAppsProvisioningOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetConnectionProfileStrategyOverrideGoogleAppsProvisioning {
+		return vs[0].([]GetConnectionProfileStrategyOverrideGoogleAppsProvisioning)[vs[1].(int)]
+	}).(GetConnectionProfileStrategyOverrideGoogleAppsProvisioningOutput)
+}
+
+type GetConnectionProfileStrategyOverrideGoogleAppsProvisioningGoogleWorkspace struct {
+	// Whether to sync the users of Google Workspace.
+	SyncUsers bool `pulumi:"syncUsers"`
+}
+
+// GetConnectionProfileStrategyOverrideGoogleAppsProvisioningGoogleWorkspaceInput is an input type that accepts GetConnectionProfileStrategyOverrideGoogleAppsProvisioningGoogleWorkspaceArgs and GetConnectionProfileStrategyOverrideGoogleAppsProvisioningGoogleWorkspaceOutput values.
+// You can construct a concrete instance of `GetConnectionProfileStrategyOverrideGoogleAppsProvisioningGoogleWorkspaceInput` via:
+//
+//	GetConnectionProfileStrategyOverrideGoogleAppsProvisioningGoogleWorkspaceArgs{...}
+type GetConnectionProfileStrategyOverrideGoogleAppsProvisioningGoogleWorkspaceInput interface {
+	pulumi.Input
+
+	ToGetConnectionProfileStrategyOverrideGoogleAppsProvisioningGoogleWorkspaceOutput() GetConnectionProfileStrategyOverrideGoogleAppsProvisioningGoogleWorkspaceOutput
+	ToGetConnectionProfileStrategyOverrideGoogleAppsProvisioningGoogleWorkspaceOutputWithContext(context.Context) GetConnectionProfileStrategyOverrideGoogleAppsProvisioningGoogleWorkspaceOutput
+}
+
+type GetConnectionProfileStrategyOverrideGoogleAppsProvisioningGoogleWorkspaceArgs struct {
+	// Whether to sync the users of Google Workspace.
+	SyncUsers pulumi.BoolInput `pulumi:"syncUsers"`
+}
+
+func (GetConnectionProfileStrategyOverrideGoogleAppsProvisioningGoogleWorkspaceArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetConnectionProfileStrategyOverrideGoogleAppsProvisioningGoogleWorkspace)(nil)).Elem()
+}
+
+func (i GetConnectionProfileStrategyOverrideGoogleAppsProvisioningGoogleWorkspaceArgs) ToGetConnectionProfileStrategyOverrideGoogleAppsProvisioningGoogleWorkspaceOutput() GetConnectionProfileStrategyOverrideGoogleAppsProvisioningGoogleWorkspaceOutput {
+	return i.ToGetConnectionProfileStrategyOverrideGoogleAppsProvisioningGoogleWorkspaceOutputWithContext(context.Background())
+}
+
+func (i GetConnectionProfileStrategyOverrideGoogleAppsProvisioningGoogleWorkspaceArgs) ToGetConnectionProfileStrategyOverrideGoogleAppsProvisioningGoogleWorkspaceOutputWithContext(ctx context.Context) GetConnectionProfileStrategyOverrideGoogleAppsProvisioningGoogleWorkspaceOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetConnectionProfileStrategyOverrideGoogleAppsProvisioningGoogleWorkspaceOutput)
+}
+
+// GetConnectionProfileStrategyOverrideGoogleAppsProvisioningGoogleWorkspaceArrayInput is an input type that accepts GetConnectionProfileStrategyOverrideGoogleAppsProvisioningGoogleWorkspaceArray and GetConnectionProfileStrategyOverrideGoogleAppsProvisioningGoogleWorkspaceArrayOutput values.
+// You can construct a concrete instance of `GetConnectionProfileStrategyOverrideGoogleAppsProvisioningGoogleWorkspaceArrayInput` via:
+//
+//	GetConnectionProfileStrategyOverrideGoogleAppsProvisioningGoogleWorkspaceArray{ GetConnectionProfileStrategyOverrideGoogleAppsProvisioningGoogleWorkspaceArgs{...} }
+type GetConnectionProfileStrategyOverrideGoogleAppsProvisioningGoogleWorkspaceArrayInput interface {
+	pulumi.Input
+
+	ToGetConnectionProfileStrategyOverrideGoogleAppsProvisioningGoogleWorkspaceArrayOutput() GetConnectionProfileStrategyOverrideGoogleAppsProvisioningGoogleWorkspaceArrayOutput
+	ToGetConnectionProfileStrategyOverrideGoogleAppsProvisioningGoogleWorkspaceArrayOutputWithContext(context.Context) GetConnectionProfileStrategyOverrideGoogleAppsProvisioningGoogleWorkspaceArrayOutput
+}
+
+type GetConnectionProfileStrategyOverrideGoogleAppsProvisioningGoogleWorkspaceArray []GetConnectionProfileStrategyOverrideGoogleAppsProvisioningGoogleWorkspaceInput
+
+func (GetConnectionProfileStrategyOverrideGoogleAppsProvisioningGoogleWorkspaceArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetConnectionProfileStrategyOverrideGoogleAppsProvisioningGoogleWorkspace)(nil)).Elem()
+}
+
+func (i GetConnectionProfileStrategyOverrideGoogleAppsProvisioningGoogleWorkspaceArray) ToGetConnectionProfileStrategyOverrideGoogleAppsProvisioningGoogleWorkspaceArrayOutput() GetConnectionProfileStrategyOverrideGoogleAppsProvisioningGoogleWorkspaceArrayOutput {
+	return i.ToGetConnectionProfileStrategyOverrideGoogleAppsProvisioningGoogleWorkspaceArrayOutputWithContext(context.Background())
+}
+
+func (i GetConnectionProfileStrategyOverrideGoogleAppsProvisioningGoogleWorkspaceArray) ToGetConnectionProfileStrategyOverrideGoogleAppsProvisioningGoogleWorkspaceArrayOutputWithContext(ctx context.Context) GetConnectionProfileStrategyOverrideGoogleAppsProvisioningGoogleWorkspaceArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetConnectionProfileStrategyOverrideGoogleAppsProvisioningGoogleWorkspaceArrayOutput)
+}
+
+type GetConnectionProfileStrategyOverrideGoogleAppsProvisioningGoogleWorkspaceOutput struct{ *pulumi.OutputState }
+
+func (GetConnectionProfileStrategyOverrideGoogleAppsProvisioningGoogleWorkspaceOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetConnectionProfileStrategyOverrideGoogleAppsProvisioningGoogleWorkspace)(nil)).Elem()
+}
+
+func (o GetConnectionProfileStrategyOverrideGoogleAppsProvisioningGoogleWorkspaceOutput) ToGetConnectionProfileStrategyOverrideGoogleAppsProvisioningGoogleWorkspaceOutput() GetConnectionProfileStrategyOverrideGoogleAppsProvisioningGoogleWorkspaceOutput {
+	return o
+}
+
+func (o GetConnectionProfileStrategyOverrideGoogleAppsProvisioningGoogleWorkspaceOutput) ToGetConnectionProfileStrategyOverrideGoogleAppsProvisioningGoogleWorkspaceOutputWithContext(ctx context.Context) GetConnectionProfileStrategyOverrideGoogleAppsProvisioningGoogleWorkspaceOutput {
+	return o
+}
+
+// Whether to sync the users of Google Workspace.
+func (o GetConnectionProfileStrategyOverrideGoogleAppsProvisioningGoogleWorkspaceOutput) SyncUsers() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetConnectionProfileStrategyOverrideGoogleAppsProvisioningGoogleWorkspace) bool {
+		return v.SyncUsers
+	}).(pulumi.BoolOutput)
+}
+
+type GetConnectionProfileStrategyOverrideGoogleAppsProvisioningGoogleWorkspaceArrayOutput struct{ *pulumi.OutputState }
+
+func (GetConnectionProfileStrategyOverrideGoogleAppsProvisioningGoogleWorkspaceArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetConnectionProfileStrategyOverrideGoogleAppsProvisioningGoogleWorkspace)(nil)).Elem()
+}
+
+func (o GetConnectionProfileStrategyOverrideGoogleAppsProvisioningGoogleWorkspaceArrayOutput) ToGetConnectionProfileStrategyOverrideGoogleAppsProvisioningGoogleWorkspaceArrayOutput() GetConnectionProfileStrategyOverrideGoogleAppsProvisioningGoogleWorkspaceArrayOutput {
+	return o
+}
+
+func (o GetConnectionProfileStrategyOverrideGoogleAppsProvisioningGoogleWorkspaceArrayOutput) ToGetConnectionProfileStrategyOverrideGoogleAppsProvisioningGoogleWorkspaceArrayOutputWithContext(ctx context.Context) GetConnectionProfileStrategyOverrideGoogleAppsProvisioningGoogleWorkspaceArrayOutput {
+	return o
+}
+
+func (o GetConnectionProfileStrategyOverrideGoogleAppsProvisioningGoogleWorkspaceArrayOutput) Index(i pulumi.IntInput) GetConnectionProfileStrategyOverrideGoogleAppsProvisioningGoogleWorkspaceOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetConnectionProfileStrategyOverrideGoogleAppsProvisioningGoogleWorkspace {
+		return vs[0].([]GetConnectionProfileStrategyOverrideGoogleAppsProvisioningGoogleWorkspace)[vs[1].(int)]
+	}).(GetConnectionProfileStrategyOverrideGoogleAppsProvisioningGoogleWorkspaceOutput)
+}
+
+type GetConnectionProfileStrategyOverrideGoogleAppsProvisioningScim struct {
+	// The settings of the SCIM tokens.
+	Tokens []GetConnectionProfileStrategyOverrideGoogleAppsProvisioningScimToken `pulumi:"tokens"`
+}
+
+// GetConnectionProfileStrategyOverrideGoogleAppsProvisioningScimInput is an input type that accepts GetConnectionProfileStrategyOverrideGoogleAppsProvisioningScimArgs and GetConnectionProfileStrategyOverrideGoogleAppsProvisioningScimOutput values.
+// You can construct a concrete instance of `GetConnectionProfileStrategyOverrideGoogleAppsProvisioningScimInput` via:
+//
+//	GetConnectionProfileStrategyOverrideGoogleAppsProvisioningScimArgs{...}
+type GetConnectionProfileStrategyOverrideGoogleAppsProvisioningScimInput interface {
+	pulumi.Input
+
+	ToGetConnectionProfileStrategyOverrideGoogleAppsProvisioningScimOutput() GetConnectionProfileStrategyOverrideGoogleAppsProvisioningScimOutput
+	ToGetConnectionProfileStrategyOverrideGoogleAppsProvisioningScimOutputWithContext(context.Context) GetConnectionProfileStrategyOverrideGoogleAppsProvisioningScimOutput
+}
+
+type GetConnectionProfileStrategyOverrideGoogleAppsProvisioningScimArgs struct {
+	// The settings of the SCIM tokens.
+	Tokens GetConnectionProfileStrategyOverrideGoogleAppsProvisioningScimTokenArrayInput `pulumi:"tokens"`
+}
+
+func (GetConnectionProfileStrategyOverrideGoogleAppsProvisioningScimArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetConnectionProfileStrategyOverrideGoogleAppsProvisioningScim)(nil)).Elem()
+}
+
+func (i GetConnectionProfileStrategyOverrideGoogleAppsProvisioningScimArgs) ToGetConnectionProfileStrategyOverrideGoogleAppsProvisioningScimOutput() GetConnectionProfileStrategyOverrideGoogleAppsProvisioningScimOutput {
+	return i.ToGetConnectionProfileStrategyOverrideGoogleAppsProvisioningScimOutputWithContext(context.Background())
+}
+
+func (i GetConnectionProfileStrategyOverrideGoogleAppsProvisioningScimArgs) ToGetConnectionProfileStrategyOverrideGoogleAppsProvisioningScimOutputWithContext(ctx context.Context) GetConnectionProfileStrategyOverrideGoogleAppsProvisioningScimOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetConnectionProfileStrategyOverrideGoogleAppsProvisioningScimOutput)
+}
+
+// GetConnectionProfileStrategyOverrideGoogleAppsProvisioningScimArrayInput is an input type that accepts GetConnectionProfileStrategyOverrideGoogleAppsProvisioningScimArray and GetConnectionProfileStrategyOverrideGoogleAppsProvisioningScimArrayOutput values.
+// You can construct a concrete instance of `GetConnectionProfileStrategyOverrideGoogleAppsProvisioningScimArrayInput` via:
+//
+//	GetConnectionProfileStrategyOverrideGoogleAppsProvisioningScimArray{ GetConnectionProfileStrategyOverrideGoogleAppsProvisioningScimArgs{...} }
+type GetConnectionProfileStrategyOverrideGoogleAppsProvisioningScimArrayInput interface {
+	pulumi.Input
+
+	ToGetConnectionProfileStrategyOverrideGoogleAppsProvisioningScimArrayOutput() GetConnectionProfileStrategyOverrideGoogleAppsProvisioningScimArrayOutput
+	ToGetConnectionProfileStrategyOverrideGoogleAppsProvisioningScimArrayOutputWithContext(context.Context) GetConnectionProfileStrategyOverrideGoogleAppsProvisioningScimArrayOutput
+}
+
+type GetConnectionProfileStrategyOverrideGoogleAppsProvisioningScimArray []GetConnectionProfileStrategyOverrideGoogleAppsProvisioningScimInput
+
+func (GetConnectionProfileStrategyOverrideGoogleAppsProvisioningScimArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetConnectionProfileStrategyOverrideGoogleAppsProvisioningScim)(nil)).Elem()
+}
+
+func (i GetConnectionProfileStrategyOverrideGoogleAppsProvisioningScimArray) ToGetConnectionProfileStrategyOverrideGoogleAppsProvisioningScimArrayOutput() GetConnectionProfileStrategyOverrideGoogleAppsProvisioningScimArrayOutput {
+	return i.ToGetConnectionProfileStrategyOverrideGoogleAppsProvisioningScimArrayOutputWithContext(context.Background())
+}
+
+func (i GetConnectionProfileStrategyOverrideGoogleAppsProvisioningScimArray) ToGetConnectionProfileStrategyOverrideGoogleAppsProvisioningScimArrayOutputWithContext(ctx context.Context) GetConnectionProfileStrategyOverrideGoogleAppsProvisioningScimArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetConnectionProfileStrategyOverrideGoogleAppsProvisioningScimArrayOutput)
+}
+
+type GetConnectionProfileStrategyOverrideGoogleAppsProvisioningScimOutput struct{ *pulumi.OutputState }
+
+func (GetConnectionProfileStrategyOverrideGoogleAppsProvisioningScimOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetConnectionProfileStrategyOverrideGoogleAppsProvisioningScim)(nil)).Elem()
+}
+
+func (o GetConnectionProfileStrategyOverrideGoogleAppsProvisioningScimOutput) ToGetConnectionProfileStrategyOverrideGoogleAppsProvisioningScimOutput() GetConnectionProfileStrategyOverrideGoogleAppsProvisioningScimOutput {
+	return o
+}
+
+func (o GetConnectionProfileStrategyOverrideGoogleAppsProvisioningScimOutput) ToGetConnectionProfileStrategyOverrideGoogleAppsProvisioningScimOutputWithContext(ctx context.Context) GetConnectionProfileStrategyOverrideGoogleAppsProvisioningScimOutput {
+	return o
+}
+
+// The settings of the SCIM tokens.
+func (o GetConnectionProfileStrategyOverrideGoogleAppsProvisioningScimOutput) Tokens() GetConnectionProfileStrategyOverrideGoogleAppsProvisioningScimTokenArrayOutput {
+	return o.ApplyT(func(v GetConnectionProfileStrategyOverrideGoogleAppsProvisioningScim) []GetConnectionProfileStrategyOverrideGoogleAppsProvisioningScimToken {
+		return v.Tokens
+	}).(GetConnectionProfileStrategyOverrideGoogleAppsProvisioningScimTokenArrayOutput)
+}
+
+type GetConnectionProfileStrategyOverrideGoogleAppsProvisioningScimArrayOutput struct{ *pulumi.OutputState }
+
+func (GetConnectionProfileStrategyOverrideGoogleAppsProvisioningScimArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetConnectionProfileStrategyOverrideGoogleAppsProvisioningScim)(nil)).Elem()
+}
+
+func (o GetConnectionProfileStrategyOverrideGoogleAppsProvisioningScimArrayOutput) ToGetConnectionProfileStrategyOverrideGoogleAppsProvisioningScimArrayOutput() GetConnectionProfileStrategyOverrideGoogleAppsProvisioningScimArrayOutput {
+	return o
+}
+
+func (o GetConnectionProfileStrategyOverrideGoogleAppsProvisioningScimArrayOutput) ToGetConnectionProfileStrategyOverrideGoogleAppsProvisioningScimArrayOutputWithContext(ctx context.Context) GetConnectionProfileStrategyOverrideGoogleAppsProvisioningScimArrayOutput {
+	return o
+}
+
+func (o GetConnectionProfileStrategyOverrideGoogleAppsProvisioningScimArrayOutput) Index(i pulumi.IntInput) GetConnectionProfileStrategyOverrideGoogleAppsProvisioningScimOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetConnectionProfileStrategyOverrideGoogleAppsProvisioningScim {
+		return vs[0].([]GetConnectionProfileStrategyOverrideGoogleAppsProvisioningScim)[vs[1].(int)]
+	}).(GetConnectionProfileStrategyOverrideGoogleAppsProvisioningScimOutput)
+}
+
+type GetConnectionProfileStrategyOverrideGoogleAppsProvisioningScimToken struct {
+	// The default expiry of the SCIM tokens, in seconds. The minimum is 900.
+	DefaultExpiry int `pulumi:"defaultExpiry"`
+	// The maximum expiry of the SCIM tokens, in seconds. The minimum is 900.
+	MaxAllowedExpiry int `pulumi:"maxAllowedExpiry"`
+	// The scopes that the SCIM tokens get. Possible values: `get:users`, `post:users`, `patch:users`, `delete:users`, `put:users`.
+	Scopes []string `pulumi:"scopes"`
+}
+
+// GetConnectionProfileStrategyOverrideGoogleAppsProvisioningScimTokenInput is an input type that accepts GetConnectionProfileStrategyOverrideGoogleAppsProvisioningScimTokenArgs and GetConnectionProfileStrategyOverrideGoogleAppsProvisioningScimTokenOutput values.
+// You can construct a concrete instance of `GetConnectionProfileStrategyOverrideGoogleAppsProvisioningScimTokenInput` via:
+//
+//	GetConnectionProfileStrategyOverrideGoogleAppsProvisioningScimTokenArgs{...}
+type GetConnectionProfileStrategyOverrideGoogleAppsProvisioningScimTokenInput interface {
+	pulumi.Input
+
+	ToGetConnectionProfileStrategyOverrideGoogleAppsProvisioningScimTokenOutput() GetConnectionProfileStrategyOverrideGoogleAppsProvisioningScimTokenOutput
+	ToGetConnectionProfileStrategyOverrideGoogleAppsProvisioningScimTokenOutputWithContext(context.Context) GetConnectionProfileStrategyOverrideGoogleAppsProvisioningScimTokenOutput
+}
+
+type GetConnectionProfileStrategyOverrideGoogleAppsProvisioningScimTokenArgs struct {
+	// The default expiry of the SCIM tokens, in seconds. The minimum is 900.
+	DefaultExpiry pulumi.IntInput `pulumi:"defaultExpiry"`
+	// The maximum expiry of the SCIM tokens, in seconds. The minimum is 900.
+	MaxAllowedExpiry pulumi.IntInput `pulumi:"maxAllowedExpiry"`
+	// The scopes that the SCIM tokens get. Possible values: `get:users`, `post:users`, `patch:users`, `delete:users`, `put:users`.
+	Scopes pulumi.StringArrayInput `pulumi:"scopes"`
+}
+
+func (GetConnectionProfileStrategyOverrideGoogleAppsProvisioningScimTokenArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetConnectionProfileStrategyOverrideGoogleAppsProvisioningScimToken)(nil)).Elem()
+}
+
+func (i GetConnectionProfileStrategyOverrideGoogleAppsProvisioningScimTokenArgs) ToGetConnectionProfileStrategyOverrideGoogleAppsProvisioningScimTokenOutput() GetConnectionProfileStrategyOverrideGoogleAppsProvisioningScimTokenOutput {
+	return i.ToGetConnectionProfileStrategyOverrideGoogleAppsProvisioningScimTokenOutputWithContext(context.Background())
+}
+
+func (i GetConnectionProfileStrategyOverrideGoogleAppsProvisioningScimTokenArgs) ToGetConnectionProfileStrategyOverrideGoogleAppsProvisioningScimTokenOutputWithContext(ctx context.Context) GetConnectionProfileStrategyOverrideGoogleAppsProvisioningScimTokenOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetConnectionProfileStrategyOverrideGoogleAppsProvisioningScimTokenOutput)
+}
+
+// GetConnectionProfileStrategyOverrideGoogleAppsProvisioningScimTokenArrayInput is an input type that accepts GetConnectionProfileStrategyOverrideGoogleAppsProvisioningScimTokenArray and GetConnectionProfileStrategyOverrideGoogleAppsProvisioningScimTokenArrayOutput values.
+// You can construct a concrete instance of `GetConnectionProfileStrategyOverrideGoogleAppsProvisioningScimTokenArrayInput` via:
+//
+//	GetConnectionProfileStrategyOverrideGoogleAppsProvisioningScimTokenArray{ GetConnectionProfileStrategyOverrideGoogleAppsProvisioningScimTokenArgs{...} }
+type GetConnectionProfileStrategyOverrideGoogleAppsProvisioningScimTokenArrayInput interface {
+	pulumi.Input
+
+	ToGetConnectionProfileStrategyOverrideGoogleAppsProvisioningScimTokenArrayOutput() GetConnectionProfileStrategyOverrideGoogleAppsProvisioningScimTokenArrayOutput
+	ToGetConnectionProfileStrategyOverrideGoogleAppsProvisioningScimTokenArrayOutputWithContext(context.Context) GetConnectionProfileStrategyOverrideGoogleAppsProvisioningScimTokenArrayOutput
+}
+
+type GetConnectionProfileStrategyOverrideGoogleAppsProvisioningScimTokenArray []GetConnectionProfileStrategyOverrideGoogleAppsProvisioningScimTokenInput
+
+func (GetConnectionProfileStrategyOverrideGoogleAppsProvisioningScimTokenArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetConnectionProfileStrategyOverrideGoogleAppsProvisioningScimToken)(nil)).Elem()
+}
+
+func (i GetConnectionProfileStrategyOverrideGoogleAppsProvisioningScimTokenArray) ToGetConnectionProfileStrategyOverrideGoogleAppsProvisioningScimTokenArrayOutput() GetConnectionProfileStrategyOverrideGoogleAppsProvisioningScimTokenArrayOutput {
+	return i.ToGetConnectionProfileStrategyOverrideGoogleAppsProvisioningScimTokenArrayOutputWithContext(context.Background())
+}
+
+func (i GetConnectionProfileStrategyOverrideGoogleAppsProvisioningScimTokenArray) ToGetConnectionProfileStrategyOverrideGoogleAppsProvisioningScimTokenArrayOutputWithContext(ctx context.Context) GetConnectionProfileStrategyOverrideGoogleAppsProvisioningScimTokenArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetConnectionProfileStrategyOverrideGoogleAppsProvisioningScimTokenArrayOutput)
+}
+
+type GetConnectionProfileStrategyOverrideGoogleAppsProvisioningScimTokenOutput struct{ *pulumi.OutputState }
+
+func (GetConnectionProfileStrategyOverrideGoogleAppsProvisioningScimTokenOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetConnectionProfileStrategyOverrideGoogleAppsProvisioningScimToken)(nil)).Elem()
+}
+
+func (o GetConnectionProfileStrategyOverrideGoogleAppsProvisioningScimTokenOutput) ToGetConnectionProfileStrategyOverrideGoogleAppsProvisioningScimTokenOutput() GetConnectionProfileStrategyOverrideGoogleAppsProvisioningScimTokenOutput {
+	return o
+}
+
+func (o GetConnectionProfileStrategyOverrideGoogleAppsProvisioningScimTokenOutput) ToGetConnectionProfileStrategyOverrideGoogleAppsProvisioningScimTokenOutputWithContext(ctx context.Context) GetConnectionProfileStrategyOverrideGoogleAppsProvisioningScimTokenOutput {
+	return o
+}
+
+// The default expiry of the SCIM tokens, in seconds. The minimum is 900.
+func (o GetConnectionProfileStrategyOverrideGoogleAppsProvisioningScimTokenOutput) DefaultExpiry() pulumi.IntOutput {
+	return o.ApplyT(func(v GetConnectionProfileStrategyOverrideGoogleAppsProvisioningScimToken) int {
+		return v.DefaultExpiry
+	}).(pulumi.IntOutput)
+}
+
+// The maximum expiry of the SCIM tokens, in seconds. The minimum is 900.
+func (o GetConnectionProfileStrategyOverrideGoogleAppsProvisioningScimTokenOutput) MaxAllowedExpiry() pulumi.IntOutput {
+	return o.ApplyT(func(v GetConnectionProfileStrategyOverrideGoogleAppsProvisioningScimToken) int {
+		return v.MaxAllowedExpiry
+	}).(pulumi.IntOutput)
+}
+
+// The scopes that the SCIM tokens get. Possible values: `get:users`, `post:users`, `patch:users`, `delete:users`, `put:users`.
+func (o GetConnectionProfileStrategyOverrideGoogleAppsProvisioningScimTokenOutput) Scopes() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GetConnectionProfileStrategyOverrideGoogleAppsProvisioningScimToken) []string { return v.Scopes }).(pulumi.StringArrayOutput)
+}
+
+type GetConnectionProfileStrategyOverrideGoogleAppsProvisioningScimTokenArrayOutput struct{ *pulumi.OutputState }
+
+func (GetConnectionProfileStrategyOverrideGoogleAppsProvisioningScimTokenArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetConnectionProfileStrategyOverrideGoogleAppsProvisioningScimToken)(nil)).Elem()
+}
+
+func (o GetConnectionProfileStrategyOverrideGoogleAppsProvisioningScimTokenArrayOutput) ToGetConnectionProfileStrategyOverrideGoogleAppsProvisioningScimTokenArrayOutput() GetConnectionProfileStrategyOverrideGoogleAppsProvisioningScimTokenArrayOutput {
+	return o
+}
+
+func (o GetConnectionProfileStrategyOverrideGoogleAppsProvisioningScimTokenArrayOutput) ToGetConnectionProfileStrategyOverrideGoogleAppsProvisioningScimTokenArrayOutputWithContext(ctx context.Context) GetConnectionProfileStrategyOverrideGoogleAppsProvisioningScimTokenArrayOutput {
+	return o
+}
+
+func (o GetConnectionProfileStrategyOverrideGoogleAppsProvisioningScimTokenArrayOutput) Index(i pulumi.IntInput) GetConnectionProfileStrategyOverrideGoogleAppsProvisioningScimTokenOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetConnectionProfileStrategyOverrideGoogleAppsProvisioningScimToken {
+		return vs[0].([]GetConnectionProfileStrategyOverrideGoogleAppsProvisioningScimToken)[vs[1].(int)]
+	}).(GetConnectionProfileStrategyOverrideGoogleAppsProvisioningScimTokenOutput)
+}
+
 type GetConnectionProfileStrategyOverrideOidc struct {
 	// Connection config for the strategy override.
 	ConnectionConfig GetConnectionProfileStrategyOverrideOidcConnectionConfig `pulumi:"connectionConfig"`
-	// Enabled features for the strategy override.
+	// Enabled features for the strategy override. Possible values: `scim`, `universalLogout`, `directorySync`.
 	EnabledFeatures []string `pulumi:"enabledFeatures"`
+	// The provisioning settings for the strategy override. An empty block is sent as an empty object.
+	Provisionings []GetConnectionProfileStrategyOverrideOidcProvisioning `pulumi:"provisionings"`
 }
 
 // GetConnectionProfileStrategyOverrideOidcInput is an input type that accepts GetConnectionProfileStrategyOverrideOidcArgs and GetConnectionProfileStrategyOverrideOidcOutput values.
@@ -12324,8 +19136,10 @@ type GetConnectionProfileStrategyOverrideOidcInput interface {
 type GetConnectionProfileStrategyOverrideOidcArgs struct {
 	// Connection config for the strategy override.
 	ConnectionConfig GetConnectionProfileStrategyOverrideOidcConnectionConfigInput `pulumi:"connectionConfig"`
-	// Enabled features for the strategy override.
+	// Enabled features for the strategy override. Possible values: `scim`, `universalLogout`, `directorySync`.
 	EnabledFeatures pulumi.StringArrayInput `pulumi:"enabledFeatures"`
+	// The provisioning settings for the strategy override. An empty block is sent as an empty object.
+	Provisionings GetConnectionProfileStrategyOverrideOidcProvisioningArrayInput `pulumi:"provisionings"`
 }
 
 func (GetConnectionProfileStrategyOverrideOidcArgs) ElementType() reflect.Type {
@@ -12361,9 +19175,16 @@ func (o GetConnectionProfileStrategyOverrideOidcOutput) ConnectionConfig() GetCo
 	}).(GetConnectionProfileStrategyOverrideOidcConnectionConfigOutput)
 }
 
-// Enabled features for the strategy override.
+// Enabled features for the strategy override. Possible values: `scim`, `universalLogout`, `directorySync`.
 func (o GetConnectionProfileStrategyOverrideOidcOutput) EnabledFeatures() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetConnectionProfileStrategyOverrideOidc) []string { return v.EnabledFeatures }).(pulumi.StringArrayOutput)
+}
+
+// The provisioning settings for the strategy override. An empty block is sent as an empty object.
+func (o GetConnectionProfileStrategyOverrideOidcOutput) Provisionings() GetConnectionProfileStrategyOverrideOidcProvisioningArrayOutput {
+	return o.ApplyT(func(v GetConnectionProfileStrategyOverrideOidc) []GetConnectionProfileStrategyOverrideOidcProvisioning {
+		return v.Provisionings
+	}).(GetConnectionProfileStrategyOverrideOidcProvisioningArrayOutput)
 }
 
 type GetConnectionProfileStrategyOverrideOidcConnectionConfig struct {
@@ -12409,11 +19230,434 @@ func (o GetConnectionProfileStrategyOverrideOidcConnectionConfigOutput) ToGetCon
 	return o
 }
 
+type GetConnectionProfileStrategyOverrideOidcProvisioning struct {
+	// The Google Workspace provisioning settings.
+	GoogleWorkspaces []GetConnectionProfileStrategyOverrideOidcProvisioningGoogleWorkspace `pulumi:"googleWorkspaces"`
+	// The SCIM provisioning settings.
+	Scims []GetConnectionProfileStrategyOverrideOidcProvisioningScim `pulumi:"scims"`
+}
+
+// GetConnectionProfileStrategyOverrideOidcProvisioningInput is an input type that accepts GetConnectionProfileStrategyOverrideOidcProvisioningArgs and GetConnectionProfileStrategyOverrideOidcProvisioningOutput values.
+// You can construct a concrete instance of `GetConnectionProfileStrategyOverrideOidcProvisioningInput` via:
+//
+//	GetConnectionProfileStrategyOverrideOidcProvisioningArgs{...}
+type GetConnectionProfileStrategyOverrideOidcProvisioningInput interface {
+	pulumi.Input
+
+	ToGetConnectionProfileStrategyOverrideOidcProvisioningOutput() GetConnectionProfileStrategyOverrideOidcProvisioningOutput
+	ToGetConnectionProfileStrategyOverrideOidcProvisioningOutputWithContext(context.Context) GetConnectionProfileStrategyOverrideOidcProvisioningOutput
+}
+
+type GetConnectionProfileStrategyOverrideOidcProvisioningArgs struct {
+	// The Google Workspace provisioning settings.
+	GoogleWorkspaces GetConnectionProfileStrategyOverrideOidcProvisioningGoogleWorkspaceArrayInput `pulumi:"googleWorkspaces"`
+	// The SCIM provisioning settings.
+	Scims GetConnectionProfileStrategyOverrideOidcProvisioningScimArrayInput `pulumi:"scims"`
+}
+
+func (GetConnectionProfileStrategyOverrideOidcProvisioningArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetConnectionProfileStrategyOverrideOidcProvisioning)(nil)).Elem()
+}
+
+func (i GetConnectionProfileStrategyOverrideOidcProvisioningArgs) ToGetConnectionProfileStrategyOverrideOidcProvisioningOutput() GetConnectionProfileStrategyOverrideOidcProvisioningOutput {
+	return i.ToGetConnectionProfileStrategyOverrideOidcProvisioningOutputWithContext(context.Background())
+}
+
+func (i GetConnectionProfileStrategyOverrideOidcProvisioningArgs) ToGetConnectionProfileStrategyOverrideOidcProvisioningOutputWithContext(ctx context.Context) GetConnectionProfileStrategyOverrideOidcProvisioningOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetConnectionProfileStrategyOverrideOidcProvisioningOutput)
+}
+
+// GetConnectionProfileStrategyOverrideOidcProvisioningArrayInput is an input type that accepts GetConnectionProfileStrategyOverrideOidcProvisioningArray and GetConnectionProfileStrategyOverrideOidcProvisioningArrayOutput values.
+// You can construct a concrete instance of `GetConnectionProfileStrategyOverrideOidcProvisioningArrayInput` via:
+//
+//	GetConnectionProfileStrategyOverrideOidcProvisioningArray{ GetConnectionProfileStrategyOverrideOidcProvisioningArgs{...} }
+type GetConnectionProfileStrategyOverrideOidcProvisioningArrayInput interface {
+	pulumi.Input
+
+	ToGetConnectionProfileStrategyOverrideOidcProvisioningArrayOutput() GetConnectionProfileStrategyOverrideOidcProvisioningArrayOutput
+	ToGetConnectionProfileStrategyOverrideOidcProvisioningArrayOutputWithContext(context.Context) GetConnectionProfileStrategyOverrideOidcProvisioningArrayOutput
+}
+
+type GetConnectionProfileStrategyOverrideOidcProvisioningArray []GetConnectionProfileStrategyOverrideOidcProvisioningInput
+
+func (GetConnectionProfileStrategyOverrideOidcProvisioningArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetConnectionProfileStrategyOverrideOidcProvisioning)(nil)).Elem()
+}
+
+func (i GetConnectionProfileStrategyOverrideOidcProvisioningArray) ToGetConnectionProfileStrategyOverrideOidcProvisioningArrayOutput() GetConnectionProfileStrategyOverrideOidcProvisioningArrayOutput {
+	return i.ToGetConnectionProfileStrategyOverrideOidcProvisioningArrayOutputWithContext(context.Background())
+}
+
+func (i GetConnectionProfileStrategyOverrideOidcProvisioningArray) ToGetConnectionProfileStrategyOverrideOidcProvisioningArrayOutputWithContext(ctx context.Context) GetConnectionProfileStrategyOverrideOidcProvisioningArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetConnectionProfileStrategyOverrideOidcProvisioningArrayOutput)
+}
+
+type GetConnectionProfileStrategyOverrideOidcProvisioningOutput struct{ *pulumi.OutputState }
+
+func (GetConnectionProfileStrategyOverrideOidcProvisioningOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetConnectionProfileStrategyOverrideOidcProvisioning)(nil)).Elem()
+}
+
+func (o GetConnectionProfileStrategyOverrideOidcProvisioningOutput) ToGetConnectionProfileStrategyOverrideOidcProvisioningOutput() GetConnectionProfileStrategyOverrideOidcProvisioningOutput {
+	return o
+}
+
+func (o GetConnectionProfileStrategyOverrideOidcProvisioningOutput) ToGetConnectionProfileStrategyOverrideOidcProvisioningOutputWithContext(ctx context.Context) GetConnectionProfileStrategyOverrideOidcProvisioningOutput {
+	return o
+}
+
+// The Google Workspace provisioning settings.
+func (o GetConnectionProfileStrategyOverrideOidcProvisioningOutput) GoogleWorkspaces() GetConnectionProfileStrategyOverrideOidcProvisioningGoogleWorkspaceArrayOutput {
+	return o.ApplyT(func(v GetConnectionProfileStrategyOverrideOidcProvisioning) []GetConnectionProfileStrategyOverrideOidcProvisioningGoogleWorkspace {
+		return v.GoogleWorkspaces
+	}).(GetConnectionProfileStrategyOverrideOidcProvisioningGoogleWorkspaceArrayOutput)
+}
+
+// The SCIM provisioning settings.
+func (o GetConnectionProfileStrategyOverrideOidcProvisioningOutput) Scims() GetConnectionProfileStrategyOverrideOidcProvisioningScimArrayOutput {
+	return o.ApplyT(func(v GetConnectionProfileStrategyOverrideOidcProvisioning) []GetConnectionProfileStrategyOverrideOidcProvisioningScim {
+		return v.Scims
+	}).(GetConnectionProfileStrategyOverrideOidcProvisioningScimArrayOutput)
+}
+
+type GetConnectionProfileStrategyOverrideOidcProvisioningArrayOutput struct{ *pulumi.OutputState }
+
+func (GetConnectionProfileStrategyOverrideOidcProvisioningArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetConnectionProfileStrategyOverrideOidcProvisioning)(nil)).Elem()
+}
+
+func (o GetConnectionProfileStrategyOverrideOidcProvisioningArrayOutput) ToGetConnectionProfileStrategyOverrideOidcProvisioningArrayOutput() GetConnectionProfileStrategyOverrideOidcProvisioningArrayOutput {
+	return o
+}
+
+func (o GetConnectionProfileStrategyOverrideOidcProvisioningArrayOutput) ToGetConnectionProfileStrategyOverrideOidcProvisioningArrayOutputWithContext(ctx context.Context) GetConnectionProfileStrategyOverrideOidcProvisioningArrayOutput {
+	return o
+}
+
+func (o GetConnectionProfileStrategyOverrideOidcProvisioningArrayOutput) Index(i pulumi.IntInput) GetConnectionProfileStrategyOverrideOidcProvisioningOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetConnectionProfileStrategyOverrideOidcProvisioning {
+		return vs[0].([]GetConnectionProfileStrategyOverrideOidcProvisioning)[vs[1].(int)]
+	}).(GetConnectionProfileStrategyOverrideOidcProvisioningOutput)
+}
+
+type GetConnectionProfileStrategyOverrideOidcProvisioningGoogleWorkspace struct {
+	// Whether to sync the users of Google Workspace.
+	SyncUsers bool `pulumi:"syncUsers"`
+}
+
+// GetConnectionProfileStrategyOverrideOidcProvisioningGoogleWorkspaceInput is an input type that accepts GetConnectionProfileStrategyOverrideOidcProvisioningGoogleWorkspaceArgs and GetConnectionProfileStrategyOverrideOidcProvisioningGoogleWorkspaceOutput values.
+// You can construct a concrete instance of `GetConnectionProfileStrategyOverrideOidcProvisioningGoogleWorkspaceInput` via:
+//
+//	GetConnectionProfileStrategyOverrideOidcProvisioningGoogleWorkspaceArgs{...}
+type GetConnectionProfileStrategyOverrideOidcProvisioningGoogleWorkspaceInput interface {
+	pulumi.Input
+
+	ToGetConnectionProfileStrategyOverrideOidcProvisioningGoogleWorkspaceOutput() GetConnectionProfileStrategyOverrideOidcProvisioningGoogleWorkspaceOutput
+	ToGetConnectionProfileStrategyOverrideOidcProvisioningGoogleWorkspaceOutputWithContext(context.Context) GetConnectionProfileStrategyOverrideOidcProvisioningGoogleWorkspaceOutput
+}
+
+type GetConnectionProfileStrategyOverrideOidcProvisioningGoogleWorkspaceArgs struct {
+	// Whether to sync the users of Google Workspace.
+	SyncUsers pulumi.BoolInput `pulumi:"syncUsers"`
+}
+
+func (GetConnectionProfileStrategyOverrideOidcProvisioningGoogleWorkspaceArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetConnectionProfileStrategyOverrideOidcProvisioningGoogleWorkspace)(nil)).Elem()
+}
+
+func (i GetConnectionProfileStrategyOverrideOidcProvisioningGoogleWorkspaceArgs) ToGetConnectionProfileStrategyOverrideOidcProvisioningGoogleWorkspaceOutput() GetConnectionProfileStrategyOverrideOidcProvisioningGoogleWorkspaceOutput {
+	return i.ToGetConnectionProfileStrategyOverrideOidcProvisioningGoogleWorkspaceOutputWithContext(context.Background())
+}
+
+func (i GetConnectionProfileStrategyOverrideOidcProvisioningGoogleWorkspaceArgs) ToGetConnectionProfileStrategyOverrideOidcProvisioningGoogleWorkspaceOutputWithContext(ctx context.Context) GetConnectionProfileStrategyOverrideOidcProvisioningGoogleWorkspaceOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetConnectionProfileStrategyOverrideOidcProvisioningGoogleWorkspaceOutput)
+}
+
+// GetConnectionProfileStrategyOverrideOidcProvisioningGoogleWorkspaceArrayInput is an input type that accepts GetConnectionProfileStrategyOverrideOidcProvisioningGoogleWorkspaceArray and GetConnectionProfileStrategyOverrideOidcProvisioningGoogleWorkspaceArrayOutput values.
+// You can construct a concrete instance of `GetConnectionProfileStrategyOverrideOidcProvisioningGoogleWorkspaceArrayInput` via:
+//
+//	GetConnectionProfileStrategyOverrideOidcProvisioningGoogleWorkspaceArray{ GetConnectionProfileStrategyOverrideOidcProvisioningGoogleWorkspaceArgs{...} }
+type GetConnectionProfileStrategyOverrideOidcProvisioningGoogleWorkspaceArrayInput interface {
+	pulumi.Input
+
+	ToGetConnectionProfileStrategyOverrideOidcProvisioningGoogleWorkspaceArrayOutput() GetConnectionProfileStrategyOverrideOidcProvisioningGoogleWorkspaceArrayOutput
+	ToGetConnectionProfileStrategyOverrideOidcProvisioningGoogleWorkspaceArrayOutputWithContext(context.Context) GetConnectionProfileStrategyOverrideOidcProvisioningGoogleWorkspaceArrayOutput
+}
+
+type GetConnectionProfileStrategyOverrideOidcProvisioningGoogleWorkspaceArray []GetConnectionProfileStrategyOverrideOidcProvisioningGoogleWorkspaceInput
+
+func (GetConnectionProfileStrategyOverrideOidcProvisioningGoogleWorkspaceArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetConnectionProfileStrategyOverrideOidcProvisioningGoogleWorkspace)(nil)).Elem()
+}
+
+func (i GetConnectionProfileStrategyOverrideOidcProvisioningGoogleWorkspaceArray) ToGetConnectionProfileStrategyOverrideOidcProvisioningGoogleWorkspaceArrayOutput() GetConnectionProfileStrategyOverrideOidcProvisioningGoogleWorkspaceArrayOutput {
+	return i.ToGetConnectionProfileStrategyOverrideOidcProvisioningGoogleWorkspaceArrayOutputWithContext(context.Background())
+}
+
+func (i GetConnectionProfileStrategyOverrideOidcProvisioningGoogleWorkspaceArray) ToGetConnectionProfileStrategyOverrideOidcProvisioningGoogleWorkspaceArrayOutputWithContext(ctx context.Context) GetConnectionProfileStrategyOverrideOidcProvisioningGoogleWorkspaceArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetConnectionProfileStrategyOverrideOidcProvisioningGoogleWorkspaceArrayOutput)
+}
+
+type GetConnectionProfileStrategyOverrideOidcProvisioningGoogleWorkspaceOutput struct{ *pulumi.OutputState }
+
+func (GetConnectionProfileStrategyOverrideOidcProvisioningGoogleWorkspaceOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetConnectionProfileStrategyOverrideOidcProvisioningGoogleWorkspace)(nil)).Elem()
+}
+
+func (o GetConnectionProfileStrategyOverrideOidcProvisioningGoogleWorkspaceOutput) ToGetConnectionProfileStrategyOverrideOidcProvisioningGoogleWorkspaceOutput() GetConnectionProfileStrategyOverrideOidcProvisioningGoogleWorkspaceOutput {
+	return o
+}
+
+func (o GetConnectionProfileStrategyOverrideOidcProvisioningGoogleWorkspaceOutput) ToGetConnectionProfileStrategyOverrideOidcProvisioningGoogleWorkspaceOutputWithContext(ctx context.Context) GetConnectionProfileStrategyOverrideOidcProvisioningGoogleWorkspaceOutput {
+	return o
+}
+
+// Whether to sync the users of Google Workspace.
+func (o GetConnectionProfileStrategyOverrideOidcProvisioningGoogleWorkspaceOutput) SyncUsers() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetConnectionProfileStrategyOverrideOidcProvisioningGoogleWorkspace) bool { return v.SyncUsers }).(pulumi.BoolOutput)
+}
+
+type GetConnectionProfileStrategyOverrideOidcProvisioningGoogleWorkspaceArrayOutput struct{ *pulumi.OutputState }
+
+func (GetConnectionProfileStrategyOverrideOidcProvisioningGoogleWorkspaceArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetConnectionProfileStrategyOverrideOidcProvisioningGoogleWorkspace)(nil)).Elem()
+}
+
+func (o GetConnectionProfileStrategyOverrideOidcProvisioningGoogleWorkspaceArrayOutput) ToGetConnectionProfileStrategyOverrideOidcProvisioningGoogleWorkspaceArrayOutput() GetConnectionProfileStrategyOverrideOidcProvisioningGoogleWorkspaceArrayOutput {
+	return o
+}
+
+func (o GetConnectionProfileStrategyOverrideOidcProvisioningGoogleWorkspaceArrayOutput) ToGetConnectionProfileStrategyOverrideOidcProvisioningGoogleWorkspaceArrayOutputWithContext(ctx context.Context) GetConnectionProfileStrategyOverrideOidcProvisioningGoogleWorkspaceArrayOutput {
+	return o
+}
+
+func (o GetConnectionProfileStrategyOverrideOidcProvisioningGoogleWorkspaceArrayOutput) Index(i pulumi.IntInput) GetConnectionProfileStrategyOverrideOidcProvisioningGoogleWorkspaceOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetConnectionProfileStrategyOverrideOidcProvisioningGoogleWorkspace {
+		return vs[0].([]GetConnectionProfileStrategyOverrideOidcProvisioningGoogleWorkspace)[vs[1].(int)]
+	}).(GetConnectionProfileStrategyOverrideOidcProvisioningGoogleWorkspaceOutput)
+}
+
+type GetConnectionProfileStrategyOverrideOidcProvisioningScim struct {
+	// The settings of the SCIM tokens.
+	Tokens []GetConnectionProfileStrategyOverrideOidcProvisioningScimToken `pulumi:"tokens"`
+}
+
+// GetConnectionProfileStrategyOverrideOidcProvisioningScimInput is an input type that accepts GetConnectionProfileStrategyOverrideOidcProvisioningScimArgs and GetConnectionProfileStrategyOverrideOidcProvisioningScimOutput values.
+// You can construct a concrete instance of `GetConnectionProfileStrategyOverrideOidcProvisioningScimInput` via:
+//
+//	GetConnectionProfileStrategyOverrideOidcProvisioningScimArgs{...}
+type GetConnectionProfileStrategyOverrideOidcProvisioningScimInput interface {
+	pulumi.Input
+
+	ToGetConnectionProfileStrategyOverrideOidcProvisioningScimOutput() GetConnectionProfileStrategyOverrideOidcProvisioningScimOutput
+	ToGetConnectionProfileStrategyOverrideOidcProvisioningScimOutputWithContext(context.Context) GetConnectionProfileStrategyOverrideOidcProvisioningScimOutput
+}
+
+type GetConnectionProfileStrategyOverrideOidcProvisioningScimArgs struct {
+	// The settings of the SCIM tokens.
+	Tokens GetConnectionProfileStrategyOverrideOidcProvisioningScimTokenArrayInput `pulumi:"tokens"`
+}
+
+func (GetConnectionProfileStrategyOverrideOidcProvisioningScimArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetConnectionProfileStrategyOverrideOidcProvisioningScim)(nil)).Elem()
+}
+
+func (i GetConnectionProfileStrategyOverrideOidcProvisioningScimArgs) ToGetConnectionProfileStrategyOverrideOidcProvisioningScimOutput() GetConnectionProfileStrategyOverrideOidcProvisioningScimOutput {
+	return i.ToGetConnectionProfileStrategyOverrideOidcProvisioningScimOutputWithContext(context.Background())
+}
+
+func (i GetConnectionProfileStrategyOverrideOidcProvisioningScimArgs) ToGetConnectionProfileStrategyOverrideOidcProvisioningScimOutputWithContext(ctx context.Context) GetConnectionProfileStrategyOverrideOidcProvisioningScimOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetConnectionProfileStrategyOverrideOidcProvisioningScimOutput)
+}
+
+// GetConnectionProfileStrategyOverrideOidcProvisioningScimArrayInput is an input type that accepts GetConnectionProfileStrategyOverrideOidcProvisioningScimArray and GetConnectionProfileStrategyOverrideOidcProvisioningScimArrayOutput values.
+// You can construct a concrete instance of `GetConnectionProfileStrategyOverrideOidcProvisioningScimArrayInput` via:
+//
+//	GetConnectionProfileStrategyOverrideOidcProvisioningScimArray{ GetConnectionProfileStrategyOverrideOidcProvisioningScimArgs{...} }
+type GetConnectionProfileStrategyOverrideOidcProvisioningScimArrayInput interface {
+	pulumi.Input
+
+	ToGetConnectionProfileStrategyOverrideOidcProvisioningScimArrayOutput() GetConnectionProfileStrategyOverrideOidcProvisioningScimArrayOutput
+	ToGetConnectionProfileStrategyOverrideOidcProvisioningScimArrayOutputWithContext(context.Context) GetConnectionProfileStrategyOverrideOidcProvisioningScimArrayOutput
+}
+
+type GetConnectionProfileStrategyOverrideOidcProvisioningScimArray []GetConnectionProfileStrategyOverrideOidcProvisioningScimInput
+
+func (GetConnectionProfileStrategyOverrideOidcProvisioningScimArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetConnectionProfileStrategyOverrideOidcProvisioningScim)(nil)).Elem()
+}
+
+func (i GetConnectionProfileStrategyOverrideOidcProvisioningScimArray) ToGetConnectionProfileStrategyOverrideOidcProvisioningScimArrayOutput() GetConnectionProfileStrategyOverrideOidcProvisioningScimArrayOutput {
+	return i.ToGetConnectionProfileStrategyOverrideOidcProvisioningScimArrayOutputWithContext(context.Background())
+}
+
+func (i GetConnectionProfileStrategyOverrideOidcProvisioningScimArray) ToGetConnectionProfileStrategyOverrideOidcProvisioningScimArrayOutputWithContext(ctx context.Context) GetConnectionProfileStrategyOverrideOidcProvisioningScimArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetConnectionProfileStrategyOverrideOidcProvisioningScimArrayOutput)
+}
+
+type GetConnectionProfileStrategyOverrideOidcProvisioningScimOutput struct{ *pulumi.OutputState }
+
+func (GetConnectionProfileStrategyOverrideOidcProvisioningScimOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetConnectionProfileStrategyOverrideOidcProvisioningScim)(nil)).Elem()
+}
+
+func (o GetConnectionProfileStrategyOverrideOidcProvisioningScimOutput) ToGetConnectionProfileStrategyOverrideOidcProvisioningScimOutput() GetConnectionProfileStrategyOverrideOidcProvisioningScimOutput {
+	return o
+}
+
+func (o GetConnectionProfileStrategyOverrideOidcProvisioningScimOutput) ToGetConnectionProfileStrategyOverrideOidcProvisioningScimOutputWithContext(ctx context.Context) GetConnectionProfileStrategyOverrideOidcProvisioningScimOutput {
+	return o
+}
+
+// The settings of the SCIM tokens.
+func (o GetConnectionProfileStrategyOverrideOidcProvisioningScimOutput) Tokens() GetConnectionProfileStrategyOverrideOidcProvisioningScimTokenArrayOutput {
+	return o.ApplyT(func(v GetConnectionProfileStrategyOverrideOidcProvisioningScim) []GetConnectionProfileStrategyOverrideOidcProvisioningScimToken {
+		return v.Tokens
+	}).(GetConnectionProfileStrategyOverrideOidcProvisioningScimTokenArrayOutput)
+}
+
+type GetConnectionProfileStrategyOverrideOidcProvisioningScimArrayOutput struct{ *pulumi.OutputState }
+
+func (GetConnectionProfileStrategyOverrideOidcProvisioningScimArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetConnectionProfileStrategyOverrideOidcProvisioningScim)(nil)).Elem()
+}
+
+func (o GetConnectionProfileStrategyOverrideOidcProvisioningScimArrayOutput) ToGetConnectionProfileStrategyOverrideOidcProvisioningScimArrayOutput() GetConnectionProfileStrategyOverrideOidcProvisioningScimArrayOutput {
+	return o
+}
+
+func (o GetConnectionProfileStrategyOverrideOidcProvisioningScimArrayOutput) ToGetConnectionProfileStrategyOverrideOidcProvisioningScimArrayOutputWithContext(ctx context.Context) GetConnectionProfileStrategyOverrideOidcProvisioningScimArrayOutput {
+	return o
+}
+
+func (o GetConnectionProfileStrategyOverrideOidcProvisioningScimArrayOutput) Index(i pulumi.IntInput) GetConnectionProfileStrategyOverrideOidcProvisioningScimOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetConnectionProfileStrategyOverrideOidcProvisioningScim {
+		return vs[0].([]GetConnectionProfileStrategyOverrideOidcProvisioningScim)[vs[1].(int)]
+	}).(GetConnectionProfileStrategyOverrideOidcProvisioningScimOutput)
+}
+
+type GetConnectionProfileStrategyOverrideOidcProvisioningScimToken struct {
+	// The default expiry of the SCIM tokens, in seconds. The minimum is 900.
+	DefaultExpiry int `pulumi:"defaultExpiry"`
+	// The maximum expiry of the SCIM tokens, in seconds. The minimum is 900.
+	MaxAllowedExpiry int `pulumi:"maxAllowedExpiry"`
+	// The scopes that the SCIM tokens get. Possible values: `get:users`, `post:users`, `patch:users`, `delete:users`, `put:users`.
+	Scopes []string `pulumi:"scopes"`
+}
+
+// GetConnectionProfileStrategyOverrideOidcProvisioningScimTokenInput is an input type that accepts GetConnectionProfileStrategyOverrideOidcProvisioningScimTokenArgs and GetConnectionProfileStrategyOverrideOidcProvisioningScimTokenOutput values.
+// You can construct a concrete instance of `GetConnectionProfileStrategyOverrideOidcProvisioningScimTokenInput` via:
+//
+//	GetConnectionProfileStrategyOverrideOidcProvisioningScimTokenArgs{...}
+type GetConnectionProfileStrategyOverrideOidcProvisioningScimTokenInput interface {
+	pulumi.Input
+
+	ToGetConnectionProfileStrategyOverrideOidcProvisioningScimTokenOutput() GetConnectionProfileStrategyOverrideOidcProvisioningScimTokenOutput
+	ToGetConnectionProfileStrategyOverrideOidcProvisioningScimTokenOutputWithContext(context.Context) GetConnectionProfileStrategyOverrideOidcProvisioningScimTokenOutput
+}
+
+type GetConnectionProfileStrategyOverrideOidcProvisioningScimTokenArgs struct {
+	// The default expiry of the SCIM tokens, in seconds. The minimum is 900.
+	DefaultExpiry pulumi.IntInput `pulumi:"defaultExpiry"`
+	// The maximum expiry of the SCIM tokens, in seconds. The minimum is 900.
+	MaxAllowedExpiry pulumi.IntInput `pulumi:"maxAllowedExpiry"`
+	// The scopes that the SCIM tokens get. Possible values: `get:users`, `post:users`, `patch:users`, `delete:users`, `put:users`.
+	Scopes pulumi.StringArrayInput `pulumi:"scopes"`
+}
+
+func (GetConnectionProfileStrategyOverrideOidcProvisioningScimTokenArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetConnectionProfileStrategyOverrideOidcProvisioningScimToken)(nil)).Elem()
+}
+
+func (i GetConnectionProfileStrategyOverrideOidcProvisioningScimTokenArgs) ToGetConnectionProfileStrategyOverrideOidcProvisioningScimTokenOutput() GetConnectionProfileStrategyOverrideOidcProvisioningScimTokenOutput {
+	return i.ToGetConnectionProfileStrategyOverrideOidcProvisioningScimTokenOutputWithContext(context.Background())
+}
+
+func (i GetConnectionProfileStrategyOverrideOidcProvisioningScimTokenArgs) ToGetConnectionProfileStrategyOverrideOidcProvisioningScimTokenOutputWithContext(ctx context.Context) GetConnectionProfileStrategyOverrideOidcProvisioningScimTokenOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetConnectionProfileStrategyOverrideOidcProvisioningScimTokenOutput)
+}
+
+// GetConnectionProfileStrategyOverrideOidcProvisioningScimTokenArrayInput is an input type that accepts GetConnectionProfileStrategyOverrideOidcProvisioningScimTokenArray and GetConnectionProfileStrategyOverrideOidcProvisioningScimTokenArrayOutput values.
+// You can construct a concrete instance of `GetConnectionProfileStrategyOverrideOidcProvisioningScimTokenArrayInput` via:
+//
+//	GetConnectionProfileStrategyOverrideOidcProvisioningScimTokenArray{ GetConnectionProfileStrategyOverrideOidcProvisioningScimTokenArgs{...} }
+type GetConnectionProfileStrategyOverrideOidcProvisioningScimTokenArrayInput interface {
+	pulumi.Input
+
+	ToGetConnectionProfileStrategyOverrideOidcProvisioningScimTokenArrayOutput() GetConnectionProfileStrategyOverrideOidcProvisioningScimTokenArrayOutput
+	ToGetConnectionProfileStrategyOverrideOidcProvisioningScimTokenArrayOutputWithContext(context.Context) GetConnectionProfileStrategyOverrideOidcProvisioningScimTokenArrayOutput
+}
+
+type GetConnectionProfileStrategyOverrideOidcProvisioningScimTokenArray []GetConnectionProfileStrategyOverrideOidcProvisioningScimTokenInput
+
+func (GetConnectionProfileStrategyOverrideOidcProvisioningScimTokenArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetConnectionProfileStrategyOverrideOidcProvisioningScimToken)(nil)).Elem()
+}
+
+func (i GetConnectionProfileStrategyOverrideOidcProvisioningScimTokenArray) ToGetConnectionProfileStrategyOverrideOidcProvisioningScimTokenArrayOutput() GetConnectionProfileStrategyOverrideOidcProvisioningScimTokenArrayOutput {
+	return i.ToGetConnectionProfileStrategyOverrideOidcProvisioningScimTokenArrayOutputWithContext(context.Background())
+}
+
+func (i GetConnectionProfileStrategyOverrideOidcProvisioningScimTokenArray) ToGetConnectionProfileStrategyOverrideOidcProvisioningScimTokenArrayOutputWithContext(ctx context.Context) GetConnectionProfileStrategyOverrideOidcProvisioningScimTokenArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetConnectionProfileStrategyOverrideOidcProvisioningScimTokenArrayOutput)
+}
+
+type GetConnectionProfileStrategyOverrideOidcProvisioningScimTokenOutput struct{ *pulumi.OutputState }
+
+func (GetConnectionProfileStrategyOverrideOidcProvisioningScimTokenOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetConnectionProfileStrategyOverrideOidcProvisioningScimToken)(nil)).Elem()
+}
+
+func (o GetConnectionProfileStrategyOverrideOidcProvisioningScimTokenOutput) ToGetConnectionProfileStrategyOverrideOidcProvisioningScimTokenOutput() GetConnectionProfileStrategyOverrideOidcProvisioningScimTokenOutput {
+	return o
+}
+
+func (o GetConnectionProfileStrategyOverrideOidcProvisioningScimTokenOutput) ToGetConnectionProfileStrategyOverrideOidcProvisioningScimTokenOutputWithContext(ctx context.Context) GetConnectionProfileStrategyOverrideOidcProvisioningScimTokenOutput {
+	return o
+}
+
+// The default expiry of the SCIM tokens, in seconds. The minimum is 900.
+func (o GetConnectionProfileStrategyOverrideOidcProvisioningScimTokenOutput) DefaultExpiry() pulumi.IntOutput {
+	return o.ApplyT(func(v GetConnectionProfileStrategyOverrideOidcProvisioningScimToken) int { return v.DefaultExpiry }).(pulumi.IntOutput)
+}
+
+// The maximum expiry of the SCIM tokens, in seconds. The minimum is 900.
+func (o GetConnectionProfileStrategyOverrideOidcProvisioningScimTokenOutput) MaxAllowedExpiry() pulumi.IntOutput {
+	return o.ApplyT(func(v GetConnectionProfileStrategyOverrideOidcProvisioningScimToken) int { return v.MaxAllowedExpiry }).(pulumi.IntOutput)
+}
+
+// The scopes that the SCIM tokens get. Possible values: `get:users`, `post:users`, `patch:users`, `delete:users`, `put:users`.
+func (o GetConnectionProfileStrategyOverrideOidcProvisioningScimTokenOutput) Scopes() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GetConnectionProfileStrategyOverrideOidcProvisioningScimToken) []string { return v.Scopes }).(pulumi.StringArrayOutput)
+}
+
+type GetConnectionProfileStrategyOverrideOidcProvisioningScimTokenArrayOutput struct{ *pulumi.OutputState }
+
+func (GetConnectionProfileStrategyOverrideOidcProvisioningScimTokenArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetConnectionProfileStrategyOverrideOidcProvisioningScimToken)(nil)).Elem()
+}
+
+func (o GetConnectionProfileStrategyOverrideOidcProvisioningScimTokenArrayOutput) ToGetConnectionProfileStrategyOverrideOidcProvisioningScimTokenArrayOutput() GetConnectionProfileStrategyOverrideOidcProvisioningScimTokenArrayOutput {
+	return o
+}
+
+func (o GetConnectionProfileStrategyOverrideOidcProvisioningScimTokenArrayOutput) ToGetConnectionProfileStrategyOverrideOidcProvisioningScimTokenArrayOutputWithContext(ctx context.Context) GetConnectionProfileStrategyOverrideOidcProvisioningScimTokenArrayOutput {
+	return o
+}
+
+func (o GetConnectionProfileStrategyOverrideOidcProvisioningScimTokenArrayOutput) Index(i pulumi.IntInput) GetConnectionProfileStrategyOverrideOidcProvisioningScimTokenOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetConnectionProfileStrategyOverrideOidcProvisioningScimToken {
+		return vs[0].([]GetConnectionProfileStrategyOverrideOidcProvisioningScimToken)[vs[1].(int)]
+	}).(GetConnectionProfileStrategyOverrideOidcProvisioningScimTokenOutput)
+}
+
 type GetConnectionProfileStrategyOverrideOkta struct {
 	// Connection config for the strategy override.
 	ConnectionConfig GetConnectionProfileStrategyOverrideOktaConnectionConfig `pulumi:"connectionConfig"`
-	// Enabled features for the strategy override.
+	// Enabled features for the strategy override. Possible values: `scim`, `universalLogout`, `directorySync`.
 	EnabledFeatures []string `pulumi:"enabledFeatures"`
+	// The provisioning settings for the strategy override. An empty block is sent as an empty object.
+	Provisionings []GetConnectionProfileStrategyOverrideOktaProvisioning `pulumi:"provisionings"`
 }
 
 // GetConnectionProfileStrategyOverrideOktaInput is an input type that accepts GetConnectionProfileStrategyOverrideOktaArgs and GetConnectionProfileStrategyOverrideOktaOutput values.
@@ -12430,8 +19674,10 @@ type GetConnectionProfileStrategyOverrideOktaInput interface {
 type GetConnectionProfileStrategyOverrideOktaArgs struct {
 	// Connection config for the strategy override.
 	ConnectionConfig GetConnectionProfileStrategyOverrideOktaConnectionConfigInput `pulumi:"connectionConfig"`
-	// Enabled features for the strategy override.
+	// Enabled features for the strategy override. Possible values: `scim`, `universalLogout`, `directorySync`.
 	EnabledFeatures pulumi.StringArrayInput `pulumi:"enabledFeatures"`
+	// The provisioning settings for the strategy override. An empty block is sent as an empty object.
+	Provisionings GetConnectionProfileStrategyOverrideOktaProvisioningArrayInput `pulumi:"provisionings"`
 }
 
 func (GetConnectionProfileStrategyOverrideOktaArgs) ElementType() reflect.Type {
@@ -12467,9 +19713,16 @@ func (o GetConnectionProfileStrategyOverrideOktaOutput) ConnectionConfig() GetCo
 	}).(GetConnectionProfileStrategyOverrideOktaConnectionConfigOutput)
 }
 
-// Enabled features for the strategy override.
+// Enabled features for the strategy override. Possible values: `scim`, `universalLogout`, `directorySync`.
 func (o GetConnectionProfileStrategyOverrideOktaOutput) EnabledFeatures() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetConnectionProfileStrategyOverrideOkta) []string { return v.EnabledFeatures }).(pulumi.StringArrayOutput)
+}
+
+// The provisioning settings for the strategy override. An empty block is sent as an empty object.
+func (o GetConnectionProfileStrategyOverrideOktaOutput) Provisionings() GetConnectionProfileStrategyOverrideOktaProvisioningArrayOutput {
+	return o.ApplyT(func(v GetConnectionProfileStrategyOverrideOkta) []GetConnectionProfileStrategyOverrideOktaProvisioning {
+		return v.Provisionings
+	}).(GetConnectionProfileStrategyOverrideOktaProvisioningArrayOutput)
 }
 
 type GetConnectionProfileStrategyOverrideOktaConnectionConfig struct {
@@ -12515,11 +19768,434 @@ func (o GetConnectionProfileStrategyOverrideOktaConnectionConfigOutput) ToGetCon
 	return o
 }
 
+type GetConnectionProfileStrategyOverrideOktaProvisioning struct {
+	// The Google Workspace provisioning settings.
+	GoogleWorkspaces []GetConnectionProfileStrategyOverrideOktaProvisioningGoogleWorkspace `pulumi:"googleWorkspaces"`
+	// The SCIM provisioning settings.
+	Scims []GetConnectionProfileStrategyOverrideOktaProvisioningScim `pulumi:"scims"`
+}
+
+// GetConnectionProfileStrategyOverrideOktaProvisioningInput is an input type that accepts GetConnectionProfileStrategyOverrideOktaProvisioningArgs and GetConnectionProfileStrategyOverrideOktaProvisioningOutput values.
+// You can construct a concrete instance of `GetConnectionProfileStrategyOverrideOktaProvisioningInput` via:
+//
+//	GetConnectionProfileStrategyOverrideOktaProvisioningArgs{...}
+type GetConnectionProfileStrategyOverrideOktaProvisioningInput interface {
+	pulumi.Input
+
+	ToGetConnectionProfileStrategyOverrideOktaProvisioningOutput() GetConnectionProfileStrategyOverrideOktaProvisioningOutput
+	ToGetConnectionProfileStrategyOverrideOktaProvisioningOutputWithContext(context.Context) GetConnectionProfileStrategyOverrideOktaProvisioningOutput
+}
+
+type GetConnectionProfileStrategyOverrideOktaProvisioningArgs struct {
+	// The Google Workspace provisioning settings.
+	GoogleWorkspaces GetConnectionProfileStrategyOverrideOktaProvisioningGoogleWorkspaceArrayInput `pulumi:"googleWorkspaces"`
+	// The SCIM provisioning settings.
+	Scims GetConnectionProfileStrategyOverrideOktaProvisioningScimArrayInput `pulumi:"scims"`
+}
+
+func (GetConnectionProfileStrategyOverrideOktaProvisioningArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetConnectionProfileStrategyOverrideOktaProvisioning)(nil)).Elem()
+}
+
+func (i GetConnectionProfileStrategyOverrideOktaProvisioningArgs) ToGetConnectionProfileStrategyOverrideOktaProvisioningOutput() GetConnectionProfileStrategyOverrideOktaProvisioningOutput {
+	return i.ToGetConnectionProfileStrategyOverrideOktaProvisioningOutputWithContext(context.Background())
+}
+
+func (i GetConnectionProfileStrategyOverrideOktaProvisioningArgs) ToGetConnectionProfileStrategyOverrideOktaProvisioningOutputWithContext(ctx context.Context) GetConnectionProfileStrategyOverrideOktaProvisioningOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetConnectionProfileStrategyOverrideOktaProvisioningOutput)
+}
+
+// GetConnectionProfileStrategyOverrideOktaProvisioningArrayInput is an input type that accepts GetConnectionProfileStrategyOverrideOktaProvisioningArray and GetConnectionProfileStrategyOverrideOktaProvisioningArrayOutput values.
+// You can construct a concrete instance of `GetConnectionProfileStrategyOverrideOktaProvisioningArrayInput` via:
+//
+//	GetConnectionProfileStrategyOverrideOktaProvisioningArray{ GetConnectionProfileStrategyOverrideOktaProvisioningArgs{...} }
+type GetConnectionProfileStrategyOverrideOktaProvisioningArrayInput interface {
+	pulumi.Input
+
+	ToGetConnectionProfileStrategyOverrideOktaProvisioningArrayOutput() GetConnectionProfileStrategyOverrideOktaProvisioningArrayOutput
+	ToGetConnectionProfileStrategyOverrideOktaProvisioningArrayOutputWithContext(context.Context) GetConnectionProfileStrategyOverrideOktaProvisioningArrayOutput
+}
+
+type GetConnectionProfileStrategyOverrideOktaProvisioningArray []GetConnectionProfileStrategyOverrideOktaProvisioningInput
+
+func (GetConnectionProfileStrategyOverrideOktaProvisioningArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetConnectionProfileStrategyOverrideOktaProvisioning)(nil)).Elem()
+}
+
+func (i GetConnectionProfileStrategyOverrideOktaProvisioningArray) ToGetConnectionProfileStrategyOverrideOktaProvisioningArrayOutput() GetConnectionProfileStrategyOverrideOktaProvisioningArrayOutput {
+	return i.ToGetConnectionProfileStrategyOverrideOktaProvisioningArrayOutputWithContext(context.Background())
+}
+
+func (i GetConnectionProfileStrategyOverrideOktaProvisioningArray) ToGetConnectionProfileStrategyOverrideOktaProvisioningArrayOutputWithContext(ctx context.Context) GetConnectionProfileStrategyOverrideOktaProvisioningArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetConnectionProfileStrategyOverrideOktaProvisioningArrayOutput)
+}
+
+type GetConnectionProfileStrategyOverrideOktaProvisioningOutput struct{ *pulumi.OutputState }
+
+func (GetConnectionProfileStrategyOverrideOktaProvisioningOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetConnectionProfileStrategyOverrideOktaProvisioning)(nil)).Elem()
+}
+
+func (o GetConnectionProfileStrategyOverrideOktaProvisioningOutput) ToGetConnectionProfileStrategyOverrideOktaProvisioningOutput() GetConnectionProfileStrategyOverrideOktaProvisioningOutput {
+	return o
+}
+
+func (o GetConnectionProfileStrategyOverrideOktaProvisioningOutput) ToGetConnectionProfileStrategyOverrideOktaProvisioningOutputWithContext(ctx context.Context) GetConnectionProfileStrategyOverrideOktaProvisioningOutput {
+	return o
+}
+
+// The Google Workspace provisioning settings.
+func (o GetConnectionProfileStrategyOverrideOktaProvisioningOutput) GoogleWorkspaces() GetConnectionProfileStrategyOverrideOktaProvisioningGoogleWorkspaceArrayOutput {
+	return o.ApplyT(func(v GetConnectionProfileStrategyOverrideOktaProvisioning) []GetConnectionProfileStrategyOverrideOktaProvisioningGoogleWorkspace {
+		return v.GoogleWorkspaces
+	}).(GetConnectionProfileStrategyOverrideOktaProvisioningGoogleWorkspaceArrayOutput)
+}
+
+// The SCIM provisioning settings.
+func (o GetConnectionProfileStrategyOverrideOktaProvisioningOutput) Scims() GetConnectionProfileStrategyOverrideOktaProvisioningScimArrayOutput {
+	return o.ApplyT(func(v GetConnectionProfileStrategyOverrideOktaProvisioning) []GetConnectionProfileStrategyOverrideOktaProvisioningScim {
+		return v.Scims
+	}).(GetConnectionProfileStrategyOverrideOktaProvisioningScimArrayOutput)
+}
+
+type GetConnectionProfileStrategyOverrideOktaProvisioningArrayOutput struct{ *pulumi.OutputState }
+
+func (GetConnectionProfileStrategyOverrideOktaProvisioningArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetConnectionProfileStrategyOverrideOktaProvisioning)(nil)).Elem()
+}
+
+func (o GetConnectionProfileStrategyOverrideOktaProvisioningArrayOutput) ToGetConnectionProfileStrategyOverrideOktaProvisioningArrayOutput() GetConnectionProfileStrategyOverrideOktaProvisioningArrayOutput {
+	return o
+}
+
+func (o GetConnectionProfileStrategyOverrideOktaProvisioningArrayOutput) ToGetConnectionProfileStrategyOverrideOktaProvisioningArrayOutputWithContext(ctx context.Context) GetConnectionProfileStrategyOverrideOktaProvisioningArrayOutput {
+	return o
+}
+
+func (o GetConnectionProfileStrategyOverrideOktaProvisioningArrayOutput) Index(i pulumi.IntInput) GetConnectionProfileStrategyOverrideOktaProvisioningOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetConnectionProfileStrategyOverrideOktaProvisioning {
+		return vs[0].([]GetConnectionProfileStrategyOverrideOktaProvisioning)[vs[1].(int)]
+	}).(GetConnectionProfileStrategyOverrideOktaProvisioningOutput)
+}
+
+type GetConnectionProfileStrategyOverrideOktaProvisioningGoogleWorkspace struct {
+	// Whether to sync the users of Google Workspace.
+	SyncUsers bool `pulumi:"syncUsers"`
+}
+
+// GetConnectionProfileStrategyOverrideOktaProvisioningGoogleWorkspaceInput is an input type that accepts GetConnectionProfileStrategyOverrideOktaProvisioningGoogleWorkspaceArgs and GetConnectionProfileStrategyOverrideOktaProvisioningGoogleWorkspaceOutput values.
+// You can construct a concrete instance of `GetConnectionProfileStrategyOverrideOktaProvisioningGoogleWorkspaceInput` via:
+//
+//	GetConnectionProfileStrategyOverrideOktaProvisioningGoogleWorkspaceArgs{...}
+type GetConnectionProfileStrategyOverrideOktaProvisioningGoogleWorkspaceInput interface {
+	pulumi.Input
+
+	ToGetConnectionProfileStrategyOverrideOktaProvisioningGoogleWorkspaceOutput() GetConnectionProfileStrategyOverrideOktaProvisioningGoogleWorkspaceOutput
+	ToGetConnectionProfileStrategyOverrideOktaProvisioningGoogleWorkspaceOutputWithContext(context.Context) GetConnectionProfileStrategyOverrideOktaProvisioningGoogleWorkspaceOutput
+}
+
+type GetConnectionProfileStrategyOverrideOktaProvisioningGoogleWorkspaceArgs struct {
+	// Whether to sync the users of Google Workspace.
+	SyncUsers pulumi.BoolInput `pulumi:"syncUsers"`
+}
+
+func (GetConnectionProfileStrategyOverrideOktaProvisioningGoogleWorkspaceArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetConnectionProfileStrategyOverrideOktaProvisioningGoogleWorkspace)(nil)).Elem()
+}
+
+func (i GetConnectionProfileStrategyOverrideOktaProvisioningGoogleWorkspaceArgs) ToGetConnectionProfileStrategyOverrideOktaProvisioningGoogleWorkspaceOutput() GetConnectionProfileStrategyOverrideOktaProvisioningGoogleWorkspaceOutput {
+	return i.ToGetConnectionProfileStrategyOverrideOktaProvisioningGoogleWorkspaceOutputWithContext(context.Background())
+}
+
+func (i GetConnectionProfileStrategyOverrideOktaProvisioningGoogleWorkspaceArgs) ToGetConnectionProfileStrategyOverrideOktaProvisioningGoogleWorkspaceOutputWithContext(ctx context.Context) GetConnectionProfileStrategyOverrideOktaProvisioningGoogleWorkspaceOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetConnectionProfileStrategyOverrideOktaProvisioningGoogleWorkspaceOutput)
+}
+
+// GetConnectionProfileStrategyOverrideOktaProvisioningGoogleWorkspaceArrayInput is an input type that accepts GetConnectionProfileStrategyOverrideOktaProvisioningGoogleWorkspaceArray and GetConnectionProfileStrategyOverrideOktaProvisioningGoogleWorkspaceArrayOutput values.
+// You can construct a concrete instance of `GetConnectionProfileStrategyOverrideOktaProvisioningGoogleWorkspaceArrayInput` via:
+//
+//	GetConnectionProfileStrategyOverrideOktaProvisioningGoogleWorkspaceArray{ GetConnectionProfileStrategyOverrideOktaProvisioningGoogleWorkspaceArgs{...} }
+type GetConnectionProfileStrategyOverrideOktaProvisioningGoogleWorkspaceArrayInput interface {
+	pulumi.Input
+
+	ToGetConnectionProfileStrategyOverrideOktaProvisioningGoogleWorkspaceArrayOutput() GetConnectionProfileStrategyOverrideOktaProvisioningGoogleWorkspaceArrayOutput
+	ToGetConnectionProfileStrategyOverrideOktaProvisioningGoogleWorkspaceArrayOutputWithContext(context.Context) GetConnectionProfileStrategyOverrideOktaProvisioningGoogleWorkspaceArrayOutput
+}
+
+type GetConnectionProfileStrategyOverrideOktaProvisioningGoogleWorkspaceArray []GetConnectionProfileStrategyOverrideOktaProvisioningGoogleWorkspaceInput
+
+func (GetConnectionProfileStrategyOverrideOktaProvisioningGoogleWorkspaceArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetConnectionProfileStrategyOverrideOktaProvisioningGoogleWorkspace)(nil)).Elem()
+}
+
+func (i GetConnectionProfileStrategyOverrideOktaProvisioningGoogleWorkspaceArray) ToGetConnectionProfileStrategyOverrideOktaProvisioningGoogleWorkspaceArrayOutput() GetConnectionProfileStrategyOverrideOktaProvisioningGoogleWorkspaceArrayOutput {
+	return i.ToGetConnectionProfileStrategyOverrideOktaProvisioningGoogleWorkspaceArrayOutputWithContext(context.Background())
+}
+
+func (i GetConnectionProfileStrategyOverrideOktaProvisioningGoogleWorkspaceArray) ToGetConnectionProfileStrategyOverrideOktaProvisioningGoogleWorkspaceArrayOutputWithContext(ctx context.Context) GetConnectionProfileStrategyOverrideOktaProvisioningGoogleWorkspaceArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetConnectionProfileStrategyOverrideOktaProvisioningGoogleWorkspaceArrayOutput)
+}
+
+type GetConnectionProfileStrategyOverrideOktaProvisioningGoogleWorkspaceOutput struct{ *pulumi.OutputState }
+
+func (GetConnectionProfileStrategyOverrideOktaProvisioningGoogleWorkspaceOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetConnectionProfileStrategyOverrideOktaProvisioningGoogleWorkspace)(nil)).Elem()
+}
+
+func (o GetConnectionProfileStrategyOverrideOktaProvisioningGoogleWorkspaceOutput) ToGetConnectionProfileStrategyOverrideOktaProvisioningGoogleWorkspaceOutput() GetConnectionProfileStrategyOverrideOktaProvisioningGoogleWorkspaceOutput {
+	return o
+}
+
+func (o GetConnectionProfileStrategyOverrideOktaProvisioningGoogleWorkspaceOutput) ToGetConnectionProfileStrategyOverrideOktaProvisioningGoogleWorkspaceOutputWithContext(ctx context.Context) GetConnectionProfileStrategyOverrideOktaProvisioningGoogleWorkspaceOutput {
+	return o
+}
+
+// Whether to sync the users of Google Workspace.
+func (o GetConnectionProfileStrategyOverrideOktaProvisioningGoogleWorkspaceOutput) SyncUsers() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetConnectionProfileStrategyOverrideOktaProvisioningGoogleWorkspace) bool { return v.SyncUsers }).(pulumi.BoolOutput)
+}
+
+type GetConnectionProfileStrategyOverrideOktaProvisioningGoogleWorkspaceArrayOutput struct{ *pulumi.OutputState }
+
+func (GetConnectionProfileStrategyOverrideOktaProvisioningGoogleWorkspaceArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetConnectionProfileStrategyOverrideOktaProvisioningGoogleWorkspace)(nil)).Elem()
+}
+
+func (o GetConnectionProfileStrategyOverrideOktaProvisioningGoogleWorkspaceArrayOutput) ToGetConnectionProfileStrategyOverrideOktaProvisioningGoogleWorkspaceArrayOutput() GetConnectionProfileStrategyOverrideOktaProvisioningGoogleWorkspaceArrayOutput {
+	return o
+}
+
+func (o GetConnectionProfileStrategyOverrideOktaProvisioningGoogleWorkspaceArrayOutput) ToGetConnectionProfileStrategyOverrideOktaProvisioningGoogleWorkspaceArrayOutputWithContext(ctx context.Context) GetConnectionProfileStrategyOverrideOktaProvisioningGoogleWorkspaceArrayOutput {
+	return o
+}
+
+func (o GetConnectionProfileStrategyOverrideOktaProvisioningGoogleWorkspaceArrayOutput) Index(i pulumi.IntInput) GetConnectionProfileStrategyOverrideOktaProvisioningGoogleWorkspaceOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetConnectionProfileStrategyOverrideOktaProvisioningGoogleWorkspace {
+		return vs[0].([]GetConnectionProfileStrategyOverrideOktaProvisioningGoogleWorkspace)[vs[1].(int)]
+	}).(GetConnectionProfileStrategyOverrideOktaProvisioningGoogleWorkspaceOutput)
+}
+
+type GetConnectionProfileStrategyOverrideOktaProvisioningScim struct {
+	// The settings of the SCIM tokens.
+	Tokens []GetConnectionProfileStrategyOverrideOktaProvisioningScimToken `pulumi:"tokens"`
+}
+
+// GetConnectionProfileStrategyOverrideOktaProvisioningScimInput is an input type that accepts GetConnectionProfileStrategyOverrideOktaProvisioningScimArgs and GetConnectionProfileStrategyOverrideOktaProvisioningScimOutput values.
+// You can construct a concrete instance of `GetConnectionProfileStrategyOverrideOktaProvisioningScimInput` via:
+//
+//	GetConnectionProfileStrategyOverrideOktaProvisioningScimArgs{...}
+type GetConnectionProfileStrategyOverrideOktaProvisioningScimInput interface {
+	pulumi.Input
+
+	ToGetConnectionProfileStrategyOverrideOktaProvisioningScimOutput() GetConnectionProfileStrategyOverrideOktaProvisioningScimOutput
+	ToGetConnectionProfileStrategyOverrideOktaProvisioningScimOutputWithContext(context.Context) GetConnectionProfileStrategyOverrideOktaProvisioningScimOutput
+}
+
+type GetConnectionProfileStrategyOverrideOktaProvisioningScimArgs struct {
+	// The settings of the SCIM tokens.
+	Tokens GetConnectionProfileStrategyOverrideOktaProvisioningScimTokenArrayInput `pulumi:"tokens"`
+}
+
+func (GetConnectionProfileStrategyOverrideOktaProvisioningScimArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetConnectionProfileStrategyOverrideOktaProvisioningScim)(nil)).Elem()
+}
+
+func (i GetConnectionProfileStrategyOverrideOktaProvisioningScimArgs) ToGetConnectionProfileStrategyOverrideOktaProvisioningScimOutput() GetConnectionProfileStrategyOverrideOktaProvisioningScimOutput {
+	return i.ToGetConnectionProfileStrategyOverrideOktaProvisioningScimOutputWithContext(context.Background())
+}
+
+func (i GetConnectionProfileStrategyOverrideOktaProvisioningScimArgs) ToGetConnectionProfileStrategyOverrideOktaProvisioningScimOutputWithContext(ctx context.Context) GetConnectionProfileStrategyOverrideOktaProvisioningScimOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetConnectionProfileStrategyOverrideOktaProvisioningScimOutput)
+}
+
+// GetConnectionProfileStrategyOverrideOktaProvisioningScimArrayInput is an input type that accepts GetConnectionProfileStrategyOverrideOktaProvisioningScimArray and GetConnectionProfileStrategyOverrideOktaProvisioningScimArrayOutput values.
+// You can construct a concrete instance of `GetConnectionProfileStrategyOverrideOktaProvisioningScimArrayInput` via:
+//
+//	GetConnectionProfileStrategyOverrideOktaProvisioningScimArray{ GetConnectionProfileStrategyOverrideOktaProvisioningScimArgs{...} }
+type GetConnectionProfileStrategyOverrideOktaProvisioningScimArrayInput interface {
+	pulumi.Input
+
+	ToGetConnectionProfileStrategyOverrideOktaProvisioningScimArrayOutput() GetConnectionProfileStrategyOverrideOktaProvisioningScimArrayOutput
+	ToGetConnectionProfileStrategyOverrideOktaProvisioningScimArrayOutputWithContext(context.Context) GetConnectionProfileStrategyOverrideOktaProvisioningScimArrayOutput
+}
+
+type GetConnectionProfileStrategyOverrideOktaProvisioningScimArray []GetConnectionProfileStrategyOverrideOktaProvisioningScimInput
+
+func (GetConnectionProfileStrategyOverrideOktaProvisioningScimArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetConnectionProfileStrategyOverrideOktaProvisioningScim)(nil)).Elem()
+}
+
+func (i GetConnectionProfileStrategyOverrideOktaProvisioningScimArray) ToGetConnectionProfileStrategyOverrideOktaProvisioningScimArrayOutput() GetConnectionProfileStrategyOverrideOktaProvisioningScimArrayOutput {
+	return i.ToGetConnectionProfileStrategyOverrideOktaProvisioningScimArrayOutputWithContext(context.Background())
+}
+
+func (i GetConnectionProfileStrategyOverrideOktaProvisioningScimArray) ToGetConnectionProfileStrategyOverrideOktaProvisioningScimArrayOutputWithContext(ctx context.Context) GetConnectionProfileStrategyOverrideOktaProvisioningScimArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetConnectionProfileStrategyOverrideOktaProvisioningScimArrayOutput)
+}
+
+type GetConnectionProfileStrategyOverrideOktaProvisioningScimOutput struct{ *pulumi.OutputState }
+
+func (GetConnectionProfileStrategyOverrideOktaProvisioningScimOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetConnectionProfileStrategyOverrideOktaProvisioningScim)(nil)).Elem()
+}
+
+func (o GetConnectionProfileStrategyOverrideOktaProvisioningScimOutput) ToGetConnectionProfileStrategyOverrideOktaProvisioningScimOutput() GetConnectionProfileStrategyOverrideOktaProvisioningScimOutput {
+	return o
+}
+
+func (o GetConnectionProfileStrategyOverrideOktaProvisioningScimOutput) ToGetConnectionProfileStrategyOverrideOktaProvisioningScimOutputWithContext(ctx context.Context) GetConnectionProfileStrategyOverrideOktaProvisioningScimOutput {
+	return o
+}
+
+// The settings of the SCIM tokens.
+func (o GetConnectionProfileStrategyOverrideOktaProvisioningScimOutput) Tokens() GetConnectionProfileStrategyOverrideOktaProvisioningScimTokenArrayOutput {
+	return o.ApplyT(func(v GetConnectionProfileStrategyOverrideOktaProvisioningScim) []GetConnectionProfileStrategyOverrideOktaProvisioningScimToken {
+		return v.Tokens
+	}).(GetConnectionProfileStrategyOverrideOktaProvisioningScimTokenArrayOutput)
+}
+
+type GetConnectionProfileStrategyOverrideOktaProvisioningScimArrayOutput struct{ *pulumi.OutputState }
+
+func (GetConnectionProfileStrategyOverrideOktaProvisioningScimArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetConnectionProfileStrategyOverrideOktaProvisioningScim)(nil)).Elem()
+}
+
+func (o GetConnectionProfileStrategyOverrideOktaProvisioningScimArrayOutput) ToGetConnectionProfileStrategyOverrideOktaProvisioningScimArrayOutput() GetConnectionProfileStrategyOverrideOktaProvisioningScimArrayOutput {
+	return o
+}
+
+func (o GetConnectionProfileStrategyOverrideOktaProvisioningScimArrayOutput) ToGetConnectionProfileStrategyOverrideOktaProvisioningScimArrayOutputWithContext(ctx context.Context) GetConnectionProfileStrategyOverrideOktaProvisioningScimArrayOutput {
+	return o
+}
+
+func (o GetConnectionProfileStrategyOverrideOktaProvisioningScimArrayOutput) Index(i pulumi.IntInput) GetConnectionProfileStrategyOverrideOktaProvisioningScimOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetConnectionProfileStrategyOverrideOktaProvisioningScim {
+		return vs[0].([]GetConnectionProfileStrategyOverrideOktaProvisioningScim)[vs[1].(int)]
+	}).(GetConnectionProfileStrategyOverrideOktaProvisioningScimOutput)
+}
+
+type GetConnectionProfileStrategyOverrideOktaProvisioningScimToken struct {
+	// The default expiry of the SCIM tokens, in seconds. The minimum is 900.
+	DefaultExpiry int `pulumi:"defaultExpiry"`
+	// The maximum expiry of the SCIM tokens, in seconds. The minimum is 900.
+	MaxAllowedExpiry int `pulumi:"maxAllowedExpiry"`
+	// The scopes that the SCIM tokens get. Possible values: `get:users`, `post:users`, `patch:users`, `delete:users`, `put:users`.
+	Scopes []string `pulumi:"scopes"`
+}
+
+// GetConnectionProfileStrategyOverrideOktaProvisioningScimTokenInput is an input type that accepts GetConnectionProfileStrategyOverrideOktaProvisioningScimTokenArgs and GetConnectionProfileStrategyOverrideOktaProvisioningScimTokenOutput values.
+// You can construct a concrete instance of `GetConnectionProfileStrategyOverrideOktaProvisioningScimTokenInput` via:
+//
+//	GetConnectionProfileStrategyOverrideOktaProvisioningScimTokenArgs{...}
+type GetConnectionProfileStrategyOverrideOktaProvisioningScimTokenInput interface {
+	pulumi.Input
+
+	ToGetConnectionProfileStrategyOverrideOktaProvisioningScimTokenOutput() GetConnectionProfileStrategyOverrideOktaProvisioningScimTokenOutput
+	ToGetConnectionProfileStrategyOverrideOktaProvisioningScimTokenOutputWithContext(context.Context) GetConnectionProfileStrategyOverrideOktaProvisioningScimTokenOutput
+}
+
+type GetConnectionProfileStrategyOverrideOktaProvisioningScimTokenArgs struct {
+	// The default expiry of the SCIM tokens, in seconds. The minimum is 900.
+	DefaultExpiry pulumi.IntInput `pulumi:"defaultExpiry"`
+	// The maximum expiry of the SCIM tokens, in seconds. The minimum is 900.
+	MaxAllowedExpiry pulumi.IntInput `pulumi:"maxAllowedExpiry"`
+	// The scopes that the SCIM tokens get. Possible values: `get:users`, `post:users`, `patch:users`, `delete:users`, `put:users`.
+	Scopes pulumi.StringArrayInput `pulumi:"scopes"`
+}
+
+func (GetConnectionProfileStrategyOverrideOktaProvisioningScimTokenArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetConnectionProfileStrategyOverrideOktaProvisioningScimToken)(nil)).Elem()
+}
+
+func (i GetConnectionProfileStrategyOverrideOktaProvisioningScimTokenArgs) ToGetConnectionProfileStrategyOverrideOktaProvisioningScimTokenOutput() GetConnectionProfileStrategyOverrideOktaProvisioningScimTokenOutput {
+	return i.ToGetConnectionProfileStrategyOverrideOktaProvisioningScimTokenOutputWithContext(context.Background())
+}
+
+func (i GetConnectionProfileStrategyOverrideOktaProvisioningScimTokenArgs) ToGetConnectionProfileStrategyOverrideOktaProvisioningScimTokenOutputWithContext(ctx context.Context) GetConnectionProfileStrategyOverrideOktaProvisioningScimTokenOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetConnectionProfileStrategyOverrideOktaProvisioningScimTokenOutput)
+}
+
+// GetConnectionProfileStrategyOverrideOktaProvisioningScimTokenArrayInput is an input type that accepts GetConnectionProfileStrategyOverrideOktaProvisioningScimTokenArray and GetConnectionProfileStrategyOverrideOktaProvisioningScimTokenArrayOutput values.
+// You can construct a concrete instance of `GetConnectionProfileStrategyOverrideOktaProvisioningScimTokenArrayInput` via:
+//
+//	GetConnectionProfileStrategyOverrideOktaProvisioningScimTokenArray{ GetConnectionProfileStrategyOverrideOktaProvisioningScimTokenArgs{...} }
+type GetConnectionProfileStrategyOverrideOktaProvisioningScimTokenArrayInput interface {
+	pulumi.Input
+
+	ToGetConnectionProfileStrategyOverrideOktaProvisioningScimTokenArrayOutput() GetConnectionProfileStrategyOverrideOktaProvisioningScimTokenArrayOutput
+	ToGetConnectionProfileStrategyOverrideOktaProvisioningScimTokenArrayOutputWithContext(context.Context) GetConnectionProfileStrategyOverrideOktaProvisioningScimTokenArrayOutput
+}
+
+type GetConnectionProfileStrategyOverrideOktaProvisioningScimTokenArray []GetConnectionProfileStrategyOverrideOktaProvisioningScimTokenInput
+
+func (GetConnectionProfileStrategyOverrideOktaProvisioningScimTokenArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetConnectionProfileStrategyOverrideOktaProvisioningScimToken)(nil)).Elem()
+}
+
+func (i GetConnectionProfileStrategyOverrideOktaProvisioningScimTokenArray) ToGetConnectionProfileStrategyOverrideOktaProvisioningScimTokenArrayOutput() GetConnectionProfileStrategyOverrideOktaProvisioningScimTokenArrayOutput {
+	return i.ToGetConnectionProfileStrategyOverrideOktaProvisioningScimTokenArrayOutputWithContext(context.Background())
+}
+
+func (i GetConnectionProfileStrategyOverrideOktaProvisioningScimTokenArray) ToGetConnectionProfileStrategyOverrideOktaProvisioningScimTokenArrayOutputWithContext(ctx context.Context) GetConnectionProfileStrategyOverrideOktaProvisioningScimTokenArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetConnectionProfileStrategyOverrideOktaProvisioningScimTokenArrayOutput)
+}
+
+type GetConnectionProfileStrategyOverrideOktaProvisioningScimTokenOutput struct{ *pulumi.OutputState }
+
+func (GetConnectionProfileStrategyOverrideOktaProvisioningScimTokenOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetConnectionProfileStrategyOverrideOktaProvisioningScimToken)(nil)).Elem()
+}
+
+func (o GetConnectionProfileStrategyOverrideOktaProvisioningScimTokenOutput) ToGetConnectionProfileStrategyOverrideOktaProvisioningScimTokenOutput() GetConnectionProfileStrategyOverrideOktaProvisioningScimTokenOutput {
+	return o
+}
+
+func (o GetConnectionProfileStrategyOverrideOktaProvisioningScimTokenOutput) ToGetConnectionProfileStrategyOverrideOktaProvisioningScimTokenOutputWithContext(ctx context.Context) GetConnectionProfileStrategyOverrideOktaProvisioningScimTokenOutput {
+	return o
+}
+
+// The default expiry of the SCIM tokens, in seconds. The minimum is 900.
+func (o GetConnectionProfileStrategyOverrideOktaProvisioningScimTokenOutput) DefaultExpiry() pulumi.IntOutput {
+	return o.ApplyT(func(v GetConnectionProfileStrategyOverrideOktaProvisioningScimToken) int { return v.DefaultExpiry }).(pulumi.IntOutput)
+}
+
+// The maximum expiry of the SCIM tokens, in seconds. The minimum is 900.
+func (o GetConnectionProfileStrategyOverrideOktaProvisioningScimTokenOutput) MaxAllowedExpiry() pulumi.IntOutput {
+	return o.ApplyT(func(v GetConnectionProfileStrategyOverrideOktaProvisioningScimToken) int { return v.MaxAllowedExpiry }).(pulumi.IntOutput)
+}
+
+// The scopes that the SCIM tokens get. Possible values: `get:users`, `post:users`, `patch:users`, `delete:users`, `put:users`.
+func (o GetConnectionProfileStrategyOverrideOktaProvisioningScimTokenOutput) Scopes() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GetConnectionProfileStrategyOverrideOktaProvisioningScimToken) []string { return v.Scopes }).(pulumi.StringArrayOutput)
+}
+
+type GetConnectionProfileStrategyOverrideOktaProvisioningScimTokenArrayOutput struct{ *pulumi.OutputState }
+
+func (GetConnectionProfileStrategyOverrideOktaProvisioningScimTokenArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetConnectionProfileStrategyOverrideOktaProvisioningScimToken)(nil)).Elem()
+}
+
+func (o GetConnectionProfileStrategyOverrideOktaProvisioningScimTokenArrayOutput) ToGetConnectionProfileStrategyOverrideOktaProvisioningScimTokenArrayOutput() GetConnectionProfileStrategyOverrideOktaProvisioningScimTokenArrayOutput {
+	return o
+}
+
+func (o GetConnectionProfileStrategyOverrideOktaProvisioningScimTokenArrayOutput) ToGetConnectionProfileStrategyOverrideOktaProvisioningScimTokenArrayOutputWithContext(ctx context.Context) GetConnectionProfileStrategyOverrideOktaProvisioningScimTokenArrayOutput {
+	return o
+}
+
+func (o GetConnectionProfileStrategyOverrideOktaProvisioningScimTokenArrayOutput) Index(i pulumi.IntInput) GetConnectionProfileStrategyOverrideOktaProvisioningScimTokenOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetConnectionProfileStrategyOverrideOktaProvisioningScimToken {
+		return vs[0].([]GetConnectionProfileStrategyOverrideOktaProvisioningScimToken)[vs[1].(int)]
+	}).(GetConnectionProfileStrategyOverrideOktaProvisioningScimTokenOutput)
+}
+
 type GetConnectionProfileStrategyOverridePingfederate struct {
 	// Connection config for the strategy override.
 	ConnectionConfig GetConnectionProfileStrategyOverridePingfederateConnectionConfig `pulumi:"connectionConfig"`
-	// Enabled features for the strategy override.
+	// Enabled features for the strategy override. Possible values: `scim`, `universalLogout`, `directorySync`.
 	EnabledFeatures []string `pulumi:"enabledFeatures"`
+	// The provisioning settings for the strategy override. An empty block is sent as an empty object.
+	Provisionings []GetConnectionProfileStrategyOverridePingfederateProvisioning `pulumi:"provisionings"`
 }
 
 // GetConnectionProfileStrategyOverridePingfederateInput is an input type that accepts GetConnectionProfileStrategyOverridePingfederateArgs and GetConnectionProfileStrategyOverridePingfederateOutput values.
@@ -12536,8 +20212,10 @@ type GetConnectionProfileStrategyOverridePingfederateInput interface {
 type GetConnectionProfileStrategyOverridePingfederateArgs struct {
 	// Connection config for the strategy override.
 	ConnectionConfig GetConnectionProfileStrategyOverridePingfederateConnectionConfigInput `pulumi:"connectionConfig"`
-	// Enabled features for the strategy override.
+	// Enabled features for the strategy override. Possible values: `scim`, `universalLogout`, `directorySync`.
 	EnabledFeatures pulumi.StringArrayInput `pulumi:"enabledFeatures"`
+	// The provisioning settings for the strategy override. An empty block is sent as an empty object.
+	Provisionings GetConnectionProfileStrategyOverridePingfederateProvisioningArrayInput `pulumi:"provisionings"`
 }
 
 func (GetConnectionProfileStrategyOverridePingfederateArgs) ElementType() reflect.Type {
@@ -12573,9 +20251,16 @@ func (o GetConnectionProfileStrategyOverridePingfederateOutput) ConnectionConfig
 	}).(GetConnectionProfileStrategyOverridePingfederateConnectionConfigOutput)
 }
 
-// Enabled features for the strategy override.
+// Enabled features for the strategy override. Possible values: `scim`, `universalLogout`, `directorySync`.
 func (o GetConnectionProfileStrategyOverridePingfederateOutput) EnabledFeatures() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetConnectionProfileStrategyOverridePingfederate) []string { return v.EnabledFeatures }).(pulumi.StringArrayOutput)
+}
+
+// The provisioning settings for the strategy override. An empty block is sent as an empty object.
+func (o GetConnectionProfileStrategyOverridePingfederateOutput) Provisionings() GetConnectionProfileStrategyOverridePingfederateProvisioningArrayOutput {
+	return o.ApplyT(func(v GetConnectionProfileStrategyOverridePingfederate) []GetConnectionProfileStrategyOverridePingfederateProvisioning {
+		return v.Provisionings
+	}).(GetConnectionProfileStrategyOverridePingfederateProvisioningArrayOutput)
 }
 
 type GetConnectionProfileStrategyOverridePingfederateConnectionConfig struct {
@@ -12621,11 +20306,442 @@ func (o GetConnectionProfileStrategyOverridePingfederateConnectionConfigOutput) 
 	return o
 }
 
+type GetConnectionProfileStrategyOverridePingfederateProvisioning struct {
+	// The Google Workspace provisioning settings.
+	GoogleWorkspaces []GetConnectionProfileStrategyOverridePingfederateProvisioningGoogleWorkspace `pulumi:"googleWorkspaces"`
+	// The SCIM provisioning settings.
+	Scims []GetConnectionProfileStrategyOverridePingfederateProvisioningScim `pulumi:"scims"`
+}
+
+// GetConnectionProfileStrategyOverridePingfederateProvisioningInput is an input type that accepts GetConnectionProfileStrategyOverridePingfederateProvisioningArgs and GetConnectionProfileStrategyOverridePingfederateProvisioningOutput values.
+// You can construct a concrete instance of `GetConnectionProfileStrategyOverridePingfederateProvisioningInput` via:
+//
+//	GetConnectionProfileStrategyOverridePingfederateProvisioningArgs{...}
+type GetConnectionProfileStrategyOverridePingfederateProvisioningInput interface {
+	pulumi.Input
+
+	ToGetConnectionProfileStrategyOverridePingfederateProvisioningOutput() GetConnectionProfileStrategyOverridePingfederateProvisioningOutput
+	ToGetConnectionProfileStrategyOverridePingfederateProvisioningOutputWithContext(context.Context) GetConnectionProfileStrategyOverridePingfederateProvisioningOutput
+}
+
+type GetConnectionProfileStrategyOverridePingfederateProvisioningArgs struct {
+	// The Google Workspace provisioning settings.
+	GoogleWorkspaces GetConnectionProfileStrategyOverridePingfederateProvisioningGoogleWorkspaceArrayInput `pulumi:"googleWorkspaces"`
+	// The SCIM provisioning settings.
+	Scims GetConnectionProfileStrategyOverridePingfederateProvisioningScimArrayInput `pulumi:"scims"`
+}
+
+func (GetConnectionProfileStrategyOverridePingfederateProvisioningArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetConnectionProfileStrategyOverridePingfederateProvisioning)(nil)).Elem()
+}
+
+func (i GetConnectionProfileStrategyOverridePingfederateProvisioningArgs) ToGetConnectionProfileStrategyOverridePingfederateProvisioningOutput() GetConnectionProfileStrategyOverridePingfederateProvisioningOutput {
+	return i.ToGetConnectionProfileStrategyOverridePingfederateProvisioningOutputWithContext(context.Background())
+}
+
+func (i GetConnectionProfileStrategyOverridePingfederateProvisioningArgs) ToGetConnectionProfileStrategyOverridePingfederateProvisioningOutputWithContext(ctx context.Context) GetConnectionProfileStrategyOverridePingfederateProvisioningOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetConnectionProfileStrategyOverridePingfederateProvisioningOutput)
+}
+
+// GetConnectionProfileStrategyOverridePingfederateProvisioningArrayInput is an input type that accepts GetConnectionProfileStrategyOverridePingfederateProvisioningArray and GetConnectionProfileStrategyOverridePingfederateProvisioningArrayOutput values.
+// You can construct a concrete instance of `GetConnectionProfileStrategyOverridePingfederateProvisioningArrayInput` via:
+//
+//	GetConnectionProfileStrategyOverridePingfederateProvisioningArray{ GetConnectionProfileStrategyOverridePingfederateProvisioningArgs{...} }
+type GetConnectionProfileStrategyOverridePingfederateProvisioningArrayInput interface {
+	pulumi.Input
+
+	ToGetConnectionProfileStrategyOverridePingfederateProvisioningArrayOutput() GetConnectionProfileStrategyOverridePingfederateProvisioningArrayOutput
+	ToGetConnectionProfileStrategyOverridePingfederateProvisioningArrayOutputWithContext(context.Context) GetConnectionProfileStrategyOverridePingfederateProvisioningArrayOutput
+}
+
+type GetConnectionProfileStrategyOverridePingfederateProvisioningArray []GetConnectionProfileStrategyOverridePingfederateProvisioningInput
+
+func (GetConnectionProfileStrategyOverridePingfederateProvisioningArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetConnectionProfileStrategyOverridePingfederateProvisioning)(nil)).Elem()
+}
+
+func (i GetConnectionProfileStrategyOverridePingfederateProvisioningArray) ToGetConnectionProfileStrategyOverridePingfederateProvisioningArrayOutput() GetConnectionProfileStrategyOverridePingfederateProvisioningArrayOutput {
+	return i.ToGetConnectionProfileStrategyOverridePingfederateProvisioningArrayOutputWithContext(context.Background())
+}
+
+func (i GetConnectionProfileStrategyOverridePingfederateProvisioningArray) ToGetConnectionProfileStrategyOverridePingfederateProvisioningArrayOutputWithContext(ctx context.Context) GetConnectionProfileStrategyOverridePingfederateProvisioningArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetConnectionProfileStrategyOverridePingfederateProvisioningArrayOutput)
+}
+
+type GetConnectionProfileStrategyOverridePingfederateProvisioningOutput struct{ *pulumi.OutputState }
+
+func (GetConnectionProfileStrategyOverridePingfederateProvisioningOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetConnectionProfileStrategyOverridePingfederateProvisioning)(nil)).Elem()
+}
+
+func (o GetConnectionProfileStrategyOverridePingfederateProvisioningOutput) ToGetConnectionProfileStrategyOverridePingfederateProvisioningOutput() GetConnectionProfileStrategyOverridePingfederateProvisioningOutput {
+	return o
+}
+
+func (o GetConnectionProfileStrategyOverridePingfederateProvisioningOutput) ToGetConnectionProfileStrategyOverridePingfederateProvisioningOutputWithContext(ctx context.Context) GetConnectionProfileStrategyOverridePingfederateProvisioningOutput {
+	return o
+}
+
+// The Google Workspace provisioning settings.
+func (o GetConnectionProfileStrategyOverridePingfederateProvisioningOutput) GoogleWorkspaces() GetConnectionProfileStrategyOverridePingfederateProvisioningGoogleWorkspaceArrayOutput {
+	return o.ApplyT(func(v GetConnectionProfileStrategyOverridePingfederateProvisioning) []GetConnectionProfileStrategyOverridePingfederateProvisioningGoogleWorkspace {
+		return v.GoogleWorkspaces
+	}).(GetConnectionProfileStrategyOverridePingfederateProvisioningGoogleWorkspaceArrayOutput)
+}
+
+// The SCIM provisioning settings.
+func (o GetConnectionProfileStrategyOverridePingfederateProvisioningOutput) Scims() GetConnectionProfileStrategyOverridePingfederateProvisioningScimArrayOutput {
+	return o.ApplyT(func(v GetConnectionProfileStrategyOverridePingfederateProvisioning) []GetConnectionProfileStrategyOverridePingfederateProvisioningScim {
+		return v.Scims
+	}).(GetConnectionProfileStrategyOverridePingfederateProvisioningScimArrayOutput)
+}
+
+type GetConnectionProfileStrategyOverridePingfederateProvisioningArrayOutput struct{ *pulumi.OutputState }
+
+func (GetConnectionProfileStrategyOverridePingfederateProvisioningArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetConnectionProfileStrategyOverridePingfederateProvisioning)(nil)).Elem()
+}
+
+func (o GetConnectionProfileStrategyOverridePingfederateProvisioningArrayOutput) ToGetConnectionProfileStrategyOverridePingfederateProvisioningArrayOutput() GetConnectionProfileStrategyOverridePingfederateProvisioningArrayOutput {
+	return o
+}
+
+func (o GetConnectionProfileStrategyOverridePingfederateProvisioningArrayOutput) ToGetConnectionProfileStrategyOverridePingfederateProvisioningArrayOutputWithContext(ctx context.Context) GetConnectionProfileStrategyOverridePingfederateProvisioningArrayOutput {
+	return o
+}
+
+func (o GetConnectionProfileStrategyOverridePingfederateProvisioningArrayOutput) Index(i pulumi.IntInput) GetConnectionProfileStrategyOverridePingfederateProvisioningOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetConnectionProfileStrategyOverridePingfederateProvisioning {
+		return vs[0].([]GetConnectionProfileStrategyOverridePingfederateProvisioning)[vs[1].(int)]
+	}).(GetConnectionProfileStrategyOverridePingfederateProvisioningOutput)
+}
+
+type GetConnectionProfileStrategyOverridePingfederateProvisioningGoogleWorkspace struct {
+	// Whether to sync the users of Google Workspace.
+	SyncUsers bool `pulumi:"syncUsers"`
+}
+
+// GetConnectionProfileStrategyOverridePingfederateProvisioningGoogleWorkspaceInput is an input type that accepts GetConnectionProfileStrategyOverridePingfederateProvisioningGoogleWorkspaceArgs and GetConnectionProfileStrategyOverridePingfederateProvisioningGoogleWorkspaceOutput values.
+// You can construct a concrete instance of `GetConnectionProfileStrategyOverridePingfederateProvisioningGoogleWorkspaceInput` via:
+//
+//	GetConnectionProfileStrategyOverridePingfederateProvisioningGoogleWorkspaceArgs{...}
+type GetConnectionProfileStrategyOverridePingfederateProvisioningGoogleWorkspaceInput interface {
+	pulumi.Input
+
+	ToGetConnectionProfileStrategyOverridePingfederateProvisioningGoogleWorkspaceOutput() GetConnectionProfileStrategyOverridePingfederateProvisioningGoogleWorkspaceOutput
+	ToGetConnectionProfileStrategyOverridePingfederateProvisioningGoogleWorkspaceOutputWithContext(context.Context) GetConnectionProfileStrategyOverridePingfederateProvisioningGoogleWorkspaceOutput
+}
+
+type GetConnectionProfileStrategyOverridePingfederateProvisioningGoogleWorkspaceArgs struct {
+	// Whether to sync the users of Google Workspace.
+	SyncUsers pulumi.BoolInput `pulumi:"syncUsers"`
+}
+
+func (GetConnectionProfileStrategyOverridePingfederateProvisioningGoogleWorkspaceArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetConnectionProfileStrategyOverridePingfederateProvisioningGoogleWorkspace)(nil)).Elem()
+}
+
+func (i GetConnectionProfileStrategyOverridePingfederateProvisioningGoogleWorkspaceArgs) ToGetConnectionProfileStrategyOverridePingfederateProvisioningGoogleWorkspaceOutput() GetConnectionProfileStrategyOverridePingfederateProvisioningGoogleWorkspaceOutput {
+	return i.ToGetConnectionProfileStrategyOverridePingfederateProvisioningGoogleWorkspaceOutputWithContext(context.Background())
+}
+
+func (i GetConnectionProfileStrategyOverridePingfederateProvisioningGoogleWorkspaceArgs) ToGetConnectionProfileStrategyOverridePingfederateProvisioningGoogleWorkspaceOutputWithContext(ctx context.Context) GetConnectionProfileStrategyOverridePingfederateProvisioningGoogleWorkspaceOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetConnectionProfileStrategyOverridePingfederateProvisioningGoogleWorkspaceOutput)
+}
+
+// GetConnectionProfileStrategyOverridePingfederateProvisioningGoogleWorkspaceArrayInput is an input type that accepts GetConnectionProfileStrategyOverridePingfederateProvisioningGoogleWorkspaceArray and GetConnectionProfileStrategyOverridePingfederateProvisioningGoogleWorkspaceArrayOutput values.
+// You can construct a concrete instance of `GetConnectionProfileStrategyOverridePingfederateProvisioningGoogleWorkspaceArrayInput` via:
+//
+//	GetConnectionProfileStrategyOverridePingfederateProvisioningGoogleWorkspaceArray{ GetConnectionProfileStrategyOverridePingfederateProvisioningGoogleWorkspaceArgs{...} }
+type GetConnectionProfileStrategyOverridePingfederateProvisioningGoogleWorkspaceArrayInput interface {
+	pulumi.Input
+
+	ToGetConnectionProfileStrategyOverridePingfederateProvisioningGoogleWorkspaceArrayOutput() GetConnectionProfileStrategyOverridePingfederateProvisioningGoogleWorkspaceArrayOutput
+	ToGetConnectionProfileStrategyOverridePingfederateProvisioningGoogleWorkspaceArrayOutputWithContext(context.Context) GetConnectionProfileStrategyOverridePingfederateProvisioningGoogleWorkspaceArrayOutput
+}
+
+type GetConnectionProfileStrategyOverridePingfederateProvisioningGoogleWorkspaceArray []GetConnectionProfileStrategyOverridePingfederateProvisioningGoogleWorkspaceInput
+
+func (GetConnectionProfileStrategyOverridePingfederateProvisioningGoogleWorkspaceArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetConnectionProfileStrategyOverridePingfederateProvisioningGoogleWorkspace)(nil)).Elem()
+}
+
+func (i GetConnectionProfileStrategyOverridePingfederateProvisioningGoogleWorkspaceArray) ToGetConnectionProfileStrategyOverridePingfederateProvisioningGoogleWorkspaceArrayOutput() GetConnectionProfileStrategyOverridePingfederateProvisioningGoogleWorkspaceArrayOutput {
+	return i.ToGetConnectionProfileStrategyOverridePingfederateProvisioningGoogleWorkspaceArrayOutputWithContext(context.Background())
+}
+
+func (i GetConnectionProfileStrategyOverridePingfederateProvisioningGoogleWorkspaceArray) ToGetConnectionProfileStrategyOverridePingfederateProvisioningGoogleWorkspaceArrayOutputWithContext(ctx context.Context) GetConnectionProfileStrategyOverridePingfederateProvisioningGoogleWorkspaceArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetConnectionProfileStrategyOverridePingfederateProvisioningGoogleWorkspaceArrayOutput)
+}
+
+type GetConnectionProfileStrategyOverridePingfederateProvisioningGoogleWorkspaceOutput struct{ *pulumi.OutputState }
+
+func (GetConnectionProfileStrategyOverridePingfederateProvisioningGoogleWorkspaceOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetConnectionProfileStrategyOverridePingfederateProvisioningGoogleWorkspace)(nil)).Elem()
+}
+
+func (o GetConnectionProfileStrategyOverridePingfederateProvisioningGoogleWorkspaceOutput) ToGetConnectionProfileStrategyOverridePingfederateProvisioningGoogleWorkspaceOutput() GetConnectionProfileStrategyOverridePingfederateProvisioningGoogleWorkspaceOutput {
+	return o
+}
+
+func (o GetConnectionProfileStrategyOverridePingfederateProvisioningGoogleWorkspaceOutput) ToGetConnectionProfileStrategyOverridePingfederateProvisioningGoogleWorkspaceOutputWithContext(ctx context.Context) GetConnectionProfileStrategyOverridePingfederateProvisioningGoogleWorkspaceOutput {
+	return o
+}
+
+// Whether to sync the users of Google Workspace.
+func (o GetConnectionProfileStrategyOverridePingfederateProvisioningGoogleWorkspaceOutput) SyncUsers() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetConnectionProfileStrategyOverridePingfederateProvisioningGoogleWorkspace) bool {
+		return v.SyncUsers
+	}).(pulumi.BoolOutput)
+}
+
+type GetConnectionProfileStrategyOverridePingfederateProvisioningGoogleWorkspaceArrayOutput struct{ *pulumi.OutputState }
+
+func (GetConnectionProfileStrategyOverridePingfederateProvisioningGoogleWorkspaceArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetConnectionProfileStrategyOverridePingfederateProvisioningGoogleWorkspace)(nil)).Elem()
+}
+
+func (o GetConnectionProfileStrategyOverridePingfederateProvisioningGoogleWorkspaceArrayOutput) ToGetConnectionProfileStrategyOverridePingfederateProvisioningGoogleWorkspaceArrayOutput() GetConnectionProfileStrategyOverridePingfederateProvisioningGoogleWorkspaceArrayOutput {
+	return o
+}
+
+func (o GetConnectionProfileStrategyOverridePingfederateProvisioningGoogleWorkspaceArrayOutput) ToGetConnectionProfileStrategyOverridePingfederateProvisioningGoogleWorkspaceArrayOutputWithContext(ctx context.Context) GetConnectionProfileStrategyOverridePingfederateProvisioningGoogleWorkspaceArrayOutput {
+	return o
+}
+
+func (o GetConnectionProfileStrategyOverridePingfederateProvisioningGoogleWorkspaceArrayOutput) Index(i pulumi.IntInput) GetConnectionProfileStrategyOverridePingfederateProvisioningGoogleWorkspaceOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetConnectionProfileStrategyOverridePingfederateProvisioningGoogleWorkspace {
+		return vs[0].([]GetConnectionProfileStrategyOverridePingfederateProvisioningGoogleWorkspace)[vs[1].(int)]
+	}).(GetConnectionProfileStrategyOverridePingfederateProvisioningGoogleWorkspaceOutput)
+}
+
+type GetConnectionProfileStrategyOverridePingfederateProvisioningScim struct {
+	// The settings of the SCIM tokens.
+	Tokens []GetConnectionProfileStrategyOverridePingfederateProvisioningScimToken `pulumi:"tokens"`
+}
+
+// GetConnectionProfileStrategyOverridePingfederateProvisioningScimInput is an input type that accepts GetConnectionProfileStrategyOverridePingfederateProvisioningScimArgs and GetConnectionProfileStrategyOverridePingfederateProvisioningScimOutput values.
+// You can construct a concrete instance of `GetConnectionProfileStrategyOverridePingfederateProvisioningScimInput` via:
+//
+//	GetConnectionProfileStrategyOverridePingfederateProvisioningScimArgs{...}
+type GetConnectionProfileStrategyOverridePingfederateProvisioningScimInput interface {
+	pulumi.Input
+
+	ToGetConnectionProfileStrategyOverridePingfederateProvisioningScimOutput() GetConnectionProfileStrategyOverridePingfederateProvisioningScimOutput
+	ToGetConnectionProfileStrategyOverridePingfederateProvisioningScimOutputWithContext(context.Context) GetConnectionProfileStrategyOverridePingfederateProvisioningScimOutput
+}
+
+type GetConnectionProfileStrategyOverridePingfederateProvisioningScimArgs struct {
+	// The settings of the SCIM tokens.
+	Tokens GetConnectionProfileStrategyOverridePingfederateProvisioningScimTokenArrayInput `pulumi:"tokens"`
+}
+
+func (GetConnectionProfileStrategyOverridePingfederateProvisioningScimArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetConnectionProfileStrategyOverridePingfederateProvisioningScim)(nil)).Elem()
+}
+
+func (i GetConnectionProfileStrategyOverridePingfederateProvisioningScimArgs) ToGetConnectionProfileStrategyOverridePingfederateProvisioningScimOutput() GetConnectionProfileStrategyOverridePingfederateProvisioningScimOutput {
+	return i.ToGetConnectionProfileStrategyOverridePingfederateProvisioningScimOutputWithContext(context.Background())
+}
+
+func (i GetConnectionProfileStrategyOverridePingfederateProvisioningScimArgs) ToGetConnectionProfileStrategyOverridePingfederateProvisioningScimOutputWithContext(ctx context.Context) GetConnectionProfileStrategyOverridePingfederateProvisioningScimOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetConnectionProfileStrategyOverridePingfederateProvisioningScimOutput)
+}
+
+// GetConnectionProfileStrategyOverridePingfederateProvisioningScimArrayInput is an input type that accepts GetConnectionProfileStrategyOverridePingfederateProvisioningScimArray and GetConnectionProfileStrategyOverridePingfederateProvisioningScimArrayOutput values.
+// You can construct a concrete instance of `GetConnectionProfileStrategyOverridePingfederateProvisioningScimArrayInput` via:
+//
+//	GetConnectionProfileStrategyOverridePingfederateProvisioningScimArray{ GetConnectionProfileStrategyOverridePingfederateProvisioningScimArgs{...} }
+type GetConnectionProfileStrategyOverridePingfederateProvisioningScimArrayInput interface {
+	pulumi.Input
+
+	ToGetConnectionProfileStrategyOverridePingfederateProvisioningScimArrayOutput() GetConnectionProfileStrategyOverridePingfederateProvisioningScimArrayOutput
+	ToGetConnectionProfileStrategyOverridePingfederateProvisioningScimArrayOutputWithContext(context.Context) GetConnectionProfileStrategyOverridePingfederateProvisioningScimArrayOutput
+}
+
+type GetConnectionProfileStrategyOverridePingfederateProvisioningScimArray []GetConnectionProfileStrategyOverridePingfederateProvisioningScimInput
+
+func (GetConnectionProfileStrategyOverridePingfederateProvisioningScimArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetConnectionProfileStrategyOverridePingfederateProvisioningScim)(nil)).Elem()
+}
+
+func (i GetConnectionProfileStrategyOverridePingfederateProvisioningScimArray) ToGetConnectionProfileStrategyOverridePingfederateProvisioningScimArrayOutput() GetConnectionProfileStrategyOverridePingfederateProvisioningScimArrayOutput {
+	return i.ToGetConnectionProfileStrategyOverridePingfederateProvisioningScimArrayOutputWithContext(context.Background())
+}
+
+func (i GetConnectionProfileStrategyOverridePingfederateProvisioningScimArray) ToGetConnectionProfileStrategyOverridePingfederateProvisioningScimArrayOutputWithContext(ctx context.Context) GetConnectionProfileStrategyOverridePingfederateProvisioningScimArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetConnectionProfileStrategyOverridePingfederateProvisioningScimArrayOutput)
+}
+
+type GetConnectionProfileStrategyOverridePingfederateProvisioningScimOutput struct{ *pulumi.OutputState }
+
+func (GetConnectionProfileStrategyOverridePingfederateProvisioningScimOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetConnectionProfileStrategyOverridePingfederateProvisioningScim)(nil)).Elem()
+}
+
+func (o GetConnectionProfileStrategyOverridePingfederateProvisioningScimOutput) ToGetConnectionProfileStrategyOverridePingfederateProvisioningScimOutput() GetConnectionProfileStrategyOverridePingfederateProvisioningScimOutput {
+	return o
+}
+
+func (o GetConnectionProfileStrategyOverridePingfederateProvisioningScimOutput) ToGetConnectionProfileStrategyOverridePingfederateProvisioningScimOutputWithContext(ctx context.Context) GetConnectionProfileStrategyOverridePingfederateProvisioningScimOutput {
+	return o
+}
+
+// The settings of the SCIM tokens.
+func (o GetConnectionProfileStrategyOverridePingfederateProvisioningScimOutput) Tokens() GetConnectionProfileStrategyOverridePingfederateProvisioningScimTokenArrayOutput {
+	return o.ApplyT(func(v GetConnectionProfileStrategyOverridePingfederateProvisioningScim) []GetConnectionProfileStrategyOverridePingfederateProvisioningScimToken {
+		return v.Tokens
+	}).(GetConnectionProfileStrategyOverridePingfederateProvisioningScimTokenArrayOutput)
+}
+
+type GetConnectionProfileStrategyOverridePingfederateProvisioningScimArrayOutput struct{ *pulumi.OutputState }
+
+func (GetConnectionProfileStrategyOverridePingfederateProvisioningScimArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetConnectionProfileStrategyOverridePingfederateProvisioningScim)(nil)).Elem()
+}
+
+func (o GetConnectionProfileStrategyOverridePingfederateProvisioningScimArrayOutput) ToGetConnectionProfileStrategyOverridePingfederateProvisioningScimArrayOutput() GetConnectionProfileStrategyOverridePingfederateProvisioningScimArrayOutput {
+	return o
+}
+
+func (o GetConnectionProfileStrategyOverridePingfederateProvisioningScimArrayOutput) ToGetConnectionProfileStrategyOverridePingfederateProvisioningScimArrayOutputWithContext(ctx context.Context) GetConnectionProfileStrategyOverridePingfederateProvisioningScimArrayOutput {
+	return o
+}
+
+func (o GetConnectionProfileStrategyOverridePingfederateProvisioningScimArrayOutput) Index(i pulumi.IntInput) GetConnectionProfileStrategyOverridePingfederateProvisioningScimOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetConnectionProfileStrategyOverridePingfederateProvisioningScim {
+		return vs[0].([]GetConnectionProfileStrategyOverridePingfederateProvisioningScim)[vs[1].(int)]
+	}).(GetConnectionProfileStrategyOverridePingfederateProvisioningScimOutput)
+}
+
+type GetConnectionProfileStrategyOverridePingfederateProvisioningScimToken struct {
+	// The default expiry of the SCIM tokens, in seconds. The minimum is 900.
+	DefaultExpiry int `pulumi:"defaultExpiry"`
+	// The maximum expiry of the SCIM tokens, in seconds. The minimum is 900.
+	MaxAllowedExpiry int `pulumi:"maxAllowedExpiry"`
+	// The scopes that the SCIM tokens get. Possible values: `get:users`, `post:users`, `patch:users`, `delete:users`, `put:users`.
+	Scopes []string `pulumi:"scopes"`
+}
+
+// GetConnectionProfileStrategyOverridePingfederateProvisioningScimTokenInput is an input type that accepts GetConnectionProfileStrategyOverridePingfederateProvisioningScimTokenArgs and GetConnectionProfileStrategyOverridePingfederateProvisioningScimTokenOutput values.
+// You can construct a concrete instance of `GetConnectionProfileStrategyOverridePingfederateProvisioningScimTokenInput` via:
+//
+//	GetConnectionProfileStrategyOverridePingfederateProvisioningScimTokenArgs{...}
+type GetConnectionProfileStrategyOverridePingfederateProvisioningScimTokenInput interface {
+	pulumi.Input
+
+	ToGetConnectionProfileStrategyOverridePingfederateProvisioningScimTokenOutput() GetConnectionProfileStrategyOverridePingfederateProvisioningScimTokenOutput
+	ToGetConnectionProfileStrategyOverridePingfederateProvisioningScimTokenOutputWithContext(context.Context) GetConnectionProfileStrategyOverridePingfederateProvisioningScimTokenOutput
+}
+
+type GetConnectionProfileStrategyOverridePingfederateProvisioningScimTokenArgs struct {
+	// The default expiry of the SCIM tokens, in seconds. The minimum is 900.
+	DefaultExpiry pulumi.IntInput `pulumi:"defaultExpiry"`
+	// The maximum expiry of the SCIM tokens, in seconds. The minimum is 900.
+	MaxAllowedExpiry pulumi.IntInput `pulumi:"maxAllowedExpiry"`
+	// The scopes that the SCIM tokens get. Possible values: `get:users`, `post:users`, `patch:users`, `delete:users`, `put:users`.
+	Scopes pulumi.StringArrayInput `pulumi:"scopes"`
+}
+
+func (GetConnectionProfileStrategyOverridePingfederateProvisioningScimTokenArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetConnectionProfileStrategyOverridePingfederateProvisioningScimToken)(nil)).Elem()
+}
+
+func (i GetConnectionProfileStrategyOverridePingfederateProvisioningScimTokenArgs) ToGetConnectionProfileStrategyOverridePingfederateProvisioningScimTokenOutput() GetConnectionProfileStrategyOverridePingfederateProvisioningScimTokenOutput {
+	return i.ToGetConnectionProfileStrategyOverridePingfederateProvisioningScimTokenOutputWithContext(context.Background())
+}
+
+func (i GetConnectionProfileStrategyOverridePingfederateProvisioningScimTokenArgs) ToGetConnectionProfileStrategyOverridePingfederateProvisioningScimTokenOutputWithContext(ctx context.Context) GetConnectionProfileStrategyOverridePingfederateProvisioningScimTokenOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetConnectionProfileStrategyOverridePingfederateProvisioningScimTokenOutput)
+}
+
+// GetConnectionProfileStrategyOverridePingfederateProvisioningScimTokenArrayInput is an input type that accepts GetConnectionProfileStrategyOverridePingfederateProvisioningScimTokenArray and GetConnectionProfileStrategyOverridePingfederateProvisioningScimTokenArrayOutput values.
+// You can construct a concrete instance of `GetConnectionProfileStrategyOverridePingfederateProvisioningScimTokenArrayInput` via:
+//
+//	GetConnectionProfileStrategyOverridePingfederateProvisioningScimTokenArray{ GetConnectionProfileStrategyOverridePingfederateProvisioningScimTokenArgs{...} }
+type GetConnectionProfileStrategyOverridePingfederateProvisioningScimTokenArrayInput interface {
+	pulumi.Input
+
+	ToGetConnectionProfileStrategyOverridePingfederateProvisioningScimTokenArrayOutput() GetConnectionProfileStrategyOverridePingfederateProvisioningScimTokenArrayOutput
+	ToGetConnectionProfileStrategyOverridePingfederateProvisioningScimTokenArrayOutputWithContext(context.Context) GetConnectionProfileStrategyOverridePingfederateProvisioningScimTokenArrayOutput
+}
+
+type GetConnectionProfileStrategyOverridePingfederateProvisioningScimTokenArray []GetConnectionProfileStrategyOverridePingfederateProvisioningScimTokenInput
+
+func (GetConnectionProfileStrategyOverridePingfederateProvisioningScimTokenArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetConnectionProfileStrategyOverridePingfederateProvisioningScimToken)(nil)).Elem()
+}
+
+func (i GetConnectionProfileStrategyOverridePingfederateProvisioningScimTokenArray) ToGetConnectionProfileStrategyOverridePingfederateProvisioningScimTokenArrayOutput() GetConnectionProfileStrategyOverridePingfederateProvisioningScimTokenArrayOutput {
+	return i.ToGetConnectionProfileStrategyOverridePingfederateProvisioningScimTokenArrayOutputWithContext(context.Background())
+}
+
+func (i GetConnectionProfileStrategyOverridePingfederateProvisioningScimTokenArray) ToGetConnectionProfileStrategyOverridePingfederateProvisioningScimTokenArrayOutputWithContext(ctx context.Context) GetConnectionProfileStrategyOverridePingfederateProvisioningScimTokenArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetConnectionProfileStrategyOverridePingfederateProvisioningScimTokenArrayOutput)
+}
+
+type GetConnectionProfileStrategyOverridePingfederateProvisioningScimTokenOutput struct{ *pulumi.OutputState }
+
+func (GetConnectionProfileStrategyOverridePingfederateProvisioningScimTokenOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetConnectionProfileStrategyOverridePingfederateProvisioningScimToken)(nil)).Elem()
+}
+
+func (o GetConnectionProfileStrategyOverridePingfederateProvisioningScimTokenOutput) ToGetConnectionProfileStrategyOverridePingfederateProvisioningScimTokenOutput() GetConnectionProfileStrategyOverridePingfederateProvisioningScimTokenOutput {
+	return o
+}
+
+func (o GetConnectionProfileStrategyOverridePingfederateProvisioningScimTokenOutput) ToGetConnectionProfileStrategyOverridePingfederateProvisioningScimTokenOutputWithContext(ctx context.Context) GetConnectionProfileStrategyOverridePingfederateProvisioningScimTokenOutput {
+	return o
+}
+
+// The default expiry of the SCIM tokens, in seconds. The minimum is 900.
+func (o GetConnectionProfileStrategyOverridePingfederateProvisioningScimTokenOutput) DefaultExpiry() pulumi.IntOutput {
+	return o.ApplyT(func(v GetConnectionProfileStrategyOverridePingfederateProvisioningScimToken) int {
+		return v.DefaultExpiry
+	}).(pulumi.IntOutput)
+}
+
+// The maximum expiry of the SCIM tokens, in seconds. The minimum is 900.
+func (o GetConnectionProfileStrategyOverridePingfederateProvisioningScimTokenOutput) MaxAllowedExpiry() pulumi.IntOutput {
+	return o.ApplyT(func(v GetConnectionProfileStrategyOverridePingfederateProvisioningScimToken) int {
+		return v.MaxAllowedExpiry
+	}).(pulumi.IntOutput)
+}
+
+// The scopes that the SCIM tokens get. Possible values: `get:users`, `post:users`, `patch:users`, `delete:users`, `put:users`.
+func (o GetConnectionProfileStrategyOverridePingfederateProvisioningScimTokenOutput) Scopes() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GetConnectionProfileStrategyOverridePingfederateProvisioningScimToken) []string {
+		return v.Scopes
+	}).(pulumi.StringArrayOutput)
+}
+
+type GetConnectionProfileStrategyOverridePingfederateProvisioningScimTokenArrayOutput struct{ *pulumi.OutputState }
+
+func (GetConnectionProfileStrategyOverridePingfederateProvisioningScimTokenArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetConnectionProfileStrategyOverridePingfederateProvisioningScimToken)(nil)).Elem()
+}
+
+func (o GetConnectionProfileStrategyOverridePingfederateProvisioningScimTokenArrayOutput) ToGetConnectionProfileStrategyOverridePingfederateProvisioningScimTokenArrayOutput() GetConnectionProfileStrategyOverridePingfederateProvisioningScimTokenArrayOutput {
+	return o
+}
+
+func (o GetConnectionProfileStrategyOverridePingfederateProvisioningScimTokenArrayOutput) ToGetConnectionProfileStrategyOverridePingfederateProvisioningScimTokenArrayOutputWithContext(ctx context.Context) GetConnectionProfileStrategyOverridePingfederateProvisioningScimTokenArrayOutput {
+	return o
+}
+
+func (o GetConnectionProfileStrategyOverridePingfederateProvisioningScimTokenArrayOutput) Index(i pulumi.IntInput) GetConnectionProfileStrategyOverridePingfederateProvisioningScimTokenOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetConnectionProfileStrategyOverridePingfederateProvisioningScimToken {
+		return vs[0].([]GetConnectionProfileStrategyOverridePingfederateProvisioningScimToken)[vs[1].(int)]
+	}).(GetConnectionProfileStrategyOverridePingfederateProvisioningScimTokenOutput)
+}
+
 type GetConnectionProfileStrategyOverrideSamlp struct {
 	// Connection config for the strategy override.
 	ConnectionConfig GetConnectionProfileStrategyOverrideSamlpConnectionConfig `pulumi:"connectionConfig"`
-	// Enabled features for the strategy override.
+	// Enabled features for the strategy override. Possible values: `scim`, `universalLogout`, `directorySync`.
 	EnabledFeatures []string `pulumi:"enabledFeatures"`
+	// The provisioning settings for the strategy override. An empty block is sent as an empty object.
+	Provisionings []GetConnectionProfileStrategyOverrideSamlpProvisioning `pulumi:"provisionings"`
 }
 
 // GetConnectionProfileStrategyOverrideSamlpInput is an input type that accepts GetConnectionProfileStrategyOverrideSamlpArgs and GetConnectionProfileStrategyOverrideSamlpOutput values.
@@ -12642,8 +20758,10 @@ type GetConnectionProfileStrategyOverrideSamlpInput interface {
 type GetConnectionProfileStrategyOverrideSamlpArgs struct {
 	// Connection config for the strategy override.
 	ConnectionConfig GetConnectionProfileStrategyOverrideSamlpConnectionConfigInput `pulumi:"connectionConfig"`
-	// Enabled features for the strategy override.
+	// Enabled features for the strategy override. Possible values: `scim`, `universalLogout`, `directorySync`.
 	EnabledFeatures pulumi.StringArrayInput `pulumi:"enabledFeatures"`
+	// The provisioning settings for the strategy override. An empty block is sent as an empty object.
+	Provisionings GetConnectionProfileStrategyOverrideSamlpProvisioningArrayInput `pulumi:"provisionings"`
 }
 
 func (GetConnectionProfileStrategyOverrideSamlpArgs) ElementType() reflect.Type {
@@ -12679,9 +20797,16 @@ func (o GetConnectionProfileStrategyOverrideSamlpOutput) ConnectionConfig() GetC
 	}).(GetConnectionProfileStrategyOverrideSamlpConnectionConfigOutput)
 }
 
-// Enabled features for the strategy override.
+// Enabled features for the strategy override. Possible values: `scim`, `universalLogout`, `directorySync`.
 func (o GetConnectionProfileStrategyOverrideSamlpOutput) EnabledFeatures() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetConnectionProfileStrategyOverrideSamlp) []string { return v.EnabledFeatures }).(pulumi.StringArrayOutput)
+}
+
+// The provisioning settings for the strategy override. An empty block is sent as an empty object.
+func (o GetConnectionProfileStrategyOverrideSamlpOutput) Provisionings() GetConnectionProfileStrategyOverrideSamlpProvisioningArrayOutput {
+	return o.ApplyT(func(v GetConnectionProfileStrategyOverrideSamlp) []GetConnectionProfileStrategyOverrideSamlpProvisioning {
+		return v.Provisionings
+	}).(GetConnectionProfileStrategyOverrideSamlpProvisioningArrayOutput)
 }
 
 type GetConnectionProfileStrategyOverrideSamlpConnectionConfig struct {
@@ -12727,11 +20852,434 @@ func (o GetConnectionProfileStrategyOverrideSamlpConnectionConfigOutput) ToGetCo
 	return o
 }
 
+type GetConnectionProfileStrategyOverrideSamlpProvisioning struct {
+	// The Google Workspace provisioning settings.
+	GoogleWorkspaces []GetConnectionProfileStrategyOverrideSamlpProvisioningGoogleWorkspace `pulumi:"googleWorkspaces"`
+	// The SCIM provisioning settings.
+	Scims []GetConnectionProfileStrategyOverrideSamlpProvisioningScim `pulumi:"scims"`
+}
+
+// GetConnectionProfileStrategyOverrideSamlpProvisioningInput is an input type that accepts GetConnectionProfileStrategyOverrideSamlpProvisioningArgs and GetConnectionProfileStrategyOverrideSamlpProvisioningOutput values.
+// You can construct a concrete instance of `GetConnectionProfileStrategyOverrideSamlpProvisioningInput` via:
+//
+//	GetConnectionProfileStrategyOverrideSamlpProvisioningArgs{...}
+type GetConnectionProfileStrategyOverrideSamlpProvisioningInput interface {
+	pulumi.Input
+
+	ToGetConnectionProfileStrategyOverrideSamlpProvisioningOutput() GetConnectionProfileStrategyOverrideSamlpProvisioningOutput
+	ToGetConnectionProfileStrategyOverrideSamlpProvisioningOutputWithContext(context.Context) GetConnectionProfileStrategyOverrideSamlpProvisioningOutput
+}
+
+type GetConnectionProfileStrategyOverrideSamlpProvisioningArgs struct {
+	// The Google Workspace provisioning settings.
+	GoogleWorkspaces GetConnectionProfileStrategyOverrideSamlpProvisioningGoogleWorkspaceArrayInput `pulumi:"googleWorkspaces"`
+	// The SCIM provisioning settings.
+	Scims GetConnectionProfileStrategyOverrideSamlpProvisioningScimArrayInput `pulumi:"scims"`
+}
+
+func (GetConnectionProfileStrategyOverrideSamlpProvisioningArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetConnectionProfileStrategyOverrideSamlpProvisioning)(nil)).Elem()
+}
+
+func (i GetConnectionProfileStrategyOverrideSamlpProvisioningArgs) ToGetConnectionProfileStrategyOverrideSamlpProvisioningOutput() GetConnectionProfileStrategyOverrideSamlpProvisioningOutput {
+	return i.ToGetConnectionProfileStrategyOverrideSamlpProvisioningOutputWithContext(context.Background())
+}
+
+func (i GetConnectionProfileStrategyOverrideSamlpProvisioningArgs) ToGetConnectionProfileStrategyOverrideSamlpProvisioningOutputWithContext(ctx context.Context) GetConnectionProfileStrategyOverrideSamlpProvisioningOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetConnectionProfileStrategyOverrideSamlpProvisioningOutput)
+}
+
+// GetConnectionProfileStrategyOverrideSamlpProvisioningArrayInput is an input type that accepts GetConnectionProfileStrategyOverrideSamlpProvisioningArray and GetConnectionProfileStrategyOverrideSamlpProvisioningArrayOutput values.
+// You can construct a concrete instance of `GetConnectionProfileStrategyOverrideSamlpProvisioningArrayInput` via:
+//
+//	GetConnectionProfileStrategyOverrideSamlpProvisioningArray{ GetConnectionProfileStrategyOverrideSamlpProvisioningArgs{...} }
+type GetConnectionProfileStrategyOverrideSamlpProvisioningArrayInput interface {
+	pulumi.Input
+
+	ToGetConnectionProfileStrategyOverrideSamlpProvisioningArrayOutput() GetConnectionProfileStrategyOverrideSamlpProvisioningArrayOutput
+	ToGetConnectionProfileStrategyOverrideSamlpProvisioningArrayOutputWithContext(context.Context) GetConnectionProfileStrategyOverrideSamlpProvisioningArrayOutput
+}
+
+type GetConnectionProfileStrategyOverrideSamlpProvisioningArray []GetConnectionProfileStrategyOverrideSamlpProvisioningInput
+
+func (GetConnectionProfileStrategyOverrideSamlpProvisioningArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetConnectionProfileStrategyOverrideSamlpProvisioning)(nil)).Elem()
+}
+
+func (i GetConnectionProfileStrategyOverrideSamlpProvisioningArray) ToGetConnectionProfileStrategyOverrideSamlpProvisioningArrayOutput() GetConnectionProfileStrategyOverrideSamlpProvisioningArrayOutput {
+	return i.ToGetConnectionProfileStrategyOverrideSamlpProvisioningArrayOutputWithContext(context.Background())
+}
+
+func (i GetConnectionProfileStrategyOverrideSamlpProvisioningArray) ToGetConnectionProfileStrategyOverrideSamlpProvisioningArrayOutputWithContext(ctx context.Context) GetConnectionProfileStrategyOverrideSamlpProvisioningArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetConnectionProfileStrategyOverrideSamlpProvisioningArrayOutput)
+}
+
+type GetConnectionProfileStrategyOverrideSamlpProvisioningOutput struct{ *pulumi.OutputState }
+
+func (GetConnectionProfileStrategyOverrideSamlpProvisioningOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetConnectionProfileStrategyOverrideSamlpProvisioning)(nil)).Elem()
+}
+
+func (o GetConnectionProfileStrategyOverrideSamlpProvisioningOutput) ToGetConnectionProfileStrategyOverrideSamlpProvisioningOutput() GetConnectionProfileStrategyOverrideSamlpProvisioningOutput {
+	return o
+}
+
+func (o GetConnectionProfileStrategyOverrideSamlpProvisioningOutput) ToGetConnectionProfileStrategyOverrideSamlpProvisioningOutputWithContext(ctx context.Context) GetConnectionProfileStrategyOverrideSamlpProvisioningOutput {
+	return o
+}
+
+// The Google Workspace provisioning settings.
+func (o GetConnectionProfileStrategyOverrideSamlpProvisioningOutput) GoogleWorkspaces() GetConnectionProfileStrategyOverrideSamlpProvisioningGoogleWorkspaceArrayOutput {
+	return o.ApplyT(func(v GetConnectionProfileStrategyOverrideSamlpProvisioning) []GetConnectionProfileStrategyOverrideSamlpProvisioningGoogleWorkspace {
+		return v.GoogleWorkspaces
+	}).(GetConnectionProfileStrategyOverrideSamlpProvisioningGoogleWorkspaceArrayOutput)
+}
+
+// The SCIM provisioning settings.
+func (o GetConnectionProfileStrategyOverrideSamlpProvisioningOutput) Scims() GetConnectionProfileStrategyOverrideSamlpProvisioningScimArrayOutput {
+	return o.ApplyT(func(v GetConnectionProfileStrategyOverrideSamlpProvisioning) []GetConnectionProfileStrategyOverrideSamlpProvisioningScim {
+		return v.Scims
+	}).(GetConnectionProfileStrategyOverrideSamlpProvisioningScimArrayOutput)
+}
+
+type GetConnectionProfileStrategyOverrideSamlpProvisioningArrayOutput struct{ *pulumi.OutputState }
+
+func (GetConnectionProfileStrategyOverrideSamlpProvisioningArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetConnectionProfileStrategyOverrideSamlpProvisioning)(nil)).Elem()
+}
+
+func (o GetConnectionProfileStrategyOverrideSamlpProvisioningArrayOutput) ToGetConnectionProfileStrategyOverrideSamlpProvisioningArrayOutput() GetConnectionProfileStrategyOverrideSamlpProvisioningArrayOutput {
+	return o
+}
+
+func (o GetConnectionProfileStrategyOverrideSamlpProvisioningArrayOutput) ToGetConnectionProfileStrategyOverrideSamlpProvisioningArrayOutputWithContext(ctx context.Context) GetConnectionProfileStrategyOverrideSamlpProvisioningArrayOutput {
+	return o
+}
+
+func (o GetConnectionProfileStrategyOverrideSamlpProvisioningArrayOutput) Index(i pulumi.IntInput) GetConnectionProfileStrategyOverrideSamlpProvisioningOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetConnectionProfileStrategyOverrideSamlpProvisioning {
+		return vs[0].([]GetConnectionProfileStrategyOverrideSamlpProvisioning)[vs[1].(int)]
+	}).(GetConnectionProfileStrategyOverrideSamlpProvisioningOutput)
+}
+
+type GetConnectionProfileStrategyOverrideSamlpProvisioningGoogleWorkspace struct {
+	// Whether to sync the users of Google Workspace.
+	SyncUsers bool `pulumi:"syncUsers"`
+}
+
+// GetConnectionProfileStrategyOverrideSamlpProvisioningGoogleWorkspaceInput is an input type that accepts GetConnectionProfileStrategyOverrideSamlpProvisioningGoogleWorkspaceArgs and GetConnectionProfileStrategyOverrideSamlpProvisioningGoogleWorkspaceOutput values.
+// You can construct a concrete instance of `GetConnectionProfileStrategyOverrideSamlpProvisioningGoogleWorkspaceInput` via:
+//
+//	GetConnectionProfileStrategyOverrideSamlpProvisioningGoogleWorkspaceArgs{...}
+type GetConnectionProfileStrategyOverrideSamlpProvisioningGoogleWorkspaceInput interface {
+	pulumi.Input
+
+	ToGetConnectionProfileStrategyOverrideSamlpProvisioningGoogleWorkspaceOutput() GetConnectionProfileStrategyOverrideSamlpProvisioningGoogleWorkspaceOutput
+	ToGetConnectionProfileStrategyOverrideSamlpProvisioningGoogleWorkspaceOutputWithContext(context.Context) GetConnectionProfileStrategyOverrideSamlpProvisioningGoogleWorkspaceOutput
+}
+
+type GetConnectionProfileStrategyOverrideSamlpProvisioningGoogleWorkspaceArgs struct {
+	// Whether to sync the users of Google Workspace.
+	SyncUsers pulumi.BoolInput `pulumi:"syncUsers"`
+}
+
+func (GetConnectionProfileStrategyOverrideSamlpProvisioningGoogleWorkspaceArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetConnectionProfileStrategyOverrideSamlpProvisioningGoogleWorkspace)(nil)).Elem()
+}
+
+func (i GetConnectionProfileStrategyOverrideSamlpProvisioningGoogleWorkspaceArgs) ToGetConnectionProfileStrategyOverrideSamlpProvisioningGoogleWorkspaceOutput() GetConnectionProfileStrategyOverrideSamlpProvisioningGoogleWorkspaceOutput {
+	return i.ToGetConnectionProfileStrategyOverrideSamlpProvisioningGoogleWorkspaceOutputWithContext(context.Background())
+}
+
+func (i GetConnectionProfileStrategyOverrideSamlpProvisioningGoogleWorkspaceArgs) ToGetConnectionProfileStrategyOverrideSamlpProvisioningGoogleWorkspaceOutputWithContext(ctx context.Context) GetConnectionProfileStrategyOverrideSamlpProvisioningGoogleWorkspaceOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetConnectionProfileStrategyOverrideSamlpProvisioningGoogleWorkspaceOutput)
+}
+
+// GetConnectionProfileStrategyOverrideSamlpProvisioningGoogleWorkspaceArrayInput is an input type that accepts GetConnectionProfileStrategyOverrideSamlpProvisioningGoogleWorkspaceArray and GetConnectionProfileStrategyOverrideSamlpProvisioningGoogleWorkspaceArrayOutput values.
+// You can construct a concrete instance of `GetConnectionProfileStrategyOverrideSamlpProvisioningGoogleWorkspaceArrayInput` via:
+//
+//	GetConnectionProfileStrategyOverrideSamlpProvisioningGoogleWorkspaceArray{ GetConnectionProfileStrategyOverrideSamlpProvisioningGoogleWorkspaceArgs{...} }
+type GetConnectionProfileStrategyOverrideSamlpProvisioningGoogleWorkspaceArrayInput interface {
+	pulumi.Input
+
+	ToGetConnectionProfileStrategyOverrideSamlpProvisioningGoogleWorkspaceArrayOutput() GetConnectionProfileStrategyOverrideSamlpProvisioningGoogleWorkspaceArrayOutput
+	ToGetConnectionProfileStrategyOverrideSamlpProvisioningGoogleWorkspaceArrayOutputWithContext(context.Context) GetConnectionProfileStrategyOverrideSamlpProvisioningGoogleWorkspaceArrayOutput
+}
+
+type GetConnectionProfileStrategyOverrideSamlpProvisioningGoogleWorkspaceArray []GetConnectionProfileStrategyOverrideSamlpProvisioningGoogleWorkspaceInput
+
+func (GetConnectionProfileStrategyOverrideSamlpProvisioningGoogleWorkspaceArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetConnectionProfileStrategyOverrideSamlpProvisioningGoogleWorkspace)(nil)).Elem()
+}
+
+func (i GetConnectionProfileStrategyOverrideSamlpProvisioningGoogleWorkspaceArray) ToGetConnectionProfileStrategyOverrideSamlpProvisioningGoogleWorkspaceArrayOutput() GetConnectionProfileStrategyOverrideSamlpProvisioningGoogleWorkspaceArrayOutput {
+	return i.ToGetConnectionProfileStrategyOverrideSamlpProvisioningGoogleWorkspaceArrayOutputWithContext(context.Background())
+}
+
+func (i GetConnectionProfileStrategyOverrideSamlpProvisioningGoogleWorkspaceArray) ToGetConnectionProfileStrategyOverrideSamlpProvisioningGoogleWorkspaceArrayOutputWithContext(ctx context.Context) GetConnectionProfileStrategyOverrideSamlpProvisioningGoogleWorkspaceArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetConnectionProfileStrategyOverrideSamlpProvisioningGoogleWorkspaceArrayOutput)
+}
+
+type GetConnectionProfileStrategyOverrideSamlpProvisioningGoogleWorkspaceOutput struct{ *pulumi.OutputState }
+
+func (GetConnectionProfileStrategyOverrideSamlpProvisioningGoogleWorkspaceOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetConnectionProfileStrategyOverrideSamlpProvisioningGoogleWorkspace)(nil)).Elem()
+}
+
+func (o GetConnectionProfileStrategyOverrideSamlpProvisioningGoogleWorkspaceOutput) ToGetConnectionProfileStrategyOverrideSamlpProvisioningGoogleWorkspaceOutput() GetConnectionProfileStrategyOverrideSamlpProvisioningGoogleWorkspaceOutput {
+	return o
+}
+
+func (o GetConnectionProfileStrategyOverrideSamlpProvisioningGoogleWorkspaceOutput) ToGetConnectionProfileStrategyOverrideSamlpProvisioningGoogleWorkspaceOutputWithContext(ctx context.Context) GetConnectionProfileStrategyOverrideSamlpProvisioningGoogleWorkspaceOutput {
+	return o
+}
+
+// Whether to sync the users of Google Workspace.
+func (o GetConnectionProfileStrategyOverrideSamlpProvisioningGoogleWorkspaceOutput) SyncUsers() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetConnectionProfileStrategyOverrideSamlpProvisioningGoogleWorkspace) bool { return v.SyncUsers }).(pulumi.BoolOutput)
+}
+
+type GetConnectionProfileStrategyOverrideSamlpProvisioningGoogleWorkspaceArrayOutput struct{ *pulumi.OutputState }
+
+func (GetConnectionProfileStrategyOverrideSamlpProvisioningGoogleWorkspaceArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetConnectionProfileStrategyOverrideSamlpProvisioningGoogleWorkspace)(nil)).Elem()
+}
+
+func (o GetConnectionProfileStrategyOverrideSamlpProvisioningGoogleWorkspaceArrayOutput) ToGetConnectionProfileStrategyOverrideSamlpProvisioningGoogleWorkspaceArrayOutput() GetConnectionProfileStrategyOverrideSamlpProvisioningGoogleWorkspaceArrayOutput {
+	return o
+}
+
+func (o GetConnectionProfileStrategyOverrideSamlpProvisioningGoogleWorkspaceArrayOutput) ToGetConnectionProfileStrategyOverrideSamlpProvisioningGoogleWorkspaceArrayOutputWithContext(ctx context.Context) GetConnectionProfileStrategyOverrideSamlpProvisioningGoogleWorkspaceArrayOutput {
+	return o
+}
+
+func (o GetConnectionProfileStrategyOverrideSamlpProvisioningGoogleWorkspaceArrayOutput) Index(i pulumi.IntInput) GetConnectionProfileStrategyOverrideSamlpProvisioningGoogleWorkspaceOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetConnectionProfileStrategyOverrideSamlpProvisioningGoogleWorkspace {
+		return vs[0].([]GetConnectionProfileStrategyOverrideSamlpProvisioningGoogleWorkspace)[vs[1].(int)]
+	}).(GetConnectionProfileStrategyOverrideSamlpProvisioningGoogleWorkspaceOutput)
+}
+
+type GetConnectionProfileStrategyOverrideSamlpProvisioningScim struct {
+	// The settings of the SCIM tokens.
+	Tokens []GetConnectionProfileStrategyOverrideSamlpProvisioningScimToken `pulumi:"tokens"`
+}
+
+// GetConnectionProfileStrategyOverrideSamlpProvisioningScimInput is an input type that accepts GetConnectionProfileStrategyOverrideSamlpProvisioningScimArgs and GetConnectionProfileStrategyOverrideSamlpProvisioningScimOutput values.
+// You can construct a concrete instance of `GetConnectionProfileStrategyOverrideSamlpProvisioningScimInput` via:
+//
+//	GetConnectionProfileStrategyOverrideSamlpProvisioningScimArgs{...}
+type GetConnectionProfileStrategyOverrideSamlpProvisioningScimInput interface {
+	pulumi.Input
+
+	ToGetConnectionProfileStrategyOverrideSamlpProvisioningScimOutput() GetConnectionProfileStrategyOverrideSamlpProvisioningScimOutput
+	ToGetConnectionProfileStrategyOverrideSamlpProvisioningScimOutputWithContext(context.Context) GetConnectionProfileStrategyOverrideSamlpProvisioningScimOutput
+}
+
+type GetConnectionProfileStrategyOverrideSamlpProvisioningScimArgs struct {
+	// The settings of the SCIM tokens.
+	Tokens GetConnectionProfileStrategyOverrideSamlpProvisioningScimTokenArrayInput `pulumi:"tokens"`
+}
+
+func (GetConnectionProfileStrategyOverrideSamlpProvisioningScimArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetConnectionProfileStrategyOverrideSamlpProvisioningScim)(nil)).Elem()
+}
+
+func (i GetConnectionProfileStrategyOverrideSamlpProvisioningScimArgs) ToGetConnectionProfileStrategyOverrideSamlpProvisioningScimOutput() GetConnectionProfileStrategyOverrideSamlpProvisioningScimOutput {
+	return i.ToGetConnectionProfileStrategyOverrideSamlpProvisioningScimOutputWithContext(context.Background())
+}
+
+func (i GetConnectionProfileStrategyOverrideSamlpProvisioningScimArgs) ToGetConnectionProfileStrategyOverrideSamlpProvisioningScimOutputWithContext(ctx context.Context) GetConnectionProfileStrategyOverrideSamlpProvisioningScimOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetConnectionProfileStrategyOverrideSamlpProvisioningScimOutput)
+}
+
+// GetConnectionProfileStrategyOverrideSamlpProvisioningScimArrayInput is an input type that accepts GetConnectionProfileStrategyOverrideSamlpProvisioningScimArray and GetConnectionProfileStrategyOverrideSamlpProvisioningScimArrayOutput values.
+// You can construct a concrete instance of `GetConnectionProfileStrategyOverrideSamlpProvisioningScimArrayInput` via:
+//
+//	GetConnectionProfileStrategyOverrideSamlpProvisioningScimArray{ GetConnectionProfileStrategyOverrideSamlpProvisioningScimArgs{...} }
+type GetConnectionProfileStrategyOverrideSamlpProvisioningScimArrayInput interface {
+	pulumi.Input
+
+	ToGetConnectionProfileStrategyOverrideSamlpProvisioningScimArrayOutput() GetConnectionProfileStrategyOverrideSamlpProvisioningScimArrayOutput
+	ToGetConnectionProfileStrategyOverrideSamlpProvisioningScimArrayOutputWithContext(context.Context) GetConnectionProfileStrategyOverrideSamlpProvisioningScimArrayOutput
+}
+
+type GetConnectionProfileStrategyOverrideSamlpProvisioningScimArray []GetConnectionProfileStrategyOverrideSamlpProvisioningScimInput
+
+func (GetConnectionProfileStrategyOverrideSamlpProvisioningScimArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetConnectionProfileStrategyOverrideSamlpProvisioningScim)(nil)).Elem()
+}
+
+func (i GetConnectionProfileStrategyOverrideSamlpProvisioningScimArray) ToGetConnectionProfileStrategyOverrideSamlpProvisioningScimArrayOutput() GetConnectionProfileStrategyOverrideSamlpProvisioningScimArrayOutput {
+	return i.ToGetConnectionProfileStrategyOverrideSamlpProvisioningScimArrayOutputWithContext(context.Background())
+}
+
+func (i GetConnectionProfileStrategyOverrideSamlpProvisioningScimArray) ToGetConnectionProfileStrategyOverrideSamlpProvisioningScimArrayOutputWithContext(ctx context.Context) GetConnectionProfileStrategyOverrideSamlpProvisioningScimArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetConnectionProfileStrategyOverrideSamlpProvisioningScimArrayOutput)
+}
+
+type GetConnectionProfileStrategyOverrideSamlpProvisioningScimOutput struct{ *pulumi.OutputState }
+
+func (GetConnectionProfileStrategyOverrideSamlpProvisioningScimOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetConnectionProfileStrategyOverrideSamlpProvisioningScim)(nil)).Elem()
+}
+
+func (o GetConnectionProfileStrategyOverrideSamlpProvisioningScimOutput) ToGetConnectionProfileStrategyOverrideSamlpProvisioningScimOutput() GetConnectionProfileStrategyOverrideSamlpProvisioningScimOutput {
+	return o
+}
+
+func (o GetConnectionProfileStrategyOverrideSamlpProvisioningScimOutput) ToGetConnectionProfileStrategyOverrideSamlpProvisioningScimOutputWithContext(ctx context.Context) GetConnectionProfileStrategyOverrideSamlpProvisioningScimOutput {
+	return o
+}
+
+// The settings of the SCIM tokens.
+func (o GetConnectionProfileStrategyOverrideSamlpProvisioningScimOutput) Tokens() GetConnectionProfileStrategyOverrideSamlpProvisioningScimTokenArrayOutput {
+	return o.ApplyT(func(v GetConnectionProfileStrategyOverrideSamlpProvisioningScim) []GetConnectionProfileStrategyOverrideSamlpProvisioningScimToken {
+		return v.Tokens
+	}).(GetConnectionProfileStrategyOverrideSamlpProvisioningScimTokenArrayOutput)
+}
+
+type GetConnectionProfileStrategyOverrideSamlpProvisioningScimArrayOutput struct{ *pulumi.OutputState }
+
+func (GetConnectionProfileStrategyOverrideSamlpProvisioningScimArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetConnectionProfileStrategyOverrideSamlpProvisioningScim)(nil)).Elem()
+}
+
+func (o GetConnectionProfileStrategyOverrideSamlpProvisioningScimArrayOutput) ToGetConnectionProfileStrategyOverrideSamlpProvisioningScimArrayOutput() GetConnectionProfileStrategyOverrideSamlpProvisioningScimArrayOutput {
+	return o
+}
+
+func (o GetConnectionProfileStrategyOverrideSamlpProvisioningScimArrayOutput) ToGetConnectionProfileStrategyOverrideSamlpProvisioningScimArrayOutputWithContext(ctx context.Context) GetConnectionProfileStrategyOverrideSamlpProvisioningScimArrayOutput {
+	return o
+}
+
+func (o GetConnectionProfileStrategyOverrideSamlpProvisioningScimArrayOutput) Index(i pulumi.IntInput) GetConnectionProfileStrategyOverrideSamlpProvisioningScimOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetConnectionProfileStrategyOverrideSamlpProvisioningScim {
+		return vs[0].([]GetConnectionProfileStrategyOverrideSamlpProvisioningScim)[vs[1].(int)]
+	}).(GetConnectionProfileStrategyOverrideSamlpProvisioningScimOutput)
+}
+
+type GetConnectionProfileStrategyOverrideSamlpProvisioningScimToken struct {
+	// The default expiry of the SCIM tokens, in seconds. The minimum is 900.
+	DefaultExpiry int `pulumi:"defaultExpiry"`
+	// The maximum expiry of the SCIM tokens, in seconds. The minimum is 900.
+	MaxAllowedExpiry int `pulumi:"maxAllowedExpiry"`
+	// The scopes that the SCIM tokens get. Possible values: `get:users`, `post:users`, `patch:users`, `delete:users`, `put:users`.
+	Scopes []string `pulumi:"scopes"`
+}
+
+// GetConnectionProfileStrategyOverrideSamlpProvisioningScimTokenInput is an input type that accepts GetConnectionProfileStrategyOverrideSamlpProvisioningScimTokenArgs and GetConnectionProfileStrategyOverrideSamlpProvisioningScimTokenOutput values.
+// You can construct a concrete instance of `GetConnectionProfileStrategyOverrideSamlpProvisioningScimTokenInput` via:
+//
+//	GetConnectionProfileStrategyOverrideSamlpProvisioningScimTokenArgs{...}
+type GetConnectionProfileStrategyOverrideSamlpProvisioningScimTokenInput interface {
+	pulumi.Input
+
+	ToGetConnectionProfileStrategyOverrideSamlpProvisioningScimTokenOutput() GetConnectionProfileStrategyOverrideSamlpProvisioningScimTokenOutput
+	ToGetConnectionProfileStrategyOverrideSamlpProvisioningScimTokenOutputWithContext(context.Context) GetConnectionProfileStrategyOverrideSamlpProvisioningScimTokenOutput
+}
+
+type GetConnectionProfileStrategyOverrideSamlpProvisioningScimTokenArgs struct {
+	// The default expiry of the SCIM tokens, in seconds. The minimum is 900.
+	DefaultExpiry pulumi.IntInput `pulumi:"defaultExpiry"`
+	// The maximum expiry of the SCIM tokens, in seconds. The minimum is 900.
+	MaxAllowedExpiry pulumi.IntInput `pulumi:"maxAllowedExpiry"`
+	// The scopes that the SCIM tokens get. Possible values: `get:users`, `post:users`, `patch:users`, `delete:users`, `put:users`.
+	Scopes pulumi.StringArrayInput `pulumi:"scopes"`
+}
+
+func (GetConnectionProfileStrategyOverrideSamlpProvisioningScimTokenArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetConnectionProfileStrategyOverrideSamlpProvisioningScimToken)(nil)).Elem()
+}
+
+func (i GetConnectionProfileStrategyOverrideSamlpProvisioningScimTokenArgs) ToGetConnectionProfileStrategyOverrideSamlpProvisioningScimTokenOutput() GetConnectionProfileStrategyOverrideSamlpProvisioningScimTokenOutput {
+	return i.ToGetConnectionProfileStrategyOverrideSamlpProvisioningScimTokenOutputWithContext(context.Background())
+}
+
+func (i GetConnectionProfileStrategyOverrideSamlpProvisioningScimTokenArgs) ToGetConnectionProfileStrategyOverrideSamlpProvisioningScimTokenOutputWithContext(ctx context.Context) GetConnectionProfileStrategyOverrideSamlpProvisioningScimTokenOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetConnectionProfileStrategyOverrideSamlpProvisioningScimTokenOutput)
+}
+
+// GetConnectionProfileStrategyOverrideSamlpProvisioningScimTokenArrayInput is an input type that accepts GetConnectionProfileStrategyOverrideSamlpProvisioningScimTokenArray and GetConnectionProfileStrategyOverrideSamlpProvisioningScimTokenArrayOutput values.
+// You can construct a concrete instance of `GetConnectionProfileStrategyOverrideSamlpProvisioningScimTokenArrayInput` via:
+//
+//	GetConnectionProfileStrategyOverrideSamlpProvisioningScimTokenArray{ GetConnectionProfileStrategyOverrideSamlpProvisioningScimTokenArgs{...} }
+type GetConnectionProfileStrategyOverrideSamlpProvisioningScimTokenArrayInput interface {
+	pulumi.Input
+
+	ToGetConnectionProfileStrategyOverrideSamlpProvisioningScimTokenArrayOutput() GetConnectionProfileStrategyOverrideSamlpProvisioningScimTokenArrayOutput
+	ToGetConnectionProfileStrategyOverrideSamlpProvisioningScimTokenArrayOutputWithContext(context.Context) GetConnectionProfileStrategyOverrideSamlpProvisioningScimTokenArrayOutput
+}
+
+type GetConnectionProfileStrategyOverrideSamlpProvisioningScimTokenArray []GetConnectionProfileStrategyOverrideSamlpProvisioningScimTokenInput
+
+func (GetConnectionProfileStrategyOverrideSamlpProvisioningScimTokenArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetConnectionProfileStrategyOverrideSamlpProvisioningScimToken)(nil)).Elem()
+}
+
+func (i GetConnectionProfileStrategyOverrideSamlpProvisioningScimTokenArray) ToGetConnectionProfileStrategyOverrideSamlpProvisioningScimTokenArrayOutput() GetConnectionProfileStrategyOverrideSamlpProvisioningScimTokenArrayOutput {
+	return i.ToGetConnectionProfileStrategyOverrideSamlpProvisioningScimTokenArrayOutputWithContext(context.Background())
+}
+
+func (i GetConnectionProfileStrategyOverrideSamlpProvisioningScimTokenArray) ToGetConnectionProfileStrategyOverrideSamlpProvisioningScimTokenArrayOutputWithContext(ctx context.Context) GetConnectionProfileStrategyOverrideSamlpProvisioningScimTokenArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetConnectionProfileStrategyOverrideSamlpProvisioningScimTokenArrayOutput)
+}
+
+type GetConnectionProfileStrategyOverrideSamlpProvisioningScimTokenOutput struct{ *pulumi.OutputState }
+
+func (GetConnectionProfileStrategyOverrideSamlpProvisioningScimTokenOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetConnectionProfileStrategyOverrideSamlpProvisioningScimToken)(nil)).Elem()
+}
+
+func (o GetConnectionProfileStrategyOverrideSamlpProvisioningScimTokenOutput) ToGetConnectionProfileStrategyOverrideSamlpProvisioningScimTokenOutput() GetConnectionProfileStrategyOverrideSamlpProvisioningScimTokenOutput {
+	return o
+}
+
+func (o GetConnectionProfileStrategyOverrideSamlpProvisioningScimTokenOutput) ToGetConnectionProfileStrategyOverrideSamlpProvisioningScimTokenOutputWithContext(ctx context.Context) GetConnectionProfileStrategyOverrideSamlpProvisioningScimTokenOutput {
+	return o
+}
+
+// The default expiry of the SCIM tokens, in seconds. The minimum is 900.
+func (o GetConnectionProfileStrategyOverrideSamlpProvisioningScimTokenOutput) DefaultExpiry() pulumi.IntOutput {
+	return o.ApplyT(func(v GetConnectionProfileStrategyOverrideSamlpProvisioningScimToken) int { return v.DefaultExpiry }).(pulumi.IntOutput)
+}
+
+// The maximum expiry of the SCIM tokens, in seconds. The minimum is 900.
+func (o GetConnectionProfileStrategyOverrideSamlpProvisioningScimTokenOutput) MaxAllowedExpiry() pulumi.IntOutput {
+	return o.ApplyT(func(v GetConnectionProfileStrategyOverrideSamlpProvisioningScimToken) int { return v.MaxAllowedExpiry }).(pulumi.IntOutput)
+}
+
+// The scopes that the SCIM tokens get. Possible values: `get:users`, `post:users`, `patch:users`, `delete:users`, `put:users`.
+func (o GetConnectionProfileStrategyOverrideSamlpProvisioningScimTokenOutput) Scopes() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GetConnectionProfileStrategyOverrideSamlpProvisioningScimToken) []string { return v.Scopes }).(pulumi.StringArrayOutput)
+}
+
+type GetConnectionProfileStrategyOverrideSamlpProvisioningScimTokenArrayOutput struct{ *pulumi.OutputState }
+
+func (GetConnectionProfileStrategyOverrideSamlpProvisioningScimTokenArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetConnectionProfileStrategyOverrideSamlpProvisioningScimToken)(nil)).Elem()
+}
+
+func (o GetConnectionProfileStrategyOverrideSamlpProvisioningScimTokenArrayOutput) ToGetConnectionProfileStrategyOverrideSamlpProvisioningScimTokenArrayOutput() GetConnectionProfileStrategyOverrideSamlpProvisioningScimTokenArrayOutput {
+	return o
+}
+
+func (o GetConnectionProfileStrategyOverrideSamlpProvisioningScimTokenArrayOutput) ToGetConnectionProfileStrategyOverrideSamlpProvisioningScimTokenArrayOutputWithContext(ctx context.Context) GetConnectionProfileStrategyOverrideSamlpProvisioningScimTokenArrayOutput {
+	return o
+}
+
+func (o GetConnectionProfileStrategyOverrideSamlpProvisioningScimTokenArrayOutput) Index(i pulumi.IntInput) GetConnectionProfileStrategyOverrideSamlpProvisioningScimTokenOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetConnectionProfileStrategyOverrideSamlpProvisioningScimToken {
+		return vs[0].([]GetConnectionProfileStrategyOverrideSamlpProvisioningScimToken)[vs[1].(int)]
+	}).(GetConnectionProfileStrategyOverrideSamlpProvisioningScimTokenOutput)
+}
+
 type GetConnectionProfileStrategyOverrideWaad struct {
 	// Connection config for the strategy override.
 	ConnectionConfig GetConnectionProfileStrategyOverrideWaadConnectionConfig `pulumi:"connectionConfig"`
-	// Enabled features for the strategy override.
+	// Enabled features for the strategy override. Possible values: `scim`, `universalLogout`, `directorySync`.
 	EnabledFeatures []string `pulumi:"enabledFeatures"`
+	// The provisioning settings for the strategy override. An empty block is sent as an empty object.
+	Provisionings []GetConnectionProfileStrategyOverrideWaadProvisioning `pulumi:"provisionings"`
 }
 
 // GetConnectionProfileStrategyOverrideWaadInput is an input type that accepts GetConnectionProfileStrategyOverrideWaadArgs and GetConnectionProfileStrategyOverrideWaadOutput values.
@@ -12748,8 +21296,10 @@ type GetConnectionProfileStrategyOverrideWaadInput interface {
 type GetConnectionProfileStrategyOverrideWaadArgs struct {
 	// Connection config for the strategy override.
 	ConnectionConfig GetConnectionProfileStrategyOverrideWaadConnectionConfigInput `pulumi:"connectionConfig"`
-	// Enabled features for the strategy override.
+	// Enabled features for the strategy override. Possible values: `scim`, `universalLogout`, `directorySync`.
 	EnabledFeatures pulumi.StringArrayInput `pulumi:"enabledFeatures"`
+	// The provisioning settings for the strategy override. An empty block is sent as an empty object.
+	Provisionings GetConnectionProfileStrategyOverrideWaadProvisioningArrayInput `pulumi:"provisionings"`
 }
 
 func (GetConnectionProfileStrategyOverrideWaadArgs) ElementType() reflect.Type {
@@ -12785,9 +21335,16 @@ func (o GetConnectionProfileStrategyOverrideWaadOutput) ConnectionConfig() GetCo
 	}).(GetConnectionProfileStrategyOverrideWaadConnectionConfigOutput)
 }
 
-// Enabled features for the strategy override.
+// Enabled features for the strategy override. Possible values: `scim`, `universalLogout`, `directorySync`.
 func (o GetConnectionProfileStrategyOverrideWaadOutput) EnabledFeatures() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetConnectionProfileStrategyOverrideWaad) []string { return v.EnabledFeatures }).(pulumi.StringArrayOutput)
+}
+
+// The provisioning settings for the strategy override. An empty block is sent as an empty object.
+func (o GetConnectionProfileStrategyOverrideWaadOutput) Provisionings() GetConnectionProfileStrategyOverrideWaadProvisioningArrayOutput {
+	return o.ApplyT(func(v GetConnectionProfileStrategyOverrideWaad) []GetConnectionProfileStrategyOverrideWaadProvisioning {
+		return v.Provisionings
+	}).(GetConnectionProfileStrategyOverrideWaadProvisioningArrayOutput)
 }
 
 type GetConnectionProfileStrategyOverrideWaadConnectionConfig struct {
@@ -12831,6 +21388,427 @@ func (o GetConnectionProfileStrategyOverrideWaadConnectionConfigOutput) ToGetCon
 
 func (o GetConnectionProfileStrategyOverrideWaadConnectionConfigOutput) ToGetConnectionProfileStrategyOverrideWaadConnectionConfigOutputWithContext(ctx context.Context) GetConnectionProfileStrategyOverrideWaadConnectionConfigOutput {
 	return o
+}
+
+type GetConnectionProfileStrategyOverrideWaadProvisioning struct {
+	// The Google Workspace provisioning settings.
+	GoogleWorkspaces []GetConnectionProfileStrategyOverrideWaadProvisioningGoogleWorkspace `pulumi:"googleWorkspaces"`
+	// The SCIM provisioning settings.
+	Scims []GetConnectionProfileStrategyOverrideWaadProvisioningScim `pulumi:"scims"`
+}
+
+// GetConnectionProfileStrategyOverrideWaadProvisioningInput is an input type that accepts GetConnectionProfileStrategyOverrideWaadProvisioningArgs and GetConnectionProfileStrategyOverrideWaadProvisioningOutput values.
+// You can construct a concrete instance of `GetConnectionProfileStrategyOverrideWaadProvisioningInput` via:
+//
+//	GetConnectionProfileStrategyOverrideWaadProvisioningArgs{...}
+type GetConnectionProfileStrategyOverrideWaadProvisioningInput interface {
+	pulumi.Input
+
+	ToGetConnectionProfileStrategyOverrideWaadProvisioningOutput() GetConnectionProfileStrategyOverrideWaadProvisioningOutput
+	ToGetConnectionProfileStrategyOverrideWaadProvisioningOutputWithContext(context.Context) GetConnectionProfileStrategyOverrideWaadProvisioningOutput
+}
+
+type GetConnectionProfileStrategyOverrideWaadProvisioningArgs struct {
+	// The Google Workspace provisioning settings.
+	GoogleWorkspaces GetConnectionProfileStrategyOverrideWaadProvisioningGoogleWorkspaceArrayInput `pulumi:"googleWorkspaces"`
+	// The SCIM provisioning settings.
+	Scims GetConnectionProfileStrategyOverrideWaadProvisioningScimArrayInput `pulumi:"scims"`
+}
+
+func (GetConnectionProfileStrategyOverrideWaadProvisioningArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetConnectionProfileStrategyOverrideWaadProvisioning)(nil)).Elem()
+}
+
+func (i GetConnectionProfileStrategyOverrideWaadProvisioningArgs) ToGetConnectionProfileStrategyOverrideWaadProvisioningOutput() GetConnectionProfileStrategyOverrideWaadProvisioningOutput {
+	return i.ToGetConnectionProfileStrategyOverrideWaadProvisioningOutputWithContext(context.Background())
+}
+
+func (i GetConnectionProfileStrategyOverrideWaadProvisioningArgs) ToGetConnectionProfileStrategyOverrideWaadProvisioningOutputWithContext(ctx context.Context) GetConnectionProfileStrategyOverrideWaadProvisioningOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetConnectionProfileStrategyOverrideWaadProvisioningOutput)
+}
+
+// GetConnectionProfileStrategyOverrideWaadProvisioningArrayInput is an input type that accepts GetConnectionProfileStrategyOverrideWaadProvisioningArray and GetConnectionProfileStrategyOverrideWaadProvisioningArrayOutput values.
+// You can construct a concrete instance of `GetConnectionProfileStrategyOverrideWaadProvisioningArrayInput` via:
+//
+//	GetConnectionProfileStrategyOverrideWaadProvisioningArray{ GetConnectionProfileStrategyOverrideWaadProvisioningArgs{...} }
+type GetConnectionProfileStrategyOverrideWaadProvisioningArrayInput interface {
+	pulumi.Input
+
+	ToGetConnectionProfileStrategyOverrideWaadProvisioningArrayOutput() GetConnectionProfileStrategyOverrideWaadProvisioningArrayOutput
+	ToGetConnectionProfileStrategyOverrideWaadProvisioningArrayOutputWithContext(context.Context) GetConnectionProfileStrategyOverrideWaadProvisioningArrayOutput
+}
+
+type GetConnectionProfileStrategyOverrideWaadProvisioningArray []GetConnectionProfileStrategyOverrideWaadProvisioningInput
+
+func (GetConnectionProfileStrategyOverrideWaadProvisioningArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetConnectionProfileStrategyOverrideWaadProvisioning)(nil)).Elem()
+}
+
+func (i GetConnectionProfileStrategyOverrideWaadProvisioningArray) ToGetConnectionProfileStrategyOverrideWaadProvisioningArrayOutput() GetConnectionProfileStrategyOverrideWaadProvisioningArrayOutput {
+	return i.ToGetConnectionProfileStrategyOverrideWaadProvisioningArrayOutputWithContext(context.Background())
+}
+
+func (i GetConnectionProfileStrategyOverrideWaadProvisioningArray) ToGetConnectionProfileStrategyOverrideWaadProvisioningArrayOutputWithContext(ctx context.Context) GetConnectionProfileStrategyOverrideWaadProvisioningArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetConnectionProfileStrategyOverrideWaadProvisioningArrayOutput)
+}
+
+type GetConnectionProfileStrategyOverrideWaadProvisioningOutput struct{ *pulumi.OutputState }
+
+func (GetConnectionProfileStrategyOverrideWaadProvisioningOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetConnectionProfileStrategyOverrideWaadProvisioning)(nil)).Elem()
+}
+
+func (o GetConnectionProfileStrategyOverrideWaadProvisioningOutput) ToGetConnectionProfileStrategyOverrideWaadProvisioningOutput() GetConnectionProfileStrategyOverrideWaadProvisioningOutput {
+	return o
+}
+
+func (o GetConnectionProfileStrategyOverrideWaadProvisioningOutput) ToGetConnectionProfileStrategyOverrideWaadProvisioningOutputWithContext(ctx context.Context) GetConnectionProfileStrategyOverrideWaadProvisioningOutput {
+	return o
+}
+
+// The Google Workspace provisioning settings.
+func (o GetConnectionProfileStrategyOverrideWaadProvisioningOutput) GoogleWorkspaces() GetConnectionProfileStrategyOverrideWaadProvisioningGoogleWorkspaceArrayOutput {
+	return o.ApplyT(func(v GetConnectionProfileStrategyOverrideWaadProvisioning) []GetConnectionProfileStrategyOverrideWaadProvisioningGoogleWorkspace {
+		return v.GoogleWorkspaces
+	}).(GetConnectionProfileStrategyOverrideWaadProvisioningGoogleWorkspaceArrayOutput)
+}
+
+// The SCIM provisioning settings.
+func (o GetConnectionProfileStrategyOverrideWaadProvisioningOutput) Scims() GetConnectionProfileStrategyOverrideWaadProvisioningScimArrayOutput {
+	return o.ApplyT(func(v GetConnectionProfileStrategyOverrideWaadProvisioning) []GetConnectionProfileStrategyOverrideWaadProvisioningScim {
+		return v.Scims
+	}).(GetConnectionProfileStrategyOverrideWaadProvisioningScimArrayOutput)
+}
+
+type GetConnectionProfileStrategyOverrideWaadProvisioningArrayOutput struct{ *pulumi.OutputState }
+
+func (GetConnectionProfileStrategyOverrideWaadProvisioningArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetConnectionProfileStrategyOverrideWaadProvisioning)(nil)).Elem()
+}
+
+func (o GetConnectionProfileStrategyOverrideWaadProvisioningArrayOutput) ToGetConnectionProfileStrategyOverrideWaadProvisioningArrayOutput() GetConnectionProfileStrategyOverrideWaadProvisioningArrayOutput {
+	return o
+}
+
+func (o GetConnectionProfileStrategyOverrideWaadProvisioningArrayOutput) ToGetConnectionProfileStrategyOverrideWaadProvisioningArrayOutputWithContext(ctx context.Context) GetConnectionProfileStrategyOverrideWaadProvisioningArrayOutput {
+	return o
+}
+
+func (o GetConnectionProfileStrategyOverrideWaadProvisioningArrayOutput) Index(i pulumi.IntInput) GetConnectionProfileStrategyOverrideWaadProvisioningOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetConnectionProfileStrategyOverrideWaadProvisioning {
+		return vs[0].([]GetConnectionProfileStrategyOverrideWaadProvisioning)[vs[1].(int)]
+	}).(GetConnectionProfileStrategyOverrideWaadProvisioningOutput)
+}
+
+type GetConnectionProfileStrategyOverrideWaadProvisioningGoogleWorkspace struct {
+	// Whether to sync the users of Google Workspace.
+	SyncUsers bool `pulumi:"syncUsers"`
+}
+
+// GetConnectionProfileStrategyOverrideWaadProvisioningGoogleWorkspaceInput is an input type that accepts GetConnectionProfileStrategyOverrideWaadProvisioningGoogleWorkspaceArgs and GetConnectionProfileStrategyOverrideWaadProvisioningGoogleWorkspaceOutput values.
+// You can construct a concrete instance of `GetConnectionProfileStrategyOverrideWaadProvisioningGoogleWorkspaceInput` via:
+//
+//	GetConnectionProfileStrategyOverrideWaadProvisioningGoogleWorkspaceArgs{...}
+type GetConnectionProfileStrategyOverrideWaadProvisioningGoogleWorkspaceInput interface {
+	pulumi.Input
+
+	ToGetConnectionProfileStrategyOverrideWaadProvisioningGoogleWorkspaceOutput() GetConnectionProfileStrategyOverrideWaadProvisioningGoogleWorkspaceOutput
+	ToGetConnectionProfileStrategyOverrideWaadProvisioningGoogleWorkspaceOutputWithContext(context.Context) GetConnectionProfileStrategyOverrideWaadProvisioningGoogleWorkspaceOutput
+}
+
+type GetConnectionProfileStrategyOverrideWaadProvisioningGoogleWorkspaceArgs struct {
+	// Whether to sync the users of Google Workspace.
+	SyncUsers pulumi.BoolInput `pulumi:"syncUsers"`
+}
+
+func (GetConnectionProfileStrategyOverrideWaadProvisioningGoogleWorkspaceArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetConnectionProfileStrategyOverrideWaadProvisioningGoogleWorkspace)(nil)).Elem()
+}
+
+func (i GetConnectionProfileStrategyOverrideWaadProvisioningGoogleWorkspaceArgs) ToGetConnectionProfileStrategyOverrideWaadProvisioningGoogleWorkspaceOutput() GetConnectionProfileStrategyOverrideWaadProvisioningGoogleWorkspaceOutput {
+	return i.ToGetConnectionProfileStrategyOverrideWaadProvisioningGoogleWorkspaceOutputWithContext(context.Background())
+}
+
+func (i GetConnectionProfileStrategyOverrideWaadProvisioningGoogleWorkspaceArgs) ToGetConnectionProfileStrategyOverrideWaadProvisioningGoogleWorkspaceOutputWithContext(ctx context.Context) GetConnectionProfileStrategyOverrideWaadProvisioningGoogleWorkspaceOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetConnectionProfileStrategyOverrideWaadProvisioningGoogleWorkspaceOutput)
+}
+
+// GetConnectionProfileStrategyOverrideWaadProvisioningGoogleWorkspaceArrayInput is an input type that accepts GetConnectionProfileStrategyOverrideWaadProvisioningGoogleWorkspaceArray and GetConnectionProfileStrategyOverrideWaadProvisioningGoogleWorkspaceArrayOutput values.
+// You can construct a concrete instance of `GetConnectionProfileStrategyOverrideWaadProvisioningGoogleWorkspaceArrayInput` via:
+//
+//	GetConnectionProfileStrategyOverrideWaadProvisioningGoogleWorkspaceArray{ GetConnectionProfileStrategyOverrideWaadProvisioningGoogleWorkspaceArgs{...} }
+type GetConnectionProfileStrategyOverrideWaadProvisioningGoogleWorkspaceArrayInput interface {
+	pulumi.Input
+
+	ToGetConnectionProfileStrategyOverrideWaadProvisioningGoogleWorkspaceArrayOutput() GetConnectionProfileStrategyOverrideWaadProvisioningGoogleWorkspaceArrayOutput
+	ToGetConnectionProfileStrategyOverrideWaadProvisioningGoogleWorkspaceArrayOutputWithContext(context.Context) GetConnectionProfileStrategyOverrideWaadProvisioningGoogleWorkspaceArrayOutput
+}
+
+type GetConnectionProfileStrategyOverrideWaadProvisioningGoogleWorkspaceArray []GetConnectionProfileStrategyOverrideWaadProvisioningGoogleWorkspaceInput
+
+func (GetConnectionProfileStrategyOverrideWaadProvisioningGoogleWorkspaceArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetConnectionProfileStrategyOverrideWaadProvisioningGoogleWorkspace)(nil)).Elem()
+}
+
+func (i GetConnectionProfileStrategyOverrideWaadProvisioningGoogleWorkspaceArray) ToGetConnectionProfileStrategyOverrideWaadProvisioningGoogleWorkspaceArrayOutput() GetConnectionProfileStrategyOverrideWaadProvisioningGoogleWorkspaceArrayOutput {
+	return i.ToGetConnectionProfileStrategyOverrideWaadProvisioningGoogleWorkspaceArrayOutputWithContext(context.Background())
+}
+
+func (i GetConnectionProfileStrategyOverrideWaadProvisioningGoogleWorkspaceArray) ToGetConnectionProfileStrategyOverrideWaadProvisioningGoogleWorkspaceArrayOutputWithContext(ctx context.Context) GetConnectionProfileStrategyOverrideWaadProvisioningGoogleWorkspaceArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetConnectionProfileStrategyOverrideWaadProvisioningGoogleWorkspaceArrayOutput)
+}
+
+type GetConnectionProfileStrategyOverrideWaadProvisioningGoogleWorkspaceOutput struct{ *pulumi.OutputState }
+
+func (GetConnectionProfileStrategyOverrideWaadProvisioningGoogleWorkspaceOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetConnectionProfileStrategyOverrideWaadProvisioningGoogleWorkspace)(nil)).Elem()
+}
+
+func (o GetConnectionProfileStrategyOverrideWaadProvisioningGoogleWorkspaceOutput) ToGetConnectionProfileStrategyOverrideWaadProvisioningGoogleWorkspaceOutput() GetConnectionProfileStrategyOverrideWaadProvisioningGoogleWorkspaceOutput {
+	return o
+}
+
+func (o GetConnectionProfileStrategyOverrideWaadProvisioningGoogleWorkspaceOutput) ToGetConnectionProfileStrategyOverrideWaadProvisioningGoogleWorkspaceOutputWithContext(ctx context.Context) GetConnectionProfileStrategyOverrideWaadProvisioningGoogleWorkspaceOutput {
+	return o
+}
+
+// Whether to sync the users of Google Workspace.
+func (o GetConnectionProfileStrategyOverrideWaadProvisioningGoogleWorkspaceOutput) SyncUsers() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetConnectionProfileStrategyOverrideWaadProvisioningGoogleWorkspace) bool { return v.SyncUsers }).(pulumi.BoolOutput)
+}
+
+type GetConnectionProfileStrategyOverrideWaadProvisioningGoogleWorkspaceArrayOutput struct{ *pulumi.OutputState }
+
+func (GetConnectionProfileStrategyOverrideWaadProvisioningGoogleWorkspaceArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetConnectionProfileStrategyOverrideWaadProvisioningGoogleWorkspace)(nil)).Elem()
+}
+
+func (o GetConnectionProfileStrategyOverrideWaadProvisioningGoogleWorkspaceArrayOutput) ToGetConnectionProfileStrategyOverrideWaadProvisioningGoogleWorkspaceArrayOutput() GetConnectionProfileStrategyOverrideWaadProvisioningGoogleWorkspaceArrayOutput {
+	return o
+}
+
+func (o GetConnectionProfileStrategyOverrideWaadProvisioningGoogleWorkspaceArrayOutput) ToGetConnectionProfileStrategyOverrideWaadProvisioningGoogleWorkspaceArrayOutputWithContext(ctx context.Context) GetConnectionProfileStrategyOverrideWaadProvisioningGoogleWorkspaceArrayOutput {
+	return o
+}
+
+func (o GetConnectionProfileStrategyOverrideWaadProvisioningGoogleWorkspaceArrayOutput) Index(i pulumi.IntInput) GetConnectionProfileStrategyOverrideWaadProvisioningGoogleWorkspaceOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetConnectionProfileStrategyOverrideWaadProvisioningGoogleWorkspace {
+		return vs[0].([]GetConnectionProfileStrategyOverrideWaadProvisioningGoogleWorkspace)[vs[1].(int)]
+	}).(GetConnectionProfileStrategyOverrideWaadProvisioningGoogleWorkspaceOutput)
+}
+
+type GetConnectionProfileStrategyOverrideWaadProvisioningScim struct {
+	// The settings of the SCIM tokens.
+	Tokens []GetConnectionProfileStrategyOverrideWaadProvisioningScimToken `pulumi:"tokens"`
+}
+
+// GetConnectionProfileStrategyOverrideWaadProvisioningScimInput is an input type that accepts GetConnectionProfileStrategyOverrideWaadProvisioningScimArgs and GetConnectionProfileStrategyOverrideWaadProvisioningScimOutput values.
+// You can construct a concrete instance of `GetConnectionProfileStrategyOverrideWaadProvisioningScimInput` via:
+//
+//	GetConnectionProfileStrategyOverrideWaadProvisioningScimArgs{...}
+type GetConnectionProfileStrategyOverrideWaadProvisioningScimInput interface {
+	pulumi.Input
+
+	ToGetConnectionProfileStrategyOverrideWaadProvisioningScimOutput() GetConnectionProfileStrategyOverrideWaadProvisioningScimOutput
+	ToGetConnectionProfileStrategyOverrideWaadProvisioningScimOutputWithContext(context.Context) GetConnectionProfileStrategyOverrideWaadProvisioningScimOutput
+}
+
+type GetConnectionProfileStrategyOverrideWaadProvisioningScimArgs struct {
+	// The settings of the SCIM tokens.
+	Tokens GetConnectionProfileStrategyOverrideWaadProvisioningScimTokenArrayInput `pulumi:"tokens"`
+}
+
+func (GetConnectionProfileStrategyOverrideWaadProvisioningScimArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetConnectionProfileStrategyOverrideWaadProvisioningScim)(nil)).Elem()
+}
+
+func (i GetConnectionProfileStrategyOverrideWaadProvisioningScimArgs) ToGetConnectionProfileStrategyOverrideWaadProvisioningScimOutput() GetConnectionProfileStrategyOverrideWaadProvisioningScimOutput {
+	return i.ToGetConnectionProfileStrategyOverrideWaadProvisioningScimOutputWithContext(context.Background())
+}
+
+func (i GetConnectionProfileStrategyOverrideWaadProvisioningScimArgs) ToGetConnectionProfileStrategyOverrideWaadProvisioningScimOutputWithContext(ctx context.Context) GetConnectionProfileStrategyOverrideWaadProvisioningScimOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetConnectionProfileStrategyOverrideWaadProvisioningScimOutput)
+}
+
+// GetConnectionProfileStrategyOverrideWaadProvisioningScimArrayInput is an input type that accepts GetConnectionProfileStrategyOverrideWaadProvisioningScimArray and GetConnectionProfileStrategyOverrideWaadProvisioningScimArrayOutput values.
+// You can construct a concrete instance of `GetConnectionProfileStrategyOverrideWaadProvisioningScimArrayInput` via:
+//
+//	GetConnectionProfileStrategyOverrideWaadProvisioningScimArray{ GetConnectionProfileStrategyOverrideWaadProvisioningScimArgs{...} }
+type GetConnectionProfileStrategyOverrideWaadProvisioningScimArrayInput interface {
+	pulumi.Input
+
+	ToGetConnectionProfileStrategyOverrideWaadProvisioningScimArrayOutput() GetConnectionProfileStrategyOverrideWaadProvisioningScimArrayOutput
+	ToGetConnectionProfileStrategyOverrideWaadProvisioningScimArrayOutputWithContext(context.Context) GetConnectionProfileStrategyOverrideWaadProvisioningScimArrayOutput
+}
+
+type GetConnectionProfileStrategyOverrideWaadProvisioningScimArray []GetConnectionProfileStrategyOverrideWaadProvisioningScimInput
+
+func (GetConnectionProfileStrategyOverrideWaadProvisioningScimArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetConnectionProfileStrategyOverrideWaadProvisioningScim)(nil)).Elem()
+}
+
+func (i GetConnectionProfileStrategyOverrideWaadProvisioningScimArray) ToGetConnectionProfileStrategyOverrideWaadProvisioningScimArrayOutput() GetConnectionProfileStrategyOverrideWaadProvisioningScimArrayOutput {
+	return i.ToGetConnectionProfileStrategyOverrideWaadProvisioningScimArrayOutputWithContext(context.Background())
+}
+
+func (i GetConnectionProfileStrategyOverrideWaadProvisioningScimArray) ToGetConnectionProfileStrategyOverrideWaadProvisioningScimArrayOutputWithContext(ctx context.Context) GetConnectionProfileStrategyOverrideWaadProvisioningScimArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetConnectionProfileStrategyOverrideWaadProvisioningScimArrayOutput)
+}
+
+type GetConnectionProfileStrategyOverrideWaadProvisioningScimOutput struct{ *pulumi.OutputState }
+
+func (GetConnectionProfileStrategyOverrideWaadProvisioningScimOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetConnectionProfileStrategyOverrideWaadProvisioningScim)(nil)).Elem()
+}
+
+func (o GetConnectionProfileStrategyOverrideWaadProvisioningScimOutput) ToGetConnectionProfileStrategyOverrideWaadProvisioningScimOutput() GetConnectionProfileStrategyOverrideWaadProvisioningScimOutput {
+	return o
+}
+
+func (o GetConnectionProfileStrategyOverrideWaadProvisioningScimOutput) ToGetConnectionProfileStrategyOverrideWaadProvisioningScimOutputWithContext(ctx context.Context) GetConnectionProfileStrategyOverrideWaadProvisioningScimOutput {
+	return o
+}
+
+// The settings of the SCIM tokens.
+func (o GetConnectionProfileStrategyOverrideWaadProvisioningScimOutput) Tokens() GetConnectionProfileStrategyOverrideWaadProvisioningScimTokenArrayOutput {
+	return o.ApplyT(func(v GetConnectionProfileStrategyOverrideWaadProvisioningScim) []GetConnectionProfileStrategyOverrideWaadProvisioningScimToken {
+		return v.Tokens
+	}).(GetConnectionProfileStrategyOverrideWaadProvisioningScimTokenArrayOutput)
+}
+
+type GetConnectionProfileStrategyOverrideWaadProvisioningScimArrayOutput struct{ *pulumi.OutputState }
+
+func (GetConnectionProfileStrategyOverrideWaadProvisioningScimArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetConnectionProfileStrategyOverrideWaadProvisioningScim)(nil)).Elem()
+}
+
+func (o GetConnectionProfileStrategyOverrideWaadProvisioningScimArrayOutput) ToGetConnectionProfileStrategyOverrideWaadProvisioningScimArrayOutput() GetConnectionProfileStrategyOverrideWaadProvisioningScimArrayOutput {
+	return o
+}
+
+func (o GetConnectionProfileStrategyOverrideWaadProvisioningScimArrayOutput) ToGetConnectionProfileStrategyOverrideWaadProvisioningScimArrayOutputWithContext(ctx context.Context) GetConnectionProfileStrategyOverrideWaadProvisioningScimArrayOutput {
+	return o
+}
+
+func (o GetConnectionProfileStrategyOverrideWaadProvisioningScimArrayOutput) Index(i pulumi.IntInput) GetConnectionProfileStrategyOverrideWaadProvisioningScimOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetConnectionProfileStrategyOverrideWaadProvisioningScim {
+		return vs[0].([]GetConnectionProfileStrategyOverrideWaadProvisioningScim)[vs[1].(int)]
+	}).(GetConnectionProfileStrategyOverrideWaadProvisioningScimOutput)
+}
+
+type GetConnectionProfileStrategyOverrideWaadProvisioningScimToken struct {
+	// The default expiry of the SCIM tokens, in seconds. The minimum is 900.
+	DefaultExpiry int `pulumi:"defaultExpiry"`
+	// The maximum expiry of the SCIM tokens, in seconds. The minimum is 900.
+	MaxAllowedExpiry int `pulumi:"maxAllowedExpiry"`
+	// The scopes that the SCIM tokens get. Possible values: `get:users`, `post:users`, `patch:users`, `delete:users`, `put:users`.
+	Scopes []string `pulumi:"scopes"`
+}
+
+// GetConnectionProfileStrategyOverrideWaadProvisioningScimTokenInput is an input type that accepts GetConnectionProfileStrategyOverrideWaadProvisioningScimTokenArgs and GetConnectionProfileStrategyOverrideWaadProvisioningScimTokenOutput values.
+// You can construct a concrete instance of `GetConnectionProfileStrategyOverrideWaadProvisioningScimTokenInput` via:
+//
+//	GetConnectionProfileStrategyOverrideWaadProvisioningScimTokenArgs{...}
+type GetConnectionProfileStrategyOverrideWaadProvisioningScimTokenInput interface {
+	pulumi.Input
+
+	ToGetConnectionProfileStrategyOverrideWaadProvisioningScimTokenOutput() GetConnectionProfileStrategyOverrideWaadProvisioningScimTokenOutput
+	ToGetConnectionProfileStrategyOverrideWaadProvisioningScimTokenOutputWithContext(context.Context) GetConnectionProfileStrategyOverrideWaadProvisioningScimTokenOutput
+}
+
+type GetConnectionProfileStrategyOverrideWaadProvisioningScimTokenArgs struct {
+	// The default expiry of the SCIM tokens, in seconds. The minimum is 900.
+	DefaultExpiry pulumi.IntInput `pulumi:"defaultExpiry"`
+	// The maximum expiry of the SCIM tokens, in seconds. The minimum is 900.
+	MaxAllowedExpiry pulumi.IntInput `pulumi:"maxAllowedExpiry"`
+	// The scopes that the SCIM tokens get. Possible values: `get:users`, `post:users`, `patch:users`, `delete:users`, `put:users`.
+	Scopes pulumi.StringArrayInput `pulumi:"scopes"`
+}
+
+func (GetConnectionProfileStrategyOverrideWaadProvisioningScimTokenArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetConnectionProfileStrategyOverrideWaadProvisioningScimToken)(nil)).Elem()
+}
+
+func (i GetConnectionProfileStrategyOverrideWaadProvisioningScimTokenArgs) ToGetConnectionProfileStrategyOverrideWaadProvisioningScimTokenOutput() GetConnectionProfileStrategyOverrideWaadProvisioningScimTokenOutput {
+	return i.ToGetConnectionProfileStrategyOverrideWaadProvisioningScimTokenOutputWithContext(context.Background())
+}
+
+func (i GetConnectionProfileStrategyOverrideWaadProvisioningScimTokenArgs) ToGetConnectionProfileStrategyOverrideWaadProvisioningScimTokenOutputWithContext(ctx context.Context) GetConnectionProfileStrategyOverrideWaadProvisioningScimTokenOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetConnectionProfileStrategyOverrideWaadProvisioningScimTokenOutput)
+}
+
+// GetConnectionProfileStrategyOverrideWaadProvisioningScimTokenArrayInput is an input type that accepts GetConnectionProfileStrategyOverrideWaadProvisioningScimTokenArray and GetConnectionProfileStrategyOverrideWaadProvisioningScimTokenArrayOutput values.
+// You can construct a concrete instance of `GetConnectionProfileStrategyOverrideWaadProvisioningScimTokenArrayInput` via:
+//
+//	GetConnectionProfileStrategyOverrideWaadProvisioningScimTokenArray{ GetConnectionProfileStrategyOverrideWaadProvisioningScimTokenArgs{...} }
+type GetConnectionProfileStrategyOverrideWaadProvisioningScimTokenArrayInput interface {
+	pulumi.Input
+
+	ToGetConnectionProfileStrategyOverrideWaadProvisioningScimTokenArrayOutput() GetConnectionProfileStrategyOverrideWaadProvisioningScimTokenArrayOutput
+	ToGetConnectionProfileStrategyOverrideWaadProvisioningScimTokenArrayOutputWithContext(context.Context) GetConnectionProfileStrategyOverrideWaadProvisioningScimTokenArrayOutput
+}
+
+type GetConnectionProfileStrategyOverrideWaadProvisioningScimTokenArray []GetConnectionProfileStrategyOverrideWaadProvisioningScimTokenInput
+
+func (GetConnectionProfileStrategyOverrideWaadProvisioningScimTokenArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetConnectionProfileStrategyOverrideWaadProvisioningScimToken)(nil)).Elem()
+}
+
+func (i GetConnectionProfileStrategyOverrideWaadProvisioningScimTokenArray) ToGetConnectionProfileStrategyOverrideWaadProvisioningScimTokenArrayOutput() GetConnectionProfileStrategyOverrideWaadProvisioningScimTokenArrayOutput {
+	return i.ToGetConnectionProfileStrategyOverrideWaadProvisioningScimTokenArrayOutputWithContext(context.Background())
+}
+
+func (i GetConnectionProfileStrategyOverrideWaadProvisioningScimTokenArray) ToGetConnectionProfileStrategyOverrideWaadProvisioningScimTokenArrayOutputWithContext(ctx context.Context) GetConnectionProfileStrategyOverrideWaadProvisioningScimTokenArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetConnectionProfileStrategyOverrideWaadProvisioningScimTokenArrayOutput)
+}
+
+type GetConnectionProfileStrategyOverrideWaadProvisioningScimTokenOutput struct{ *pulumi.OutputState }
+
+func (GetConnectionProfileStrategyOverrideWaadProvisioningScimTokenOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetConnectionProfileStrategyOverrideWaadProvisioningScimToken)(nil)).Elem()
+}
+
+func (o GetConnectionProfileStrategyOverrideWaadProvisioningScimTokenOutput) ToGetConnectionProfileStrategyOverrideWaadProvisioningScimTokenOutput() GetConnectionProfileStrategyOverrideWaadProvisioningScimTokenOutput {
+	return o
+}
+
+func (o GetConnectionProfileStrategyOverrideWaadProvisioningScimTokenOutput) ToGetConnectionProfileStrategyOverrideWaadProvisioningScimTokenOutputWithContext(ctx context.Context) GetConnectionProfileStrategyOverrideWaadProvisioningScimTokenOutput {
+	return o
+}
+
+// The default expiry of the SCIM tokens, in seconds. The minimum is 900.
+func (o GetConnectionProfileStrategyOverrideWaadProvisioningScimTokenOutput) DefaultExpiry() pulumi.IntOutput {
+	return o.ApplyT(func(v GetConnectionProfileStrategyOverrideWaadProvisioningScimToken) int { return v.DefaultExpiry }).(pulumi.IntOutput)
+}
+
+// The maximum expiry of the SCIM tokens, in seconds. The minimum is 900.
+func (o GetConnectionProfileStrategyOverrideWaadProvisioningScimTokenOutput) MaxAllowedExpiry() pulumi.IntOutput {
+	return o.ApplyT(func(v GetConnectionProfileStrategyOverrideWaadProvisioningScimToken) int { return v.MaxAllowedExpiry }).(pulumi.IntOutput)
+}
+
+// The scopes that the SCIM tokens get. Possible values: `get:users`, `post:users`, `patch:users`, `delete:users`, `put:users`.
+func (o GetConnectionProfileStrategyOverrideWaadProvisioningScimTokenOutput) Scopes() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GetConnectionProfileStrategyOverrideWaadProvisioningScimToken) []string { return v.Scopes }).(pulumi.StringArrayOutput)
+}
+
+type GetConnectionProfileStrategyOverrideWaadProvisioningScimTokenArrayOutput struct{ *pulumi.OutputState }
+
+func (GetConnectionProfileStrategyOverrideWaadProvisioningScimTokenArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetConnectionProfileStrategyOverrideWaadProvisioningScimToken)(nil)).Elem()
+}
+
+func (o GetConnectionProfileStrategyOverrideWaadProvisioningScimTokenArrayOutput) ToGetConnectionProfileStrategyOverrideWaadProvisioningScimTokenArrayOutput() GetConnectionProfileStrategyOverrideWaadProvisioningScimTokenArrayOutput {
+	return o
+}
+
+func (o GetConnectionProfileStrategyOverrideWaadProvisioningScimTokenArrayOutput) ToGetConnectionProfileStrategyOverrideWaadProvisioningScimTokenArrayOutputWithContext(ctx context.Context) GetConnectionProfileStrategyOverrideWaadProvisioningScimTokenArrayOutput {
+	return o
+}
+
+func (o GetConnectionProfileStrategyOverrideWaadProvisioningScimTokenArrayOutput) Index(i pulumi.IntInput) GetConnectionProfileStrategyOverrideWaadProvisioningScimTokenOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetConnectionProfileStrategyOverrideWaadProvisioningScimToken {
+		return vs[0].([]GetConnectionProfileStrategyOverrideWaadProvisioningScimToken)[vs[1].(int)]
+	}).(GetConnectionProfileStrategyOverrideWaadProvisioningScimTokenOutput)
 }
 
 type GetConnectionScimConfigurationDefaultMapping struct {
@@ -18722,6 +27700,560 @@ func (o GetFormMessageArrayOutput) Index(i pulumi.IntInput) GetFormMessageOutput
 	}).(GetFormMessageOutput)
 }
 
+type GetMetricStreamDestination struct {
+	// Configuration for the CloudWatch destination. Required when `type` is `cloudwatch`, and must not be set otherwise. Any change to this block replaces the metric stream.
+	CloudwatchConfigurations []GetMetricStreamDestinationCloudwatchConfiguration `pulumi:"cloudwatchConfigurations"`
+	// Configuration for the Datadog destination. Required when `type` is `datadog`, and must not be set otherwise. Any change to this block replaces the metric stream.
+	DatadogConfigurations []GetMetricStreamDestinationDatadogConfiguration `pulumi:"datadogConfigurations"`
+	// Configuration for the OTLP destination. Required when `type` is `otlp`, and must not be set otherwise. Any change to this block replaces the metric stream.
+	OtlpConfigurations []GetMetricStreamDestinationOtlpConfiguration `pulumi:"otlpConfigurations"`
+	// The type of the destination. One of datadog, otlp, cloudwatch. Changing it replaces the metric stream.
+	Type string `pulumi:"type"`
+}
+
+// GetMetricStreamDestinationInput is an input type that accepts GetMetricStreamDestinationArgs and GetMetricStreamDestinationOutput values.
+// You can construct a concrete instance of `GetMetricStreamDestinationInput` via:
+//
+//	GetMetricStreamDestinationArgs{...}
+type GetMetricStreamDestinationInput interface {
+	pulumi.Input
+
+	ToGetMetricStreamDestinationOutput() GetMetricStreamDestinationOutput
+	ToGetMetricStreamDestinationOutputWithContext(context.Context) GetMetricStreamDestinationOutput
+}
+
+type GetMetricStreamDestinationArgs struct {
+	// Configuration for the CloudWatch destination. Required when `type` is `cloudwatch`, and must not be set otherwise. Any change to this block replaces the metric stream.
+	CloudwatchConfigurations GetMetricStreamDestinationCloudwatchConfigurationArrayInput `pulumi:"cloudwatchConfigurations"`
+	// Configuration for the Datadog destination. Required when `type` is `datadog`, and must not be set otherwise. Any change to this block replaces the metric stream.
+	DatadogConfigurations GetMetricStreamDestinationDatadogConfigurationArrayInput `pulumi:"datadogConfigurations"`
+	// Configuration for the OTLP destination. Required when `type` is `otlp`, and must not be set otherwise. Any change to this block replaces the metric stream.
+	OtlpConfigurations GetMetricStreamDestinationOtlpConfigurationArrayInput `pulumi:"otlpConfigurations"`
+	// The type of the destination. One of datadog, otlp, cloudwatch. Changing it replaces the metric stream.
+	Type pulumi.StringInput `pulumi:"type"`
+}
+
+func (GetMetricStreamDestinationArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetMetricStreamDestination)(nil)).Elem()
+}
+
+func (i GetMetricStreamDestinationArgs) ToGetMetricStreamDestinationOutput() GetMetricStreamDestinationOutput {
+	return i.ToGetMetricStreamDestinationOutputWithContext(context.Background())
+}
+
+func (i GetMetricStreamDestinationArgs) ToGetMetricStreamDestinationOutputWithContext(ctx context.Context) GetMetricStreamDestinationOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetMetricStreamDestinationOutput)
+}
+
+// GetMetricStreamDestinationArrayInput is an input type that accepts GetMetricStreamDestinationArray and GetMetricStreamDestinationArrayOutput values.
+// You can construct a concrete instance of `GetMetricStreamDestinationArrayInput` via:
+//
+//	GetMetricStreamDestinationArray{ GetMetricStreamDestinationArgs{...} }
+type GetMetricStreamDestinationArrayInput interface {
+	pulumi.Input
+
+	ToGetMetricStreamDestinationArrayOutput() GetMetricStreamDestinationArrayOutput
+	ToGetMetricStreamDestinationArrayOutputWithContext(context.Context) GetMetricStreamDestinationArrayOutput
+}
+
+type GetMetricStreamDestinationArray []GetMetricStreamDestinationInput
+
+func (GetMetricStreamDestinationArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetMetricStreamDestination)(nil)).Elem()
+}
+
+func (i GetMetricStreamDestinationArray) ToGetMetricStreamDestinationArrayOutput() GetMetricStreamDestinationArrayOutput {
+	return i.ToGetMetricStreamDestinationArrayOutputWithContext(context.Background())
+}
+
+func (i GetMetricStreamDestinationArray) ToGetMetricStreamDestinationArrayOutputWithContext(ctx context.Context) GetMetricStreamDestinationArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetMetricStreamDestinationArrayOutput)
+}
+
+type GetMetricStreamDestinationOutput struct{ *pulumi.OutputState }
+
+func (GetMetricStreamDestinationOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetMetricStreamDestination)(nil)).Elem()
+}
+
+func (o GetMetricStreamDestinationOutput) ToGetMetricStreamDestinationOutput() GetMetricStreamDestinationOutput {
+	return o
+}
+
+func (o GetMetricStreamDestinationOutput) ToGetMetricStreamDestinationOutputWithContext(ctx context.Context) GetMetricStreamDestinationOutput {
+	return o
+}
+
+// Configuration for the CloudWatch destination. Required when `type` is `cloudwatch`, and must not be set otherwise. Any change to this block replaces the metric stream.
+func (o GetMetricStreamDestinationOutput) CloudwatchConfigurations() GetMetricStreamDestinationCloudwatchConfigurationArrayOutput {
+	return o.ApplyT(func(v GetMetricStreamDestination) []GetMetricStreamDestinationCloudwatchConfiguration {
+		return v.CloudwatchConfigurations
+	}).(GetMetricStreamDestinationCloudwatchConfigurationArrayOutput)
+}
+
+// Configuration for the Datadog destination. Required when `type` is `datadog`, and must not be set otherwise. Any change to this block replaces the metric stream.
+func (o GetMetricStreamDestinationOutput) DatadogConfigurations() GetMetricStreamDestinationDatadogConfigurationArrayOutput {
+	return o.ApplyT(func(v GetMetricStreamDestination) []GetMetricStreamDestinationDatadogConfiguration {
+		return v.DatadogConfigurations
+	}).(GetMetricStreamDestinationDatadogConfigurationArrayOutput)
+}
+
+// Configuration for the OTLP destination. Required when `type` is `otlp`, and must not be set otherwise. Any change to this block replaces the metric stream.
+func (o GetMetricStreamDestinationOutput) OtlpConfigurations() GetMetricStreamDestinationOtlpConfigurationArrayOutput {
+	return o.ApplyT(func(v GetMetricStreamDestination) []GetMetricStreamDestinationOtlpConfiguration {
+		return v.OtlpConfigurations
+	}).(GetMetricStreamDestinationOtlpConfigurationArrayOutput)
+}
+
+// The type of the destination. One of datadog, otlp, cloudwatch. Changing it replaces the metric stream.
+func (o GetMetricStreamDestinationOutput) Type() pulumi.StringOutput {
+	return o.ApplyT(func(v GetMetricStreamDestination) string { return v.Type }).(pulumi.StringOutput)
+}
+
+type GetMetricStreamDestinationArrayOutput struct{ *pulumi.OutputState }
+
+func (GetMetricStreamDestinationArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetMetricStreamDestination)(nil)).Elem()
+}
+
+func (o GetMetricStreamDestinationArrayOutput) ToGetMetricStreamDestinationArrayOutput() GetMetricStreamDestinationArrayOutput {
+	return o
+}
+
+func (o GetMetricStreamDestinationArrayOutput) ToGetMetricStreamDestinationArrayOutputWithContext(ctx context.Context) GetMetricStreamDestinationArrayOutput {
+	return o
+}
+
+func (o GetMetricStreamDestinationArrayOutput) Index(i pulumi.IntInput) GetMetricStreamDestinationOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetMetricStreamDestination {
+		return vs[0].([]GetMetricStreamDestination)[vs[1].(int)]
+	}).(GetMetricStreamDestinationOutput)
+}
+
+type GetMetricStreamDestinationCloudwatchConfiguration struct {
+	// The AWS commercial region of the CloudWatch endpoint, for example `us-east-1`.
+	Region string `pulumi:"region"`
+}
+
+// GetMetricStreamDestinationCloudwatchConfigurationInput is an input type that accepts GetMetricStreamDestinationCloudwatchConfigurationArgs and GetMetricStreamDestinationCloudwatchConfigurationOutput values.
+// You can construct a concrete instance of `GetMetricStreamDestinationCloudwatchConfigurationInput` via:
+//
+//	GetMetricStreamDestinationCloudwatchConfigurationArgs{...}
+type GetMetricStreamDestinationCloudwatchConfigurationInput interface {
+	pulumi.Input
+
+	ToGetMetricStreamDestinationCloudwatchConfigurationOutput() GetMetricStreamDestinationCloudwatchConfigurationOutput
+	ToGetMetricStreamDestinationCloudwatchConfigurationOutputWithContext(context.Context) GetMetricStreamDestinationCloudwatchConfigurationOutput
+}
+
+type GetMetricStreamDestinationCloudwatchConfigurationArgs struct {
+	// The AWS commercial region of the CloudWatch endpoint, for example `us-east-1`.
+	Region pulumi.StringInput `pulumi:"region"`
+}
+
+func (GetMetricStreamDestinationCloudwatchConfigurationArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetMetricStreamDestinationCloudwatchConfiguration)(nil)).Elem()
+}
+
+func (i GetMetricStreamDestinationCloudwatchConfigurationArgs) ToGetMetricStreamDestinationCloudwatchConfigurationOutput() GetMetricStreamDestinationCloudwatchConfigurationOutput {
+	return i.ToGetMetricStreamDestinationCloudwatchConfigurationOutputWithContext(context.Background())
+}
+
+func (i GetMetricStreamDestinationCloudwatchConfigurationArgs) ToGetMetricStreamDestinationCloudwatchConfigurationOutputWithContext(ctx context.Context) GetMetricStreamDestinationCloudwatchConfigurationOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetMetricStreamDestinationCloudwatchConfigurationOutput)
+}
+
+// GetMetricStreamDestinationCloudwatchConfigurationArrayInput is an input type that accepts GetMetricStreamDestinationCloudwatchConfigurationArray and GetMetricStreamDestinationCloudwatchConfigurationArrayOutput values.
+// You can construct a concrete instance of `GetMetricStreamDestinationCloudwatchConfigurationArrayInput` via:
+//
+//	GetMetricStreamDestinationCloudwatchConfigurationArray{ GetMetricStreamDestinationCloudwatchConfigurationArgs{...} }
+type GetMetricStreamDestinationCloudwatchConfigurationArrayInput interface {
+	pulumi.Input
+
+	ToGetMetricStreamDestinationCloudwatchConfigurationArrayOutput() GetMetricStreamDestinationCloudwatchConfigurationArrayOutput
+	ToGetMetricStreamDestinationCloudwatchConfigurationArrayOutputWithContext(context.Context) GetMetricStreamDestinationCloudwatchConfigurationArrayOutput
+}
+
+type GetMetricStreamDestinationCloudwatchConfigurationArray []GetMetricStreamDestinationCloudwatchConfigurationInput
+
+func (GetMetricStreamDestinationCloudwatchConfigurationArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetMetricStreamDestinationCloudwatchConfiguration)(nil)).Elem()
+}
+
+func (i GetMetricStreamDestinationCloudwatchConfigurationArray) ToGetMetricStreamDestinationCloudwatchConfigurationArrayOutput() GetMetricStreamDestinationCloudwatchConfigurationArrayOutput {
+	return i.ToGetMetricStreamDestinationCloudwatchConfigurationArrayOutputWithContext(context.Background())
+}
+
+func (i GetMetricStreamDestinationCloudwatchConfigurationArray) ToGetMetricStreamDestinationCloudwatchConfigurationArrayOutputWithContext(ctx context.Context) GetMetricStreamDestinationCloudwatchConfigurationArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetMetricStreamDestinationCloudwatchConfigurationArrayOutput)
+}
+
+type GetMetricStreamDestinationCloudwatchConfigurationOutput struct{ *pulumi.OutputState }
+
+func (GetMetricStreamDestinationCloudwatchConfigurationOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetMetricStreamDestinationCloudwatchConfiguration)(nil)).Elem()
+}
+
+func (o GetMetricStreamDestinationCloudwatchConfigurationOutput) ToGetMetricStreamDestinationCloudwatchConfigurationOutput() GetMetricStreamDestinationCloudwatchConfigurationOutput {
+	return o
+}
+
+func (o GetMetricStreamDestinationCloudwatchConfigurationOutput) ToGetMetricStreamDestinationCloudwatchConfigurationOutputWithContext(ctx context.Context) GetMetricStreamDestinationCloudwatchConfigurationOutput {
+	return o
+}
+
+// The AWS commercial region of the CloudWatch endpoint, for example `us-east-1`.
+func (o GetMetricStreamDestinationCloudwatchConfigurationOutput) Region() pulumi.StringOutput {
+	return o.ApplyT(func(v GetMetricStreamDestinationCloudwatchConfiguration) string { return v.Region }).(pulumi.StringOutput)
+}
+
+type GetMetricStreamDestinationCloudwatchConfigurationArrayOutput struct{ *pulumi.OutputState }
+
+func (GetMetricStreamDestinationCloudwatchConfigurationArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetMetricStreamDestinationCloudwatchConfiguration)(nil)).Elem()
+}
+
+func (o GetMetricStreamDestinationCloudwatchConfigurationArrayOutput) ToGetMetricStreamDestinationCloudwatchConfigurationArrayOutput() GetMetricStreamDestinationCloudwatchConfigurationArrayOutput {
+	return o
+}
+
+func (o GetMetricStreamDestinationCloudwatchConfigurationArrayOutput) ToGetMetricStreamDestinationCloudwatchConfigurationArrayOutputWithContext(ctx context.Context) GetMetricStreamDestinationCloudwatchConfigurationArrayOutput {
+	return o
+}
+
+func (o GetMetricStreamDestinationCloudwatchConfigurationArrayOutput) Index(i pulumi.IntInput) GetMetricStreamDestinationCloudwatchConfigurationOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetMetricStreamDestinationCloudwatchConfiguration {
+		return vs[0].([]GetMetricStreamDestinationCloudwatchConfiguration)[vs[1].(int)]
+	}).(GetMetricStreamDestinationCloudwatchConfigurationOutput)
+}
+
+type GetMetricStreamDestinationDatadogConfiguration struct {
+	// The Datadog site, for example `datadoghq.com`.
+	Site string `pulumi:"site"`
+}
+
+// GetMetricStreamDestinationDatadogConfigurationInput is an input type that accepts GetMetricStreamDestinationDatadogConfigurationArgs and GetMetricStreamDestinationDatadogConfigurationOutput values.
+// You can construct a concrete instance of `GetMetricStreamDestinationDatadogConfigurationInput` via:
+//
+//	GetMetricStreamDestinationDatadogConfigurationArgs{...}
+type GetMetricStreamDestinationDatadogConfigurationInput interface {
+	pulumi.Input
+
+	ToGetMetricStreamDestinationDatadogConfigurationOutput() GetMetricStreamDestinationDatadogConfigurationOutput
+	ToGetMetricStreamDestinationDatadogConfigurationOutputWithContext(context.Context) GetMetricStreamDestinationDatadogConfigurationOutput
+}
+
+type GetMetricStreamDestinationDatadogConfigurationArgs struct {
+	// The Datadog site, for example `datadoghq.com`.
+	Site pulumi.StringInput `pulumi:"site"`
+}
+
+func (GetMetricStreamDestinationDatadogConfigurationArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetMetricStreamDestinationDatadogConfiguration)(nil)).Elem()
+}
+
+func (i GetMetricStreamDestinationDatadogConfigurationArgs) ToGetMetricStreamDestinationDatadogConfigurationOutput() GetMetricStreamDestinationDatadogConfigurationOutput {
+	return i.ToGetMetricStreamDestinationDatadogConfigurationOutputWithContext(context.Background())
+}
+
+func (i GetMetricStreamDestinationDatadogConfigurationArgs) ToGetMetricStreamDestinationDatadogConfigurationOutputWithContext(ctx context.Context) GetMetricStreamDestinationDatadogConfigurationOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetMetricStreamDestinationDatadogConfigurationOutput)
+}
+
+// GetMetricStreamDestinationDatadogConfigurationArrayInput is an input type that accepts GetMetricStreamDestinationDatadogConfigurationArray and GetMetricStreamDestinationDatadogConfigurationArrayOutput values.
+// You can construct a concrete instance of `GetMetricStreamDestinationDatadogConfigurationArrayInput` via:
+//
+//	GetMetricStreamDestinationDatadogConfigurationArray{ GetMetricStreamDestinationDatadogConfigurationArgs{...} }
+type GetMetricStreamDestinationDatadogConfigurationArrayInput interface {
+	pulumi.Input
+
+	ToGetMetricStreamDestinationDatadogConfigurationArrayOutput() GetMetricStreamDestinationDatadogConfigurationArrayOutput
+	ToGetMetricStreamDestinationDatadogConfigurationArrayOutputWithContext(context.Context) GetMetricStreamDestinationDatadogConfigurationArrayOutput
+}
+
+type GetMetricStreamDestinationDatadogConfigurationArray []GetMetricStreamDestinationDatadogConfigurationInput
+
+func (GetMetricStreamDestinationDatadogConfigurationArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetMetricStreamDestinationDatadogConfiguration)(nil)).Elem()
+}
+
+func (i GetMetricStreamDestinationDatadogConfigurationArray) ToGetMetricStreamDestinationDatadogConfigurationArrayOutput() GetMetricStreamDestinationDatadogConfigurationArrayOutput {
+	return i.ToGetMetricStreamDestinationDatadogConfigurationArrayOutputWithContext(context.Background())
+}
+
+func (i GetMetricStreamDestinationDatadogConfigurationArray) ToGetMetricStreamDestinationDatadogConfigurationArrayOutputWithContext(ctx context.Context) GetMetricStreamDestinationDatadogConfigurationArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetMetricStreamDestinationDatadogConfigurationArrayOutput)
+}
+
+type GetMetricStreamDestinationDatadogConfigurationOutput struct{ *pulumi.OutputState }
+
+func (GetMetricStreamDestinationDatadogConfigurationOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetMetricStreamDestinationDatadogConfiguration)(nil)).Elem()
+}
+
+func (o GetMetricStreamDestinationDatadogConfigurationOutput) ToGetMetricStreamDestinationDatadogConfigurationOutput() GetMetricStreamDestinationDatadogConfigurationOutput {
+	return o
+}
+
+func (o GetMetricStreamDestinationDatadogConfigurationOutput) ToGetMetricStreamDestinationDatadogConfigurationOutputWithContext(ctx context.Context) GetMetricStreamDestinationDatadogConfigurationOutput {
+	return o
+}
+
+// The Datadog site, for example `datadoghq.com`.
+func (o GetMetricStreamDestinationDatadogConfigurationOutput) Site() pulumi.StringOutput {
+	return o.ApplyT(func(v GetMetricStreamDestinationDatadogConfiguration) string { return v.Site }).(pulumi.StringOutput)
+}
+
+type GetMetricStreamDestinationDatadogConfigurationArrayOutput struct{ *pulumi.OutputState }
+
+func (GetMetricStreamDestinationDatadogConfigurationArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetMetricStreamDestinationDatadogConfiguration)(nil)).Elem()
+}
+
+func (o GetMetricStreamDestinationDatadogConfigurationArrayOutput) ToGetMetricStreamDestinationDatadogConfigurationArrayOutput() GetMetricStreamDestinationDatadogConfigurationArrayOutput {
+	return o
+}
+
+func (o GetMetricStreamDestinationDatadogConfigurationArrayOutput) ToGetMetricStreamDestinationDatadogConfigurationArrayOutputWithContext(ctx context.Context) GetMetricStreamDestinationDatadogConfigurationArrayOutput {
+	return o
+}
+
+func (o GetMetricStreamDestinationDatadogConfigurationArrayOutput) Index(i pulumi.IntInput) GetMetricStreamDestinationDatadogConfigurationOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetMetricStreamDestinationDatadogConfiguration {
+		return vs[0].([]GetMetricStreamDestinationDatadogConfiguration)[vs[1].(int)]
+	}).(GetMetricStreamDestinationDatadogConfigurationOutput)
+}
+
+type GetMetricStreamDestinationOtlpConfiguration struct {
+	// The name of the HTTP header that carries the key. Use it with `authType` set to `apiKey`, for example `api-key` for New Relic.
+	AuthHeaderName string `pulumi:"authHeaderName"`
+	// How `apiKey` is sent to the endpoint. One of bearer, api_key, basic. For `basic`, set the key in the `username:password` format.
+	AuthType string `pulumi:"authType"`
+	// The URL of the OTLP endpoint.
+	Endpoint string `pulumi:"endpoint"`
+	// The protocol used to send metrics. One of http, grpc.
+	Protocol string `pulumi:"protocol"`
+	// The vendor of the OTLP endpoint. One of grafana_cloud, new_relic, splunk, prometheus_otlp, custom.
+	Provider string `pulumi:"provider"`
+}
+
+// GetMetricStreamDestinationOtlpConfigurationInput is an input type that accepts GetMetricStreamDestinationOtlpConfigurationArgs and GetMetricStreamDestinationOtlpConfigurationOutput values.
+// You can construct a concrete instance of `GetMetricStreamDestinationOtlpConfigurationInput` via:
+//
+//	GetMetricStreamDestinationOtlpConfigurationArgs{...}
+type GetMetricStreamDestinationOtlpConfigurationInput interface {
+	pulumi.Input
+
+	ToGetMetricStreamDestinationOtlpConfigurationOutput() GetMetricStreamDestinationOtlpConfigurationOutput
+	ToGetMetricStreamDestinationOtlpConfigurationOutputWithContext(context.Context) GetMetricStreamDestinationOtlpConfigurationOutput
+}
+
+type GetMetricStreamDestinationOtlpConfigurationArgs struct {
+	// The name of the HTTP header that carries the key. Use it with `authType` set to `apiKey`, for example `api-key` for New Relic.
+	AuthHeaderName pulumi.StringInput `pulumi:"authHeaderName"`
+	// How `apiKey` is sent to the endpoint. One of bearer, api_key, basic. For `basic`, set the key in the `username:password` format.
+	AuthType pulumi.StringInput `pulumi:"authType"`
+	// The URL of the OTLP endpoint.
+	Endpoint pulumi.StringInput `pulumi:"endpoint"`
+	// The protocol used to send metrics. One of http, grpc.
+	Protocol pulumi.StringInput `pulumi:"protocol"`
+	// The vendor of the OTLP endpoint. One of grafana_cloud, new_relic, splunk, prometheus_otlp, custom.
+	Provider pulumi.StringInput `pulumi:"provider"`
+}
+
+func (GetMetricStreamDestinationOtlpConfigurationArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetMetricStreamDestinationOtlpConfiguration)(nil)).Elem()
+}
+
+func (i GetMetricStreamDestinationOtlpConfigurationArgs) ToGetMetricStreamDestinationOtlpConfigurationOutput() GetMetricStreamDestinationOtlpConfigurationOutput {
+	return i.ToGetMetricStreamDestinationOtlpConfigurationOutputWithContext(context.Background())
+}
+
+func (i GetMetricStreamDestinationOtlpConfigurationArgs) ToGetMetricStreamDestinationOtlpConfigurationOutputWithContext(ctx context.Context) GetMetricStreamDestinationOtlpConfigurationOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetMetricStreamDestinationOtlpConfigurationOutput)
+}
+
+// GetMetricStreamDestinationOtlpConfigurationArrayInput is an input type that accepts GetMetricStreamDestinationOtlpConfigurationArray and GetMetricStreamDestinationOtlpConfigurationArrayOutput values.
+// You can construct a concrete instance of `GetMetricStreamDestinationOtlpConfigurationArrayInput` via:
+//
+//	GetMetricStreamDestinationOtlpConfigurationArray{ GetMetricStreamDestinationOtlpConfigurationArgs{...} }
+type GetMetricStreamDestinationOtlpConfigurationArrayInput interface {
+	pulumi.Input
+
+	ToGetMetricStreamDestinationOtlpConfigurationArrayOutput() GetMetricStreamDestinationOtlpConfigurationArrayOutput
+	ToGetMetricStreamDestinationOtlpConfigurationArrayOutputWithContext(context.Context) GetMetricStreamDestinationOtlpConfigurationArrayOutput
+}
+
+type GetMetricStreamDestinationOtlpConfigurationArray []GetMetricStreamDestinationOtlpConfigurationInput
+
+func (GetMetricStreamDestinationOtlpConfigurationArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetMetricStreamDestinationOtlpConfiguration)(nil)).Elem()
+}
+
+func (i GetMetricStreamDestinationOtlpConfigurationArray) ToGetMetricStreamDestinationOtlpConfigurationArrayOutput() GetMetricStreamDestinationOtlpConfigurationArrayOutput {
+	return i.ToGetMetricStreamDestinationOtlpConfigurationArrayOutputWithContext(context.Background())
+}
+
+func (i GetMetricStreamDestinationOtlpConfigurationArray) ToGetMetricStreamDestinationOtlpConfigurationArrayOutputWithContext(ctx context.Context) GetMetricStreamDestinationOtlpConfigurationArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetMetricStreamDestinationOtlpConfigurationArrayOutput)
+}
+
+type GetMetricStreamDestinationOtlpConfigurationOutput struct{ *pulumi.OutputState }
+
+func (GetMetricStreamDestinationOtlpConfigurationOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetMetricStreamDestinationOtlpConfiguration)(nil)).Elem()
+}
+
+func (o GetMetricStreamDestinationOtlpConfigurationOutput) ToGetMetricStreamDestinationOtlpConfigurationOutput() GetMetricStreamDestinationOtlpConfigurationOutput {
+	return o
+}
+
+func (o GetMetricStreamDestinationOtlpConfigurationOutput) ToGetMetricStreamDestinationOtlpConfigurationOutputWithContext(ctx context.Context) GetMetricStreamDestinationOtlpConfigurationOutput {
+	return o
+}
+
+// The name of the HTTP header that carries the key. Use it with `authType` set to `apiKey`, for example `api-key` for New Relic.
+func (o GetMetricStreamDestinationOtlpConfigurationOutput) AuthHeaderName() pulumi.StringOutput {
+	return o.ApplyT(func(v GetMetricStreamDestinationOtlpConfiguration) string { return v.AuthHeaderName }).(pulumi.StringOutput)
+}
+
+// How `apiKey` is sent to the endpoint. One of bearer, api_key, basic. For `basic`, set the key in the `username:password` format.
+func (o GetMetricStreamDestinationOtlpConfigurationOutput) AuthType() pulumi.StringOutput {
+	return o.ApplyT(func(v GetMetricStreamDestinationOtlpConfiguration) string { return v.AuthType }).(pulumi.StringOutput)
+}
+
+// The URL of the OTLP endpoint.
+func (o GetMetricStreamDestinationOtlpConfigurationOutput) Endpoint() pulumi.StringOutput {
+	return o.ApplyT(func(v GetMetricStreamDestinationOtlpConfiguration) string { return v.Endpoint }).(pulumi.StringOutput)
+}
+
+// The protocol used to send metrics. One of http, grpc.
+func (o GetMetricStreamDestinationOtlpConfigurationOutput) Protocol() pulumi.StringOutput {
+	return o.ApplyT(func(v GetMetricStreamDestinationOtlpConfiguration) string { return v.Protocol }).(pulumi.StringOutput)
+}
+
+// The vendor of the OTLP endpoint. One of grafana_cloud, new_relic, splunk, prometheus_otlp, custom.
+func (o GetMetricStreamDestinationOtlpConfigurationOutput) Provider() pulumi.StringOutput {
+	return o.ApplyT(func(v GetMetricStreamDestinationOtlpConfiguration) string { return v.Provider }).(pulumi.StringOutput)
+}
+
+type GetMetricStreamDestinationOtlpConfigurationArrayOutput struct{ *pulumi.OutputState }
+
+func (GetMetricStreamDestinationOtlpConfigurationArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetMetricStreamDestinationOtlpConfiguration)(nil)).Elem()
+}
+
+func (o GetMetricStreamDestinationOtlpConfigurationArrayOutput) ToGetMetricStreamDestinationOtlpConfigurationArrayOutput() GetMetricStreamDestinationOtlpConfigurationArrayOutput {
+	return o
+}
+
+func (o GetMetricStreamDestinationOtlpConfigurationArrayOutput) ToGetMetricStreamDestinationOtlpConfigurationArrayOutputWithContext(ctx context.Context) GetMetricStreamDestinationOtlpConfigurationArrayOutput {
+	return o
+}
+
+func (o GetMetricStreamDestinationOtlpConfigurationArrayOutput) Index(i pulumi.IntInput) GetMetricStreamDestinationOtlpConfigurationOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetMetricStreamDestinationOtlpConfiguration {
+		return vs[0].([]GetMetricStreamDestinationOtlpConfiguration)[vs[1].(int)]
+	}).(GetMetricStreamDestinationOtlpConfigurationOutput)
+}
+
+type GetMetricStreamSubscription struct {
+	// The metric type. One of auth0.api_request.count.
+	MetricType string `pulumi:"metricType"`
+}
+
+// GetMetricStreamSubscriptionInput is an input type that accepts GetMetricStreamSubscriptionArgs and GetMetricStreamSubscriptionOutput values.
+// You can construct a concrete instance of `GetMetricStreamSubscriptionInput` via:
+//
+//	GetMetricStreamSubscriptionArgs{...}
+type GetMetricStreamSubscriptionInput interface {
+	pulumi.Input
+
+	ToGetMetricStreamSubscriptionOutput() GetMetricStreamSubscriptionOutput
+	ToGetMetricStreamSubscriptionOutputWithContext(context.Context) GetMetricStreamSubscriptionOutput
+}
+
+type GetMetricStreamSubscriptionArgs struct {
+	// The metric type. One of auth0.api_request.count.
+	MetricType pulumi.StringInput `pulumi:"metricType"`
+}
+
+func (GetMetricStreamSubscriptionArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetMetricStreamSubscription)(nil)).Elem()
+}
+
+func (i GetMetricStreamSubscriptionArgs) ToGetMetricStreamSubscriptionOutput() GetMetricStreamSubscriptionOutput {
+	return i.ToGetMetricStreamSubscriptionOutputWithContext(context.Background())
+}
+
+func (i GetMetricStreamSubscriptionArgs) ToGetMetricStreamSubscriptionOutputWithContext(ctx context.Context) GetMetricStreamSubscriptionOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetMetricStreamSubscriptionOutput)
+}
+
+// GetMetricStreamSubscriptionArrayInput is an input type that accepts GetMetricStreamSubscriptionArray and GetMetricStreamSubscriptionArrayOutput values.
+// You can construct a concrete instance of `GetMetricStreamSubscriptionArrayInput` via:
+//
+//	GetMetricStreamSubscriptionArray{ GetMetricStreamSubscriptionArgs{...} }
+type GetMetricStreamSubscriptionArrayInput interface {
+	pulumi.Input
+
+	ToGetMetricStreamSubscriptionArrayOutput() GetMetricStreamSubscriptionArrayOutput
+	ToGetMetricStreamSubscriptionArrayOutputWithContext(context.Context) GetMetricStreamSubscriptionArrayOutput
+}
+
+type GetMetricStreamSubscriptionArray []GetMetricStreamSubscriptionInput
+
+func (GetMetricStreamSubscriptionArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetMetricStreamSubscription)(nil)).Elem()
+}
+
+func (i GetMetricStreamSubscriptionArray) ToGetMetricStreamSubscriptionArrayOutput() GetMetricStreamSubscriptionArrayOutput {
+	return i.ToGetMetricStreamSubscriptionArrayOutputWithContext(context.Background())
+}
+
+func (i GetMetricStreamSubscriptionArray) ToGetMetricStreamSubscriptionArrayOutputWithContext(ctx context.Context) GetMetricStreamSubscriptionArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetMetricStreamSubscriptionArrayOutput)
+}
+
+type GetMetricStreamSubscriptionOutput struct{ *pulumi.OutputState }
+
+func (GetMetricStreamSubscriptionOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetMetricStreamSubscription)(nil)).Elem()
+}
+
+func (o GetMetricStreamSubscriptionOutput) ToGetMetricStreamSubscriptionOutput() GetMetricStreamSubscriptionOutput {
+	return o
+}
+
+func (o GetMetricStreamSubscriptionOutput) ToGetMetricStreamSubscriptionOutputWithContext(ctx context.Context) GetMetricStreamSubscriptionOutput {
+	return o
+}
+
+// The metric type. One of auth0.api_request.count.
+func (o GetMetricStreamSubscriptionOutput) MetricType() pulumi.StringOutput {
+	return o.ApplyT(func(v GetMetricStreamSubscription) string { return v.MetricType }).(pulumi.StringOutput)
+}
+
+type GetMetricStreamSubscriptionArrayOutput struct{ *pulumi.OutputState }
+
+func (GetMetricStreamSubscriptionArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetMetricStreamSubscription)(nil)).Elem()
+}
+
+func (o GetMetricStreamSubscriptionArrayOutput) ToGetMetricStreamSubscriptionArrayOutput() GetMetricStreamSubscriptionArrayOutput {
+	return o
+}
+
+func (o GetMetricStreamSubscriptionArrayOutput) ToGetMetricStreamSubscriptionArrayOutputWithContext(ctx context.Context) GetMetricStreamSubscriptionArrayOutput {
+	return o
+}
+
+func (o GetMetricStreamSubscriptionArrayOutput) Index(i pulumi.IntInput) GetMetricStreamSubscriptionOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetMetricStreamSubscription {
+		return vs[0].([]GetMetricStreamSubscription)[vs[1].(int)]
+	}).(GetMetricStreamSubscriptionOutput)
+}
+
 type GetNetworkAclRule struct {
 	// The action configuration for the Network ACL Rule. Only one action type (block, allow, log, or redirect) should be specified.
 	Actions []GetNetworkAclRuleAction `pulumi:"actions"`
@@ -20493,6 +30025,218 @@ func (o GetOrganizationRoleMembersMemberArrayOutput) Index(i pulumi.IntInput) Ge
 	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetOrganizationRoleMembersMember {
 		return vs[0].([]GetOrganizationRoleMembersMember)[vs[1].(int)]
 	}).(GetOrganizationRoleMembersMemberOutput)
+}
+
+type GetOrganizationTemplateThirdPartyClientAccess struct {
+	// The values that can be chosen. Possible values: `allow`, `block`.
+	AllowedValues []string `pulumi:"allowedValues"`
+	// The default value. Possible values: `block`.
+	DefaultValue string `pulumi:"defaultValue"`
+}
+
+// GetOrganizationTemplateThirdPartyClientAccessInput is an input type that accepts GetOrganizationTemplateThirdPartyClientAccessArgs and GetOrganizationTemplateThirdPartyClientAccessOutput values.
+// You can construct a concrete instance of `GetOrganizationTemplateThirdPartyClientAccessInput` via:
+//
+//	GetOrganizationTemplateThirdPartyClientAccessArgs{...}
+type GetOrganizationTemplateThirdPartyClientAccessInput interface {
+	pulumi.Input
+
+	ToGetOrganizationTemplateThirdPartyClientAccessOutput() GetOrganizationTemplateThirdPartyClientAccessOutput
+	ToGetOrganizationTemplateThirdPartyClientAccessOutputWithContext(context.Context) GetOrganizationTemplateThirdPartyClientAccessOutput
+}
+
+type GetOrganizationTemplateThirdPartyClientAccessArgs struct {
+	// The values that can be chosen. Possible values: `allow`, `block`.
+	AllowedValues pulumi.StringArrayInput `pulumi:"allowedValues"`
+	// The default value. Possible values: `block`.
+	DefaultValue pulumi.StringInput `pulumi:"defaultValue"`
+}
+
+func (GetOrganizationTemplateThirdPartyClientAccessArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetOrganizationTemplateThirdPartyClientAccess)(nil)).Elem()
+}
+
+func (i GetOrganizationTemplateThirdPartyClientAccessArgs) ToGetOrganizationTemplateThirdPartyClientAccessOutput() GetOrganizationTemplateThirdPartyClientAccessOutput {
+	return i.ToGetOrganizationTemplateThirdPartyClientAccessOutputWithContext(context.Background())
+}
+
+func (i GetOrganizationTemplateThirdPartyClientAccessArgs) ToGetOrganizationTemplateThirdPartyClientAccessOutputWithContext(ctx context.Context) GetOrganizationTemplateThirdPartyClientAccessOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetOrganizationTemplateThirdPartyClientAccessOutput)
+}
+
+// GetOrganizationTemplateThirdPartyClientAccessArrayInput is an input type that accepts GetOrganizationTemplateThirdPartyClientAccessArray and GetOrganizationTemplateThirdPartyClientAccessArrayOutput values.
+// You can construct a concrete instance of `GetOrganizationTemplateThirdPartyClientAccessArrayInput` via:
+//
+//	GetOrganizationTemplateThirdPartyClientAccessArray{ GetOrganizationTemplateThirdPartyClientAccessArgs{...} }
+type GetOrganizationTemplateThirdPartyClientAccessArrayInput interface {
+	pulumi.Input
+
+	ToGetOrganizationTemplateThirdPartyClientAccessArrayOutput() GetOrganizationTemplateThirdPartyClientAccessArrayOutput
+	ToGetOrganizationTemplateThirdPartyClientAccessArrayOutputWithContext(context.Context) GetOrganizationTemplateThirdPartyClientAccessArrayOutput
+}
+
+type GetOrganizationTemplateThirdPartyClientAccessArray []GetOrganizationTemplateThirdPartyClientAccessInput
+
+func (GetOrganizationTemplateThirdPartyClientAccessArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetOrganizationTemplateThirdPartyClientAccess)(nil)).Elem()
+}
+
+func (i GetOrganizationTemplateThirdPartyClientAccessArray) ToGetOrganizationTemplateThirdPartyClientAccessArrayOutput() GetOrganizationTemplateThirdPartyClientAccessArrayOutput {
+	return i.ToGetOrganizationTemplateThirdPartyClientAccessArrayOutputWithContext(context.Background())
+}
+
+func (i GetOrganizationTemplateThirdPartyClientAccessArray) ToGetOrganizationTemplateThirdPartyClientAccessArrayOutputWithContext(ctx context.Context) GetOrganizationTemplateThirdPartyClientAccessArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetOrganizationTemplateThirdPartyClientAccessArrayOutput)
+}
+
+type GetOrganizationTemplateThirdPartyClientAccessOutput struct{ *pulumi.OutputState }
+
+func (GetOrganizationTemplateThirdPartyClientAccessOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetOrganizationTemplateThirdPartyClientAccess)(nil)).Elem()
+}
+
+func (o GetOrganizationTemplateThirdPartyClientAccessOutput) ToGetOrganizationTemplateThirdPartyClientAccessOutput() GetOrganizationTemplateThirdPartyClientAccessOutput {
+	return o
+}
+
+func (o GetOrganizationTemplateThirdPartyClientAccessOutput) ToGetOrganizationTemplateThirdPartyClientAccessOutputWithContext(ctx context.Context) GetOrganizationTemplateThirdPartyClientAccessOutput {
+	return o
+}
+
+// The values that can be chosen. Possible values: `allow`, `block`.
+func (o GetOrganizationTemplateThirdPartyClientAccessOutput) AllowedValues() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GetOrganizationTemplateThirdPartyClientAccess) []string { return v.AllowedValues }).(pulumi.StringArrayOutput)
+}
+
+// The default value. Possible values: `block`.
+func (o GetOrganizationTemplateThirdPartyClientAccessOutput) DefaultValue() pulumi.StringOutput {
+	return o.ApplyT(func(v GetOrganizationTemplateThirdPartyClientAccess) string { return v.DefaultValue }).(pulumi.StringOutput)
+}
+
+type GetOrganizationTemplateThirdPartyClientAccessArrayOutput struct{ *pulumi.OutputState }
+
+func (GetOrganizationTemplateThirdPartyClientAccessArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetOrganizationTemplateThirdPartyClientAccess)(nil)).Elem()
+}
+
+func (o GetOrganizationTemplateThirdPartyClientAccessArrayOutput) ToGetOrganizationTemplateThirdPartyClientAccessArrayOutput() GetOrganizationTemplateThirdPartyClientAccessArrayOutput {
+	return o
+}
+
+func (o GetOrganizationTemplateThirdPartyClientAccessArrayOutput) ToGetOrganizationTemplateThirdPartyClientAccessArrayOutputWithContext(ctx context.Context) GetOrganizationTemplateThirdPartyClientAccessArrayOutput {
+	return o
+}
+
+func (o GetOrganizationTemplateThirdPartyClientAccessArrayOutput) Index(i pulumi.IntInput) GetOrganizationTemplateThirdPartyClientAccessOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetOrganizationTemplateThirdPartyClientAccess {
+		return vs[0].([]GetOrganizationTemplateThirdPartyClientAccess)[vs[1].(int)]
+	}).(GetOrganizationTemplateThirdPartyClientAccessOutput)
+}
+
+type GetOrganizationTemplateUseForOrganizationDiscovery struct {
+	// The values that can be chosen. Possible values: `true`, `false`.
+	AllowedValues []bool `pulumi:"allowedValues"`
+	// The default value.
+	DefaultValue bool `pulumi:"defaultValue"`
+}
+
+// GetOrganizationTemplateUseForOrganizationDiscoveryInput is an input type that accepts GetOrganizationTemplateUseForOrganizationDiscoveryArgs and GetOrganizationTemplateUseForOrganizationDiscoveryOutput values.
+// You can construct a concrete instance of `GetOrganizationTemplateUseForOrganizationDiscoveryInput` via:
+//
+//	GetOrganizationTemplateUseForOrganizationDiscoveryArgs{...}
+type GetOrganizationTemplateUseForOrganizationDiscoveryInput interface {
+	pulumi.Input
+
+	ToGetOrganizationTemplateUseForOrganizationDiscoveryOutput() GetOrganizationTemplateUseForOrganizationDiscoveryOutput
+	ToGetOrganizationTemplateUseForOrganizationDiscoveryOutputWithContext(context.Context) GetOrganizationTemplateUseForOrganizationDiscoveryOutput
+}
+
+type GetOrganizationTemplateUseForOrganizationDiscoveryArgs struct {
+	// The values that can be chosen. Possible values: `true`, `false`.
+	AllowedValues pulumi.BoolArrayInput `pulumi:"allowedValues"`
+	// The default value.
+	DefaultValue pulumi.BoolInput `pulumi:"defaultValue"`
+}
+
+func (GetOrganizationTemplateUseForOrganizationDiscoveryArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetOrganizationTemplateUseForOrganizationDiscovery)(nil)).Elem()
+}
+
+func (i GetOrganizationTemplateUseForOrganizationDiscoveryArgs) ToGetOrganizationTemplateUseForOrganizationDiscoveryOutput() GetOrganizationTemplateUseForOrganizationDiscoveryOutput {
+	return i.ToGetOrganizationTemplateUseForOrganizationDiscoveryOutputWithContext(context.Background())
+}
+
+func (i GetOrganizationTemplateUseForOrganizationDiscoveryArgs) ToGetOrganizationTemplateUseForOrganizationDiscoveryOutputWithContext(ctx context.Context) GetOrganizationTemplateUseForOrganizationDiscoveryOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetOrganizationTemplateUseForOrganizationDiscoveryOutput)
+}
+
+// GetOrganizationTemplateUseForOrganizationDiscoveryArrayInput is an input type that accepts GetOrganizationTemplateUseForOrganizationDiscoveryArray and GetOrganizationTemplateUseForOrganizationDiscoveryArrayOutput values.
+// You can construct a concrete instance of `GetOrganizationTemplateUseForOrganizationDiscoveryArrayInput` via:
+//
+//	GetOrganizationTemplateUseForOrganizationDiscoveryArray{ GetOrganizationTemplateUseForOrganizationDiscoveryArgs{...} }
+type GetOrganizationTemplateUseForOrganizationDiscoveryArrayInput interface {
+	pulumi.Input
+
+	ToGetOrganizationTemplateUseForOrganizationDiscoveryArrayOutput() GetOrganizationTemplateUseForOrganizationDiscoveryArrayOutput
+	ToGetOrganizationTemplateUseForOrganizationDiscoveryArrayOutputWithContext(context.Context) GetOrganizationTemplateUseForOrganizationDiscoveryArrayOutput
+}
+
+type GetOrganizationTemplateUseForOrganizationDiscoveryArray []GetOrganizationTemplateUseForOrganizationDiscoveryInput
+
+func (GetOrganizationTemplateUseForOrganizationDiscoveryArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetOrganizationTemplateUseForOrganizationDiscovery)(nil)).Elem()
+}
+
+func (i GetOrganizationTemplateUseForOrganizationDiscoveryArray) ToGetOrganizationTemplateUseForOrganizationDiscoveryArrayOutput() GetOrganizationTemplateUseForOrganizationDiscoveryArrayOutput {
+	return i.ToGetOrganizationTemplateUseForOrganizationDiscoveryArrayOutputWithContext(context.Background())
+}
+
+func (i GetOrganizationTemplateUseForOrganizationDiscoveryArray) ToGetOrganizationTemplateUseForOrganizationDiscoveryArrayOutputWithContext(ctx context.Context) GetOrganizationTemplateUseForOrganizationDiscoveryArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetOrganizationTemplateUseForOrganizationDiscoveryArrayOutput)
+}
+
+type GetOrganizationTemplateUseForOrganizationDiscoveryOutput struct{ *pulumi.OutputState }
+
+func (GetOrganizationTemplateUseForOrganizationDiscoveryOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetOrganizationTemplateUseForOrganizationDiscovery)(nil)).Elem()
+}
+
+func (o GetOrganizationTemplateUseForOrganizationDiscoveryOutput) ToGetOrganizationTemplateUseForOrganizationDiscoveryOutput() GetOrganizationTemplateUseForOrganizationDiscoveryOutput {
+	return o
+}
+
+func (o GetOrganizationTemplateUseForOrganizationDiscoveryOutput) ToGetOrganizationTemplateUseForOrganizationDiscoveryOutputWithContext(ctx context.Context) GetOrganizationTemplateUseForOrganizationDiscoveryOutput {
+	return o
+}
+
+// The values that can be chosen. Possible values: `true`, `false`.
+func (o GetOrganizationTemplateUseForOrganizationDiscoveryOutput) AllowedValues() pulumi.BoolArrayOutput {
+	return o.ApplyT(func(v GetOrganizationTemplateUseForOrganizationDiscovery) []bool { return v.AllowedValues }).(pulumi.BoolArrayOutput)
+}
+
+// The default value.
+func (o GetOrganizationTemplateUseForOrganizationDiscoveryOutput) DefaultValue() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetOrganizationTemplateUseForOrganizationDiscovery) bool { return v.DefaultValue }).(pulumi.BoolOutput)
+}
+
+type GetOrganizationTemplateUseForOrganizationDiscoveryArrayOutput struct{ *pulumi.OutputState }
+
+func (GetOrganizationTemplateUseForOrganizationDiscoveryArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetOrganizationTemplateUseForOrganizationDiscovery)(nil)).Elem()
+}
+
+func (o GetOrganizationTemplateUseForOrganizationDiscoveryArrayOutput) ToGetOrganizationTemplateUseForOrganizationDiscoveryArrayOutput() GetOrganizationTemplateUseForOrganizationDiscoveryArrayOutput {
+	return o
+}
+
+func (o GetOrganizationTemplateUseForOrganizationDiscoveryArrayOutput) ToGetOrganizationTemplateUseForOrganizationDiscoveryArrayOutputWithContext(ctx context.Context) GetOrganizationTemplateUseForOrganizationDiscoveryArrayOutput {
+	return o
+}
+
+func (o GetOrganizationTemplateUseForOrganizationDiscoveryArrayOutput) Index(i pulumi.IntInput) GetOrganizationTemplateUseForOrganizationDiscoveryOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetOrganizationTemplateUseForOrganizationDiscovery {
+		return vs[0].([]GetOrganizationTemplateUseForOrganizationDiscovery)[vs[1].(int)]
+	}).(GetOrganizationTemplateUseForOrganizationDiscoveryOutput)
 }
 
 type GetOrganizationTokenQuota struct {
@@ -31908,6 +41652,94 @@ func (o GetWorkloadIdentityIssuerMappingArrayOutput) Index(i pulumi.IntInput) Ge
 }
 
 func init() {
+	pulumi.RegisterInputType(reflect.TypeOf((*GetClientAddonZoomInput)(nil)).Elem(), GetClientAddonZoomArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetClientAddonZoomArrayInput)(nil)).Elem(), GetClientAddonZoomArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetClientAnonymousSessionInput)(nil)).Elem(), GetClientAnonymousSessionArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetClientAnonymousSessionArrayInput)(nil)).Elem(), GetClientAnonymousSessionArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetClientB2bIntegrationConfigurationInput)(nil)).Elem(), GetClientB2bIntegrationConfigurationArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetClientB2bIntegrationConfigurationArrayInput)(nil)).Elem(), GetClientB2bIntegrationConfigurationArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetClientClientAuthenticationMethodInput)(nil)).Elem(), GetClientClientAuthenticationMethodArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetClientClientAuthenticationMethodArrayInput)(nil)).Elem(), GetClientClientAuthenticationMethodArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetClientClientAuthenticationMethodPrivateKeyJwtInput)(nil)).Elem(), GetClientClientAuthenticationMethodPrivateKeyJwtArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetClientClientAuthenticationMethodPrivateKeyJwtArrayInput)(nil)).Elem(), GetClientClientAuthenticationMethodPrivateKeyJwtArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetClientClientAuthenticationMethodPrivateKeyJwtCredentialInput)(nil)).Elem(), GetClientClientAuthenticationMethodPrivateKeyJwtCredentialArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetClientClientAuthenticationMethodPrivateKeyJwtCredentialArrayInput)(nil)).Elem(), GetClientClientAuthenticationMethodPrivateKeyJwtCredentialArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetClientClientAuthenticationMethodSelfSignedTlsClientAuthInput)(nil)).Elem(), GetClientClientAuthenticationMethodSelfSignedTlsClientAuthArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetClientClientAuthenticationMethodSelfSignedTlsClientAuthArrayInput)(nil)).Elem(), GetClientClientAuthenticationMethodSelfSignedTlsClientAuthArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetClientClientAuthenticationMethodSelfSignedTlsClientAuthCredentialInput)(nil)).Elem(), GetClientClientAuthenticationMethodSelfSignedTlsClientAuthCredentialArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetClientClientAuthenticationMethodSelfSignedTlsClientAuthCredentialArrayInput)(nil)).Elem(), GetClientClientAuthenticationMethodSelfSignedTlsClientAuthCredentialArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetClientClientAuthenticationMethodTlsClientAuthInput)(nil)).Elem(), GetClientClientAuthenticationMethodTlsClientAuthArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetClientClientAuthenticationMethodTlsClientAuthArrayInput)(nil)).Elem(), GetClientClientAuthenticationMethodTlsClientAuthArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetClientClientAuthenticationMethodTlsClientAuthCredentialInput)(nil)).Elem(), GetClientClientAuthenticationMethodTlsClientAuthCredentialArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetClientClientAuthenticationMethodTlsClientAuthCredentialArrayInput)(nil)).Elem(), GetClientClientAuthenticationMethodTlsClientAuthCredentialArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetClientClientAuthenticationMethodWorkloadFederationInput)(nil)).Elem(), GetClientClientAuthenticationMethodWorkloadFederationArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetClientClientAuthenticationMethodWorkloadFederationArrayInput)(nil)).Elem(), GetClientClientAuthenticationMethodWorkloadFederationArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetClientClientAuthenticationMethodWorkloadFederationRuleInput)(nil)).Elem(), GetClientClientAuthenticationMethodWorkloadFederationRuleArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetClientClientAuthenticationMethodWorkloadFederationRuleArrayInput)(nil)).Elem(), GetClientClientAuthenticationMethodWorkloadFederationRuleArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetClientDefaultOrganizationInput)(nil)).Elem(), GetClientDefaultOrganizationArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetClientDefaultOrganizationArrayInput)(nil)).Elem(), GetClientDefaultOrganizationArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetClientExpressConfigurationInput)(nil)).Elem(), GetClientExpressConfigurationArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetClientExpressConfigurationArrayInput)(nil)).Elem(), GetClientExpressConfigurationArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetClientExpressConfigurationLinkedClientInput)(nil)).Elem(), GetClientExpressConfigurationLinkedClientArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetClientExpressConfigurationLinkedClientArrayInput)(nil)).Elem(), GetClientExpressConfigurationLinkedClientArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetClientFedcmLoginInput)(nil)).Elem(), GetClientFedcmLoginArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetClientFedcmLoginArrayInput)(nil)).Elem(), GetClientFedcmLoginArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetClientFedcmLoginGoogleInput)(nil)).Elem(), GetClientFedcmLoginGoogleArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetClientFedcmLoginGoogleArrayInput)(nil)).Elem(), GetClientFedcmLoginGoogleArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetClientGoogleAccountLinkingInput)(nil)).Elem(), GetClientGoogleAccountLinkingArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetClientGoogleAccountLinkingArrayInput)(nil)).Elem(), GetClientGoogleAccountLinkingArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetClientGrantOrganizationsOrganizationInput)(nil)).Elem(), GetClientGrantOrganizationsOrganizationArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetClientGrantOrganizationsOrganizationArrayInput)(nil)).Elem(), GetClientGrantOrganizationsOrganizationArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetClientGrantOrganizationsOrganizationBrandingInput)(nil)).Elem(), GetClientGrantOrganizationsOrganizationBrandingArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetClientGrantOrganizationsOrganizationBrandingArrayInput)(nil)).Elem(), GetClientGrantOrganizationsOrganizationBrandingArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetClientGrantOrganizationsOrganizationTokenQuotaInput)(nil)).Elem(), GetClientGrantOrganizationsOrganizationTokenQuotaArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetClientGrantOrganizationsOrganizationTokenQuotaArrayInput)(nil)).Elem(), GetClientGrantOrganizationsOrganizationTokenQuotaArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetClientGrantOrganizationsOrganizationTokenQuotaClientCredentialInput)(nil)).Elem(), GetClientGrantOrganizationsOrganizationTokenQuotaClientCredentialArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetClientGrantOrganizationsOrganizationTokenQuotaClientCredentialArrayInput)(nil)).Elem(), GetClientGrantOrganizationsOrganizationTokenQuotaClientCredentialArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetClientGrantsClientGrantInput)(nil)).Elem(), GetClientGrantsClientGrantArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetClientGrantsClientGrantArrayInput)(nil)).Elem(), GetClientGrantsClientGrantArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetClientIdentityAssertionAuthorizationGrantInput)(nil)).Elem(), GetClientIdentityAssertionAuthorizationGrantArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetClientIdentityAssertionAuthorizationGrantArrayInput)(nil)).Elem(), GetClientIdentityAssertionAuthorizationGrantArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetClientJwtConfigurationInput)(nil)).Elem(), GetClientJwtConfigurationArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetClientJwtConfigurationArrayInput)(nil)).Elem(), GetClientJwtConfigurationArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetClientMobileInput)(nil)).Elem(), GetClientMobileArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetClientMobileArrayInput)(nil)).Elem(), GetClientMobileArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetClientMobileAndroidInput)(nil)).Elem(), GetClientMobileAndroidArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetClientMobileAndroidArrayInput)(nil)).Elem(), GetClientMobileAndroidArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetClientMobileIoInput)(nil)).Elem(), GetClientMobileIoArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetClientMobileIoArrayInput)(nil)).Elem(), GetClientMobileIoArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetClientMyOrganizationConfigurationInput)(nil)).Elem(), GetClientMyOrganizationConfigurationArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetClientMyOrganizationConfigurationArrayInput)(nil)).Elem(), GetClientMyOrganizationConfigurationArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetClientMyOrganizationConfigurationThirdPartyClientAccessInput)(nil)).Elem(), GetClientMyOrganizationConfigurationThirdPartyClientAccessArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetClientMyOrganizationConfigurationThirdPartyClientAccessArrayInput)(nil)).Elem(), GetClientMyOrganizationConfigurationThirdPartyClientAccessArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetClientNativeSocialLoginInput)(nil)).Elem(), GetClientNativeSocialLoginArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetClientNativeSocialLoginArrayInput)(nil)).Elem(), GetClientNativeSocialLoginArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetClientNativeSocialLoginAppleInput)(nil)).Elem(), GetClientNativeSocialLoginAppleArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetClientNativeSocialLoginAppleArrayInput)(nil)).Elem(), GetClientNativeSocialLoginAppleArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetClientNativeSocialLoginFacebookInput)(nil)).Elem(), GetClientNativeSocialLoginFacebookArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetClientNativeSocialLoginFacebookArrayInput)(nil)).Elem(), GetClientNativeSocialLoginFacebookArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetClientNativeSocialLoginGoogleInput)(nil)).Elem(), GetClientNativeSocialLoginGoogleArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetClientNativeSocialLoginGoogleArrayInput)(nil)).Elem(), GetClientNativeSocialLoginGoogleArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetClientOidcLogoutInput)(nil)).Elem(), GetClientOidcLogoutArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetClientOidcLogoutArrayInput)(nil)).Elem(), GetClientOidcLogoutArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetClientOidcLogoutBackchannelLogoutInitiatorInput)(nil)).Elem(), GetClientOidcLogoutBackchannelLogoutInitiatorArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetClientOidcLogoutBackchannelLogoutInitiatorArrayInput)(nil)).Elem(), GetClientOidcLogoutBackchannelLogoutInitiatorArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetClientOidcLogoutBackchannelLogoutSessionMetadataInput)(nil)).Elem(), GetClientOidcLogoutBackchannelLogoutSessionMetadataArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetClientOidcLogoutBackchannelLogoutSessionMetadataArrayInput)(nil)).Elem(), GetClientOidcLogoutBackchannelLogoutSessionMetadataArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetClientOidcSupportInput)(nil)).Elem(), GetClientOidcSupportArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetClientOidcSupportArrayInput)(nil)).Elem(), GetClientOidcSupportArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetClientProfileApplyPolicyInput)(nil)).Elem(), GetClientProfileApplyPolicyArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetClientProfileApplyPolicyArrayInput)(nil)).Elem(), GetClientProfileApplyPolicyArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetClientProfileClientConfigurationInput)(nil)).Elem(), GetClientProfileClientConfigurationArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetClientProfileClientConfigurationArrayInput)(nil)).Elem(), GetClientProfileClientConfigurationArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetClientProfileClientConfigurationOidcSupportInput)(nil)).Elem(), GetClientProfileClientConfigurationOidcSupportArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetClientProfileClientConfigurationOidcSupportArrayInput)(nil)).Elem(), GetClientProfileClientConfigurationOidcSupportArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetClientProfileClientConfigurationOidcSupportDefaultValueInput)(nil)).Elem(), GetClientProfileClientConfigurationOidcSupportDefaultValueArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetClientProfileClientConfigurationOidcSupportDefaultValueArrayInput)(nil)).Elem(), GetClientProfileClientConfigurationOidcSupportDefaultValueArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetClientProfileClientConfigurationOrganizationDiscoveryMethodInput)(nil)).Elem(), GetClientProfileClientConfigurationOrganizationDiscoveryMethodArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetClientProfileClientConfigurationOrganizationDiscoveryMethodArrayInput)(nil)).Elem(), GetClientProfileClientConfigurationOrganizationDiscoveryMethodArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetClientProfileClientConfigurationOrganizationRequireBehaviorInput)(nil)).Elem(), GetClientProfileClientConfigurationOrganizationRequireBehaviorArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetClientProfileClientConfigurationOrganizationRequireBehaviorArrayInput)(nil)).Elem(), GetClientProfileClientConfigurationOrganizationRequireBehaviorArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetClientProfileClientConfigurationOrganizationUsageInput)(nil)).Elem(), GetClientProfileClientConfigurationOrganizationUsageArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetClientProfileClientConfigurationOrganizationUsageArrayInput)(nil)).Elem(), GetClientProfileClientConfigurationOrganizationUsageArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetClientProfileClientConfigurationRefreshTokenInput)(nil)).Elem(), GetClientProfileClientConfigurationRefreshTokenArgs{})
@@ -32094,26 +41926,100 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*GetConnectionProfileCrossAppAccessResourceAppArrayInput)(nil)).Elem(), GetConnectionProfileCrossAppAccessResourceAppArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetConnectionProfileCrossAppAccessResourceAppStatusInput)(nil)).Elem(), GetConnectionProfileCrossAppAccessResourceAppStatusArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetConnectionProfileCrossAppAccessResourceAppStatusArrayInput)(nil)).Elem(), GetConnectionProfileCrossAppAccessResourceAppStatusArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetConnectionProfileDomainAliasesConfigInput)(nil)).Elem(), GetConnectionProfileDomainAliasesConfigArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetConnectionProfileDomainAliasesConfigArrayInput)(nil)).Elem(), GetConnectionProfileDomainAliasesConfigArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetConnectionProfileOrganizationInput)(nil)).Elem(), GetConnectionProfileOrganizationArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetConnectionProfileOrganizationArrayInput)(nil)).Elem(), GetConnectionProfileOrganizationArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetConnectionProfileProvisioningInput)(nil)).Elem(), GetConnectionProfileProvisioningArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetConnectionProfileProvisioningArrayInput)(nil)).Elem(), GetConnectionProfileProvisioningArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetConnectionProfileProvisioningGoogleWorkspaceInput)(nil)).Elem(), GetConnectionProfileProvisioningGoogleWorkspaceArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetConnectionProfileProvisioningGoogleWorkspaceArrayInput)(nil)).Elem(), GetConnectionProfileProvisioningGoogleWorkspaceArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetConnectionProfileProvisioningScimInput)(nil)).Elem(), GetConnectionProfileProvisioningScimArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetConnectionProfileProvisioningScimArrayInput)(nil)).Elem(), GetConnectionProfileProvisioningScimArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetConnectionProfileProvisioningScimTokenInput)(nil)).Elem(), GetConnectionProfileProvisioningScimTokenArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetConnectionProfileProvisioningScimTokenArrayInput)(nil)).Elem(), GetConnectionProfileProvisioningScimTokenArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetConnectionProfileStrategyOverrideInput)(nil)).Elem(), GetConnectionProfileStrategyOverrideArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetConnectionProfileStrategyOverrideArrayInput)(nil)).Elem(), GetConnectionProfileStrategyOverrideArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetConnectionProfileStrategyOverrideAdInput)(nil)).Elem(), GetConnectionProfileStrategyOverrideAdArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetConnectionProfileStrategyOverrideAdConnectionConfigInput)(nil)).Elem(), GetConnectionProfileStrategyOverrideAdConnectionConfigArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetConnectionProfileStrategyOverrideAdProvisioningInput)(nil)).Elem(), GetConnectionProfileStrategyOverrideAdProvisioningArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetConnectionProfileStrategyOverrideAdProvisioningArrayInput)(nil)).Elem(), GetConnectionProfileStrategyOverrideAdProvisioningArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetConnectionProfileStrategyOverrideAdProvisioningGoogleWorkspaceInput)(nil)).Elem(), GetConnectionProfileStrategyOverrideAdProvisioningGoogleWorkspaceArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetConnectionProfileStrategyOverrideAdProvisioningGoogleWorkspaceArrayInput)(nil)).Elem(), GetConnectionProfileStrategyOverrideAdProvisioningGoogleWorkspaceArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetConnectionProfileStrategyOverrideAdProvisioningScimInput)(nil)).Elem(), GetConnectionProfileStrategyOverrideAdProvisioningScimArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetConnectionProfileStrategyOverrideAdProvisioningScimArrayInput)(nil)).Elem(), GetConnectionProfileStrategyOverrideAdProvisioningScimArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetConnectionProfileStrategyOverrideAdProvisioningScimTokenInput)(nil)).Elem(), GetConnectionProfileStrategyOverrideAdProvisioningScimTokenArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetConnectionProfileStrategyOverrideAdProvisioningScimTokenArrayInput)(nil)).Elem(), GetConnectionProfileStrategyOverrideAdProvisioningScimTokenArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetConnectionProfileStrategyOverrideAdfsInput)(nil)).Elem(), GetConnectionProfileStrategyOverrideAdfsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetConnectionProfileStrategyOverrideAdfsConnectionConfigInput)(nil)).Elem(), GetConnectionProfileStrategyOverrideAdfsConnectionConfigArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetConnectionProfileStrategyOverrideAdfsProvisioningInput)(nil)).Elem(), GetConnectionProfileStrategyOverrideAdfsProvisioningArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetConnectionProfileStrategyOverrideAdfsProvisioningArrayInput)(nil)).Elem(), GetConnectionProfileStrategyOverrideAdfsProvisioningArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetConnectionProfileStrategyOverrideAdfsProvisioningGoogleWorkspaceInput)(nil)).Elem(), GetConnectionProfileStrategyOverrideAdfsProvisioningGoogleWorkspaceArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetConnectionProfileStrategyOverrideAdfsProvisioningGoogleWorkspaceArrayInput)(nil)).Elem(), GetConnectionProfileStrategyOverrideAdfsProvisioningGoogleWorkspaceArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetConnectionProfileStrategyOverrideAdfsProvisioningScimInput)(nil)).Elem(), GetConnectionProfileStrategyOverrideAdfsProvisioningScimArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetConnectionProfileStrategyOverrideAdfsProvisioningScimArrayInput)(nil)).Elem(), GetConnectionProfileStrategyOverrideAdfsProvisioningScimArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetConnectionProfileStrategyOverrideAdfsProvisioningScimTokenInput)(nil)).Elem(), GetConnectionProfileStrategyOverrideAdfsProvisioningScimTokenArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetConnectionProfileStrategyOverrideAdfsProvisioningScimTokenArrayInput)(nil)).Elem(), GetConnectionProfileStrategyOverrideAdfsProvisioningScimTokenArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetConnectionProfileStrategyOverrideGoogleAppsInput)(nil)).Elem(), GetConnectionProfileStrategyOverrideGoogleAppsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetConnectionProfileStrategyOverrideGoogleAppsConnectionConfigInput)(nil)).Elem(), GetConnectionProfileStrategyOverrideGoogleAppsConnectionConfigArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetConnectionProfileStrategyOverrideGoogleAppsProvisioningInput)(nil)).Elem(), GetConnectionProfileStrategyOverrideGoogleAppsProvisioningArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetConnectionProfileStrategyOverrideGoogleAppsProvisioningArrayInput)(nil)).Elem(), GetConnectionProfileStrategyOverrideGoogleAppsProvisioningArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetConnectionProfileStrategyOverrideGoogleAppsProvisioningGoogleWorkspaceInput)(nil)).Elem(), GetConnectionProfileStrategyOverrideGoogleAppsProvisioningGoogleWorkspaceArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetConnectionProfileStrategyOverrideGoogleAppsProvisioningGoogleWorkspaceArrayInput)(nil)).Elem(), GetConnectionProfileStrategyOverrideGoogleAppsProvisioningGoogleWorkspaceArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetConnectionProfileStrategyOverrideGoogleAppsProvisioningScimInput)(nil)).Elem(), GetConnectionProfileStrategyOverrideGoogleAppsProvisioningScimArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetConnectionProfileStrategyOverrideGoogleAppsProvisioningScimArrayInput)(nil)).Elem(), GetConnectionProfileStrategyOverrideGoogleAppsProvisioningScimArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetConnectionProfileStrategyOverrideGoogleAppsProvisioningScimTokenInput)(nil)).Elem(), GetConnectionProfileStrategyOverrideGoogleAppsProvisioningScimTokenArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetConnectionProfileStrategyOverrideGoogleAppsProvisioningScimTokenArrayInput)(nil)).Elem(), GetConnectionProfileStrategyOverrideGoogleAppsProvisioningScimTokenArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetConnectionProfileStrategyOverrideOidcInput)(nil)).Elem(), GetConnectionProfileStrategyOverrideOidcArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetConnectionProfileStrategyOverrideOidcConnectionConfigInput)(nil)).Elem(), GetConnectionProfileStrategyOverrideOidcConnectionConfigArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetConnectionProfileStrategyOverrideOidcProvisioningInput)(nil)).Elem(), GetConnectionProfileStrategyOverrideOidcProvisioningArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetConnectionProfileStrategyOverrideOidcProvisioningArrayInput)(nil)).Elem(), GetConnectionProfileStrategyOverrideOidcProvisioningArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetConnectionProfileStrategyOverrideOidcProvisioningGoogleWorkspaceInput)(nil)).Elem(), GetConnectionProfileStrategyOverrideOidcProvisioningGoogleWorkspaceArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetConnectionProfileStrategyOverrideOidcProvisioningGoogleWorkspaceArrayInput)(nil)).Elem(), GetConnectionProfileStrategyOverrideOidcProvisioningGoogleWorkspaceArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetConnectionProfileStrategyOverrideOidcProvisioningScimInput)(nil)).Elem(), GetConnectionProfileStrategyOverrideOidcProvisioningScimArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetConnectionProfileStrategyOverrideOidcProvisioningScimArrayInput)(nil)).Elem(), GetConnectionProfileStrategyOverrideOidcProvisioningScimArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetConnectionProfileStrategyOverrideOidcProvisioningScimTokenInput)(nil)).Elem(), GetConnectionProfileStrategyOverrideOidcProvisioningScimTokenArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetConnectionProfileStrategyOverrideOidcProvisioningScimTokenArrayInput)(nil)).Elem(), GetConnectionProfileStrategyOverrideOidcProvisioningScimTokenArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetConnectionProfileStrategyOverrideOktaInput)(nil)).Elem(), GetConnectionProfileStrategyOverrideOktaArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetConnectionProfileStrategyOverrideOktaConnectionConfigInput)(nil)).Elem(), GetConnectionProfileStrategyOverrideOktaConnectionConfigArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetConnectionProfileStrategyOverrideOktaProvisioningInput)(nil)).Elem(), GetConnectionProfileStrategyOverrideOktaProvisioningArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetConnectionProfileStrategyOverrideOktaProvisioningArrayInput)(nil)).Elem(), GetConnectionProfileStrategyOverrideOktaProvisioningArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetConnectionProfileStrategyOverrideOktaProvisioningGoogleWorkspaceInput)(nil)).Elem(), GetConnectionProfileStrategyOverrideOktaProvisioningGoogleWorkspaceArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetConnectionProfileStrategyOverrideOktaProvisioningGoogleWorkspaceArrayInput)(nil)).Elem(), GetConnectionProfileStrategyOverrideOktaProvisioningGoogleWorkspaceArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetConnectionProfileStrategyOverrideOktaProvisioningScimInput)(nil)).Elem(), GetConnectionProfileStrategyOverrideOktaProvisioningScimArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetConnectionProfileStrategyOverrideOktaProvisioningScimArrayInput)(nil)).Elem(), GetConnectionProfileStrategyOverrideOktaProvisioningScimArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetConnectionProfileStrategyOverrideOktaProvisioningScimTokenInput)(nil)).Elem(), GetConnectionProfileStrategyOverrideOktaProvisioningScimTokenArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetConnectionProfileStrategyOverrideOktaProvisioningScimTokenArrayInput)(nil)).Elem(), GetConnectionProfileStrategyOverrideOktaProvisioningScimTokenArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetConnectionProfileStrategyOverridePingfederateInput)(nil)).Elem(), GetConnectionProfileStrategyOverridePingfederateArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetConnectionProfileStrategyOverridePingfederateConnectionConfigInput)(nil)).Elem(), GetConnectionProfileStrategyOverridePingfederateConnectionConfigArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetConnectionProfileStrategyOverridePingfederateProvisioningInput)(nil)).Elem(), GetConnectionProfileStrategyOverridePingfederateProvisioningArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetConnectionProfileStrategyOverridePingfederateProvisioningArrayInput)(nil)).Elem(), GetConnectionProfileStrategyOverridePingfederateProvisioningArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetConnectionProfileStrategyOverridePingfederateProvisioningGoogleWorkspaceInput)(nil)).Elem(), GetConnectionProfileStrategyOverridePingfederateProvisioningGoogleWorkspaceArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetConnectionProfileStrategyOverridePingfederateProvisioningGoogleWorkspaceArrayInput)(nil)).Elem(), GetConnectionProfileStrategyOverridePingfederateProvisioningGoogleWorkspaceArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetConnectionProfileStrategyOverridePingfederateProvisioningScimInput)(nil)).Elem(), GetConnectionProfileStrategyOverridePingfederateProvisioningScimArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetConnectionProfileStrategyOverridePingfederateProvisioningScimArrayInput)(nil)).Elem(), GetConnectionProfileStrategyOverridePingfederateProvisioningScimArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetConnectionProfileStrategyOverridePingfederateProvisioningScimTokenInput)(nil)).Elem(), GetConnectionProfileStrategyOverridePingfederateProvisioningScimTokenArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetConnectionProfileStrategyOverridePingfederateProvisioningScimTokenArrayInput)(nil)).Elem(), GetConnectionProfileStrategyOverridePingfederateProvisioningScimTokenArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetConnectionProfileStrategyOverrideSamlpInput)(nil)).Elem(), GetConnectionProfileStrategyOverrideSamlpArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetConnectionProfileStrategyOverrideSamlpConnectionConfigInput)(nil)).Elem(), GetConnectionProfileStrategyOverrideSamlpConnectionConfigArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetConnectionProfileStrategyOverrideSamlpProvisioningInput)(nil)).Elem(), GetConnectionProfileStrategyOverrideSamlpProvisioningArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetConnectionProfileStrategyOverrideSamlpProvisioningArrayInput)(nil)).Elem(), GetConnectionProfileStrategyOverrideSamlpProvisioningArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetConnectionProfileStrategyOverrideSamlpProvisioningGoogleWorkspaceInput)(nil)).Elem(), GetConnectionProfileStrategyOverrideSamlpProvisioningGoogleWorkspaceArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetConnectionProfileStrategyOverrideSamlpProvisioningGoogleWorkspaceArrayInput)(nil)).Elem(), GetConnectionProfileStrategyOverrideSamlpProvisioningGoogleWorkspaceArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetConnectionProfileStrategyOverrideSamlpProvisioningScimInput)(nil)).Elem(), GetConnectionProfileStrategyOverrideSamlpProvisioningScimArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetConnectionProfileStrategyOverrideSamlpProvisioningScimArrayInput)(nil)).Elem(), GetConnectionProfileStrategyOverrideSamlpProvisioningScimArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetConnectionProfileStrategyOverrideSamlpProvisioningScimTokenInput)(nil)).Elem(), GetConnectionProfileStrategyOverrideSamlpProvisioningScimTokenArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetConnectionProfileStrategyOverrideSamlpProvisioningScimTokenArrayInput)(nil)).Elem(), GetConnectionProfileStrategyOverrideSamlpProvisioningScimTokenArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetConnectionProfileStrategyOverrideWaadInput)(nil)).Elem(), GetConnectionProfileStrategyOverrideWaadArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetConnectionProfileStrategyOverrideWaadConnectionConfigInput)(nil)).Elem(), GetConnectionProfileStrategyOverrideWaadConnectionConfigArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetConnectionProfileStrategyOverrideWaadProvisioningInput)(nil)).Elem(), GetConnectionProfileStrategyOverrideWaadProvisioningArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetConnectionProfileStrategyOverrideWaadProvisioningArrayInput)(nil)).Elem(), GetConnectionProfileStrategyOverrideWaadProvisioningArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetConnectionProfileStrategyOverrideWaadProvisioningGoogleWorkspaceInput)(nil)).Elem(), GetConnectionProfileStrategyOverrideWaadProvisioningGoogleWorkspaceArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetConnectionProfileStrategyOverrideWaadProvisioningGoogleWorkspaceArrayInput)(nil)).Elem(), GetConnectionProfileStrategyOverrideWaadProvisioningGoogleWorkspaceArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetConnectionProfileStrategyOverrideWaadProvisioningScimInput)(nil)).Elem(), GetConnectionProfileStrategyOverrideWaadProvisioningScimArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetConnectionProfileStrategyOverrideWaadProvisioningScimArrayInput)(nil)).Elem(), GetConnectionProfileStrategyOverrideWaadProvisioningScimArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetConnectionProfileStrategyOverrideWaadProvisioningScimTokenInput)(nil)).Elem(), GetConnectionProfileStrategyOverrideWaadProvisioningScimTokenArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetConnectionProfileStrategyOverrideWaadProvisioningScimTokenArrayInput)(nil)).Elem(), GetConnectionProfileStrategyOverrideWaadProvisioningScimTokenArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetConnectionScimConfigurationDefaultMappingInput)(nil)).Elem(), GetConnectionScimConfigurationDefaultMappingArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetConnectionScimConfigurationDefaultMappingArrayInput)(nil)).Elem(), GetConnectionScimConfigurationDefaultMappingArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetConnectionScimConfigurationMappingInput)(nil)).Elem(), GetConnectionScimConfigurationMappingArgs{})
@@ -32202,6 +42108,16 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*GetFormLanguageArrayInput)(nil)).Elem(), GetFormLanguageArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetFormMessageInput)(nil)).Elem(), GetFormMessageArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetFormMessageArrayInput)(nil)).Elem(), GetFormMessageArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetMetricStreamDestinationInput)(nil)).Elem(), GetMetricStreamDestinationArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetMetricStreamDestinationArrayInput)(nil)).Elem(), GetMetricStreamDestinationArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetMetricStreamDestinationCloudwatchConfigurationInput)(nil)).Elem(), GetMetricStreamDestinationCloudwatchConfigurationArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetMetricStreamDestinationCloudwatchConfigurationArrayInput)(nil)).Elem(), GetMetricStreamDestinationCloudwatchConfigurationArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetMetricStreamDestinationDatadogConfigurationInput)(nil)).Elem(), GetMetricStreamDestinationDatadogConfigurationArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetMetricStreamDestinationDatadogConfigurationArrayInput)(nil)).Elem(), GetMetricStreamDestinationDatadogConfigurationArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetMetricStreamDestinationOtlpConfigurationInput)(nil)).Elem(), GetMetricStreamDestinationOtlpConfigurationArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetMetricStreamDestinationOtlpConfigurationArrayInput)(nil)).Elem(), GetMetricStreamDestinationOtlpConfigurationArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetMetricStreamSubscriptionInput)(nil)).Elem(), GetMetricStreamSubscriptionArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetMetricStreamSubscriptionArrayInput)(nil)).Elem(), GetMetricStreamSubscriptionArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetNetworkAclRuleInput)(nil)).Elem(), GetNetworkAclRuleArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetNetworkAclRuleArrayInput)(nil)).Elem(), GetNetworkAclRuleArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetNetworkAclRuleActionInput)(nil)).Elem(), GetNetworkAclRuleActionArgs{})
@@ -32228,6 +42144,10 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*GetOrganizationRoleGroupsGroupArrayInput)(nil)).Elem(), GetOrganizationRoleGroupsGroupArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetOrganizationRoleMembersMemberInput)(nil)).Elem(), GetOrganizationRoleMembersMemberArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetOrganizationRoleMembersMemberArrayInput)(nil)).Elem(), GetOrganizationRoleMembersMemberArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetOrganizationTemplateThirdPartyClientAccessInput)(nil)).Elem(), GetOrganizationTemplateThirdPartyClientAccessArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetOrganizationTemplateThirdPartyClientAccessArrayInput)(nil)).Elem(), GetOrganizationTemplateThirdPartyClientAccessArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetOrganizationTemplateUseForOrganizationDiscoveryInput)(nil)).Elem(), GetOrganizationTemplateUseForOrganizationDiscoveryArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetOrganizationTemplateUseForOrganizationDiscoveryArrayInput)(nil)).Elem(), GetOrganizationTemplateUseForOrganizationDiscoveryArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetOrganizationTokenQuotaInput)(nil)).Elem(), GetOrganizationTokenQuotaArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetOrganizationTokenQuotaArrayInput)(nil)).Elem(), GetOrganizationTokenQuotaArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetOrganizationTokenQuotaClientCredentialInput)(nil)).Elem(), GetOrganizationTokenQuotaClientCredentialArgs{})
@@ -32428,6 +42348,94 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*GetUserPermissionTypeArrayInput)(nil)).Elem(), GetUserPermissionTypeArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetWorkloadIdentityIssuerMappingInput)(nil)).Elem(), GetWorkloadIdentityIssuerMappingArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetWorkloadIdentityIssuerMappingArrayInput)(nil)).Elem(), GetWorkloadIdentityIssuerMappingArray{})
+	pulumi.RegisterOutputType(GetClientAddonZoomOutput{})
+	pulumi.RegisterOutputType(GetClientAddonZoomArrayOutput{})
+	pulumi.RegisterOutputType(GetClientAnonymousSessionOutput{})
+	pulumi.RegisterOutputType(GetClientAnonymousSessionArrayOutput{})
+	pulumi.RegisterOutputType(GetClientB2bIntegrationConfigurationOutput{})
+	pulumi.RegisterOutputType(GetClientB2bIntegrationConfigurationArrayOutput{})
+	pulumi.RegisterOutputType(GetClientClientAuthenticationMethodOutput{})
+	pulumi.RegisterOutputType(GetClientClientAuthenticationMethodArrayOutput{})
+	pulumi.RegisterOutputType(GetClientClientAuthenticationMethodPrivateKeyJwtOutput{})
+	pulumi.RegisterOutputType(GetClientClientAuthenticationMethodPrivateKeyJwtArrayOutput{})
+	pulumi.RegisterOutputType(GetClientClientAuthenticationMethodPrivateKeyJwtCredentialOutput{})
+	pulumi.RegisterOutputType(GetClientClientAuthenticationMethodPrivateKeyJwtCredentialArrayOutput{})
+	pulumi.RegisterOutputType(GetClientClientAuthenticationMethodSelfSignedTlsClientAuthOutput{})
+	pulumi.RegisterOutputType(GetClientClientAuthenticationMethodSelfSignedTlsClientAuthArrayOutput{})
+	pulumi.RegisterOutputType(GetClientClientAuthenticationMethodSelfSignedTlsClientAuthCredentialOutput{})
+	pulumi.RegisterOutputType(GetClientClientAuthenticationMethodSelfSignedTlsClientAuthCredentialArrayOutput{})
+	pulumi.RegisterOutputType(GetClientClientAuthenticationMethodTlsClientAuthOutput{})
+	pulumi.RegisterOutputType(GetClientClientAuthenticationMethodTlsClientAuthArrayOutput{})
+	pulumi.RegisterOutputType(GetClientClientAuthenticationMethodTlsClientAuthCredentialOutput{})
+	pulumi.RegisterOutputType(GetClientClientAuthenticationMethodTlsClientAuthCredentialArrayOutput{})
+	pulumi.RegisterOutputType(GetClientClientAuthenticationMethodWorkloadFederationOutput{})
+	pulumi.RegisterOutputType(GetClientClientAuthenticationMethodWorkloadFederationArrayOutput{})
+	pulumi.RegisterOutputType(GetClientClientAuthenticationMethodWorkloadFederationRuleOutput{})
+	pulumi.RegisterOutputType(GetClientClientAuthenticationMethodWorkloadFederationRuleArrayOutput{})
+	pulumi.RegisterOutputType(GetClientDefaultOrganizationOutput{})
+	pulumi.RegisterOutputType(GetClientDefaultOrganizationArrayOutput{})
+	pulumi.RegisterOutputType(GetClientExpressConfigurationOutput{})
+	pulumi.RegisterOutputType(GetClientExpressConfigurationArrayOutput{})
+	pulumi.RegisterOutputType(GetClientExpressConfigurationLinkedClientOutput{})
+	pulumi.RegisterOutputType(GetClientExpressConfigurationLinkedClientArrayOutput{})
+	pulumi.RegisterOutputType(GetClientFedcmLoginOutput{})
+	pulumi.RegisterOutputType(GetClientFedcmLoginArrayOutput{})
+	pulumi.RegisterOutputType(GetClientFedcmLoginGoogleOutput{})
+	pulumi.RegisterOutputType(GetClientFedcmLoginGoogleArrayOutput{})
+	pulumi.RegisterOutputType(GetClientGoogleAccountLinkingOutput{})
+	pulumi.RegisterOutputType(GetClientGoogleAccountLinkingArrayOutput{})
+	pulumi.RegisterOutputType(GetClientGrantOrganizationsOrganizationOutput{})
+	pulumi.RegisterOutputType(GetClientGrantOrganizationsOrganizationArrayOutput{})
+	pulumi.RegisterOutputType(GetClientGrantOrganizationsOrganizationBrandingOutput{})
+	pulumi.RegisterOutputType(GetClientGrantOrganizationsOrganizationBrandingArrayOutput{})
+	pulumi.RegisterOutputType(GetClientGrantOrganizationsOrganizationTokenQuotaOutput{})
+	pulumi.RegisterOutputType(GetClientGrantOrganizationsOrganizationTokenQuotaArrayOutput{})
+	pulumi.RegisterOutputType(GetClientGrantOrganizationsOrganizationTokenQuotaClientCredentialOutput{})
+	pulumi.RegisterOutputType(GetClientGrantOrganizationsOrganizationTokenQuotaClientCredentialArrayOutput{})
+	pulumi.RegisterOutputType(GetClientGrantsClientGrantOutput{})
+	pulumi.RegisterOutputType(GetClientGrantsClientGrantArrayOutput{})
+	pulumi.RegisterOutputType(GetClientIdentityAssertionAuthorizationGrantOutput{})
+	pulumi.RegisterOutputType(GetClientIdentityAssertionAuthorizationGrantArrayOutput{})
+	pulumi.RegisterOutputType(GetClientJwtConfigurationOutput{})
+	pulumi.RegisterOutputType(GetClientJwtConfigurationArrayOutput{})
+	pulumi.RegisterOutputType(GetClientMobileOutput{})
+	pulumi.RegisterOutputType(GetClientMobileArrayOutput{})
+	pulumi.RegisterOutputType(GetClientMobileAndroidOutput{})
+	pulumi.RegisterOutputType(GetClientMobileAndroidArrayOutput{})
+	pulumi.RegisterOutputType(GetClientMobileIoOutput{})
+	pulumi.RegisterOutputType(GetClientMobileIoArrayOutput{})
+	pulumi.RegisterOutputType(GetClientMyOrganizationConfigurationOutput{})
+	pulumi.RegisterOutputType(GetClientMyOrganizationConfigurationArrayOutput{})
+	pulumi.RegisterOutputType(GetClientMyOrganizationConfigurationThirdPartyClientAccessOutput{})
+	pulumi.RegisterOutputType(GetClientMyOrganizationConfigurationThirdPartyClientAccessArrayOutput{})
+	pulumi.RegisterOutputType(GetClientNativeSocialLoginOutput{})
+	pulumi.RegisterOutputType(GetClientNativeSocialLoginArrayOutput{})
+	pulumi.RegisterOutputType(GetClientNativeSocialLoginAppleOutput{})
+	pulumi.RegisterOutputType(GetClientNativeSocialLoginAppleArrayOutput{})
+	pulumi.RegisterOutputType(GetClientNativeSocialLoginFacebookOutput{})
+	pulumi.RegisterOutputType(GetClientNativeSocialLoginFacebookArrayOutput{})
+	pulumi.RegisterOutputType(GetClientNativeSocialLoginGoogleOutput{})
+	pulumi.RegisterOutputType(GetClientNativeSocialLoginGoogleArrayOutput{})
+	pulumi.RegisterOutputType(GetClientOidcLogoutOutput{})
+	pulumi.RegisterOutputType(GetClientOidcLogoutArrayOutput{})
+	pulumi.RegisterOutputType(GetClientOidcLogoutBackchannelLogoutInitiatorOutput{})
+	pulumi.RegisterOutputType(GetClientOidcLogoutBackchannelLogoutInitiatorArrayOutput{})
+	pulumi.RegisterOutputType(GetClientOidcLogoutBackchannelLogoutSessionMetadataOutput{})
+	pulumi.RegisterOutputType(GetClientOidcLogoutBackchannelLogoutSessionMetadataArrayOutput{})
+	pulumi.RegisterOutputType(GetClientOidcSupportOutput{})
+	pulumi.RegisterOutputType(GetClientOidcSupportArrayOutput{})
+	pulumi.RegisterOutputType(GetClientProfileApplyPolicyOutput{})
+	pulumi.RegisterOutputType(GetClientProfileApplyPolicyArrayOutput{})
+	pulumi.RegisterOutputType(GetClientProfileClientConfigurationOutput{})
+	pulumi.RegisterOutputType(GetClientProfileClientConfigurationArrayOutput{})
+	pulumi.RegisterOutputType(GetClientProfileClientConfigurationOidcSupportOutput{})
+	pulumi.RegisterOutputType(GetClientProfileClientConfigurationOidcSupportArrayOutput{})
+	pulumi.RegisterOutputType(GetClientProfileClientConfigurationOidcSupportDefaultValueOutput{})
+	pulumi.RegisterOutputType(GetClientProfileClientConfigurationOidcSupportDefaultValueArrayOutput{})
+	pulumi.RegisterOutputType(GetClientProfileClientConfigurationOrganizationDiscoveryMethodOutput{})
+	pulumi.RegisterOutputType(GetClientProfileClientConfigurationOrganizationDiscoveryMethodArrayOutput{})
+	pulumi.RegisterOutputType(GetClientProfileClientConfigurationOrganizationRequireBehaviorOutput{})
+	pulumi.RegisterOutputType(GetClientProfileClientConfigurationOrganizationRequireBehaviorArrayOutput{})
 	pulumi.RegisterOutputType(GetClientProfileClientConfigurationOrganizationUsageOutput{})
 	pulumi.RegisterOutputType(GetClientProfileClientConfigurationOrganizationUsageArrayOutput{})
 	pulumi.RegisterOutputType(GetClientProfileClientConfigurationRefreshTokenOutput{})
@@ -32614,26 +42622,100 @@ func init() {
 	pulumi.RegisterOutputType(GetConnectionProfileCrossAppAccessResourceAppArrayOutput{})
 	pulumi.RegisterOutputType(GetConnectionProfileCrossAppAccessResourceAppStatusOutput{})
 	pulumi.RegisterOutputType(GetConnectionProfileCrossAppAccessResourceAppStatusArrayOutput{})
+	pulumi.RegisterOutputType(GetConnectionProfileDomainAliasesConfigOutput{})
+	pulumi.RegisterOutputType(GetConnectionProfileDomainAliasesConfigArrayOutput{})
 	pulumi.RegisterOutputType(GetConnectionProfileOrganizationOutput{})
 	pulumi.RegisterOutputType(GetConnectionProfileOrganizationArrayOutput{})
+	pulumi.RegisterOutputType(GetConnectionProfileProvisioningOutput{})
+	pulumi.RegisterOutputType(GetConnectionProfileProvisioningArrayOutput{})
+	pulumi.RegisterOutputType(GetConnectionProfileProvisioningGoogleWorkspaceOutput{})
+	pulumi.RegisterOutputType(GetConnectionProfileProvisioningGoogleWorkspaceArrayOutput{})
+	pulumi.RegisterOutputType(GetConnectionProfileProvisioningScimOutput{})
+	pulumi.RegisterOutputType(GetConnectionProfileProvisioningScimArrayOutput{})
+	pulumi.RegisterOutputType(GetConnectionProfileProvisioningScimTokenOutput{})
+	pulumi.RegisterOutputType(GetConnectionProfileProvisioningScimTokenArrayOutput{})
 	pulumi.RegisterOutputType(GetConnectionProfileStrategyOverrideOutput{})
 	pulumi.RegisterOutputType(GetConnectionProfileStrategyOverrideArrayOutput{})
 	pulumi.RegisterOutputType(GetConnectionProfileStrategyOverrideAdOutput{})
 	pulumi.RegisterOutputType(GetConnectionProfileStrategyOverrideAdConnectionConfigOutput{})
+	pulumi.RegisterOutputType(GetConnectionProfileStrategyOverrideAdProvisioningOutput{})
+	pulumi.RegisterOutputType(GetConnectionProfileStrategyOverrideAdProvisioningArrayOutput{})
+	pulumi.RegisterOutputType(GetConnectionProfileStrategyOverrideAdProvisioningGoogleWorkspaceOutput{})
+	pulumi.RegisterOutputType(GetConnectionProfileStrategyOverrideAdProvisioningGoogleWorkspaceArrayOutput{})
+	pulumi.RegisterOutputType(GetConnectionProfileStrategyOverrideAdProvisioningScimOutput{})
+	pulumi.RegisterOutputType(GetConnectionProfileStrategyOverrideAdProvisioningScimArrayOutput{})
+	pulumi.RegisterOutputType(GetConnectionProfileStrategyOverrideAdProvisioningScimTokenOutput{})
+	pulumi.RegisterOutputType(GetConnectionProfileStrategyOverrideAdProvisioningScimTokenArrayOutput{})
 	pulumi.RegisterOutputType(GetConnectionProfileStrategyOverrideAdfsOutput{})
 	pulumi.RegisterOutputType(GetConnectionProfileStrategyOverrideAdfsConnectionConfigOutput{})
+	pulumi.RegisterOutputType(GetConnectionProfileStrategyOverrideAdfsProvisioningOutput{})
+	pulumi.RegisterOutputType(GetConnectionProfileStrategyOverrideAdfsProvisioningArrayOutput{})
+	pulumi.RegisterOutputType(GetConnectionProfileStrategyOverrideAdfsProvisioningGoogleWorkspaceOutput{})
+	pulumi.RegisterOutputType(GetConnectionProfileStrategyOverrideAdfsProvisioningGoogleWorkspaceArrayOutput{})
+	pulumi.RegisterOutputType(GetConnectionProfileStrategyOverrideAdfsProvisioningScimOutput{})
+	pulumi.RegisterOutputType(GetConnectionProfileStrategyOverrideAdfsProvisioningScimArrayOutput{})
+	pulumi.RegisterOutputType(GetConnectionProfileStrategyOverrideAdfsProvisioningScimTokenOutput{})
+	pulumi.RegisterOutputType(GetConnectionProfileStrategyOverrideAdfsProvisioningScimTokenArrayOutput{})
 	pulumi.RegisterOutputType(GetConnectionProfileStrategyOverrideGoogleAppsOutput{})
 	pulumi.RegisterOutputType(GetConnectionProfileStrategyOverrideGoogleAppsConnectionConfigOutput{})
+	pulumi.RegisterOutputType(GetConnectionProfileStrategyOverrideGoogleAppsProvisioningOutput{})
+	pulumi.RegisterOutputType(GetConnectionProfileStrategyOverrideGoogleAppsProvisioningArrayOutput{})
+	pulumi.RegisterOutputType(GetConnectionProfileStrategyOverrideGoogleAppsProvisioningGoogleWorkspaceOutput{})
+	pulumi.RegisterOutputType(GetConnectionProfileStrategyOverrideGoogleAppsProvisioningGoogleWorkspaceArrayOutput{})
+	pulumi.RegisterOutputType(GetConnectionProfileStrategyOverrideGoogleAppsProvisioningScimOutput{})
+	pulumi.RegisterOutputType(GetConnectionProfileStrategyOverrideGoogleAppsProvisioningScimArrayOutput{})
+	pulumi.RegisterOutputType(GetConnectionProfileStrategyOverrideGoogleAppsProvisioningScimTokenOutput{})
+	pulumi.RegisterOutputType(GetConnectionProfileStrategyOverrideGoogleAppsProvisioningScimTokenArrayOutput{})
 	pulumi.RegisterOutputType(GetConnectionProfileStrategyOverrideOidcOutput{})
 	pulumi.RegisterOutputType(GetConnectionProfileStrategyOverrideOidcConnectionConfigOutput{})
+	pulumi.RegisterOutputType(GetConnectionProfileStrategyOverrideOidcProvisioningOutput{})
+	pulumi.RegisterOutputType(GetConnectionProfileStrategyOverrideOidcProvisioningArrayOutput{})
+	pulumi.RegisterOutputType(GetConnectionProfileStrategyOverrideOidcProvisioningGoogleWorkspaceOutput{})
+	pulumi.RegisterOutputType(GetConnectionProfileStrategyOverrideOidcProvisioningGoogleWorkspaceArrayOutput{})
+	pulumi.RegisterOutputType(GetConnectionProfileStrategyOverrideOidcProvisioningScimOutput{})
+	pulumi.RegisterOutputType(GetConnectionProfileStrategyOverrideOidcProvisioningScimArrayOutput{})
+	pulumi.RegisterOutputType(GetConnectionProfileStrategyOverrideOidcProvisioningScimTokenOutput{})
+	pulumi.RegisterOutputType(GetConnectionProfileStrategyOverrideOidcProvisioningScimTokenArrayOutput{})
 	pulumi.RegisterOutputType(GetConnectionProfileStrategyOverrideOktaOutput{})
 	pulumi.RegisterOutputType(GetConnectionProfileStrategyOverrideOktaConnectionConfigOutput{})
+	pulumi.RegisterOutputType(GetConnectionProfileStrategyOverrideOktaProvisioningOutput{})
+	pulumi.RegisterOutputType(GetConnectionProfileStrategyOverrideOktaProvisioningArrayOutput{})
+	pulumi.RegisterOutputType(GetConnectionProfileStrategyOverrideOktaProvisioningGoogleWorkspaceOutput{})
+	pulumi.RegisterOutputType(GetConnectionProfileStrategyOverrideOktaProvisioningGoogleWorkspaceArrayOutput{})
+	pulumi.RegisterOutputType(GetConnectionProfileStrategyOverrideOktaProvisioningScimOutput{})
+	pulumi.RegisterOutputType(GetConnectionProfileStrategyOverrideOktaProvisioningScimArrayOutput{})
+	pulumi.RegisterOutputType(GetConnectionProfileStrategyOverrideOktaProvisioningScimTokenOutput{})
+	pulumi.RegisterOutputType(GetConnectionProfileStrategyOverrideOktaProvisioningScimTokenArrayOutput{})
 	pulumi.RegisterOutputType(GetConnectionProfileStrategyOverridePingfederateOutput{})
 	pulumi.RegisterOutputType(GetConnectionProfileStrategyOverridePingfederateConnectionConfigOutput{})
+	pulumi.RegisterOutputType(GetConnectionProfileStrategyOverridePingfederateProvisioningOutput{})
+	pulumi.RegisterOutputType(GetConnectionProfileStrategyOverridePingfederateProvisioningArrayOutput{})
+	pulumi.RegisterOutputType(GetConnectionProfileStrategyOverridePingfederateProvisioningGoogleWorkspaceOutput{})
+	pulumi.RegisterOutputType(GetConnectionProfileStrategyOverridePingfederateProvisioningGoogleWorkspaceArrayOutput{})
+	pulumi.RegisterOutputType(GetConnectionProfileStrategyOverridePingfederateProvisioningScimOutput{})
+	pulumi.RegisterOutputType(GetConnectionProfileStrategyOverridePingfederateProvisioningScimArrayOutput{})
+	pulumi.RegisterOutputType(GetConnectionProfileStrategyOverridePingfederateProvisioningScimTokenOutput{})
+	pulumi.RegisterOutputType(GetConnectionProfileStrategyOverridePingfederateProvisioningScimTokenArrayOutput{})
 	pulumi.RegisterOutputType(GetConnectionProfileStrategyOverrideSamlpOutput{})
 	pulumi.RegisterOutputType(GetConnectionProfileStrategyOverrideSamlpConnectionConfigOutput{})
+	pulumi.RegisterOutputType(GetConnectionProfileStrategyOverrideSamlpProvisioningOutput{})
+	pulumi.RegisterOutputType(GetConnectionProfileStrategyOverrideSamlpProvisioningArrayOutput{})
+	pulumi.RegisterOutputType(GetConnectionProfileStrategyOverrideSamlpProvisioningGoogleWorkspaceOutput{})
+	pulumi.RegisterOutputType(GetConnectionProfileStrategyOverrideSamlpProvisioningGoogleWorkspaceArrayOutput{})
+	pulumi.RegisterOutputType(GetConnectionProfileStrategyOverrideSamlpProvisioningScimOutput{})
+	pulumi.RegisterOutputType(GetConnectionProfileStrategyOverrideSamlpProvisioningScimArrayOutput{})
+	pulumi.RegisterOutputType(GetConnectionProfileStrategyOverrideSamlpProvisioningScimTokenOutput{})
+	pulumi.RegisterOutputType(GetConnectionProfileStrategyOverrideSamlpProvisioningScimTokenArrayOutput{})
 	pulumi.RegisterOutputType(GetConnectionProfileStrategyOverrideWaadOutput{})
 	pulumi.RegisterOutputType(GetConnectionProfileStrategyOverrideWaadConnectionConfigOutput{})
+	pulumi.RegisterOutputType(GetConnectionProfileStrategyOverrideWaadProvisioningOutput{})
+	pulumi.RegisterOutputType(GetConnectionProfileStrategyOverrideWaadProvisioningArrayOutput{})
+	pulumi.RegisterOutputType(GetConnectionProfileStrategyOverrideWaadProvisioningGoogleWorkspaceOutput{})
+	pulumi.RegisterOutputType(GetConnectionProfileStrategyOverrideWaadProvisioningGoogleWorkspaceArrayOutput{})
+	pulumi.RegisterOutputType(GetConnectionProfileStrategyOverrideWaadProvisioningScimOutput{})
+	pulumi.RegisterOutputType(GetConnectionProfileStrategyOverrideWaadProvisioningScimArrayOutput{})
+	pulumi.RegisterOutputType(GetConnectionProfileStrategyOverrideWaadProvisioningScimTokenOutput{})
+	pulumi.RegisterOutputType(GetConnectionProfileStrategyOverrideWaadProvisioningScimTokenArrayOutput{})
 	pulumi.RegisterOutputType(GetConnectionScimConfigurationDefaultMappingOutput{})
 	pulumi.RegisterOutputType(GetConnectionScimConfigurationDefaultMappingArrayOutput{})
 	pulumi.RegisterOutputType(GetConnectionScimConfigurationMappingOutput{})
@@ -32722,6 +42804,16 @@ func init() {
 	pulumi.RegisterOutputType(GetFormLanguageArrayOutput{})
 	pulumi.RegisterOutputType(GetFormMessageOutput{})
 	pulumi.RegisterOutputType(GetFormMessageArrayOutput{})
+	pulumi.RegisterOutputType(GetMetricStreamDestinationOutput{})
+	pulumi.RegisterOutputType(GetMetricStreamDestinationArrayOutput{})
+	pulumi.RegisterOutputType(GetMetricStreamDestinationCloudwatchConfigurationOutput{})
+	pulumi.RegisterOutputType(GetMetricStreamDestinationCloudwatchConfigurationArrayOutput{})
+	pulumi.RegisterOutputType(GetMetricStreamDestinationDatadogConfigurationOutput{})
+	pulumi.RegisterOutputType(GetMetricStreamDestinationDatadogConfigurationArrayOutput{})
+	pulumi.RegisterOutputType(GetMetricStreamDestinationOtlpConfigurationOutput{})
+	pulumi.RegisterOutputType(GetMetricStreamDestinationOtlpConfigurationArrayOutput{})
+	pulumi.RegisterOutputType(GetMetricStreamSubscriptionOutput{})
+	pulumi.RegisterOutputType(GetMetricStreamSubscriptionArrayOutput{})
 	pulumi.RegisterOutputType(GetNetworkAclRuleOutput{})
 	pulumi.RegisterOutputType(GetNetworkAclRuleArrayOutput{})
 	pulumi.RegisterOutputType(GetNetworkAclRuleActionOutput{})
@@ -32748,6 +42840,10 @@ func init() {
 	pulumi.RegisterOutputType(GetOrganizationRoleGroupsGroupArrayOutput{})
 	pulumi.RegisterOutputType(GetOrganizationRoleMembersMemberOutput{})
 	pulumi.RegisterOutputType(GetOrganizationRoleMembersMemberArrayOutput{})
+	pulumi.RegisterOutputType(GetOrganizationTemplateThirdPartyClientAccessOutput{})
+	pulumi.RegisterOutputType(GetOrganizationTemplateThirdPartyClientAccessArrayOutput{})
+	pulumi.RegisterOutputType(GetOrganizationTemplateUseForOrganizationDiscoveryOutput{})
+	pulumi.RegisterOutputType(GetOrganizationTemplateUseForOrganizationDiscoveryArrayOutput{})
 	pulumi.RegisterOutputType(GetOrganizationTokenQuotaOutput{})
 	pulumi.RegisterOutputType(GetOrganizationTokenQuotaArrayOutput{})
 	pulumi.RegisterOutputType(GetOrganizationTokenQuotaClientCredentialOutput{})

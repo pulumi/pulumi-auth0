@@ -50,6 +50,8 @@ import javax.annotation.Nullable;
  * import com.pulumi.auth0.inputs.ResourceServerAuthorizationDetailArgs;
  * import com.pulumi.auth0.ClientGrant;
  * import com.pulumi.auth0.ClientGrantArgs;
+ * import com.pulumi.auth0.Auth0Functions;
+ * import com.pulumi.auth0.inputs.GetRoleArgs;
  * import java.util.ArrayList;
  * import java.util.Arrays;
  * import java.util.Map;
@@ -150,6 +152,38 @@ import javax.annotation.Nullable;
  *             .defaultFor("third_party_clients")
  *             .audience(myResourceServer.identifier())
  *             .scopes("read:foo")
+ *             .build());
+ * 
+ *         // Universal Commerce Protocol (UCP) resource server (EA only).
+ *         // Only one typed resource server is allowed per tenant. To clear `type`, first remove the `dev.ucp` scopes,
+ *         // then remove the `type` attribute.
+ *         //
+ *         // resource "auth0_resource_server" "ucp" {
+ *         //   name       = "UCP Server"
+ *         //   identifier = "https://ucp.example.com/api"
+ *         //   type       = "universal_commerce_protocol_server"
+ *         // }
+ *         //
+ *         // resource "auth0_resource_server_scopes" "ucp_scopes" {
+ *         //   resource_server_identifier = auth0_resource_server.ucp.identifier
+ *         //
+ *         //   scopes {
+ *         //     name        = "dev.ucp.shopping.checkout"
+ *         //     description = "UCP checkout"
+ *         //   }
+ *         // }
+ *         // The My Organization API. Its name is fixed, and only the arguments that the API accepts for it can be set.
+ *         // Creating it also creates the Auth0-managed System Role `rol_sys_org_super_admin`. The role is not deleted
+ *         // with the resource server. (EA only)
+ *         final var current = Auth0Functions.getTenant(%!v(PANIC=Format method: runtime error: invalid memory address or nil pointer dereference);
+ * 
+ *         var myOrg = new ResourceServer("myOrg", ResourceServerArgs.builder()
+ *             .identifier(String.format("https://%s/my-org/", current.domain()))
+ *             .build());
+ * 
+ *         // Read the System Role after the resource server exists.
+ *         final var orgSuperAdmin = Auth0Functions.getRole(GetRoleArgs.builder()
+ *             .roleId("rol_sys_org_super_admin")
  *             .build());
  * 
  *     }

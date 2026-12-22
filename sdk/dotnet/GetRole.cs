@@ -46,6 +46,21 @@ namespace Pulumi.Auth0
         ///         OwnerId = "org_abcdefghkijklmn",
         ///     });
         /// 
+        ///     // An Auth0 System Role loaded using its ID. Auth0 creates the role together with
+        ///     // the My Organization API, so it is read after the resource server. (EA only)
+        ///     var system_role_by_id = Auth0.GetRole.Invoke(new()
+        ///     {
+        ///         RoleId = "rol_sys_org_super_admin",
+        ///     });
+        /// 
+        ///     // An Auth0 System Role loaded using its name. The owner is `auth0`. (EA only)
+        ///     var system_role_by_name = Auth0.GetRole.Invoke(new()
+        ///     {
+        ///         Name = "Organization Super Admin",
+        ///         Type = "organization",
+        ///         OwnerId = "auth0",
+        ///     });
+        /// 
         /// });
         /// ```
         /// </summary>
@@ -85,6 +100,21 @@ namespace Pulumi.Auth0
         ///         Name = "my-organization-role",
         ///         Type = "organization",
         ///         OwnerId = "org_abcdefghkijklmn",
+        ///     });
+        /// 
+        ///     // An Auth0 System Role loaded using its ID. Auth0 creates the role together with
+        ///     // the My Organization API, so it is read after the resource server. (EA only)
+        ///     var system_role_by_id = Auth0.GetRole.Invoke(new()
+        ///     {
+        ///         RoleId = "rol_sys_org_super_admin",
+        ///     });
+        /// 
+        ///     // An Auth0 System Role loaded using its name. The owner is `auth0`. (EA only)
+        ///     var system_role_by_name = Auth0.GetRole.Invoke(new()
+        ///     {
+        ///         Name = "Organization Super Admin",
+        ///         Type = "organization",
+        ///         OwnerId = "auth0",
         ///     });
         /// 
         /// });
@@ -128,6 +158,21 @@ namespace Pulumi.Auth0
         ///         OwnerId = "org_abcdefghkijklmn",
         ///     });
         /// 
+        ///     // An Auth0 System Role loaded using its ID. Auth0 creates the role together with
+        ///     // the My Organization API, so it is read after the resource server. (EA only)
+        ///     var system_role_by_id = Auth0.GetRole.Invoke(new()
+        ///     {
+        ///         RoleId = "rol_sys_org_super_admin",
+        ///     });
+        /// 
+        ///     // An Auth0 System Role loaded using its name. The owner is `auth0`. (EA only)
+        ///     var system_role_by_name = Auth0.GetRole.Invoke(new()
+        ///     {
+        ///         Name = "Organization Super Admin",
+        ///         Type = "organization",
+        ///         OwnerId = "auth0",
+        ///     });
+        /// 
         /// });
         /// ```
         /// </summary>
@@ -145,7 +190,7 @@ namespace Pulumi.Auth0
         public string? Name { get; set; }
 
         /// <summary>
-        /// The ID of the organization owning the role. Only used to narrow down the search when looking the role up by `Name`, alongside a `Type` of `Organization`. (EA only)
+        /// The ID of the organization owning the role. Only used to narrow down the search when looking the role up by `Name`, alongside a `Type` of `Organization`. Set it to `Auth0` to find a System Role, which Auth0 manages. (EA only)
         /// </summary>
         [Input("ownerId")]
         public string? OwnerId { get; set; }
@@ -189,7 +234,7 @@ namespace Pulumi.Auth0
         public Input<string>? Name { get; set; }
 
         /// <summary>
-        /// The ID of the organization owning the role. Only used to narrow down the search when looking the role up by `Name`, alongside a `Type` of `Organization`. (EA only)
+        /// The ID of the organization owning the role. Only used to narrow down the search when looking the role up by `Name`, alongside a `Type` of `Organization`. Set it to `Auth0` to find a System Role, which Auth0 manages. (EA only)
         /// </summary>
         [Input("ownerId")]
         public Input<string>? OwnerId { get; set; }
@@ -241,7 +286,7 @@ namespace Pulumi.Auth0
         /// </summary>
         public readonly string? Name;
         /// <summary>
-        /// The ID of the organization owning the role. Only used to narrow down the search when looking the role up by `Name`, alongside a `Type` of `Organization`. (EA only)
+        /// The ID of the organization owning the role. Only used to narrow down the search when looking the role up by `Name`, alongside a `Type` of `Organization`. Set it to `Auth0` to find a System Role, which Auth0 manages. (EA only)
         /// </summary>
         public readonly string? OwnerId;
         /// <summary>

@@ -4,6 +4,7 @@
 package com.pulumi.auth0.inputs;
 
 import com.pulumi.auth0.inputs.ConnectionProfileStrategyOverridesSamlpConnectionConfigArgs;
+import com.pulumi.auth0.inputs.ConnectionProfileStrategyOverridesSamlpProvisioningArgs;
 import com.pulumi.core.Output;
 import com.pulumi.core.annotations.Import;
 import java.lang.String;
@@ -33,18 +34,33 @@ public final class ConnectionProfileStrategyOverridesSamlpArgs extends com.pulum
     }
 
     /**
-     * Enabled features for the strategy override.
+     * Enabled features for the strategy override. Possible values: `scim`, `universalLogout`, `directorySync`.
      * 
      */
     @Import(name="enabledFeatures")
     private @Nullable Output<List<String>> enabledFeatures;
 
     /**
-     * @return Enabled features for the strategy override.
+     * @return Enabled features for the strategy override. Possible values: `scim`, `universalLogout`, `directorySync`.
      * 
      */
     public Optional<Output<List<String>>> enabledFeatures() {
         return Optional.ofNullable(this.enabledFeatures);
+    }
+
+    /**
+     * The provisioning settings for the strategy override. An empty block is sent as an empty object.
+     * 
+     */
+    @Import(name="provisioning")
+    private @Nullable Output<ConnectionProfileStrategyOverridesSamlpProvisioningArgs> provisioning;
+
+    /**
+     * @return The provisioning settings for the strategy override. An empty block is sent as an empty object.
+     * 
+     */
+    public Optional<Output<ConnectionProfileStrategyOverridesSamlpProvisioningArgs>> provisioning() {
+        return Optional.ofNullable(this.provisioning);
     }
 
     private ConnectionProfileStrategyOverridesSamlpArgs() {}
@@ -52,6 +68,7 @@ public final class ConnectionProfileStrategyOverridesSamlpArgs extends com.pulum
     private ConnectionProfileStrategyOverridesSamlpArgs(ConnectionProfileStrategyOverridesSamlpArgs $) {
         this.connectionConfig = $.connectionConfig;
         this.enabledFeatures = $.enabledFeatures;
+        this.provisioning = $.provisioning;
     }
 
     public static Builder builder() {
@@ -94,7 +111,7 @@ public final class ConnectionProfileStrategyOverridesSamlpArgs extends com.pulum
         }
 
         /**
-         * @param enabledFeatures Enabled features for the strategy override.
+         * @param enabledFeatures Enabled features for the strategy override. Possible values: `scim`, `universalLogout`, `directorySync`.
          * 
          * @return builder
          * 
@@ -105,7 +122,7 @@ public final class ConnectionProfileStrategyOverridesSamlpArgs extends com.pulum
         }
 
         /**
-         * @param enabledFeatures Enabled features for the strategy override.
+         * @param enabledFeatures Enabled features for the strategy override. Possible values: `scim`, `universalLogout`, `directorySync`.
          * 
          * @return builder
          * 
@@ -115,13 +132,34 @@ public final class ConnectionProfileStrategyOverridesSamlpArgs extends com.pulum
         }
 
         /**
-         * @param enabledFeatures Enabled features for the strategy override.
+         * @param enabledFeatures Enabled features for the strategy override. Possible values: `scim`, `universalLogout`, `directorySync`.
          * 
          * @return builder
          * 
          */
         public Builder enabledFeatures(String... enabledFeatures) {
             return enabledFeatures(List.of(enabledFeatures));
+        }
+
+        /**
+         * @param provisioning The provisioning settings for the strategy override. An empty block is sent as an empty object.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder provisioning(@Nullable Output<ConnectionProfileStrategyOverridesSamlpProvisioningArgs> provisioning) {
+            $.provisioning = provisioning;
+            return this;
+        }
+
+        /**
+         * @param provisioning The provisioning settings for the strategy override. An empty block is sent as an empty object.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder provisioning(ConnectionProfileStrategyOverridesSamlpProvisioningArgs provisioning) {
+            return provisioning(Output.of(provisioning));
         }
 
         public ConnectionProfileStrategyOverridesSamlpArgs build() {

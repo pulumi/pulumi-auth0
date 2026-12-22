@@ -71,6 +71,7 @@ from .get_experiment_segment import *
 from .get_flow import *
 from .get_flow_vault_connection import *
 from .get_form import *
+from .get_metric_stream import *
 from .get_network_acl import *
 from .get_network_acl_key import *
 from .get_organization import *
@@ -78,6 +79,8 @@ from .get_organization_client import *
 from .get_organization_clients import *
 from .get_organization_role_groups import *
 from .get_organization_role_members import *
+from .get_organization_template import *
+from .get_organization_template_organizations import *
 from .get_organizations import *
 from .get_outbound_ips import *
 from .get_pages import *
@@ -102,6 +105,7 @@ from .get_workload_identity_issuer import *
 from .guardian import *
 from .hook import *
 from .log_stream import *
+from .metric_stream import *
 from .network_acl import *
 from .network_acl_key import *
 from .organization import *
@@ -116,6 +120,8 @@ from .organization_member import *
 from .organization_member_role import *
 from .organization_member_roles import *
 from .organization_members import *
+from .organization_template import *
+from .organization_template_assignment import *
 from .pages import *
 from .phone_notification_template import *
 from .phone_provider import *
@@ -463,6 +469,14 @@ _utilities.register(
  },
  {
   "pkg": "auth0",
+  "mod": "index/metricStream",
+  "fqn": "pulumi_auth0",
+  "classes": {
+   "auth0:index/metricStream:MetricStream": "MetricStream"
+  }
+ },
+ {
+  "pkg": "auth0",
   "mod": "index/networkAcl",
   "fqn": "pulumi_auth0",
   "classes": {
@@ -571,6 +585,22 @@ _utilities.register(
   "fqn": "pulumi_auth0",
   "classes": {
    "auth0:index/organizationMembers:OrganizationMembers": "OrganizationMembers"
+  }
+ },
+ {
+  "pkg": "auth0",
+  "mod": "index/organizationTemplate",
+  "fqn": "pulumi_auth0",
+  "classes": {
+   "auth0:index/organizationTemplate:OrganizationTemplate": "OrganizationTemplate"
+  }
+ },
+ {
+  "pkg": "auth0",
+  "mod": "index/organizationTemplateAssignment",
+  "fqn": "pulumi_auth0",
+  "classes": {
+   "auth0:index/organizationTemplateAssignment:OrganizationTemplateAssignment": "OrganizationTemplateAssignment"
   }
  },
  {

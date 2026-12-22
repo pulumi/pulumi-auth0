@@ -31,6 +31,28 @@ namespace Pulumi.Auth0
         ///             ShowAsButton = "optional",
         ///             AssignMembershipOnLogin = "required",
         ///         },
+        ///         Provisioning = new Auth0.Inputs.ConnectionProfileProvisioningArgs
+        ///         {
+        ///             Scim = new Auth0.Inputs.ConnectionProfileProvisioningScimArgs
+        ///             {
+        ///                 Tokens = new Auth0.Inputs.ConnectionProfileProvisioningScimTokensArgs
+        ///                 {
+        ///                     Scopes = new[]
+        ///                     {
+        ///                         "get:users",
+        ///                         "post:users",
+        ///                     },
+        ///                 },
+        ///             },
+        ///             GoogleWorkspace = new Auth0.Inputs.ConnectionProfileProvisioningGoogleWorkspaceArgs
+        ///             {
+        ///                 SyncUsers = true,
+        ///             },
+        ///         },
+        ///         DomainAliasesConfig = new Auth0.Inputs.ConnectionProfileDomainAliasesConfigArgs
+        ///         {
+        ///             DomainVerification = "optional",
+        ///         },
         ///         CrossAppAccessResourceApp = new Auth0.Inputs.ConnectionProfileCrossAppAccessResourceAppArgs
         ///         {
         ///             Status = new Auth0.Inputs.ConnectionProfileCrossAppAccessResourceAppStatusArgs
@@ -49,6 +71,7 @@ namespace Pulumi.Auth0
         ///         {
         ///             "scim",
         ///             "universal_logout",
+        ///             "directory_sync",
         ///         },
         ///     });
         /// 
@@ -83,6 +106,28 @@ namespace Pulumi.Auth0
         ///             ShowAsButton = "optional",
         ///             AssignMembershipOnLogin = "required",
         ///         },
+        ///         Provisioning = new Auth0.Inputs.ConnectionProfileProvisioningArgs
+        ///         {
+        ///             Scim = new Auth0.Inputs.ConnectionProfileProvisioningScimArgs
+        ///             {
+        ///                 Tokens = new Auth0.Inputs.ConnectionProfileProvisioningScimTokensArgs
+        ///                 {
+        ///                     Scopes = new[]
+        ///                     {
+        ///                         "get:users",
+        ///                         "post:users",
+        ///                     },
+        ///                 },
+        ///             },
+        ///             GoogleWorkspace = new Auth0.Inputs.ConnectionProfileProvisioningGoogleWorkspaceArgs
+        ///             {
+        ///                 SyncUsers = true,
+        ///             },
+        ///         },
+        ///         DomainAliasesConfig = new Auth0.Inputs.ConnectionProfileDomainAliasesConfigArgs
+        ///         {
+        ///             DomainVerification = "optional",
+        ///         },
         ///         CrossAppAccessResourceApp = new Auth0.Inputs.ConnectionProfileCrossAppAccessResourceAppArgs
         ///         {
         ///             Status = new Auth0.Inputs.ConnectionProfileCrossAppAccessResourceAppStatusArgs
@@ -101,6 +146,7 @@ namespace Pulumi.Auth0
         ///         {
         ///             "scim",
         ///             "universal_logout",
+        ///             "directory_sync",
         ///         },
         ///     });
         /// 
@@ -135,6 +181,28 @@ namespace Pulumi.Auth0
         ///             ShowAsButton = "optional",
         ///             AssignMembershipOnLogin = "required",
         ///         },
+        ///         Provisioning = new Auth0.Inputs.ConnectionProfileProvisioningArgs
+        ///         {
+        ///             Scim = new Auth0.Inputs.ConnectionProfileProvisioningScimArgs
+        ///             {
+        ///                 Tokens = new Auth0.Inputs.ConnectionProfileProvisioningScimTokensArgs
+        ///                 {
+        ///                     Scopes = new[]
+        ///                     {
+        ///                         "get:users",
+        ///                         "post:users",
+        ///                     },
+        ///                 },
+        ///             },
+        ///             GoogleWorkspace = new Auth0.Inputs.ConnectionProfileProvisioningGoogleWorkspaceArgs
+        ///             {
+        ///                 SyncUsers = true,
+        ///             },
+        ///         },
+        ///         DomainAliasesConfig = new Auth0.Inputs.ConnectionProfileDomainAliasesConfigArgs
+        ///         {
+        ///             DomainVerification = "optional",
+        ///         },
         ///         CrossAppAccessResourceApp = new Auth0.Inputs.ConnectionProfileCrossAppAccessResourceAppArgs
         ///         {
         ///             Status = new Auth0.Inputs.ConnectionProfileCrossAppAccessResourceAppStatusArgs
@@ -153,6 +221,7 @@ namespace Pulumi.Auth0
         ///         {
         ///             "scim",
         ///             "universal_logout",
+        ///             "directory_sync",
         ///         },
         ///     });
         /// 
@@ -171,6 +240,9 @@ namespace Pulumi.Auth0
 
     public sealed class GetConnectionProfileArgs : global::Pulumi.InvokeArgs
     {
+        /// <summary>
+        /// ID of the connection profile.
+        /// </summary>
         [Input("id", required: true)]
         public string Id { get; set; } = null!;
 
@@ -182,6 +254,9 @@ namespace Pulumi.Auth0
 
     public sealed class GetConnectionProfileInvokeArgs : global::Pulumi.InvokeArgs
     {
+        /// <summary>
+        /// ID of the connection profile.
+        /// </summary>
         [Input("id", required: true)]
         public Input<string> Id { get; set; } = null!;
 
@@ -195,13 +270,45 @@ namespace Pulumi.Auth0
     [OutputType]
     public sealed class GetConnectionProfileResult
     {
+        /// <summary>
+        /// Connection configuration for the profile.
+        /// </summary>
         public readonly ImmutableArray<Outputs.GetConnectionProfileConnectionConfigResult> ConnectionConfigs;
+        /// <summary>
+        /// Template for generating connection names from the profile.
+        /// </summary>
         public readonly string ConnectionNamePrefixTemplate;
+        /// <summary>
+        /// Configures the connection profile as a Cross-App Access (XAA) resource application. Note: this is distinct from, and unrelated to, `CrossAppAccessResourceApp` on `auth0.Connection`, which uses a flat `Status` string rather than this nested `Status` block.
+        /// </summary>
         public readonly ImmutableArray<Outputs.GetConnectionProfileCrossAppAccessResourceAppResult> CrossAppAccessResourceApps;
+        /// <summary>
+        /// The domain aliases settings of the connection profile. (EA only)
+        /// </summary>
+        public readonly ImmutableArray<Outputs.GetConnectionProfileDomainAliasesConfigResult> DomainAliasesConfigs;
+        /// <summary>
+        /// List of enabled features for the connection profile.
+        /// </summary>
         public readonly ImmutableArray<string> EnabledFeatures;
+        /// <summary>
+        /// ID of the connection profile.
+        /// </summary>
         public readonly string Id;
+        /// <summary>
+        /// Name of the connection profile.
+        /// </summary>
         public readonly string Name;
+        /// <summary>
+        /// Organization associated with the connection profile.
+        /// </summary>
         public readonly ImmutableArray<Outputs.GetConnectionProfileOrganizationResult> Organizations;
+        /// <summary>
+        /// The provisioning settings of the connection profile.
+        /// </summary>
+        public readonly ImmutableArray<Outputs.GetConnectionProfileProvisioningResult> Provisionings;
+        /// <summary>
+        /// Strategy overrides for the connection profile.
+        /// </summary>
         public readonly ImmutableArray<Outputs.GetConnectionProfileStrategyOverrideResult> StrategyOverrides;
 
         [OutputConstructor]
@@ -212,6 +319,8 @@ namespace Pulumi.Auth0
 
             ImmutableArray<Outputs.GetConnectionProfileCrossAppAccessResourceAppResult> crossAppAccessResourceApps,
 
+            ImmutableArray<Outputs.GetConnectionProfileDomainAliasesConfigResult> domainAliasesConfigs,
+
             ImmutableArray<string> enabledFeatures,
 
             string id,
@@ -220,15 +329,19 @@ namespace Pulumi.Auth0
 
             ImmutableArray<Outputs.GetConnectionProfileOrganizationResult> organizations,
 
+            ImmutableArray<Outputs.GetConnectionProfileProvisioningResult> provisionings,
+
             ImmutableArray<Outputs.GetConnectionProfileStrategyOverrideResult> strategyOverrides)
         {
             ConnectionConfigs = connectionConfigs;
             ConnectionNamePrefixTemplate = connectionNamePrefixTemplate;
             CrossAppAccessResourceApps = crossAppAccessResourceApps;
+            DomainAliasesConfigs = domainAliasesConfigs;
             EnabledFeatures = enabledFeatures;
             Id = id;
             Name = name;
             Organizations = organizations;
+            Provisionings = provisionings;
             StrategyOverrides = strategyOverrides;
         }
     }

@@ -18,18 +18,25 @@ namespace Pulumi.Auth0.Outputs
         /// </summary>
         public readonly Outputs.GetConnectionProfileStrategyOverrideSamlpConnectionConfigResult ConnectionConfig;
         /// <summary>
-        /// Enabled features for the strategy override.
+        /// Enabled features for the strategy override. Possible values: `Scim`, `UniversalLogout`, `DirectorySync`.
         /// </summary>
         public readonly ImmutableArray<string> EnabledFeatures;
+        /// <summary>
+        /// The provisioning settings for the strategy override. An empty block is sent as an empty object.
+        /// </summary>
+        public readonly ImmutableArray<Outputs.GetConnectionProfileStrategyOverrideSamlpProvisioningResult> Provisionings;
 
         [OutputConstructor]
         private GetConnectionProfileStrategyOverrideSamlpResult(
             Outputs.GetConnectionProfileStrategyOverrideSamlpConnectionConfigResult connectionConfig,
 
-            ImmutableArray<string> enabledFeatures)
+            ImmutableArray<string> enabledFeatures,
+
+            ImmutableArray<Outputs.GetConnectionProfileStrategyOverrideSamlpProvisioningResult> provisionings)
         {
             ConnectionConfig = connectionConfig;
             EnabledFeatures = enabledFeatures;
+            Provisionings = provisionings;
         }
     }
 }

@@ -4,6 +4,7 @@
 package com.pulumi.auth0.outputs;
 
 import com.pulumi.auth0.outputs.ConnectionProfileStrategyOverridesAdfsConnectionConfig;
+import com.pulumi.auth0.outputs.ConnectionProfileStrategyOverridesAdfsProvisioning;
 import com.pulumi.core.annotations.CustomType;
 import java.lang.String;
 import java.util.List;
@@ -19,10 +20,15 @@ public final class ConnectionProfileStrategyOverridesAdfs {
      */
     private @Nullable ConnectionProfileStrategyOverridesAdfsConnectionConfig connectionConfig;
     /**
-     * @return Enabled features for the strategy override.
+     * @return Enabled features for the strategy override. Possible values: `scim`, `universalLogout`, `directorySync`.
      * 
      */
     private @Nullable List<String> enabledFeatures;
+    /**
+     * @return The provisioning settings for the strategy override. An empty block is sent as an empty object.
+     * 
+     */
+    private @Nullable ConnectionProfileStrategyOverridesAdfsProvisioning provisioning;
 
     private ConnectionProfileStrategyOverridesAdfs() {}
     /**
@@ -33,11 +39,18 @@ public final class ConnectionProfileStrategyOverridesAdfs {
         return Optional.ofNullable(this.connectionConfig);
     }
     /**
-     * @return Enabled features for the strategy override.
+     * @return Enabled features for the strategy override. Possible values: `scim`, `universalLogout`, `directorySync`.
      * 
      */
     public List<String> enabledFeatures() {
         return this.enabledFeatures == null ? List.of() : this.enabledFeatures;
+    }
+    /**
+     * @return The provisioning settings for the strategy override. An empty block is sent as an empty object.
+     * 
+     */
+    public Optional<ConnectionProfileStrategyOverridesAdfsProvisioning> provisioning() {
+        return Optional.ofNullable(this.provisioning);
     }
 
     public static Builder builder() {
@@ -51,11 +64,13 @@ public final class ConnectionProfileStrategyOverridesAdfs {
     public static final class Builder {
         private @Nullable ConnectionProfileStrategyOverridesAdfsConnectionConfig connectionConfig;
         private @Nullable List<String> enabledFeatures;
+        private @Nullable ConnectionProfileStrategyOverridesAdfsProvisioning provisioning;
         public Builder() {}
         public Builder(ConnectionProfileStrategyOverridesAdfs defaults) {
     	      Objects.requireNonNull(defaults);
     	      this.connectionConfig = defaults.connectionConfig;
     	      this.enabledFeatures = defaults.enabledFeatures;
+    	      this.provisioning = defaults.provisioning;
         }
 
         @CustomType.Setter
@@ -73,10 +88,17 @@ public final class ConnectionProfileStrategyOverridesAdfs {
         public Builder enabledFeatures(String... enabledFeatures) {
             return enabledFeatures(List.of(enabledFeatures));
         }
+        @CustomType.Setter
+        public Builder provisioning(@Nullable ConnectionProfileStrategyOverridesAdfsProvisioning provisioning) {
+
+            this.provisioning = provisioning;
+            return this;
+        }
         public ConnectionProfileStrategyOverridesAdfs build() {
             final var _resultValue = new ConnectionProfileStrategyOverridesAdfs();
             _resultValue.connectionConfig = connectionConfig;
             _resultValue.enabledFeatures = enabledFeatures;
+            _resultValue.provisioning = provisioning;
             return _resultValue;
         }
     }

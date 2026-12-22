@@ -18,18 +18,25 @@ namespace Pulumi.Auth0.Outputs
         /// </summary>
         public readonly Outputs.ConnectionProfileStrategyOverridesAdfsConnectionConfig? ConnectionConfig;
         /// <summary>
-        /// Enabled features for the strategy override.
+        /// Enabled features for the strategy override. Possible values: `Scim`, `UniversalLogout`, `DirectorySync`.
         /// </summary>
         public readonly ImmutableArray<string> EnabledFeatures;
+        /// <summary>
+        /// The provisioning settings for the strategy override. An empty block is sent as an empty object.
+        /// </summary>
+        public readonly Outputs.ConnectionProfileStrategyOverridesAdfsProvisioning? Provisioning;
 
         [OutputConstructor]
         private ConnectionProfileStrategyOverridesAdfs(
             Outputs.ConnectionProfileStrategyOverridesAdfsConnectionConfig? connectionConfig,
 
-            ImmutableArray<string> enabledFeatures)
+            ImmutableArray<string> enabledFeatures,
+
+            Outputs.ConnectionProfileStrategyOverridesAdfsProvisioning? provisioning)
         {
             ConnectionConfig = connectionConfig;
             EnabledFeatures = enabledFeatures;
+            Provisioning = provisioning;
         }
     }
 }

@@ -32,6 +32,41 @@ import (
 //					ShowAsButton:            pulumi.String("optional"),
 //					AssignMembershipOnLogin: pulumi.String("required"),
 //				},
+//				Provisioning: &auth0.ConnectionProfileProvisioningArgs{
+//					Scim: &auth0.ConnectionProfileProvisioningScimArgs{
+//						Tokens: &auth0.ConnectionProfileProvisioningScimTokensArgs{
+//							Scopes: pulumi.StringArray{
+//								pulumi.String("get:users"),
+//								pulumi.String("post:users"),
+//								pulumi.String("patch:users"),
+//								pulumi.String("delete:users"),
+//								pulumi.String("put:users"),
+//							},
+//							DefaultExpiry:    pulumi.Int(3600),
+//							MaxAllowedExpiry: pulumi.Int(86400),
+//						},
+//					},
+//					GoogleWorkspace: &auth0.ConnectionProfileProvisioningGoogleWorkspaceArgs{
+//						SyncUsers: pulumi.Bool(true),
+//					},
+//				},
+//				DomainAliasesConfig: &auth0.ConnectionProfileDomainAliasesConfigArgs{
+//					DomainVerification: pulumi.String("optional"),
+//				},
+//				StrategyOverrides: &auth0.ConnectionProfileStrategyOverridesArgs{
+//					Okta: &auth0.ConnectionProfileStrategyOverridesOktaArgs{
+//						Provisioning: &auth0.ConnectionProfileStrategyOverridesOktaProvisioningArgs{
+//							Scim: &auth0.ConnectionProfileStrategyOverridesOktaProvisioningScimArgs{
+//								Tokens: &auth0.ConnectionProfileStrategyOverridesOktaProvisioningScimTokensArgs{
+//									Scopes: pulumi.StringArray{
+//										pulumi.String("get:users"),
+//										pulumi.String("post:users"),
+//									},
+//								},
+//							},
+//						},
+//					},
+//				},
 //				CrossAppAccessResourceApp: &auth0.ConnectionProfileCrossAppAccessResourceAppArgs{
 //					Status: &auth0.ConnectionProfileCrossAppAccessResourceAppStatusArgs{
 //						DefaultValue: pulumi.String("enabled"),
@@ -46,6 +81,7 @@ import (
 //				EnabledFeatures: pulumi.StringArray{
 //					pulumi.String("scim"),
 //					pulumi.String("universal_logout"),
+//					pulumi.String("directory_sync"),
 //				},
 //			})
 //			if err != nil {
@@ -75,12 +111,16 @@ type ConnectionProfile struct {
 	ConnectionNamePrefixTemplate pulumi.StringPtrOutput `pulumi:"connectionNamePrefixTemplate"`
 	// Configures the connection profile as a Cross-App Access (XAA) resource application, controlling whether organization admins may enable XAA on their identity providers. Requires the `myOrgsCrossAppAccessResourceApp` tenant flag to be enabled (EA only). Note: this is distinct from, and unrelated to, `crossAppAccessResourceApp` on `Connection`, which uses a flat `status` string rather than this nested `status` block.
 	CrossAppAccessResourceApp ConnectionProfileCrossAppAccessResourceAppPtrOutput `pulumi:"crossAppAccessResourceApp"`
-	// List of enabled features for the connection profile.
+	// The domain aliases settings of the connection profile. (EA only)
+	DomainAliasesConfig ConnectionProfileDomainAliasesConfigPtrOutput `pulumi:"domainAliasesConfig"`
+	// List of enabled features for the connection profile. Possible values: `scim`, `universalLogout`, `directorySync`.
 	EnabledFeatures pulumi.StringArrayOutput `pulumi:"enabledFeatures"`
 	// Name of the connection profile.
 	Name pulumi.StringOutput `pulumi:"name"`
 	// Organization associated with the connection profile.
 	Organization ConnectionProfileOrganizationOutput `pulumi:"organization"`
+	// The provisioning settings of the connection profile. Removing it from the configuration keeps the current value. An empty block is sent as an empty object.
+	Provisioning ConnectionProfileProvisioningOutput `pulumi:"provisioning"`
 	// Strategy overrides for the connection profile.
 	StrategyOverrides ConnectionProfileStrategyOverridesOutput `pulumi:"strategyOverrides"`
 }
@@ -121,12 +161,16 @@ type connectionProfileState struct {
 	ConnectionNamePrefixTemplate *string `pulumi:"connectionNamePrefixTemplate"`
 	// Configures the connection profile as a Cross-App Access (XAA) resource application, controlling whether organization admins may enable XAA on their identity providers. Requires the `myOrgsCrossAppAccessResourceApp` tenant flag to be enabled (EA only). Note: this is distinct from, and unrelated to, `crossAppAccessResourceApp` on `Connection`, which uses a flat `status` string rather than this nested `status` block.
 	CrossAppAccessResourceApp *ConnectionProfileCrossAppAccessResourceApp `pulumi:"crossAppAccessResourceApp"`
-	// List of enabled features for the connection profile.
+	// The domain aliases settings of the connection profile. (EA only)
+	DomainAliasesConfig *ConnectionProfileDomainAliasesConfig `pulumi:"domainAliasesConfig"`
+	// List of enabled features for the connection profile. Possible values: `scim`, `universalLogout`, `directorySync`.
 	EnabledFeatures []string `pulumi:"enabledFeatures"`
 	// Name of the connection profile.
 	Name *string `pulumi:"name"`
 	// Organization associated with the connection profile.
 	Organization *ConnectionProfileOrganization `pulumi:"organization"`
+	// The provisioning settings of the connection profile. Removing it from the configuration keeps the current value. An empty block is sent as an empty object.
+	Provisioning *ConnectionProfileProvisioning `pulumi:"provisioning"`
 	// Strategy overrides for the connection profile.
 	StrategyOverrides *ConnectionProfileStrategyOverrides `pulumi:"strategyOverrides"`
 }
@@ -138,12 +182,16 @@ type ConnectionProfileState struct {
 	ConnectionNamePrefixTemplate pulumi.StringPtrInput
 	// Configures the connection profile as a Cross-App Access (XAA) resource application, controlling whether organization admins may enable XAA on their identity providers. Requires the `myOrgsCrossAppAccessResourceApp` tenant flag to be enabled (EA only). Note: this is distinct from, and unrelated to, `crossAppAccessResourceApp` on `Connection`, which uses a flat `status` string rather than this nested `status` block.
 	CrossAppAccessResourceApp ConnectionProfileCrossAppAccessResourceAppPtrInput
-	// List of enabled features for the connection profile.
+	// The domain aliases settings of the connection profile. (EA only)
+	DomainAliasesConfig ConnectionProfileDomainAliasesConfigPtrInput
+	// List of enabled features for the connection profile. Possible values: `scim`, `universalLogout`, `directorySync`.
 	EnabledFeatures pulumi.StringArrayInput
 	// Name of the connection profile.
 	Name pulumi.StringPtrInput
 	// Organization associated with the connection profile.
 	Organization ConnectionProfileOrganizationPtrInput
+	// The provisioning settings of the connection profile. Removing it from the configuration keeps the current value. An empty block is sent as an empty object.
+	Provisioning ConnectionProfileProvisioningPtrInput
 	// Strategy overrides for the connection profile.
 	StrategyOverrides ConnectionProfileStrategyOverridesPtrInput
 }
@@ -165,12 +213,16 @@ type connectionProfileArgs struct {
 	ConnectionNamePrefixTemplate *string `pulumi:"connectionNamePrefixTemplate"`
 	// Configures the connection profile as a Cross-App Access (XAA) resource application, controlling whether organization admins may enable XAA on their identity providers. Requires the `myOrgsCrossAppAccessResourceApp` tenant flag to be enabled (EA only). Note: this is distinct from, and unrelated to, `crossAppAccessResourceApp` on `Connection`, which uses a flat `status` string rather than this nested `status` block.
 	CrossAppAccessResourceApp *ConnectionProfileCrossAppAccessResourceApp `pulumi:"crossAppAccessResourceApp"`
-	// List of enabled features for the connection profile.
+	// The domain aliases settings of the connection profile. (EA only)
+	DomainAliasesConfig *ConnectionProfileDomainAliasesConfig `pulumi:"domainAliasesConfig"`
+	// List of enabled features for the connection profile. Possible values: `scim`, `universalLogout`, `directorySync`.
 	EnabledFeatures []string `pulumi:"enabledFeatures"`
 	// Name of the connection profile.
 	Name *string `pulumi:"name"`
 	// Organization associated with the connection profile.
 	Organization *ConnectionProfileOrganization `pulumi:"organization"`
+	// The provisioning settings of the connection profile. Removing it from the configuration keeps the current value. An empty block is sent as an empty object.
+	Provisioning *ConnectionProfileProvisioning `pulumi:"provisioning"`
 	// Strategy overrides for the connection profile.
 	StrategyOverrides *ConnectionProfileStrategyOverrides `pulumi:"strategyOverrides"`
 }
@@ -183,12 +235,16 @@ type ConnectionProfileArgs struct {
 	ConnectionNamePrefixTemplate pulumi.StringPtrInput
 	// Configures the connection profile as a Cross-App Access (XAA) resource application, controlling whether organization admins may enable XAA on their identity providers. Requires the `myOrgsCrossAppAccessResourceApp` tenant flag to be enabled (EA only). Note: this is distinct from, and unrelated to, `crossAppAccessResourceApp` on `Connection`, which uses a flat `status` string rather than this nested `status` block.
 	CrossAppAccessResourceApp ConnectionProfileCrossAppAccessResourceAppPtrInput
-	// List of enabled features for the connection profile.
+	// The domain aliases settings of the connection profile. (EA only)
+	DomainAliasesConfig ConnectionProfileDomainAliasesConfigPtrInput
+	// List of enabled features for the connection profile. Possible values: `scim`, `universalLogout`, `directorySync`.
 	EnabledFeatures pulumi.StringArrayInput
 	// Name of the connection profile.
 	Name pulumi.StringPtrInput
 	// Organization associated with the connection profile.
 	Organization ConnectionProfileOrganizationPtrInput
+	// The provisioning settings of the connection profile. Removing it from the configuration keeps the current value. An empty block is sent as an empty object.
+	Provisioning ConnectionProfileProvisioningPtrInput
 	// Strategy overrides for the connection profile.
 	StrategyOverrides ConnectionProfileStrategyOverridesPtrInput
 }
@@ -297,7 +353,12 @@ func (o ConnectionProfileOutput) CrossAppAccessResourceApp() ConnectionProfileCr
 	}).(ConnectionProfileCrossAppAccessResourceAppPtrOutput)
 }
 
-// List of enabled features for the connection profile.
+// The domain aliases settings of the connection profile. (EA only)
+func (o ConnectionProfileOutput) DomainAliasesConfig() ConnectionProfileDomainAliasesConfigPtrOutput {
+	return o.ApplyT(func(v *ConnectionProfile) ConnectionProfileDomainAliasesConfigPtrOutput { return v.DomainAliasesConfig }).(ConnectionProfileDomainAliasesConfigPtrOutput)
+}
+
+// List of enabled features for the connection profile. Possible values: `scim`, `universalLogout`, `directorySync`.
 func (o ConnectionProfileOutput) EnabledFeatures() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v *ConnectionProfile) pulumi.StringArrayOutput { return v.EnabledFeatures }).(pulumi.StringArrayOutput)
 }
@@ -310,6 +371,11 @@ func (o ConnectionProfileOutput) Name() pulumi.StringOutput {
 // Organization associated with the connection profile.
 func (o ConnectionProfileOutput) Organization() ConnectionProfileOrganizationOutput {
 	return o.ApplyT(func(v *ConnectionProfile) ConnectionProfileOrganizationOutput { return v.Organization }).(ConnectionProfileOrganizationOutput)
+}
+
+// The provisioning settings of the connection profile. Removing it from the configuration keeps the current value. An empty block is sent as an empty object.
+func (o ConnectionProfileOutput) Provisioning() ConnectionProfileProvisioningOutput {
+	return o.ApplyT(func(v *ConnectionProfile) ConnectionProfileProvisioningOutput { return v.Provisioning }).(ConnectionProfileProvisioningOutput)
 }
 
 // Strategy overrides for the connection profile.

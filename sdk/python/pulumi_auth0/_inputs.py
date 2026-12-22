@@ -409,42 +409,116 @@ __all__ = [
     'ConnectionProfileCrossAppAccessResourceAppArgsDict',
     'ConnectionProfileCrossAppAccessResourceAppStatusArgs',
     'ConnectionProfileCrossAppAccessResourceAppStatusArgsDict',
+    'ConnectionProfileDomainAliasesConfigArgs',
+    'ConnectionProfileDomainAliasesConfigArgsDict',
     'ConnectionProfileOrganizationArgs',
     'ConnectionProfileOrganizationArgsDict',
+    'ConnectionProfileProvisioningArgs',
+    'ConnectionProfileProvisioningArgsDict',
+    'ConnectionProfileProvisioningGoogleWorkspaceArgs',
+    'ConnectionProfileProvisioningGoogleWorkspaceArgsDict',
+    'ConnectionProfileProvisioningScimArgs',
+    'ConnectionProfileProvisioningScimArgsDict',
+    'ConnectionProfileProvisioningScimTokensArgs',
+    'ConnectionProfileProvisioningScimTokensArgsDict',
     'ConnectionProfileStrategyOverridesArgs',
     'ConnectionProfileStrategyOverridesArgsDict',
     'ConnectionProfileStrategyOverridesAdArgs',
     'ConnectionProfileStrategyOverridesAdArgsDict',
     'ConnectionProfileStrategyOverridesAdConnectionConfigArgs',
     'ConnectionProfileStrategyOverridesAdConnectionConfigArgsDict',
+    'ConnectionProfileStrategyOverridesAdProvisioningArgs',
+    'ConnectionProfileStrategyOverridesAdProvisioningArgsDict',
+    'ConnectionProfileStrategyOverridesAdProvisioningGoogleWorkspaceArgs',
+    'ConnectionProfileStrategyOverridesAdProvisioningGoogleWorkspaceArgsDict',
+    'ConnectionProfileStrategyOverridesAdProvisioningScimArgs',
+    'ConnectionProfileStrategyOverridesAdProvisioningScimArgsDict',
+    'ConnectionProfileStrategyOverridesAdProvisioningScimTokensArgs',
+    'ConnectionProfileStrategyOverridesAdProvisioningScimTokensArgsDict',
     'ConnectionProfileStrategyOverridesAdfsArgs',
     'ConnectionProfileStrategyOverridesAdfsArgsDict',
     'ConnectionProfileStrategyOverridesAdfsConnectionConfigArgs',
     'ConnectionProfileStrategyOverridesAdfsConnectionConfigArgsDict',
+    'ConnectionProfileStrategyOverridesAdfsProvisioningArgs',
+    'ConnectionProfileStrategyOverridesAdfsProvisioningArgsDict',
+    'ConnectionProfileStrategyOverridesAdfsProvisioningGoogleWorkspaceArgs',
+    'ConnectionProfileStrategyOverridesAdfsProvisioningGoogleWorkspaceArgsDict',
+    'ConnectionProfileStrategyOverridesAdfsProvisioningScimArgs',
+    'ConnectionProfileStrategyOverridesAdfsProvisioningScimArgsDict',
+    'ConnectionProfileStrategyOverridesAdfsProvisioningScimTokensArgs',
+    'ConnectionProfileStrategyOverridesAdfsProvisioningScimTokensArgsDict',
     'ConnectionProfileStrategyOverridesGoogleAppsArgs',
     'ConnectionProfileStrategyOverridesGoogleAppsArgsDict',
     'ConnectionProfileStrategyOverridesGoogleAppsConnectionConfigArgs',
     'ConnectionProfileStrategyOverridesGoogleAppsConnectionConfigArgsDict',
+    'ConnectionProfileStrategyOverridesGoogleAppsProvisioningArgs',
+    'ConnectionProfileStrategyOverridesGoogleAppsProvisioningArgsDict',
+    'ConnectionProfileStrategyOverridesGoogleAppsProvisioningGoogleWorkspaceArgs',
+    'ConnectionProfileStrategyOverridesGoogleAppsProvisioningGoogleWorkspaceArgsDict',
+    'ConnectionProfileStrategyOverridesGoogleAppsProvisioningScimArgs',
+    'ConnectionProfileStrategyOverridesGoogleAppsProvisioningScimArgsDict',
+    'ConnectionProfileStrategyOverridesGoogleAppsProvisioningScimTokensArgs',
+    'ConnectionProfileStrategyOverridesGoogleAppsProvisioningScimTokensArgsDict',
     'ConnectionProfileStrategyOverridesOidcArgs',
     'ConnectionProfileStrategyOverridesOidcArgsDict',
     'ConnectionProfileStrategyOverridesOidcConnectionConfigArgs',
     'ConnectionProfileStrategyOverridesOidcConnectionConfigArgsDict',
+    'ConnectionProfileStrategyOverridesOidcProvisioningArgs',
+    'ConnectionProfileStrategyOverridesOidcProvisioningArgsDict',
+    'ConnectionProfileStrategyOverridesOidcProvisioningGoogleWorkspaceArgs',
+    'ConnectionProfileStrategyOverridesOidcProvisioningGoogleWorkspaceArgsDict',
+    'ConnectionProfileStrategyOverridesOidcProvisioningScimArgs',
+    'ConnectionProfileStrategyOverridesOidcProvisioningScimArgsDict',
+    'ConnectionProfileStrategyOverridesOidcProvisioningScimTokensArgs',
+    'ConnectionProfileStrategyOverridesOidcProvisioningScimTokensArgsDict',
     'ConnectionProfileStrategyOverridesOktaArgs',
     'ConnectionProfileStrategyOverridesOktaArgsDict',
     'ConnectionProfileStrategyOverridesOktaConnectionConfigArgs',
     'ConnectionProfileStrategyOverridesOktaConnectionConfigArgsDict',
+    'ConnectionProfileStrategyOverridesOktaProvisioningArgs',
+    'ConnectionProfileStrategyOverridesOktaProvisioningArgsDict',
+    'ConnectionProfileStrategyOverridesOktaProvisioningGoogleWorkspaceArgs',
+    'ConnectionProfileStrategyOverridesOktaProvisioningGoogleWorkspaceArgsDict',
+    'ConnectionProfileStrategyOverridesOktaProvisioningScimArgs',
+    'ConnectionProfileStrategyOverridesOktaProvisioningScimArgsDict',
+    'ConnectionProfileStrategyOverridesOktaProvisioningScimTokensArgs',
+    'ConnectionProfileStrategyOverridesOktaProvisioningScimTokensArgsDict',
     'ConnectionProfileStrategyOverridesPingfederateArgs',
     'ConnectionProfileStrategyOverridesPingfederateArgsDict',
     'ConnectionProfileStrategyOverridesPingfederateConnectionConfigArgs',
     'ConnectionProfileStrategyOverridesPingfederateConnectionConfigArgsDict',
+    'ConnectionProfileStrategyOverridesPingfederateProvisioningArgs',
+    'ConnectionProfileStrategyOverridesPingfederateProvisioningArgsDict',
+    'ConnectionProfileStrategyOverridesPingfederateProvisioningGoogleWorkspaceArgs',
+    'ConnectionProfileStrategyOverridesPingfederateProvisioningGoogleWorkspaceArgsDict',
+    'ConnectionProfileStrategyOverridesPingfederateProvisioningScimArgs',
+    'ConnectionProfileStrategyOverridesPingfederateProvisioningScimArgsDict',
+    'ConnectionProfileStrategyOverridesPingfederateProvisioningScimTokensArgs',
+    'ConnectionProfileStrategyOverridesPingfederateProvisioningScimTokensArgsDict',
     'ConnectionProfileStrategyOverridesSamlpArgs',
     'ConnectionProfileStrategyOverridesSamlpArgsDict',
     'ConnectionProfileStrategyOverridesSamlpConnectionConfigArgs',
     'ConnectionProfileStrategyOverridesSamlpConnectionConfigArgsDict',
+    'ConnectionProfileStrategyOverridesSamlpProvisioningArgs',
+    'ConnectionProfileStrategyOverridesSamlpProvisioningArgsDict',
+    'ConnectionProfileStrategyOverridesSamlpProvisioningGoogleWorkspaceArgs',
+    'ConnectionProfileStrategyOverridesSamlpProvisioningGoogleWorkspaceArgsDict',
+    'ConnectionProfileStrategyOverridesSamlpProvisioningScimArgs',
+    'ConnectionProfileStrategyOverridesSamlpProvisioningScimArgsDict',
+    'ConnectionProfileStrategyOverridesSamlpProvisioningScimTokensArgs',
+    'ConnectionProfileStrategyOverridesSamlpProvisioningScimTokensArgsDict',
     'ConnectionProfileStrategyOverridesWaadArgs',
     'ConnectionProfileStrategyOverridesWaadArgsDict',
     'ConnectionProfileStrategyOverridesWaadConnectionConfigArgs',
     'ConnectionProfileStrategyOverridesWaadConnectionConfigArgsDict',
+    'ConnectionProfileStrategyOverridesWaadProvisioningArgs',
+    'ConnectionProfileStrategyOverridesWaadProvisioningArgsDict',
+    'ConnectionProfileStrategyOverridesWaadProvisioningGoogleWorkspaceArgs',
+    'ConnectionProfileStrategyOverridesWaadProvisioningGoogleWorkspaceArgsDict',
+    'ConnectionProfileStrategyOverridesWaadProvisioningScimArgs',
+    'ConnectionProfileStrategyOverridesWaadProvisioningScimArgsDict',
+    'ConnectionProfileStrategyOverridesWaadProvisioningScimTokensArgs',
+    'ConnectionProfileStrategyOverridesWaadProvisioningScimTokensArgsDict',
     'ConnectionScimConfigurationMappingArgs',
     'ConnectionScimConfigurationMappingArgsDict',
     'CustomDomainCertificateArgs',
@@ -567,6 +641,16 @@ __all__ = [
     'LogStreamPiiConfigArgsDict',
     'LogStreamSinkArgs',
     'LogStreamSinkArgsDict',
+    'MetricStreamDestinationArgs',
+    'MetricStreamDestinationArgsDict',
+    'MetricStreamDestinationCloudwatchConfigurationArgs',
+    'MetricStreamDestinationCloudwatchConfigurationArgsDict',
+    'MetricStreamDestinationDatadogConfigurationArgs',
+    'MetricStreamDestinationDatadogConfigurationArgsDict',
+    'MetricStreamDestinationOtlpConfigurationArgs',
+    'MetricStreamDestinationOtlpConfigurationArgsDict',
+    'MetricStreamSubscriptionArgs',
+    'MetricStreamSubscriptionArgsDict',
     'NetworkAclRuleArgs',
     'NetworkAclRuleArgsDict',
     'NetworkAclRuleActionArgs',
@@ -591,6 +675,10 @@ __all__ = [
     'OrganizationConnectionsEnabledConnectionArgsDict',
     'OrganizationDiscoveryDomainsDiscoveryDomainArgs',
     'OrganizationDiscoveryDomainsDiscoveryDomainArgsDict',
+    'OrganizationTemplateThirdPartyClientAccessArgs',
+    'OrganizationTemplateThirdPartyClientAccessArgsDict',
+    'OrganizationTemplateUseForOrganizationDiscoveryArgs',
+    'OrganizationTemplateUseForOrganizationDiscoveryArgsDict',
     'OrganizationTokenQuotaArgs',
     'OrganizationTokenQuotaArgsDict',
     'OrganizationTokenQuotaClientCredentialsArgs',
@@ -16167,6 +16255,34 @@ class ConnectionProfileCrossAppAccessResourceAppStatusArgs:
         pulumi.set(self, "allowed_values", value)
 
 
+class ConnectionProfileDomainAliasesConfigArgsDict(TypedDict):
+    domain_verification: pulumi.Input[_builtins.str]
+    """
+    How the domains of the aliases are verified. Possible values: `none`, `optional`, `required`.
+    """
+
+@pulumi.input_type
+class ConnectionProfileDomainAliasesConfigArgs:
+    def __init__(__self__, *,
+                 domain_verification: pulumi.Input[_builtins.str]):
+        """
+        :param pulumi.Input[_builtins.str] domain_verification: How the domains of the aliases are verified. Possible values: `none`, `optional`, `required`.
+        """
+        pulumi.set(__self__, "domain_verification", domain_verification)
+
+    @_builtins.property
+    @pulumi.getter(name="domainVerification")
+    def domain_verification(self) -> pulumi.Input[_builtins.str]:
+        """
+        How the domains of the aliases are verified. Possible values: `none`, `optional`, `required`.
+        """
+        return pulumi.get(self, "domain_verification")
+
+    @domain_verification.setter
+    def domain_verification(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "domain_verification", value)
+
+
 class ConnectionProfileOrganizationArgsDict(TypedDict):
     assign_membership_on_login: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
@@ -16214,6 +16330,179 @@ class ConnectionProfileOrganizationArgs:
     @show_as_button.setter
     def show_as_button(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "show_as_button", value)
+
+
+class ConnectionProfileProvisioningArgsDict(TypedDict):
+    google_workspace: NotRequired[pulumi.Input[Optional['ConnectionProfileProvisioningGoogleWorkspaceArgsDict']]]
+    """
+    The Google Workspace provisioning settings.
+    """
+    scim: NotRequired[pulumi.Input[Optional['ConnectionProfileProvisioningScimArgsDict']]]
+    """
+    The SCIM provisioning settings.
+    """
+
+@pulumi.input_type
+class ConnectionProfileProvisioningArgs:
+    def __init__(__self__, *,
+                 google_workspace: pulumi.Input[Optional['ConnectionProfileProvisioningGoogleWorkspaceArgs']] = None,
+                 scim: pulumi.Input[Optional['ConnectionProfileProvisioningScimArgs']] = None):
+        """
+        :param pulumi.Input['ConnectionProfileProvisioningGoogleWorkspaceArgs'] google_workspace: The Google Workspace provisioning settings.
+        :param pulumi.Input['ConnectionProfileProvisioningScimArgs'] scim: The SCIM provisioning settings.
+        """
+        if google_workspace is not None:
+            pulumi.set(__self__, "google_workspace", google_workspace)
+        if scim is not None:
+            pulumi.set(__self__, "scim", scim)
+
+    @_builtins.property
+    @pulumi.getter(name="googleWorkspace")
+    def google_workspace(self) -> pulumi.Input[Optional['ConnectionProfileProvisioningGoogleWorkspaceArgs']]:
+        """
+        The Google Workspace provisioning settings.
+        """
+        return pulumi.get(self, "google_workspace")
+
+    @google_workspace.setter
+    def google_workspace(self, value: pulumi.Input[Optional['ConnectionProfileProvisioningGoogleWorkspaceArgs']]):
+        pulumi.set(self, "google_workspace", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def scim(self) -> pulumi.Input[Optional['ConnectionProfileProvisioningScimArgs']]:
+        """
+        The SCIM provisioning settings.
+        """
+        return pulumi.get(self, "scim")
+
+    @scim.setter
+    def scim(self, value: pulumi.Input[Optional['ConnectionProfileProvisioningScimArgs']]):
+        pulumi.set(self, "scim", value)
+
+
+class ConnectionProfileProvisioningGoogleWorkspaceArgsDict(TypedDict):
+    sync_users: pulumi.Input[_builtins.bool]
+    """
+    Whether to sync the users of Google Workspace.
+    """
+
+@pulumi.input_type
+class ConnectionProfileProvisioningGoogleWorkspaceArgs:
+    def __init__(__self__, *,
+                 sync_users: pulumi.Input[_builtins.bool]):
+        """
+        :param pulumi.Input[_builtins.bool] sync_users: Whether to sync the users of Google Workspace.
+        """
+        pulumi.set(__self__, "sync_users", sync_users)
+
+    @_builtins.property
+    @pulumi.getter(name="syncUsers")
+    def sync_users(self) -> pulumi.Input[_builtins.bool]:
+        """
+        Whether to sync the users of Google Workspace.
+        """
+        return pulumi.get(self, "sync_users")
+
+    @sync_users.setter
+    def sync_users(self, value: pulumi.Input[_builtins.bool]):
+        pulumi.set(self, "sync_users", value)
+
+
+class ConnectionProfileProvisioningScimArgsDict(TypedDict):
+    tokens: pulumi.Input['ConnectionProfileProvisioningScimTokensArgsDict']
+    """
+    The settings of the SCIM tokens.
+    """
+
+@pulumi.input_type
+class ConnectionProfileProvisioningScimArgs:
+    def __init__(__self__, *,
+                 tokens: pulumi.Input['ConnectionProfileProvisioningScimTokensArgs']):
+        """
+        :param pulumi.Input['ConnectionProfileProvisioningScimTokensArgs'] tokens: The settings of the SCIM tokens.
+        """
+        pulumi.set(__self__, "tokens", tokens)
+
+    @_builtins.property
+    @pulumi.getter
+    def tokens(self) -> pulumi.Input['ConnectionProfileProvisioningScimTokensArgs']:
+        """
+        The settings of the SCIM tokens.
+        """
+        return pulumi.get(self, "tokens")
+
+    @tokens.setter
+    def tokens(self, value: pulumi.Input['ConnectionProfileProvisioningScimTokensArgs']):
+        pulumi.set(self, "tokens", value)
+
+
+class ConnectionProfileProvisioningScimTokensArgsDict(TypedDict):
+    scopes: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]
+    """
+    The scopes that the SCIM tokens get. Possible values: `get:users`, `post:users`, `patch:users`, `delete:users`, `put:users`.
+    """
+    default_expiry: NotRequired[pulumi.Input[Optional[_builtins.int]]]
+    """
+    The default expiry of the SCIM tokens, in seconds. The minimum is 900.
+    """
+    max_allowed_expiry: NotRequired[pulumi.Input[Optional[_builtins.int]]]
+    """
+    The maximum expiry of the SCIM tokens, in seconds. The minimum is 900.
+    """
+
+@pulumi.input_type
+class ConnectionProfileProvisioningScimTokensArgs:
+    def __init__(__self__, *,
+                 scopes: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]],
+                 default_expiry: pulumi.Input[Optional[_builtins.int]] = None,
+                 max_allowed_expiry: pulumi.Input[Optional[_builtins.int]] = None):
+        """
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] scopes: The scopes that the SCIM tokens get. Possible values: `get:users`, `post:users`, `patch:users`, `delete:users`, `put:users`.
+        :param pulumi.Input[_builtins.int] default_expiry: The default expiry of the SCIM tokens, in seconds. The minimum is 900.
+        :param pulumi.Input[_builtins.int] max_allowed_expiry: The maximum expiry of the SCIM tokens, in seconds. The minimum is 900.
+        """
+        pulumi.set(__self__, "scopes", scopes)
+        if default_expiry is not None:
+            pulumi.set(__self__, "default_expiry", default_expiry)
+        if max_allowed_expiry is not None:
+            pulumi.set(__self__, "max_allowed_expiry", max_allowed_expiry)
+
+    @_builtins.property
+    @pulumi.getter
+    def scopes(self) -> pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]:
+        """
+        The scopes that the SCIM tokens get. Possible values: `get:users`, `post:users`, `patch:users`, `delete:users`, `put:users`.
+        """
+        return pulumi.get(self, "scopes")
+
+    @scopes.setter
+    def scopes(self, value: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
+        pulumi.set(self, "scopes", value)
+
+    @_builtins.property
+    @pulumi.getter(name="defaultExpiry")
+    def default_expiry(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        The default expiry of the SCIM tokens, in seconds. The minimum is 900.
+        """
+        return pulumi.get(self, "default_expiry")
+
+    @default_expiry.setter
+    def default_expiry(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "default_expiry", value)
+
+    @_builtins.property
+    @pulumi.getter(name="maxAllowedExpiry")
+    def max_allowed_expiry(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        The maximum expiry of the SCIM tokens, in seconds. The minimum is 900.
+        """
+        return pulumi.get(self, "max_allowed_expiry")
+
+    @max_allowed_expiry.setter
+    def max_allowed_expiry(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "max_allowed_expiry", value)
 
 
 class ConnectionProfileStrategyOverridesArgsDict(TypedDict):
@@ -16392,22 +16681,30 @@ class ConnectionProfileStrategyOverridesAdArgsDict(TypedDict):
     """
     enabled_features: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
     """
-    Enabled features for the strategy override.
+    Enabled features for the strategy override. Possible values: `scim`, `universal_logout`, `directory_sync`.
+    """
+    provisioning: NotRequired[pulumi.Input[Optional['ConnectionProfileStrategyOverridesAdProvisioningArgsDict']]]
+    """
+    The provisioning settings for the strategy override. An empty block is sent as an empty object.
     """
 
 @pulumi.input_type
 class ConnectionProfileStrategyOverridesAdArgs:
     def __init__(__self__, *,
                  connection_config: pulumi.Input[Optional['ConnectionProfileStrategyOverridesAdConnectionConfigArgs']] = None,
-                 enabled_features: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None):
+                 enabled_features: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 provisioning: pulumi.Input[Optional['ConnectionProfileStrategyOverridesAdProvisioningArgs']] = None):
         """
         :param pulumi.Input['ConnectionProfileStrategyOverridesAdConnectionConfigArgs'] connection_config: Connection config for the strategy override.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] enabled_features: Enabled features for the strategy override.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] enabled_features: Enabled features for the strategy override. Possible values: `scim`, `universal_logout`, `directory_sync`.
+        :param pulumi.Input['ConnectionProfileStrategyOverridesAdProvisioningArgs'] provisioning: The provisioning settings for the strategy override. An empty block is sent as an empty object.
         """
         if connection_config is not None:
             pulumi.set(__self__, "connection_config", connection_config)
         if enabled_features is not None:
             pulumi.set(__self__, "enabled_features", enabled_features)
+        if provisioning is not None:
+            pulumi.set(__self__, "provisioning", provisioning)
 
     @_builtins.property
     @pulumi.getter(name="connectionConfig")
@@ -16425,13 +16722,25 @@ class ConnectionProfileStrategyOverridesAdArgs:
     @pulumi.getter(name="enabledFeatures")
     def enabled_features(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
-        Enabled features for the strategy override.
+        Enabled features for the strategy override. Possible values: `scim`, `universal_logout`, `directory_sync`.
         """
         return pulumi.get(self, "enabled_features")
 
     @enabled_features.setter
     def enabled_features(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "enabled_features", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def provisioning(self) -> pulumi.Input[Optional['ConnectionProfileStrategyOverridesAdProvisioningArgs']]:
+        """
+        The provisioning settings for the strategy override. An empty block is sent as an empty object.
+        """
+        return pulumi.get(self, "provisioning")
+
+    @provisioning.setter
+    def provisioning(self, value: pulumi.Input[Optional['ConnectionProfileStrategyOverridesAdProvisioningArgs']]):
+        pulumi.set(self, "provisioning", value)
 
 
 class ConnectionProfileStrategyOverridesAdConnectionConfigArgsDict(TypedDict):
@@ -16443,6 +16752,179 @@ class ConnectionProfileStrategyOverridesAdConnectionConfigArgs:
         pass
 
 
+class ConnectionProfileStrategyOverridesAdProvisioningArgsDict(TypedDict):
+    google_workspace: NotRequired[pulumi.Input[Optional['ConnectionProfileStrategyOverridesAdProvisioningGoogleWorkspaceArgsDict']]]
+    """
+    The Google Workspace provisioning settings.
+    """
+    scim: NotRequired[pulumi.Input[Optional['ConnectionProfileStrategyOverridesAdProvisioningScimArgsDict']]]
+    """
+    The SCIM provisioning settings.
+    """
+
+@pulumi.input_type
+class ConnectionProfileStrategyOverridesAdProvisioningArgs:
+    def __init__(__self__, *,
+                 google_workspace: pulumi.Input[Optional['ConnectionProfileStrategyOverridesAdProvisioningGoogleWorkspaceArgs']] = None,
+                 scim: pulumi.Input[Optional['ConnectionProfileStrategyOverridesAdProvisioningScimArgs']] = None):
+        """
+        :param pulumi.Input['ConnectionProfileStrategyOverridesAdProvisioningGoogleWorkspaceArgs'] google_workspace: The Google Workspace provisioning settings.
+        :param pulumi.Input['ConnectionProfileStrategyOverridesAdProvisioningScimArgs'] scim: The SCIM provisioning settings.
+        """
+        if google_workspace is not None:
+            pulumi.set(__self__, "google_workspace", google_workspace)
+        if scim is not None:
+            pulumi.set(__self__, "scim", scim)
+
+    @_builtins.property
+    @pulumi.getter(name="googleWorkspace")
+    def google_workspace(self) -> pulumi.Input[Optional['ConnectionProfileStrategyOverridesAdProvisioningGoogleWorkspaceArgs']]:
+        """
+        The Google Workspace provisioning settings.
+        """
+        return pulumi.get(self, "google_workspace")
+
+    @google_workspace.setter
+    def google_workspace(self, value: pulumi.Input[Optional['ConnectionProfileStrategyOverridesAdProvisioningGoogleWorkspaceArgs']]):
+        pulumi.set(self, "google_workspace", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def scim(self) -> pulumi.Input[Optional['ConnectionProfileStrategyOverridesAdProvisioningScimArgs']]:
+        """
+        The SCIM provisioning settings.
+        """
+        return pulumi.get(self, "scim")
+
+    @scim.setter
+    def scim(self, value: pulumi.Input[Optional['ConnectionProfileStrategyOverridesAdProvisioningScimArgs']]):
+        pulumi.set(self, "scim", value)
+
+
+class ConnectionProfileStrategyOverridesAdProvisioningGoogleWorkspaceArgsDict(TypedDict):
+    sync_users: pulumi.Input[_builtins.bool]
+    """
+    Whether to sync the users of Google Workspace.
+    """
+
+@pulumi.input_type
+class ConnectionProfileStrategyOverridesAdProvisioningGoogleWorkspaceArgs:
+    def __init__(__self__, *,
+                 sync_users: pulumi.Input[_builtins.bool]):
+        """
+        :param pulumi.Input[_builtins.bool] sync_users: Whether to sync the users of Google Workspace.
+        """
+        pulumi.set(__self__, "sync_users", sync_users)
+
+    @_builtins.property
+    @pulumi.getter(name="syncUsers")
+    def sync_users(self) -> pulumi.Input[_builtins.bool]:
+        """
+        Whether to sync the users of Google Workspace.
+        """
+        return pulumi.get(self, "sync_users")
+
+    @sync_users.setter
+    def sync_users(self, value: pulumi.Input[_builtins.bool]):
+        pulumi.set(self, "sync_users", value)
+
+
+class ConnectionProfileStrategyOverridesAdProvisioningScimArgsDict(TypedDict):
+    tokens: pulumi.Input['ConnectionProfileStrategyOverridesAdProvisioningScimTokensArgsDict']
+    """
+    The settings of the SCIM tokens.
+    """
+
+@pulumi.input_type
+class ConnectionProfileStrategyOverridesAdProvisioningScimArgs:
+    def __init__(__self__, *,
+                 tokens: pulumi.Input['ConnectionProfileStrategyOverridesAdProvisioningScimTokensArgs']):
+        """
+        :param pulumi.Input['ConnectionProfileStrategyOverridesAdProvisioningScimTokensArgs'] tokens: The settings of the SCIM tokens.
+        """
+        pulumi.set(__self__, "tokens", tokens)
+
+    @_builtins.property
+    @pulumi.getter
+    def tokens(self) -> pulumi.Input['ConnectionProfileStrategyOverridesAdProvisioningScimTokensArgs']:
+        """
+        The settings of the SCIM tokens.
+        """
+        return pulumi.get(self, "tokens")
+
+    @tokens.setter
+    def tokens(self, value: pulumi.Input['ConnectionProfileStrategyOverridesAdProvisioningScimTokensArgs']):
+        pulumi.set(self, "tokens", value)
+
+
+class ConnectionProfileStrategyOverridesAdProvisioningScimTokensArgsDict(TypedDict):
+    scopes: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]
+    """
+    The scopes that the SCIM tokens get. Possible values: `get:users`, `post:users`, `patch:users`, `delete:users`, `put:users`.
+    """
+    default_expiry: NotRequired[pulumi.Input[Optional[_builtins.int]]]
+    """
+    The default expiry of the SCIM tokens, in seconds. The minimum is 900.
+    """
+    max_allowed_expiry: NotRequired[pulumi.Input[Optional[_builtins.int]]]
+    """
+    The maximum expiry of the SCIM tokens, in seconds. The minimum is 900.
+    """
+
+@pulumi.input_type
+class ConnectionProfileStrategyOverridesAdProvisioningScimTokensArgs:
+    def __init__(__self__, *,
+                 scopes: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]],
+                 default_expiry: pulumi.Input[Optional[_builtins.int]] = None,
+                 max_allowed_expiry: pulumi.Input[Optional[_builtins.int]] = None):
+        """
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] scopes: The scopes that the SCIM tokens get. Possible values: `get:users`, `post:users`, `patch:users`, `delete:users`, `put:users`.
+        :param pulumi.Input[_builtins.int] default_expiry: The default expiry of the SCIM tokens, in seconds. The minimum is 900.
+        :param pulumi.Input[_builtins.int] max_allowed_expiry: The maximum expiry of the SCIM tokens, in seconds. The minimum is 900.
+        """
+        pulumi.set(__self__, "scopes", scopes)
+        if default_expiry is not None:
+            pulumi.set(__self__, "default_expiry", default_expiry)
+        if max_allowed_expiry is not None:
+            pulumi.set(__self__, "max_allowed_expiry", max_allowed_expiry)
+
+    @_builtins.property
+    @pulumi.getter
+    def scopes(self) -> pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]:
+        """
+        The scopes that the SCIM tokens get. Possible values: `get:users`, `post:users`, `patch:users`, `delete:users`, `put:users`.
+        """
+        return pulumi.get(self, "scopes")
+
+    @scopes.setter
+    def scopes(self, value: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
+        pulumi.set(self, "scopes", value)
+
+    @_builtins.property
+    @pulumi.getter(name="defaultExpiry")
+    def default_expiry(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        The default expiry of the SCIM tokens, in seconds. The minimum is 900.
+        """
+        return pulumi.get(self, "default_expiry")
+
+    @default_expiry.setter
+    def default_expiry(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "default_expiry", value)
+
+    @_builtins.property
+    @pulumi.getter(name="maxAllowedExpiry")
+    def max_allowed_expiry(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        The maximum expiry of the SCIM tokens, in seconds. The minimum is 900.
+        """
+        return pulumi.get(self, "max_allowed_expiry")
+
+    @max_allowed_expiry.setter
+    def max_allowed_expiry(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "max_allowed_expiry", value)
+
+
 class ConnectionProfileStrategyOverridesAdfsArgsDict(TypedDict):
     connection_config: NotRequired[pulumi.Input[Optional['ConnectionProfileStrategyOverridesAdfsConnectionConfigArgsDict']]]
     """
@@ -16450,22 +16932,30 @@ class ConnectionProfileStrategyOverridesAdfsArgsDict(TypedDict):
     """
     enabled_features: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
     """
-    Enabled features for the strategy override.
+    Enabled features for the strategy override. Possible values: `scim`, `universal_logout`, `directory_sync`.
+    """
+    provisioning: NotRequired[pulumi.Input[Optional['ConnectionProfileStrategyOverridesAdfsProvisioningArgsDict']]]
+    """
+    The provisioning settings for the strategy override. An empty block is sent as an empty object.
     """
 
 @pulumi.input_type
 class ConnectionProfileStrategyOverridesAdfsArgs:
     def __init__(__self__, *,
                  connection_config: pulumi.Input[Optional['ConnectionProfileStrategyOverridesAdfsConnectionConfigArgs']] = None,
-                 enabled_features: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None):
+                 enabled_features: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 provisioning: pulumi.Input[Optional['ConnectionProfileStrategyOverridesAdfsProvisioningArgs']] = None):
         """
         :param pulumi.Input['ConnectionProfileStrategyOverridesAdfsConnectionConfigArgs'] connection_config: Connection config for the strategy override.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] enabled_features: Enabled features for the strategy override.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] enabled_features: Enabled features for the strategy override. Possible values: `scim`, `universal_logout`, `directory_sync`.
+        :param pulumi.Input['ConnectionProfileStrategyOverridesAdfsProvisioningArgs'] provisioning: The provisioning settings for the strategy override. An empty block is sent as an empty object.
         """
         if connection_config is not None:
             pulumi.set(__self__, "connection_config", connection_config)
         if enabled_features is not None:
             pulumi.set(__self__, "enabled_features", enabled_features)
+        if provisioning is not None:
+            pulumi.set(__self__, "provisioning", provisioning)
 
     @_builtins.property
     @pulumi.getter(name="connectionConfig")
@@ -16483,13 +16973,25 @@ class ConnectionProfileStrategyOverridesAdfsArgs:
     @pulumi.getter(name="enabledFeatures")
     def enabled_features(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
-        Enabled features for the strategy override.
+        Enabled features for the strategy override. Possible values: `scim`, `universal_logout`, `directory_sync`.
         """
         return pulumi.get(self, "enabled_features")
 
     @enabled_features.setter
     def enabled_features(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "enabled_features", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def provisioning(self) -> pulumi.Input[Optional['ConnectionProfileStrategyOverridesAdfsProvisioningArgs']]:
+        """
+        The provisioning settings for the strategy override. An empty block is sent as an empty object.
+        """
+        return pulumi.get(self, "provisioning")
+
+    @provisioning.setter
+    def provisioning(self, value: pulumi.Input[Optional['ConnectionProfileStrategyOverridesAdfsProvisioningArgs']]):
+        pulumi.set(self, "provisioning", value)
 
 
 class ConnectionProfileStrategyOverridesAdfsConnectionConfigArgsDict(TypedDict):
@@ -16501,6 +17003,179 @@ class ConnectionProfileStrategyOverridesAdfsConnectionConfigArgs:
         pass
 
 
+class ConnectionProfileStrategyOverridesAdfsProvisioningArgsDict(TypedDict):
+    google_workspace: NotRequired[pulumi.Input[Optional['ConnectionProfileStrategyOverridesAdfsProvisioningGoogleWorkspaceArgsDict']]]
+    """
+    The Google Workspace provisioning settings.
+    """
+    scim: NotRequired[pulumi.Input[Optional['ConnectionProfileStrategyOverridesAdfsProvisioningScimArgsDict']]]
+    """
+    The SCIM provisioning settings.
+    """
+
+@pulumi.input_type
+class ConnectionProfileStrategyOverridesAdfsProvisioningArgs:
+    def __init__(__self__, *,
+                 google_workspace: pulumi.Input[Optional['ConnectionProfileStrategyOverridesAdfsProvisioningGoogleWorkspaceArgs']] = None,
+                 scim: pulumi.Input[Optional['ConnectionProfileStrategyOverridesAdfsProvisioningScimArgs']] = None):
+        """
+        :param pulumi.Input['ConnectionProfileStrategyOverridesAdfsProvisioningGoogleWorkspaceArgs'] google_workspace: The Google Workspace provisioning settings.
+        :param pulumi.Input['ConnectionProfileStrategyOverridesAdfsProvisioningScimArgs'] scim: The SCIM provisioning settings.
+        """
+        if google_workspace is not None:
+            pulumi.set(__self__, "google_workspace", google_workspace)
+        if scim is not None:
+            pulumi.set(__self__, "scim", scim)
+
+    @_builtins.property
+    @pulumi.getter(name="googleWorkspace")
+    def google_workspace(self) -> pulumi.Input[Optional['ConnectionProfileStrategyOverridesAdfsProvisioningGoogleWorkspaceArgs']]:
+        """
+        The Google Workspace provisioning settings.
+        """
+        return pulumi.get(self, "google_workspace")
+
+    @google_workspace.setter
+    def google_workspace(self, value: pulumi.Input[Optional['ConnectionProfileStrategyOverridesAdfsProvisioningGoogleWorkspaceArgs']]):
+        pulumi.set(self, "google_workspace", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def scim(self) -> pulumi.Input[Optional['ConnectionProfileStrategyOverridesAdfsProvisioningScimArgs']]:
+        """
+        The SCIM provisioning settings.
+        """
+        return pulumi.get(self, "scim")
+
+    @scim.setter
+    def scim(self, value: pulumi.Input[Optional['ConnectionProfileStrategyOverridesAdfsProvisioningScimArgs']]):
+        pulumi.set(self, "scim", value)
+
+
+class ConnectionProfileStrategyOverridesAdfsProvisioningGoogleWorkspaceArgsDict(TypedDict):
+    sync_users: pulumi.Input[_builtins.bool]
+    """
+    Whether to sync the users of Google Workspace.
+    """
+
+@pulumi.input_type
+class ConnectionProfileStrategyOverridesAdfsProvisioningGoogleWorkspaceArgs:
+    def __init__(__self__, *,
+                 sync_users: pulumi.Input[_builtins.bool]):
+        """
+        :param pulumi.Input[_builtins.bool] sync_users: Whether to sync the users of Google Workspace.
+        """
+        pulumi.set(__self__, "sync_users", sync_users)
+
+    @_builtins.property
+    @pulumi.getter(name="syncUsers")
+    def sync_users(self) -> pulumi.Input[_builtins.bool]:
+        """
+        Whether to sync the users of Google Workspace.
+        """
+        return pulumi.get(self, "sync_users")
+
+    @sync_users.setter
+    def sync_users(self, value: pulumi.Input[_builtins.bool]):
+        pulumi.set(self, "sync_users", value)
+
+
+class ConnectionProfileStrategyOverridesAdfsProvisioningScimArgsDict(TypedDict):
+    tokens: pulumi.Input['ConnectionProfileStrategyOverridesAdfsProvisioningScimTokensArgsDict']
+    """
+    The settings of the SCIM tokens.
+    """
+
+@pulumi.input_type
+class ConnectionProfileStrategyOverridesAdfsProvisioningScimArgs:
+    def __init__(__self__, *,
+                 tokens: pulumi.Input['ConnectionProfileStrategyOverridesAdfsProvisioningScimTokensArgs']):
+        """
+        :param pulumi.Input['ConnectionProfileStrategyOverridesAdfsProvisioningScimTokensArgs'] tokens: The settings of the SCIM tokens.
+        """
+        pulumi.set(__self__, "tokens", tokens)
+
+    @_builtins.property
+    @pulumi.getter
+    def tokens(self) -> pulumi.Input['ConnectionProfileStrategyOverridesAdfsProvisioningScimTokensArgs']:
+        """
+        The settings of the SCIM tokens.
+        """
+        return pulumi.get(self, "tokens")
+
+    @tokens.setter
+    def tokens(self, value: pulumi.Input['ConnectionProfileStrategyOverridesAdfsProvisioningScimTokensArgs']):
+        pulumi.set(self, "tokens", value)
+
+
+class ConnectionProfileStrategyOverridesAdfsProvisioningScimTokensArgsDict(TypedDict):
+    scopes: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]
+    """
+    The scopes that the SCIM tokens get. Possible values: `get:users`, `post:users`, `patch:users`, `delete:users`, `put:users`.
+    """
+    default_expiry: NotRequired[pulumi.Input[Optional[_builtins.int]]]
+    """
+    The default expiry of the SCIM tokens, in seconds. The minimum is 900.
+    """
+    max_allowed_expiry: NotRequired[pulumi.Input[Optional[_builtins.int]]]
+    """
+    The maximum expiry of the SCIM tokens, in seconds. The minimum is 900.
+    """
+
+@pulumi.input_type
+class ConnectionProfileStrategyOverridesAdfsProvisioningScimTokensArgs:
+    def __init__(__self__, *,
+                 scopes: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]],
+                 default_expiry: pulumi.Input[Optional[_builtins.int]] = None,
+                 max_allowed_expiry: pulumi.Input[Optional[_builtins.int]] = None):
+        """
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] scopes: The scopes that the SCIM tokens get. Possible values: `get:users`, `post:users`, `patch:users`, `delete:users`, `put:users`.
+        :param pulumi.Input[_builtins.int] default_expiry: The default expiry of the SCIM tokens, in seconds. The minimum is 900.
+        :param pulumi.Input[_builtins.int] max_allowed_expiry: The maximum expiry of the SCIM tokens, in seconds. The minimum is 900.
+        """
+        pulumi.set(__self__, "scopes", scopes)
+        if default_expiry is not None:
+            pulumi.set(__self__, "default_expiry", default_expiry)
+        if max_allowed_expiry is not None:
+            pulumi.set(__self__, "max_allowed_expiry", max_allowed_expiry)
+
+    @_builtins.property
+    @pulumi.getter
+    def scopes(self) -> pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]:
+        """
+        The scopes that the SCIM tokens get. Possible values: `get:users`, `post:users`, `patch:users`, `delete:users`, `put:users`.
+        """
+        return pulumi.get(self, "scopes")
+
+    @scopes.setter
+    def scopes(self, value: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
+        pulumi.set(self, "scopes", value)
+
+    @_builtins.property
+    @pulumi.getter(name="defaultExpiry")
+    def default_expiry(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        The default expiry of the SCIM tokens, in seconds. The minimum is 900.
+        """
+        return pulumi.get(self, "default_expiry")
+
+    @default_expiry.setter
+    def default_expiry(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "default_expiry", value)
+
+    @_builtins.property
+    @pulumi.getter(name="maxAllowedExpiry")
+    def max_allowed_expiry(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        The maximum expiry of the SCIM tokens, in seconds. The minimum is 900.
+        """
+        return pulumi.get(self, "max_allowed_expiry")
+
+    @max_allowed_expiry.setter
+    def max_allowed_expiry(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "max_allowed_expiry", value)
+
+
 class ConnectionProfileStrategyOverridesGoogleAppsArgsDict(TypedDict):
     connection_config: NotRequired[pulumi.Input[Optional['ConnectionProfileStrategyOverridesGoogleAppsConnectionConfigArgsDict']]]
     """
@@ -16508,22 +17183,30 @@ class ConnectionProfileStrategyOverridesGoogleAppsArgsDict(TypedDict):
     """
     enabled_features: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
     """
-    Enabled features for the strategy override.
+    Enabled features for the strategy override. Possible values: `scim`, `universal_logout`, `directory_sync`.
+    """
+    provisioning: NotRequired[pulumi.Input[Optional['ConnectionProfileStrategyOverridesGoogleAppsProvisioningArgsDict']]]
+    """
+    The provisioning settings for the strategy override. An empty block is sent as an empty object.
     """
 
 @pulumi.input_type
 class ConnectionProfileStrategyOverridesGoogleAppsArgs:
     def __init__(__self__, *,
                  connection_config: pulumi.Input[Optional['ConnectionProfileStrategyOverridesGoogleAppsConnectionConfigArgs']] = None,
-                 enabled_features: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None):
+                 enabled_features: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 provisioning: pulumi.Input[Optional['ConnectionProfileStrategyOverridesGoogleAppsProvisioningArgs']] = None):
         """
         :param pulumi.Input['ConnectionProfileStrategyOverridesGoogleAppsConnectionConfigArgs'] connection_config: Connection config for the strategy override.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] enabled_features: Enabled features for the strategy override.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] enabled_features: Enabled features for the strategy override. Possible values: `scim`, `universal_logout`, `directory_sync`.
+        :param pulumi.Input['ConnectionProfileStrategyOverridesGoogleAppsProvisioningArgs'] provisioning: The provisioning settings for the strategy override. An empty block is sent as an empty object.
         """
         if connection_config is not None:
             pulumi.set(__self__, "connection_config", connection_config)
         if enabled_features is not None:
             pulumi.set(__self__, "enabled_features", enabled_features)
+        if provisioning is not None:
+            pulumi.set(__self__, "provisioning", provisioning)
 
     @_builtins.property
     @pulumi.getter(name="connectionConfig")
@@ -16541,13 +17224,25 @@ class ConnectionProfileStrategyOverridesGoogleAppsArgs:
     @pulumi.getter(name="enabledFeatures")
     def enabled_features(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
-        Enabled features for the strategy override.
+        Enabled features for the strategy override. Possible values: `scim`, `universal_logout`, `directory_sync`.
         """
         return pulumi.get(self, "enabled_features")
 
     @enabled_features.setter
     def enabled_features(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "enabled_features", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def provisioning(self) -> pulumi.Input[Optional['ConnectionProfileStrategyOverridesGoogleAppsProvisioningArgs']]:
+        """
+        The provisioning settings for the strategy override. An empty block is sent as an empty object.
+        """
+        return pulumi.get(self, "provisioning")
+
+    @provisioning.setter
+    def provisioning(self, value: pulumi.Input[Optional['ConnectionProfileStrategyOverridesGoogleAppsProvisioningArgs']]):
+        pulumi.set(self, "provisioning", value)
 
 
 class ConnectionProfileStrategyOverridesGoogleAppsConnectionConfigArgsDict(TypedDict):
@@ -16559,6 +17254,179 @@ class ConnectionProfileStrategyOverridesGoogleAppsConnectionConfigArgs:
         pass
 
 
+class ConnectionProfileStrategyOverridesGoogleAppsProvisioningArgsDict(TypedDict):
+    google_workspace: NotRequired[pulumi.Input[Optional['ConnectionProfileStrategyOverridesGoogleAppsProvisioningGoogleWorkspaceArgsDict']]]
+    """
+    The Google Workspace provisioning settings.
+    """
+    scim: NotRequired[pulumi.Input[Optional['ConnectionProfileStrategyOverridesGoogleAppsProvisioningScimArgsDict']]]
+    """
+    The SCIM provisioning settings.
+    """
+
+@pulumi.input_type
+class ConnectionProfileStrategyOverridesGoogleAppsProvisioningArgs:
+    def __init__(__self__, *,
+                 google_workspace: pulumi.Input[Optional['ConnectionProfileStrategyOverridesGoogleAppsProvisioningGoogleWorkspaceArgs']] = None,
+                 scim: pulumi.Input[Optional['ConnectionProfileStrategyOverridesGoogleAppsProvisioningScimArgs']] = None):
+        """
+        :param pulumi.Input['ConnectionProfileStrategyOverridesGoogleAppsProvisioningGoogleWorkspaceArgs'] google_workspace: The Google Workspace provisioning settings.
+        :param pulumi.Input['ConnectionProfileStrategyOverridesGoogleAppsProvisioningScimArgs'] scim: The SCIM provisioning settings.
+        """
+        if google_workspace is not None:
+            pulumi.set(__self__, "google_workspace", google_workspace)
+        if scim is not None:
+            pulumi.set(__self__, "scim", scim)
+
+    @_builtins.property
+    @pulumi.getter(name="googleWorkspace")
+    def google_workspace(self) -> pulumi.Input[Optional['ConnectionProfileStrategyOverridesGoogleAppsProvisioningGoogleWorkspaceArgs']]:
+        """
+        The Google Workspace provisioning settings.
+        """
+        return pulumi.get(self, "google_workspace")
+
+    @google_workspace.setter
+    def google_workspace(self, value: pulumi.Input[Optional['ConnectionProfileStrategyOverridesGoogleAppsProvisioningGoogleWorkspaceArgs']]):
+        pulumi.set(self, "google_workspace", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def scim(self) -> pulumi.Input[Optional['ConnectionProfileStrategyOverridesGoogleAppsProvisioningScimArgs']]:
+        """
+        The SCIM provisioning settings.
+        """
+        return pulumi.get(self, "scim")
+
+    @scim.setter
+    def scim(self, value: pulumi.Input[Optional['ConnectionProfileStrategyOverridesGoogleAppsProvisioningScimArgs']]):
+        pulumi.set(self, "scim", value)
+
+
+class ConnectionProfileStrategyOverridesGoogleAppsProvisioningGoogleWorkspaceArgsDict(TypedDict):
+    sync_users: pulumi.Input[_builtins.bool]
+    """
+    Whether to sync the users of Google Workspace.
+    """
+
+@pulumi.input_type
+class ConnectionProfileStrategyOverridesGoogleAppsProvisioningGoogleWorkspaceArgs:
+    def __init__(__self__, *,
+                 sync_users: pulumi.Input[_builtins.bool]):
+        """
+        :param pulumi.Input[_builtins.bool] sync_users: Whether to sync the users of Google Workspace.
+        """
+        pulumi.set(__self__, "sync_users", sync_users)
+
+    @_builtins.property
+    @pulumi.getter(name="syncUsers")
+    def sync_users(self) -> pulumi.Input[_builtins.bool]:
+        """
+        Whether to sync the users of Google Workspace.
+        """
+        return pulumi.get(self, "sync_users")
+
+    @sync_users.setter
+    def sync_users(self, value: pulumi.Input[_builtins.bool]):
+        pulumi.set(self, "sync_users", value)
+
+
+class ConnectionProfileStrategyOverridesGoogleAppsProvisioningScimArgsDict(TypedDict):
+    tokens: pulumi.Input['ConnectionProfileStrategyOverridesGoogleAppsProvisioningScimTokensArgsDict']
+    """
+    The settings of the SCIM tokens.
+    """
+
+@pulumi.input_type
+class ConnectionProfileStrategyOverridesGoogleAppsProvisioningScimArgs:
+    def __init__(__self__, *,
+                 tokens: pulumi.Input['ConnectionProfileStrategyOverridesGoogleAppsProvisioningScimTokensArgs']):
+        """
+        :param pulumi.Input['ConnectionProfileStrategyOverridesGoogleAppsProvisioningScimTokensArgs'] tokens: The settings of the SCIM tokens.
+        """
+        pulumi.set(__self__, "tokens", tokens)
+
+    @_builtins.property
+    @pulumi.getter
+    def tokens(self) -> pulumi.Input['ConnectionProfileStrategyOverridesGoogleAppsProvisioningScimTokensArgs']:
+        """
+        The settings of the SCIM tokens.
+        """
+        return pulumi.get(self, "tokens")
+
+    @tokens.setter
+    def tokens(self, value: pulumi.Input['ConnectionProfileStrategyOverridesGoogleAppsProvisioningScimTokensArgs']):
+        pulumi.set(self, "tokens", value)
+
+
+class ConnectionProfileStrategyOverridesGoogleAppsProvisioningScimTokensArgsDict(TypedDict):
+    scopes: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]
+    """
+    The scopes that the SCIM tokens get. Possible values: `get:users`, `post:users`, `patch:users`, `delete:users`, `put:users`.
+    """
+    default_expiry: NotRequired[pulumi.Input[Optional[_builtins.int]]]
+    """
+    The default expiry of the SCIM tokens, in seconds. The minimum is 900.
+    """
+    max_allowed_expiry: NotRequired[pulumi.Input[Optional[_builtins.int]]]
+    """
+    The maximum expiry of the SCIM tokens, in seconds. The minimum is 900.
+    """
+
+@pulumi.input_type
+class ConnectionProfileStrategyOverridesGoogleAppsProvisioningScimTokensArgs:
+    def __init__(__self__, *,
+                 scopes: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]],
+                 default_expiry: pulumi.Input[Optional[_builtins.int]] = None,
+                 max_allowed_expiry: pulumi.Input[Optional[_builtins.int]] = None):
+        """
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] scopes: The scopes that the SCIM tokens get. Possible values: `get:users`, `post:users`, `patch:users`, `delete:users`, `put:users`.
+        :param pulumi.Input[_builtins.int] default_expiry: The default expiry of the SCIM tokens, in seconds. The minimum is 900.
+        :param pulumi.Input[_builtins.int] max_allowed_expiry: The maximum expiry of the SCIM tokens, in seconds. The minimum is 900.
+        """
+        pulumi.set(__self__, "scopes", scopes)
+        if default_expiry is not None:
+            pulumi.set(__self__, "default_expiry", default_expiry)
+        if max_allowed_expiry is not None:
+            pulumi.set(__self__, "max_allowed_expiry", max_allowed_expiry)
+
+    @_builtins.property
+    @pulumi.getter
+    def scopes(self) -> pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]:
+        """
+        The scopes that the SCIM tokens get. Possible values: `get:users`, `post:users`, `patch:users`, `delete:users`, `put:users`.
+        """
+        return pulumi.get(self, "scopes")
+
+    @scopes.setter
+    def scopes(self, value: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
+        pulumi.set(self, "scopes", value)
+
+    @_builtins.property
+    @pulumi.getter(name="defaultExpiry")
+    def default_expiry(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        The default expiry of the SCIM tokens, in seconds. The minimum is 900.
+        """
+        return pulumi.get(self, "default_expiry")
+
+    @default_expiry.setter
+    def default_expiry(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "default_expiry", value)
+
+    @_builtins.property
+    @pulumi.getter(name="maxAllowedExpiry")
+    def max_allowed_expiry(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        The maximum expiry of the SCIM tokens, in seconds. The minimum is 900.
+        """
+        return pulumi.get(self, "max_allowed_expiry")
+
+    @max_allowed_expiry.setter
+    def max_allowed_expiry(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "max_allowed_expiry", value)
+
+
 class ConnectionProfileStrategyOverridesOidcArgsDict(TypedDict):
     connection_config: NotRequired[pulumi.Input[Optional['ConnectionProfileStrategyOverridesOidcConnectionConfigArgsDict']]]
     """
@@ -16566,22 +17434,30 @@ class ConnectionProfileStrategyOverridesOidcArgsDict(TypedDict):
     """
     enabled_features: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
     """
-    Enabled features for the strategy override.
+    Enabled features for the strategy override. Possible values: `scim`, `universal_logout`, `directory_sync`.
+    """
+    provisioning: NotRequired[pulumi.Input[Optional['ConnectionProfileStrategyOverridesOidcProvisioningArgsDict']]]
+    """
+    The provisioning settings for the strategy override. An empty block is sent as an empty object.
     """
 
 @pulumi.input_type
 class ConnectionProfileStrategyOverridesOidcArgs:
     def __init__(__self__, *,
                  connection_config: pulumi.Input[Optional['ConnectionProfileStrategyOverridesOidcConnectionConfigArgs']] = None,
-                 enabled_features: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None):
+                 enabled_features: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 provisioning: pulumi.Input[Optional['ConnectionProfileStrategyOverridesOidcProvisioningArgs']] = None):
         """
         :param pulumi.Input['ConnectionProfileStrategyOverridesOidcConnectionConfigArgs'] connection_config: Connection config for the strategy override.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] enabled_features: Enabled features for the strategy override.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] enabled_features: Enabled features for the strategy override. Possible values: `scim`, `universal_logout`, `directory_sync`.
+        :param pulumi.Input['ConnectionProfileStrategyOverridesOidcProvisioningArgs'] provisioning: The provisioning settings for the strategy override. An empty block is sent as an empty object.
         """
         if connection_config is not None:
             pulumi.set(__self__, "connection_config", connection_config)
         if enabled_features is not None:
             pulumi.set(__self__, "enabled_features", enabled_features)
+        if provisioning is not None:
+            pulumi.set(__self__, "provisioning", provisioning)
 
     @_builtins.property
     @pulumi.getter(name="connectionConfig")
@@ -16599,13 +17475,25 @@ class ConnectionProfileStrategyOverridesOidcArgs:
     @pulumi.getter(name="enabledFeatures")
     def enabled_features(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
-        Enabled features for the strategy override.
+        Enabled features for the strategy override. Possible values: `scim`, `universal_logout`, `directory_sync`.
         """
         return pulumi.get(self, "enabled_features")
 
     @enabled_features.setter
     def enabled_features(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "enabled_features", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def provisioning(self) -> pulumi.Input[Optional['ConnectionProfileStrategyOverridesOidcProvisioningArgs']]:
+        """
+        The provisioning settings for the strategy override. An empty block is sent as an empty object.
+        """
+        return pulumi.get(self, "provisioning")
+
+    @provisioning.setter
+    def provisioning(self, value: pulumi.Input[Optional['ConnectionProfileStrategyOverridesOidcProvisioningArgs']]):
+        pulumi.set(self, "provisioning", value)
 
 
 class ConnectionProfileStrategyOverridesOidcConnectionConfigArgsDict(TypedDict):
@@ -16617,6 +17505,179 @@ class ConnectionProfileStrategyOverridesOidcConnectionConfigArgs:
         pass
 
 
+class ConnectionProfileStrategyOverridesOidcProvisioningArgsDict(TypedDict):
+    google_workspace: NotRequired[pulumi.Input[Optional['ConnectionProfileStrategyOverridesOidcProvisioningGoogleWorkspaceArgsDict']]]
+    """
+    The Google Workspace provisioning settings.
+    """
+    scim: NotRequired[pulumi.Input[Optional['ConnectionProfileStrategyOverridesOidcProvisioningScimArgsDict']]]
+    """
+    The SCIM provisioning settings.
+    """
+
+@pulumi.input_type
+class ConnectionProfileStrategyOverridesOidcProvisioningArgs:
+    def __init__(__self__, *,
+                 google_workspace: pulumi.Input[Optional['ConnectionProfileStrategyOverridesOidcProvisioningGoogleWorkspaceArgs']] = None,
+                 scim: pulumi.Input[Optional['ConnectionProfileStrategyOverridesOidcProvisioningScimArgs']] = None):
+        """
+        :param pulumi.Input['ConnectionProfileStrategyOverridesOidcProvisioningGoogleWorkspaceArgs'] google_workspace: The Google Workspace provisioning settings.
+        :param pulumi.Input['ConnectionProfileStrategyOverridesOidcProvisioningScimArgs'] scim: The SCIM provisioning settings.
+        """
+        if google_workspace is not None:
+            pulumi.set(__self__, "google_workspace", google_workspace)
+        if scim is not None:
+            pulumi.set(__self__, "scim", scim)
+
+    @_builtins.property
+    @pulumi.getter(name="googleWorkspace")
+    def google_workspace(self) -> pulumi.Input[Optional['ConnectionProfileStrategyOverridesOidcProvisioningGoogleWorkspaceArgs']]:
+        """
+        The Google Workspace provisioning settings.
+        """
+        return pulumi.get(self, "google_workspace")
+
+    @google_workspace.setter
+    def google_workspace(self, value: pulumi.Input[Optional['ConnectionProfileStrategyOverridesOidcProvisioningGoogleWorkspaceArgs']]):
+        pulumi.set(self, "google_workspace", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def scim(self) -> pulumi.Input[Optional['ConnectionProfileStrategyOverridesOidcProvisioningScimArgs']]:
+        """
+        The SCIM provisioning settings.
+        """
+        return pulumi.get(self, "scim")
+
+    @scim.setter
+    def scim(self, value: pulumi.Input[Optional['ConnectionProfileStrategyOverridesOidcProvisioningScimArgs']]):
+        pulumi.set(self, "scim", value)
+
+
+class ConnectionProfileStrategyOverridesOidcProvisioningGoogleWorkspaceArgsDict(TypedDict):
+    sync_users: pulumi.Input[_builtins.bool]
+    """
+    Whether to sync the users of Google Workspace.
+    """
+
+@pulumi.input_type
+class ConnectionProfileStrategyOverridesOidcProvisioningGoogleWorkspaceArgs:
+    def __init__(__self__, *,
+                 sync_users: pulumi.Input[_builtins.bool]):
+        """
+        :param pulumi.Input[_builtins.bool] sync_users: Whether to sync the users of Google Workspace.
+        """
+        pulumi.set(__self__, "sync_users", sync_users)
+
+    @_builtins.property
+    @pulumi.getter(name="syncUsers")
+    def sync_users(self) -> pulumi.Input[_builtins.bool]:
+        """
+        Whether to sync the users of Google Workspace.
+        """
+        return pulumi.get(self, "sync_users")
+
+    @sync_users.setter
+    def sync_users(self, value: pulumi.Input[_builtins.bool]):
+        pulumi.set(self, "sync_users", value)
+
+
+class ConnectionProfileStrategyOverridesOidcProvisioningScimArgsDict(TypedDict):
+    tokens: pulumi.Input['ConnectionProfileStrategyOverridesOidcProvisioningScimTokensArgsDict']
+    """
+    The settings of the SCIM tokens.
+    """
+
+@pulumi.input_type
+class ConnectionProfileStrategyOverridesOidcProvisioningScimArgs:
+    def __init__(__self__, *,
+                 tokens: pulumi.Input['ConnectionProfileStrategyOverridesOidcProvisioningScimTokensArgs']):
+        """
+        :param pulumi.Input['ConnectionProfileStrategyOverridesOidcProvisioningScimTokensArgs'] tokens: The settings of the SCIM tokens.
+        """
+        pulumi.set(__self__, "tokens", tokens)
+
+    @_builtins.property
+    @pulumi.getter
+    def tokens(self) -> pulumi.Input['ConnectionProfileStrategyOverridesOidcProvisioningScimTokensArgs']:
+        """
+        The settings of the SCIM tokens.
+        """
+        return pulumi.get(self, "tokens")
+
+    @tokens.setter
+    def tokens(self, value: pulumi.Input['ConnectionProfileStrategyOverridesOidcProvisioningScimTokensArgs']):
+        pulumi.set(self, "tokens", value)
+
+
+class ConnectionProfileStrategyOverridesOidcProvisioningScimTokensArgsDict(TypedDict):
+    scopes: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]
+    """
+    The scopes that the SCIM tokens get. Possible values: `get:users`, `post:users`, `patch:users`, `delete:users`, `put:users`.
+    """
+    default_expiry: NotRequired[pulumi.Input[Optional[_builtins.int]]]
+    """
+    The default expiry of the SCIM tokens, in seconds. The minimum is 900.
+    """
+    max_allowed_expiry: NotRequired[pulumi.Input[Optional[_builtins.int]]]
+    """
+    The maximum expiry of the SCIM tokens, in seconds. The minimum is 900.
+    """
+
+@pulumi.input_type
+class ConnectionProfileStrategyOverridesOidcProvisioningScimTokensArgs:
+    def __init__(__self__, *,
+                 scopes: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]],
+                 default_expiry: pulumi.Input[Optional[_builtins.int]] = None,
+                 max_allowed_expiry: pulumi.Input[Optional[_builtins.int]] = None):
+        """
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] scopes: The scopes that the SCIM tokens get. Possible values: `get:users`, `post:users`, `patch:users`, `delete:users`, `put:users`.
+        :param pulumi.Input[_builtins.int] default_expiry: The default expiry of the SCIM tokens, in seconds. The minimum is 900.
+        :param pulumi.Input[_builtins.int] max_allowed_expiry: The maximum expiry of the SCIM tokens, in seconds. The minimum is 900.
+        """
+        pulumi.set(__self__, "scopes", scopes)
+        if default_expiry is not None:
+            pulumi.set(__self__, "default_expiry", default_expiry)
+        if max_allowed_expiry is not None:
+            pulumi.set(__self__, "max_allowed_expiry", max_allowed_expiry)
+
+    @_builtins.property
+    @pulumi.getter
+    def scopes(self) -> pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]:
+        """
+        The scopes that the SCIM tokens get. Possible values: `get:users`, `post:users`, `patch:users`, `delete:users`, `put:users`.
+        """
+        return pulumi.get(self, "scopes")
+
+    @scopes.setter
+    def scopes(self, value: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
+        pulumi.set(self, "scopes", value)
+
+    @_builtins.property
+    @pulumi.getter(name="defaultExpiry")
+    def default_expiry(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        The default expiry of the SCIM tokens, in seconds. The minimum is 900.
+        """
+        return pulumi.get(self, "default_expiry")
+
+    @default_expiry.setter
+    def default_expiry(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "default_expiry", value)
+
+    @_builtins.property
+    @pulumi.getter(name="maxAllowedExpiry")
+    def max_allowed_expiry(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        The maximum expiry of the SCIM tokens, in seconds. The minimum is 900.
+        """
+        return pulumi.get(self, "max_allowed_expiry")
+
+    @max_allowed_expiry.setter
+    def max_allowed_expiry(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "max_allowed_expiry", value)
+
+
 class ConnectionProfileStrategyOverridesOktaArgsDict(TypedDict):
     connection_config: NotRequired[pulumi.Input[Optional['ConnectionProfileStrategyOverridesOktaConnectionConfigArgsDict']]]
     """
@@ -16624,22 +17685,30 @@ class ConnectionProfileStrategyOverridesOktaArgsDict(TypedDict):
     """
     enabled_features: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
     """
-    Enabled features for the strategy override.
+    Enabled features for the strategy override. Possible values: `scim`, `universal_logout`, `directory_sync`.
+    """
+    provisioning: NotRequired[pulumi.Input[Optional['ConnectionProfileStrategyOverridesOktaProvisioningArgsDict']]]
+    """
+    The provisioning settings for the strategy override. An empty block is sent as an empty object.
     """
 
 @pulumi.input_type
 class ConnectionProfileStrategyOverridesOktaArgs:
     def __init__(__self__, *,
                  connection_config: pulumi.Input[Optional['ConnectionProfileStrategyOverridesOktaConnectionConfigArgs']] = None,
-                 enabled_features: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None):
+                 enabled_features: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 provisioning: pulumi.Input[Optional['ConnectionProfileStrategyOverridesOktaProvisioningArgs']] = None):
         """
         :param pulumi.Input['ConnectionProfileStrategyOverridesOktaConnectionConfigArgs'] connection_config: Connection config for the strategy override.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] enabled_features: Enabled features for the strategy override.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] enabled_features: Enabled features for the strategy override. Possible values: `scim`, `universal_logout`, `directory_sync`.
+        :param pulumi.Input['ConnectionProfileStrategyOverridesOktaProvisioningArgs'] provisioning: The provisioning settings for the strategy override. An empty block is sent as an empty object.
         """
         if connection_config is not None:
             pulumi.set(__self__, "connection_config", connection_config)
         if enabled_features is not None:
             pulumi.set(__self__, "enabled_features", enabled_features)
+        if provisioning is not None:
+            pulumi.set(__self__, "provisioning", provisioning)
 
     @_builtins.property
     @pulumi.getter(name="connectionConfig")
@@ -16657,13 +17726,25 @@ class ConnectionProfileStrategyOverridesOktaArgs:
     @pulumi.getter(name="enabledFeatures")
     def enabled_features(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
-        Enabled features for the strategy override.
+        Enabled features for the strategy override. Possible values: `scim`, `universal_logout`, `directory_sync`.
         """
         return pulumi.get(self, "enabled_features")
 
     @enabled_features.setter
     def enabled_features(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "enabled_features", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def provisioning(self) -> pulumi.Input[Optional['ConnectionProfileStrategyOverridesOktaProvisioningArgs']]:
+        """
+        The provisioning settings for the strategy override. An empty block is sent as an empty object.
+        """
+        return pulumi.get(self, "provisioning")
+
+    @provisioning.setter
+    def provisioning(self, value: pulumi.Input[Optional['ConnectionProfileStrategyOverridesOktaProvisioningArgs']]):
+        pulumi.set(self, "provisioning", value)
 
 
 class ConnectionProfileStrategyOverridesOktaConnectionConfigArgsDict(TypedDict):
@@ -16675,6 +17756,179 @@ class ConnectionProfileStrategyOverridesOktaConnectionConfigArgs:
         pass
 
 
+class ConnectionProfileStrategyOverridesOktaProvisioningArgsDict(TypedDict):
+    google_workspace: NotRequired[pulumi.Input[Optional['ConnectionProfileStrategyOverridesOktaProvisioningGoogleWorkspaceArgsDict']]]
+    """
+    The Google Workspace provisioning settings.
+    """
+    scim: NotRequired[pulumi.Input[Optional['ConnectionProfileStrategyOverridesOktaProvisioningScimArgsDict']]]
+    """
+    The SCIM provisioning settings.
+    """
+
+@pulumi.input_type
+class ConnectionProfileStrategyOverridesOktaProvisioningArgs:
+    def __init__(__self__, *,
+                 google_workspace: pulumi.Input[Optional['ConnectionProfileStrategyOverridesOktaProvisioningGoogleWorkspaceArgs']] = None,
+                 scim: pulumi.Input[Optional['ConnectionProfileStrategyOverridesOktaProvisioningScimArgs']] = None):
+        """
+        :param pulumi.Input['ConnectionProfileStrategyOverridesOktaProvisioningGoogleWorkspaceArgs'] google_workspace: The Google Workspace provisioning settings.
+        :param pulumi.Input['ConnectionProfileStrategyOverridesOktaProvisioningScimArgs'] scim: The SCIM provisioning settings.
+        """
+        if google_workspace is not None:
+            pulumi.set(__self__, "google_workspace", google_workspace)
+        if scim is not None:
+            pulumi.set(__self__, "scim", scim)
+
+    @_builtins.property
+    @pulumi.getter(name="googleWorkspace")
+    def google_workspace(self) -> pulumi.Input[Optional['ConnectionProfileStrategyOverridesOktaProvisioningGoogleWorkspaceArgs']]:
+        """
+        The Google Workspace provisioning settings.
+        """
+        return pulumi.get(self, "google_workspace")
+
+    @google_workspace.setter
+    def google_workspace(self, value: pulumi.Input[Optional['ConnectionProfileStrategyOverridesOktaProvisioningGoogleWorkspaceArgs']]):
+        pulumi.set(self, "google_workspace", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def scim(self) -> pulumi.Input[Optional['ConnectionProfileStrategyOverridesOktaProvisioningScimArgs']]:
+        """
+        The SCIM provisioning settings.
+        """
+        return pulumi.get(self, "scim")
+
+    @scim.setter
+    def scim(self, value: pulumi.Input[Optional['ConnectionProfileStrategyOverridesOktaProvisioningScimArgs']]):
+        pulumi.set(self, "scim", value)
+
+
+class ConnectionProfileStrategyOverridesOktaProvisioningGoogleWorkspaceArgsDict(TypedDict):
+    sync_users: pulumi.Input[_builtins.bool]
+    """
+    Whether to sync the users of Google Workspace.
+    """
+
+@pulumi.input_type
+class ConnectionProfileStrategyOverridesOktaProvisioningGoogleWorkspaceArgs:
+    def __init__(__self__, *,
+                 sync_users: pulumi.Input[_builtins.bool]):
+        """
+        :param pulumi.Input[_builtins.bool] sync_users: Whether to sync the users of Google Workspace.
+        """
+        pulumi.set(__self__, "sync_users", sync_users)
+
+    @_builtins.property
+    @pulumi.getter(name="syncUsers")
+    def sync_users(self) -> pulumi.Input[_builtins.bool]:
+        """
+        Whether to sync the users of Google Workspace.
+        """
+        return pulumi.get(self, "sync_users")
+
+    @sync_users.setter
+    def sync_users(self, value: pulumi.Input[_builtins.bool]):
+        pulumi.set(self, "sync_users", value)
+
+
+class ConnectionProfileStrategyOverridesOktaProvisioningScimArgsDict(TypedDict):
+    tokens: pulumi.Input['ConnectionProfileStrategyOverridesOktaProvisioningScimTokensArgsDict']
+    """
+    The settings of the SCIM tokens.
+    """
+
+@pulumi.input_type
+class ConnectionProfileStrategyOverridesOktaProvisioningScimArgs:
+    def __init__(__self__, *,
+                 tokens: pulumi.Input['ConnectionProfileStrategyOverridesOktaProvisioningScimTokensArgs']):
+        """
+        :param pulumi.Input['ConnectionProfileStrategyOverridesOktaProvisioningScimTokensArgs'] tokens: The settings of the SCIM tokens.
+        """
+        pulumi.set(__self__, "tokens", tokens)
+
+    @_builtins.property
+    @pulumi.getter
+    def tokens(self) -> pulumi.Input['ConnectionProfileStrategyOverridesOktaProvisioningScimTokensArgs']:
+        """
+        The settings of the SCIM tokens.
+        """
+        return pulumi.get(self, "tokens")
+
+    @tokens.setter
+    def tokens(self, value: pulumi.Input['ConnectionProfileStrategyOverridesOktaProvisioningScimTokensArgs']):
+        pulumi.set(self, "tokens", value)
+
+
+class ConnectionProfileStrategyOverridesOktaProvisioningScimTokensArgsDict(TypedDict):
+    scopes: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]
+    """
+    The scopes that the SCIM tokens get. Possible values: `get:users`, `post:users`, `patch:users`, `delete:users`, `put:users`.
+    """
+    default_expiry: NotRequired[pulumi.Input[Optional[_builtins.int]]]
+    """
+    The default expiry of the SCIM tokens, in seconds. The minimum is 900.
+    """
+    max_allowed_expiry: NotRequired[pulumi.Input[Optional[_builtins.int]]]
+    """
+    The maximum expiry of the SCIM tokens, in seconds. The minimum is 900.
+    """
+
+@pulumi.input_type
+class ConnectionProfileStrategyOverridesOktaProvisioningScimTokensArgs:
+    def __init__(__self__, *,
+                 scopes: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]],
+                 default_expiry: pulumi.Input[Optional[_builtins.int]] = None,
+                 max_allowed_expiry: pulumi.Input[Optional[_builtins.int]] = None):
+        """
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] scopes: The scopes that the SCIM tokens get. Possible values: `get:users`, `post:users`, `patch:users`, `delete:users`, `put:users`.
+        :param pulumi.Input[_builtins.int] default_expiry: The default expiry of the SCIM tokens, in seconds. The minimum is 900.
+        :param pulumi.Input[_builtins.int] max_allowed_expiry: The maximum expiry of the SCIM tokens, in seconds. The minimum is 900.
+        """
+        pulumi.set(__self__, "scopes", scopes)
+        if default_expiry is not None:
+            pulumi.set(__self__, "default_expiry", default_expiry)
+        if max_allowed_expiry is not None:
+            pulumi.set(__self__, "max_allowed_expiry", max_allowed_expiry)
+
+    @_builtins.property
+    @pulumi.getter
+    def scopes(self) -> pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]:
+        """
+        The scopes that the SCIM tokens get. Possible values: `get:users`, `post:users`, `patch:users`, `delete:users`, `put:users`.
+        """
+        return pulumi.get(self, "scopes")
+
+    @scopes.setter
+    def scopes(self, value: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
+        pulumi.set(self, "scopes", value)
+
+    @_builtins.property
+    @pulumi.getter(name="defaultExpiry")
+    def default_expiry(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        The default expiry of the SCIM tokens, in seconds. The minimum is 900.
+        """
+        return pulumi.get(self, "default_expiry")
+
+    @default_expiry.setter
+    def default_expiry(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "default_expiry", value)
+
+    @_builtins.property
+    @pulumi.getter(name="maxAllowedExpiry")
+    def max_allowed_expiry(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        The maximum expiry of the SCIM tokens, in seconds. The minimum is 900.
+        """
+        return pulumi.get(self, "max_allowed_expiry")
+
+    @max_allowed_expiry.setter
+    def max_allowed_expiry(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "max_allowed_expiry", value)
+
+
 class ConnectionProfileStrategyOverridesPingfederateArgsDict(TypedDict):
     connection_config: NotRequired[pulumi.Input[Optional['ConnectionProfileStrategyOverridesPingfederateConnectionConfigArgsDict']]]
     """
@@ -16682,22 +17936,30 @@ class ConnectionProfileStrategyOverridesPingfederateArgsDict(TypedDict):
     """
     enabled_features: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
     """
-    Enabled features for the strategy override.
+    Enabled features for the strategy override. Possible values: `scim`, `universal_logout`, `directory_sync`.
+    """
+    provisioning: NotRequired[pulumi.Input[Optional['ConnectionProfileStrategyOverridesPingfederateProvisioningArgsDict']]]
+    """
+    The provisioning settings for the strategy override. An empty block is sent as an empty object.
     """
 
 @pulumi.input_type
 class ConnectionProfileStrategyOverridesPingfederateArgs:
     def __init__(__self__, *,
                  connection_config: pulumi.Input[Optional['ConnectionProfileStrategyOverridesPingfederateConnectionConfigArgs']] = None,
-                 enabled_features: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None):
+                 enabled_features: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 provisioning: pulumi.Input[Optional['ConnectionProfileStrategyOverridesPingfederateProvisioningArgs']] = None):
         """
         :param pulumi.Input['ConnectionProfileStrategyOverridesPingfederateConnectionConfigArgs'] connection_config: Connection config for the strategy override.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] enabled_features: Enabled features for the strategy override.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] enabled_features: Enabled features for the strategy override. Possible values: `scim`, `universal_logout`, `directory_sync`.
+        :param pulumi.Input['ConnectionProfileStrategyOverridesPingfederateProvisioningArgs'] provisioning: The provisioning settings for the strategy override. An empty block is sent as an empty object.
         """
         if connection_config is not None:
             pulumi.set(__self__, "connection_config", connection_config)
         if enabled_features is not None:
             pulumi.set(__self__, "enabled_features", enabled_features)
+        if provisioning is not None:
+            pulumi.set(__self__, "provisioning", provisioning)
 
     @_builtins.property
     @pulumi.getter(name="connectionConfig")
@@ -16715,13 +17977,25 @@ class ConnectionProfileStrategyOverridesPingfederateArgs:
     @pulumi.getter(name="enabledFeatures")
     def enabled_features(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
-        Enabled features for the strategy override.
+        Enabled features for the strategy override. Possible values: `scim`, `universal_logout`, `directory_sync`.
         """
         return pulumi.get(self, "enabled_features")
 
     @enabled_features.setter
     def enabled_features(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "enabled_features", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def provisioning(self) -> pulumi.Input[Optional['ConnectionProfileStrategyOverridesPingfederateProvisioningArgs']]:
+        """
+        The provisioning settings for the strategy override. An empty block is sent as an empty object.
+        """
+        return pulumi.get(self, "provisioning")
+
+    @provisioning.setter
+    def provisioning(self, value: pulumi.Input[Optional['ConnectionProfileStrategyOverridesPingfederateProvisioningArgs']]):
+        pulumi.set(self, "provisioning", value)
 
 
 class ConnectionProfileStrategyOverridesPingfederateConnectionConfigArgsDict(TypedDict):
@@ -16733,6 +18007,179 @@ class ConnectionProfileStrategyOverridesPingfederateConnectionConfigArgs:
         pass
 
 
+class ConnectionProfileStrategyOverridesPingfederateProvisioningArgsDict(TypedDict):
+    google_workspace: NotRequired[pulumi.Input[Optional['ConnectionProfileStrategyOverridesPingfederateProvisioningGoogleWorkspaceArgsDict']]]
+    """
+    The Google Workspace provisioning settings.
+    """
+    scim: NotRequired[pulumi.Input[Optional['ConnectionProfileStrategyOverridesPingfederateProvisioningScimArgsDict']]]
+    """
+    The SCIM provisioning settings.
+    """
+
+@pulumi.input_type
+class ConnectionProfileStrategyOverridesPingfederateProvisioningArgs:
+    def __init__(__self__, *,
+                 google_workspace: pulumi.Input[Optional['ConnectionProfileStrategyOverridesPingfederateProvisioningGoogleWorkspaceArgs']] = None,
+                 scim: pulumi.Input[Optional['ConnectionProfileStrategyOverridesPingfederateProvisioningScimArgs']] = None):
+        """
+        :param pulumi.Input['ConnectionProfileStrategyOverridesPingfederateProvisioningGoogleWorkspaceArgs'] google_workspace: The Google Workspace provisioning settings.
+        :param pulumi.Input['ConnectionProfileStrategyOverridesPingfederateProvisioningScimArgs'] scim: The SCIM provisioning settings.
+        """
+        if google_workspace is not None:
+            pulumi.set(__self__, "google_workspace", google_workspace)
+        if scim is not None:
+            pulumi.set(__self__, "scim", scim)
+
+    @_builtins.property
+    @pulumi.getter(name="googleWorkspace")
+    def google_workspace(self) -> pulumi.Input[Optional['ConnectionProfileStrategyOverridesPingfederateProvisioningGoogleWorkspaceArgs']]:
+        """
+        The Google Workspace provisioning settings.
+        """
+        return pulumi.get(self, "google_workspace")
+
+    @google_workspace.setter
+    def google_workspace(self, value: pulumi.Input[Optional['ConnectionProfileStrategyOverridesPingfederateProvisioningGoogleWorkspaceArgs']]):
+        pulumi.set(self, "google_workspace", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def scim(self) -> pulumi.Input[Optional['ConnectionProfileStrategyOverridesPingfederateProvisioningScimArgs']]:
+        """
+        The SCIM provisioning settings.
+        """
+        return pulumi.get(self, "scim")
+
+    @scim.setter
+    def scim(self, value: pulumi.Input[Optional['ConnectionProfileStrategyOverridesPingfederateProvisioningScimArgs']]):
+        pulumi.set(self, "scim", value)
+
+
+class ConnectionProfileStrategyOverridesPingfederateProvisioningGoogleWorkspaceArgsDict(TypedDict):
+    sync_users: pulumi.Input[_builtins.bool]
+    """
+    Whether to sync the users of Google Workspace.
+    """
+
+@pulumi.input_type
+class ConnectionProfileStrategyOverridesPingfederateProvisioningGoogleWorkspaceArgs:
+    def __init__(__self__, *,
+                 sync_users: pulumi.Input[_builtins.bool]):
+        """
+        :param pulumi.Input[_builtins.bool] sync_users: Whether to sync the users of Google Workspace.
+        """
+        pulumi.set(__self__, "sync_users", sync_users)
+
+    @_builtins.property
+    @pulumi.getter(name="syncUsers")
+    def sync_users(self) -> pulumi.Input[_builtins.bool]:
+        """
+        Whether to sync the users of Google Workspace.
+        """
+        return pulumi.get(self, "sync_users")
+
+    @sync_users.setter
+    def sync_users(self, value: pulumi.Input[_builtins.bool]):
+        pulumi.set(self, "sync_users", value)
+
+
+class ConnectionProfileStrategyOverridesPingfederateProvisioningScimArgsDict(TypedDict):
+    tokens: pulumi.Input['ConnectionProfileStrategyOverridesPingfederateProvisioningScimTokensArgsDict']
+    """
+    The settings of the SCIM tokens.
+    """
+
+@pulumi.input_type
+class ConnectionProfileStrategyOverridesPingfederateProvisioningScimArgs:
+    def __init__(__self__, *,
+                 tokens: pulumi.Input['ConnectionProfileStrategyOverridesPingfederateProvisioningScimTokensArgs']):
+        """
+        :param pulumi.Input['ConnectionProfileStrategyOverridesPingfederateProvisioningScimTokensArgs'] tokens: The settings of the SCIM tokens.
+        """
+        pulumi.set(__self__, "tokens", tokens)
+
+    @_builtins.property
+    @pulumi.getter
+    def tokens(self) -> pulumi.Input['ConnectionProfileStrategyOverridesPingfederateProvisioningScimTokensArgs']:
+        """
+        The settings of the SCIM tokens.
+        """
+        return pulumi.get(self, "tokens")
+
+    @tokens.setter
+    def tokens(self, value: pulumi.Input['ConnectionProfileStrategyOverridesPingfederateProvisioningScimTokensArgs']):
+        pulumi.set(self, "tokens", value)
+
+
+class ConnectionProfileStrategyOverridesPingfederateProvisioningScimTokensArgsDict(TypedDict):
+    scopes: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]
+    """
+    The scopes that the SCIM tokens get. Possible values: `get:users`, `post:users`, `patch:users`, `delete:users`, `put:users`.
+    """
+    default_expiry: NotRequired[pulumi.Input[Optional[_builtins.int]]]
+    """
+    The default expiry of the SCIM tokens, in seconds. The minimum is 900.
+    """
+    max_allowed_expiry: NotRequired[pulumi.Input[Optional[_builtins.int]]]
+    """
+    The maximum expiry of the SCIM tokens, in seconds. The minimum is 900.
+    """
+
+@pulumi.input_type
+class ConnectionProfileStrategyOverridesPingfederateProvisioningScimTokensArgs:
+    def __init__(__self__, *,
+                 scopes: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]],
+                 default_expiry: pulumi.Input[Optional[_builtins.int]] = None,
+                 max_allowed_expiry: pulumi.Input[Optional[_builtins.int]] = None):
+        """
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] scopes: The scopes that the SCIM tokens get. Possible values: `get:users`, `post:users`, `patch:users`, `delete:users`, `put:users`.
+        :param pulumi.Input[_builtins.int] default_expiry: The default expiry of the SCIM tokens, in seconds. The minimum is 900.
+        :param pulumi.Input[_builtins.int] max_allowed_expiry: The maximum expiry of the SCIM tokens, in seconds. The minimum is 900.
+        """
+        pulumi.set(__self__, "scopes", scopes)
+        if default_expiry is not None:
+            pulumi.set(__self__, "default_expiry", default_expiry)
+        if max_allowed_expiry is not None:
+            pulumi.set(__self__, "max_allowed_expiry", max_allowed_expiry)
+
+    @_builtins.property
+    @pulumi.getter
+    def scopes(self) -> pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]:
+        """
+        The scopes that the SCIM tokens get. Possible values: `get:users`, `post:users`, `patch:users`, `delete:users`, `put:users`.
+        """
+        return pulumi.get(self, "scopes")
+
+    @scopes.setter
+    def scopes(self, value: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
+        pulumi.set(self, "scopes", value)
+
+    @_builtins.property
+    @pulumi.getter(name="defaultExpiry")
+    def default_expiry(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        The default expiry of the SCIM tokens, in seconds. The minimum is 900.
+        """
+        return pulumi.get(self, "default_expiry")
+
+    @default_expiry.setter
+    def default_expiry(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "default_expiry", value)
+
+    @_builtins.property
+    @pulumi.getter(name="maxAllowedExpiry")
+    def max_allowed_expiry(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        The maximum expiry of the SCIM tokens, in seconds. The minimum is 900.
+        """
+        return pulumi.get(self, "max_allowed_expiry")
+
+    @max_allowed_expiry.setter
+    def max_allowed_expiry(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "max_allowed_expiry", value)
+
+
 class ConnectionProfileStrategyOverridesSamlpArgsDict(TypedDict):
     connection_config: NotRequired[pulumi.Input[Optional['ConnectionProfileStrategyOverridesSamlpConnectionConfigArgsDict']]]
     """
@@ -16740,22 +18187,30 @@ class ConnectionProfileStrategyOverridesSamlpArgsDict(TypedDict):
     """
     enabled_features: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
     """
-    Enabled features for the strategy override.
+    Enabled features for the strategy override. Possible values: `scim`, `universal_logout`, `directory_sync`.
+    """
+    provisioning: NotRequired[pulumi.Input[Optional['ConnectionProfileStrategyOverridesSamlpProvisioningArgsDict']]]
+    """
+    The provisioning settings for the strategy override. An empty block is sent as an empty object.
     """
 
 @pulumi.input_type
 class ConnectionProfileStrategyOverridesSamlpArgs:
     def __init__(__self__, *,
                  connection_config: pulumi.Input[Optional['ConnectionProfileStrategyOverridesSamlpConnectionConfigArgs']] = None,
-                 enabled_features: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None):
+                 enabled_features: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 provisioning: pulumi.Input[Optional['ConnectionProfileStrategyOverridesSamlpProvisioningArgs']] = None):
         """
         :param pulumi.Input['ConnectionProfileStrategyOverridesSamlpConnectionConfigArgs'] connection_config: Connection config for the strategy override.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] enabled_features: Enabled features for the strategy override.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] enabled_features: Enabled features for the strategy override. Possible values: `scim`, `universal_logout`, `directory_sync`.
+        :param pulumi.Input['ConnectionProfileStrategyOverridesSamlpProvisioningArgs'] provisioning: The provisioning settings for the strategy override. An empty block is sent as an empty object.
         """
         if connection_config is not None:
             pulumi.set(__self__, "connection_config", connection_config)
         if enabled_features is not None:
             pulumi.set(__self__, "enabled_features", enabled_features)
+        if provisioning is not None:
+            pulumi.set(__self__, "provisioning", provisioning)
 
     @_builtins.property
     @pulumi.getter(name="connectionConfig")
@@ -16773,13 +18228,25 @@ class ConnectionProfileStrategyOverridesSamlpArgs:
     @pulumi.getter(name="enabledFeatures")
     def enabled_features(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
-        Enabled features for the strategy override.
+        Enabled features for the strategy override. Possible values: `scim`, `universal_logout`, `directory_sync`.
         """
         return pulumi.get(self, "enabled_features")
 
     @enabled_features.setter
     def enabled_features(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "enabled_features", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def provisioning(self) -> pulumi.Input[Optional['ConnectionProfileStrategyOverridesSamlpProvisioningArgs']]:
+        """
+        The provisioning settings for the strategy override. An empty block is sent as an empty object.
+        """
+        return pulumi.get(self, "provisioning")
+
+    @provisioning.setter
+    def provisioning(self, value: pulumi.Input[Optional['ConnectionProfileStrategyOverridesSamlpProvisioningArgs']]):
+        pulumi.set(self, "provisioning", value)
 
 
 class ConnectionProfileStrategyOverridesSamlpConnectionConfigArgsDict(TypedDict):
@@ -16791,6 +18258,179 @@ class ConnectionProfileStrategyOverridesSamlpConnectionConfigArgs:
         pass
 
 
+class ConnectionProfileStrategyOverridesSamlpProvisioningArgsDict(TypedDict):
+    google_workspace: NotRequired[pulumi.Input[Optional['ConnectionProfileStrategyOverridesSamlpProvisioningGoogleWorkspaceArgsDict']]]
+    """
+    The Google Workspace provisioning settings.
+    """
+    scim: NotRequired[pulumi.Input[Optional['ConnectionProfileStrategyOverridesSamlpProvisioningScimArgsDict']]]
+    """
+    The SCIM provisioning settings.
+    """
+
+@pulumi.input_type
+class ConnectionProfileStrategyOverridesSamlpProvisioningArgs:
+    def __init__(__self__, *,
+                 google_workspace: pulumi.Input[Optional['ConnectionProfileStrategyOverridesSamlpProvisioningGoogleWorkspaceArgs']] = None,
+                 scim: pulumi.Input[Optional['ConnectionProfileStrategyOverridesSamlpProvisioningScimArgs']] = None):
+        """
+        :param pulumi.Input['ConnectionProfileStrategyOverridesSamlpProvisioningGoogleWorkspaceArgs'] google_workspace: The Google Workspace provisioning settings.
+        :param pulumi.Input['ConnectionProfileStrategyOverridesSamlpProvisioningScimArgs'] scim: The SCIM provisioning settings.
+        """
+        if google_workspace is not None:
+            pulumi.set(__self__, "google_workspace", google_workspace)
+        if scim is not None:
+            pulumi.set(__self__, "scim", scim)
+
+    @_builtins.property
+    @pulumi.getter(name="googleWorkspace")
+    def google_workspace(self) -> pulumi.Input[Optional['ConnectionProfileStrategyOverridesSamlpProvisioningGoogleWorkspaceArgs']]:
+        """
+        The Google Workspace provisioning settings.
+        """
+        return pulumi.get(self, "google_workspace")
+
+    @google_workspace.setter
+    def google_workspace(self, value: pulumi.Input[Optional['ConnectionProfileStrategyOverridesSamlpProvisioningGoogleWorkspaceArgs']]):
+        pulumi.set(self, "google_workspace", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def scim(self) -> pulumi.Input[Optional['ConnectionProfileStrategyOverridesSamlpProvisioningScimArgs']]:
+        """
+        The SCIM provisioning settings.
+        """
+        return pulumi.get(self, "scim")
+
+    @scim.setter
+    def scim(self, value: pulumi.Input[Optional['ConnectionProfileStrategyOverridesSamlpProvisioningScimArgs']]):
+        pulumi.set(self, "scim", value)
+
+
+class ConnectionProfileStrategyOverridesSamlpProvisioningGoogleWorkspaceArgsDict(TypedDict):
+    sync_users: pulumi.Input[_builtins.bool]
+    """
+    Whether to sync the users of Google Workspace.
+    """
+
+@pulumi.input_type
+class ConnectionProfileStrategyOverridesSamlpProvisioningGoogleWorkspaceArgs:
+    def __init__(__self__, *,
+                 sync_users: pulumi.Input[_builtins.bool]):
+        """
+        :param pulumi.Input[_builtins.bool] sync_users: Whether to sync the users of Google Workspace.
+        """
+        pulumi.set(__self__, "sync_users", sync_users)
+
+    @_builtins.property
+    @pulumi.getter(name="syncUsers")
+    def sync_users(self) -> pulumi.Input[_builtins.bool]:
+        """
+        Whether to sync the users of Google Workspace.
+        """
+        return pulumi.get(self, "sync_users")
+
+    @sync_users.setter
+    def sync_users(self, value: pulumi.Input[_builtins.bool]):
+        pulumi.set(self, "sync_users", value)
+
+
+class ConnectionProfileStrategyOverridesSamlpProvisioningScimArgsDict(TypedDict):
+    tokens: pulumi.Input['ConnectionProfileStrategyOverridesSamlpProvisioningScimTokensArgsDict']
+    """
+    The settings of the SCIM tokens.
+    """
+
+@pulumi.input_type
+class ConnectionProfileStrategyOverridesSamlpProvisioningScimArgs:
+    def __init__(__self__, *,
+                 tokens: pulumi.Input['ConnectionProfileStrategyOverridesSamlpProvisioningScimTokensArgs']):
+        """
+        :param pulumi.Input['ConnectionProfileStrategyOverridesSamlpProvisioningScimTokensArgs'] tokens: The settings of the SCIM tokens.
+        """
+        pulumi.set(__self__, "tokens", tokens)
+
+    @_builtins.property
+    @pulumi.getter
+    def tokens(self) -> pulumi.Input['ConnectionProfileStrategyOverridesSamlpProvisioningScimTokensArgs']:
+        """
+        The settings of the SCIM tokens.
+        """
+        return pulumi.get(self, "tokens")
+
+    @tokens.setter
+    def tokens(self, value: pulumi.Input['ConnectionProfileStrategyOverridesSamlpProvisioningScimTokensArgs']):
+        pulumi.set(self, "tokens", value)
+
+
+class ConnectionProfileStrategyOverridesSamlpProvisioningScimTokensArgsDict(TypedDict):
+    scopes: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]
+    """
+    The scopes that the SCIM tokens get. Possible values: `get:users`, `post:users`, `patch:users`, `delete:users`, `put:users`.
+    """
+    default_expiry: NotRequired[pulumi.Input[Optional[_builtins.int]]]
+    """
+    The default expiry of the SCIM tokens, in seconds. The minimum is 900.
+    """
+    max_allowed_expiry: NotRequired[pulumi.Input[Optional[_builtins.int]]]
+    """
+    The maximum expiry of the SCIM tokens, in seconds. The minimum is 900.
+    """
+
+@pulumi.input_type
+class ConnectionProfileStrategyOverridesSamlpProvisioningScimTokensArgs:
+    def __init__(__self__, *,
+                 scopes: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]],
+                 default_expiry: pulumi.Input[Optional[_builtins.int]] = None,
+                 max_allowed_expiry: pulumi.Input[Optional[_builtins.int]] = None):
+        """
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] scopes: The scopes that the SCIM tokens get. Possible values: `get:users`, `post:users`, `patch:users`, `delete:users`, `put:users`.
+        :param pulumi.Input[_builtins.int] default_expiry: The default expiry of the SCIM tokens, in seconds. The minimum is 900.
+        :param pulumi.Input[_builtins.int] max_allowed_expiry: The maximum expiry of the SCIM tokens, in seconds. The minimum is 900.
+        """
+        pulumi.set(__self__, "scopes", scopes)
+        if default_expiry is not None:
+            pulumi.set(__self__, "default_expiry", default_expiry)
+        if max_allowed_expiry is not None:
+            pulumi.set(__self__, "max_allowed_expiry", max_allowed_expiry)
+
+    @_builtins.property
+    @pulumi.getter
+    def scopes(self) -> pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]:
+        """
+        The scopes that the SCIM tokens get. Possible values: `get:users`, `post:users`, `patch:users`, `delete:users`, `put:users`.
+        """
+        return pulumi.get(self, "scopes")
+
+    @scopes.setter
+    def scopes(self, value: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
+        pulumi.set(self, "scopes", value)
+
+    @_builtins.property
+    @pulumi.getter(name="defaultExpiry")
+    def default_expiry(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        The default expiry of the SCIM tokens, in seconds. The minimum is 900.
+        """
+        return pulumi.get(self, "default_expiry")
+
+    @default_expiry.setter
+    def default_expiry(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "default_expiry", value)
+
+    @_builtins.property
+    @pulumi.getter(name="maxAllowedExpiry")
+    def max_allowed_expiry(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        The maximum expiry of the SCIM tokens, in seconds. The minimum is 900.
+        """
+        return pulumi.get(self, "max_allowed_expiry")
+
+    @max_allowed_expiry.setter
+    def max_allowed_expiry(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "max_allowed_expiry", value)
+
+
 class ConnectionProfileStrategyOverridesWaadArgsDict(TypedDict):
     connection_config: NotRequired[pulumi.Input[Optional['ConnectionProfileStrategyOverridesWaadConnectionConfigArgsDict']]]
     """
@@ -16798,22 +18438,30 @@ class ConnectionProfileStrategyOverridesWaadArgsDict(TypedDict):
     """
     enabled_features: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
     """
-    Enabled features for the strategy override.
+    Enabled features for the strategy override. Possible values: `scim`, `universal_logout`, `directory_sync`.
+    """
+    provisioning: NotRequired[pulumi.Input[Optional['ConnectionProfileStrategyOverridesWaadProvisioningArgsDict']]]
+    """
+    The provisioning settings for the strategy override. An empty block is sent as an empty object.
     """
 
 @pulumi.input_type
 class ConnectionProfileStrategyOverridesWaadArgs:
     def __init__(__self__, *,
                  connection_config: pulumi.Input[Optional['ConnectionProfileStrategyOverridesWaadConnectionConfigArgs']] = None,
-                 enabled_features: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None):
+                 enabled_features: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 provisioning: pulumi.Input[Optional['ConnectionProfileStrategyOverridesWaadProvisioningArgs']] = None):
         """
         :param pulumi.Input['ConnectionProfileStrategyOverridesWaadConnectionConfigArgs'] connection_config: Connection config for the strategy override.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] enabled_features: Enabled features for the strategy override.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] enabled_features: Enabled features for the strategy override. Possible values: `scim`, `universal_logout`, `directory_sync`.
+        :param pulumi.Input['ConnectionProfileStrategyOverridesWaadProvisioningArgs'] provisioning: The provisioning settings for the strategy override. An empty block is sent as an empty object.
         """
         if connection_config is not None:
             pulumi.set(__self__, "connection_config", connection_config)
         if enabled_features is not None:
             pulumi.set(__self__, "enabled_features", enabled_features)
+        if provisioning is not None:
+            pulumi.set(__self__, "provisioning", provisioning)
 
     @_builtins.property
     @pulumi.getter(name="connectionConfig")
@@ -16831,13 +18479,25 @@ class ConnectionProfileStrategyOverridesWaadArgs:
     @pulumi.getter(name="enabledFeatures")
     def enabled_features(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
-        Enabled features for the strategy override.
+        Enabled features for the strategy override. Possible values: `scim`, `universal_logout`, `directory_sync`.
         """
         return pulumi.get(self, "enabled_features")
 
     @enabled_features.setter
     def enabled_features(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "enabled_features", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def provisioning(self) -> pulumi.Input[Optional['ConnectionProfileStrategyOverridesWaadProvisioningArgs']]:
+        """
+        The provisioning settings for the strategy override. An empty block is sent as an empty object.
+        """
+        return pulumi.get(self, "provisioning")
+
+    @provisioning.setter
+    def provisioning(self, value: pulumi.Input[Optional['ConnectionProfileStrategyOverridesWaadProvisioningArgs']]):
+        pulumi.set(self, "provisioning", value)
 
 
 class ConnectionProfileStrategyOverridesWaadConnectionConfigArgsDict(TypedDict):
@@ -16847,6 +18507,179 @@ class ConnectionProfileStrategyOverridesWaadConnectionConfigArgsDict(TypedDict):
 class ConnectionProfileStrategyOverridesWaadConnectionConfigArgs:
     def __init__(__self__):
         pass
+
+
+class ConnectionProfileStrategyOverridesWaadProvisioningArgsDict(TypedDict):
+    google_workspace: NotRequired[pulumi.Input[Optional['ConnectionProfileStrategyOverridesWaadProvisioningGoogleWorkspaceArgsDict']]]
+    """
+    The Google Workspace provisioning settings.
+    """
+    scim: NotRequired[pulumi.Input[Optional['ConnectionProfileStrategyOverridesWaadProvisioningScimArgsDict']]]
+    """
+    The SCIM provisioning settings.
+    """
+
+@pulumi.input_type
+class ConnectionProfileStrategyOverridesWaadProvisioningArgs:
+    def __init__(__self__, *,
+                 google_workspace: pulumi.Input[Optional['ConnectionProfileStrategyOverridesWaadProvisioningGoogleWorkspaceArgs']] = None,
+                 scim: pulumi.Input[Optional['ConnectionProfileStrategyOverridesWaadProvisioningScimArgs']] = None):
+        """
+        :param pulumi.Input['ConnectionProfileStrategyOverridesWaadProvisioningGoogleWorkspaceArgs'] google_workspace: The Google Workspace provisioning settings.
+        :param pulumi.Input['ConnectionProfileStrategyOverridesWaadProvisioningScimArgs'] scim: The SCIM provisioning settings.
+        """
+        if google_workspace is not None:
+            pulumi.set(__self__, "google_workspace", google_workspace)
+        if scim is not None:
+            pulumi.set(__self__, "scim", scim)
+
+    @_builtins.property
+    @pulumi.getter(name="googleWorkspace")
+    def google_workspace(self) -> pulumi.Input[Optional['ConnectionProfileStrategyOverridesWaadProvisioningGoogleWorkspaceArgs']]:
+        """
+        The Google Workspace provisioning settings.
+        """
+        return pulumi.get(self, "google_workspace")
+
+    @google_workspace.setter
+    def google_workspace(self, value: pulumi.Input[Optional['ConnectionProfileStrategyOverridesWaadProvisioningGoogleWorkspaceArgs']]):
+        pulumi.set(self, "google_workspace", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def scim(self) -> pulumi.Input[Optional['ConnectionProfileStrategyOverridesWaadProvisioningScimArgs']]:
+        """
+        The SCIM provisioning settings.
+        """
+        return pulumi.get(self, "scim")
+
+    @scim.setter
+    def scim(self, value: pulumi.Input[Optional['ConnectionProfileStrategyOverridesWaadProvisioningScimArgs']]):
+        pulumi.set(self, "scim", value)
+
+
+class ConnectionProfileStrategyOverridesWaadProvisioningGoogleWorkspaceArgsDict(TypedDict):
+    sync_users: pulumi.Input[_builtins.bool]
+    """
+    Whether to sync the users of Google Workspace.
+    """
+
+@pulumi.input_type
+class ConnectionProfileStrategyOverridesWaadProvisioningGoogleWorkspaceArgs:
+    def __init__(__self__, *,
+                 sync_users: pulumi.Input[_builtins.bool]):
+        """
+        :param pulumi.Input[_builtins.bool] sync_users: Whether to sync the users of Google Workspace.
+        """
+        pulumi.set(__self__, "sync_users", sync_users)
+
+    @_builtins.property
+    @pulumi.getter(name="syncUsers")
+    def sync_users(self) -> pulumi.Input[_builtins.bool]:
+        """
+        Whether to sync the users of Google Workspace.
+        """
+        return pulumi.get(self, "sync_users")
+
+    @sync_users.setter
+    def sync_users(self, value: pulumi.Input[_builtins.bool]):
+        pulumi.set(self, "sync_users", value)
+
+
+class ConnectionProfileStrategyOverridesWaadProvisioningScimArgsDict(TypedDict):
+    tokens: pulumi.Input['ConnectionProfileStrategyOverridesWaadProvisioningScimTokensArgsDict']
+    """
+    The settings of the SCIM tokens.
+    """
+
+@pulumi.input_type
+class ConnectionProfileStrategyOverridesWaadProvisioningScimArgs:
+    def __init__(__self__, *,
+                 tokens: pulumi.Input['ConnectionProfileStrategyOverridesWaadProvisioningScimTokensArgs']):
+        """
+        :param pulumi.Input['ConnectionProfileStrategyOverridesWaadProvisioningScimTokensArgs'] tokens: The settings of the SCIM tokens.
+        """
+        pulumi.set(__self__, "tokens", tokens)
+
+    @_builtins.property
+    @pulumi.getter
+    def tokens(self) -> pulumi.Input['ConnectionProfileStrategyOverridesWaadProvisioningScimTokensArgs']:
+        """
+        The settings of the SCIM tokens.
+        """
+        return pulumi.get(self, "tokens")
+
+    @tokens.setter
+    def tokens(self, value: pulumi.Input['ConnectionProfileStrategyOverridesWaadProvisioningScimTokensArgs']):
+        pulumi.set(self, "tokens", value)
+
+
+class ConnectionProfileStrategyOverridesWaadProvisioningScimTokensArgsDict(TypedDict):
+    scopes: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]
+    """
+    The scopes that the SCIM tokens get. Possible values: `get:users`, `post:users`, `patch:users`, `delete:users`, `put:users`.
+    """
+    default_expiry: NotRequired[pulumi.Input[Optional[_builtins.int]]]
+    """
+    The default expiry of the SCIM tokens, in seconds. The minimum is 900.
+    """
+    max_allowed_expiry: NotRequired[pulumi.Input[Optional[_builtins.int]]]
+    """
+    The maximum expiry of the SCIM tokens, in seconds. The minimum is 900.
+    """
+
+@pulumi.input_type
+class ConnectionProfileStrategyOverridesWaadProvisioningScimTokensArgs:
+    def __init__(__self__, *,
+                 scopes: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]],
+                 default_expiry: pulumi.Input[Optional[_builtins.int]] = None,
+                 max_allowed_expiry: pulumi.Input[Optional[_builtins.int]] = None):
+        """
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] scopes: The scopes that the SCIM tokens get. Possible values: `get:users`, `post:users`, `patch:users`, `delete:users`, `put:users`.
+        :param pulumi.Input[_builtins.int] default_expiry: The default expiry of the SCIM tokens, in seconds. The minimum is 900.
+        :param pulumi.Input[_builtins.int] max_allowed_expiry: The maximum expiry of the SCIM tokens, in seconds. The minimum is 900.
+        """
+        pulumi.set(__self__, "scopes", scopes)
+        if default_expiry is not None:
+            pulumi.set(__self__, "default_expiry", default_expiry)
+        if max_allowed_expiry is not None:
+            pulumi.set(__self__, "max_allowed_expiry", max_allowed_expiry)
+
+    @_builtins.property
+    @pulumi.getter
+    def scopes(self) -> pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]:
+        """
+        The scopes that the SCIM tokens get. Possible values: `get:users`, `post:users`, `patch:users`, `delete:users`, `put:users`.
+        """
+        return pulumi.get(self, "scopes")
+
+    @scopes.setter
+    def scopes(self, value: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
+        pulumi.set(self, "scopes", value)
+
+    @_builtins.property
+    @pulumi.getter(name="defaultExpiry")
+    def default_expiry(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        The default expiry of the SCIM tokens, in seconds. The minimum is 900.
+        """
+        return pulumi.get(self, "default_expiry")
+
+    @default_expiry.setter
+    def default_expiry(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "default_expiry", value)
+
+    @_builtins.property
+    @pulumi.getter(name="maxAllowedExpiry")
+    def max_allowed_expiry(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        The maximum expiry of the SCIM tokens, in seconds. The minimum is 900.
+        """
+        return pulumi.get(self, "max_allowed_expiry")
+
+    @max_allowed_expiry.setter
+    def max_allowed_expiry(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "max_allowed_expiry", value)
 
 
 class ConnectionScimConfigurationMappingArgsDict(TypedDict):
@@ -23565,6 +25398,475 @@ class LogStreamSinkArgs:
         pulumi.set(self, "sumo_source_address", value)
 
 
+class MetricStreamDestinationArgsDict(TypedDict):
+    type: pulumi.Input[_builtins.str]
+    """
+    The type of the destination. One of datadog, otlp, cloudwatch. Changing it replaces the metric stream.
+    """
+    cloudwatch_configuration: NotRequired[pulumi.Input[Optional['MetricStreamDestinationCloudwatchConfigurationArgsDict']]]
+    """
+    Configuration for the CloudWatch destination. Required when `type` is `cloudwatch`, and must not be set otherwise. Any change to this block replaces the metric stream.
+    """
+    datadog_configuration: NotRequired[pulumi.Input[Optional['MetricStreamDestinationDatadogConfigurationArgsDict']]]
+    """
+    Configuration for the Datadog destination. Required when `type` is `datadog`, and must not be set otherwise. Any change to this block replaces the metric stream.
+    """
+    otlp_configuration: NotRequired[pulumi.Input[Optional['MetricStreamDestinationOtlpConfigurationArgsDict']]]
+    """
+    Configuration for the OTLP destination. Required when `type` is `otlp`, and must not be set otherwise. Any change to this block replaces the metric stream.
+    """
+
+@pulumi.input_type
+class MetricStreamDestinationArgs:
+    def __init__(__self__, *,
+                 type: pulumi.Input[_builtins.str],
+                 cloudwatch_configuration: pulumi.Input[Optional['MetricStreamDestinationCloudwatchConfigurationArgs']] = None,
+                 datadog_configuration: pulumi.Input[Optional['MetricStreamDestinationDatadogConfigurationArgs']] = None,
+                 otlp_configuration: pulumi.Input[Optional['MetricStreamDestinationOtlpConfigurationArgs']] = None):
+        """
+        :param pulumi.Input[_builtins.str] type: The type of the destination. One of datadog, otlp, cloudwatch. Changing it replaces the metric stream.
+        :param pulumi.Input['MetricStreamDestinationCloudwatchConfigurationArgs'] cloudwatch_configuration: Configuration for the CloudWatch destination. Required when `type` is `cloudwatch`, and must not be set otherwise. Any change to this block replaces the metric stream.
+        :param pulumi.Input['MetricStreamDestinationDatadogConfigurationArgs'] datadog_configuration: Configuration for the Datadog destination. Required when `type` is `datadog`, and must not be set otherwise. Any change to this block replaces the metric stream.
+        :param pulumi.Input['MetricStreamDestinationOtlpConfigurationArgs'] otlp_configuration: Configuration for the OTLP destination. Required when `type` is `otlp`, and must not be set otherwise. Any change to this block replaces the metric stream.
+        """
+        pulumi.set(__self__, "type", type)
+        if cloudwatch_configuration is not None:
+            pulumi.set(__self__, "cloudwatch_configuration", cloudwatch_configuration)
+        if datadog_configuration is not None:
+            pulumi.set(__self__, "datadog_configuration", datadog_configuration)
+        if otlp_configuration is not None:
+            pulumi.set(__self__, "otlp_configuration", otlp_configuration)
+
+    @_builtins.property
+    @pulumi.getter
+    def type(self) -> pulumi.Input[_builtins.str]:
+        """
+        The type of the destination. One of datadog, otlp, cloudwatch. Changing it replaces the metric stream.
+        """
+        return pulumi.get(self, "type")
+
+    @type.setter
+    def type(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "type", value)
+
+    @_builtins.property
+    @pulumi.getter(name="cloudwatchConfiguration")
+    def cloudwatch_configuration(self) -> pulumi.Input[Optional['MetricStreamDestinationCloudwatchConfigurationArgs']]:
+        """
+        Configuration for the CloudWatch destination. Required when `type` is `cloudwatch`, and must not be set otherwise. Any change to this block replaces the metric stream.
+        """
+        return pulumi.get(self, "cloudwatch_configuration")
+
+    @cloudwatch_configuration.setter
+    def cloudwatch_configuration(self, value: pulumi.Input[Optional['MetricStreamDestinationCloudwatchConfigurationArgs']]):
+        pulumi.set(self, "cloudwatch_configuration", value)
+
+    @_builtins.property
+    @pulumi.getter(name="datadogConfiguration")
+    def datadog_configuration(self) -> pulumi.Input[Optional['MetricStreamDestinationDatadogConfigurationArgs']]:
+        """
+        Configuration for the Datadog destination. Required when `type` is `datadog`, and must not be set otherwise. Any change to this block replaces the metric stream.
+        """
+        return pulumi.get(self, "datadog_configuration")
+
+    @datadog_configuration.setter
+    def datadog_configuration(self, value: pulumi.Input[Optional['MetricStreamDestinationDatadogConfigurationArgs']]):
+        pulumi.set(self, "datadog_configuration", value)
+
+    @_builtins.property
+    @pulumi.getter(name="otlpConfiguration")
+    def otlp_configuration(self) -> pulumi.Input[Optional['MetricStreamDestinationOtlpConfigurationArgs']]:
+        """
+        Configuration for the OTLP destination. Required when `type` is `otlp`, and must not be set otherwise. Any change to this block replaces the metric stream.
+        """
+        return pulumi.get(self, "otlp_configuration")
+
+    @otlp_configuration.setter
+    def otlp_configuration(self, value: pulumi.Input[Optional['MetricStreamDestinationOtlpConfigurationArgs']]):
+        pulumi.set(self, "otlp_configuration", value)
+
+
+class MetricStreamDestinationCloudwatchConfigurationArgsDict(TypedDict):
+    region: pulumi.Input[_builtins.str]
+    """
+    The AWS commercial region of the CloudWatch endpoint, for example `us-east-1`.
+    """
+    api_key: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The API key of the destination. Set either `api_key` or `api_key_wo`. A key is required when the metric stream is created or the destination changes. The API never returns this value, so an imported stream has none. Changing it, or setting it on an imported stream, replaces the metric stream. **Note:** For better security, consider using `api_key_wo` instead to prevent storing the key in Terraform state.
+    """
+    api_key_wo: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+    The API key of the destination (write-only). Set either `api_key` or `api_key_wo`, and set `api_key_wo_version` with it. This value is only available during resource creation, and is **not** stored in Terraform state. To use a new key, update the `api_key_wo_version` attribute, which replaces the metric stream.
+    """
+    api_key_wo_version: NotRequired[pulumi.Input[Optional[_builtins.int]]]
+    """
+    Version number for the key. Required when `api_key_wo` is set. Update this value to use a new `api_key_wo`. Changing it, or setting it on an imported stream, replaces the metric stream.
+    """
+
+@pulumi.input_type
+class MetricStreamDestinationCloudwatchConfigurationArgs:
+    def __init__(__self__, *,
+                 region: pulumi.Input[_builtins.str],
+                 api_key: pulumi.Input[Optional[_builtins.str]] = None,
+                 api_key_wo: pulumi.Input[Optional[_builtins.str]] = None,
+                 api_key_wo_version: pulumi.Input[Optional[_builtins.int]] = None):
+        """
+        :param pulumi.Input[_builtins.str] region: The AWS commercial region of the CloudWatch endpoint, for example `us-east-1`.
+        :param pulumi.Input[_builtins.str] api_key: The API key of the destination. Set either `api_key` or `api_key_wo`. A key is required when the metric stream is created or the destination changes. The API never returns this value, so an imported stream has none. Changing it, or setting it on an imported stream, replaces the metric stream. **Note:** For better security, consider using `api_key_wo` instead to prevent storing the key in Terraform state.
+        :param pulumi.Input[_builtins.str] api_key_wo: **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+               The API key of the destination (write-only). Set either `api_key` or `api_key_wo`, and set `api_key_wo_version` with it. This value is only available during resource creation, and is **not** stored in Terraform state. To use a new key, update the `api_key_wo_version` attribute, which replaces the metric stream.
+        :param pulumi.Input[_builtins.int] api_key_wo_version: Version number for the key. Required when `api_key_wo` is set. Update this value to use a new `api_key_wo`. Changing it, or setting it on an imported stream, replaces the metric stream.
+        """
+        pulumi.set(__self__, "region", region)
+        if api_key is not None:
+            pulumi.set(__self__, "api_key", api_key)
+        if api_key_wo is not None:
+            pulumi.set(__self__, "api_key_wo", api_key_wo)
+        if api_key_wo_version is not None:
+            pulumi.set(__self__, "api_key_wo_version", api_key_wo_version)
+
+    @_builtins.property
+    @pulumi.getter
+    def region(self) -> pulumi.Input[_builtins.str]:
+        """
+        The AWS commercial region of the CloudWatch endpoint, for example `us-east-1`.
+        """
+        return pulumi.get(self, "region")
+
+    @region.setter
+    def region(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "region", value)
+
+    @_builtins.property
+    @pulumi.getter(name="apiKey")
+    def api_key(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The API key of the destination. Set either `api_key` or `api_key_wo`. A key is required when the metric stream is created or the destination changes. The API never returns this value, so an imported stream has none. Changing it, or setting it on an imported stream, replaces the metric stream. **Note:** For better security, consider using `api_key_wo` instead to prevent storing the key in Terraform state.
+        """
+        return pulumi.get(self, "api_key")
+
+    @api_key.setter
+    def api_key(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "api_key", value)
+
+    @_builtins.property
+    @pulumi.getter(name="apiKeyWo")
+    def api_key_wo(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+        The API key of the destination (write-only). Set either `api_key` or `api_key_wo`, and set `api_key_wo_version` with it. This value is only available during resource creation, and is **not** stored in Terraform state. To use a new key, update the `api_key_wo_version` attribute, which replaces the metric stream.
+        """
+        return pulumi.get(self, "api_key_wo")
+
+    @api_key_wo.setter
+    def api_key_wo(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "api_key_wo", value)
+
+    @_builtins.property
+    @pulumi.getter(name="apiKeyWoVersion")
+    def api_key_wo_version(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        Version number for the key. Required when `api_key_wo` is set. Update this value to use a new `api_key_wo`. Changing it, or setting it on an imported stream, replaces the metric stream.
+        """
+        return pulumi.get(self, "api_key_wo_version")
+
+    @api_key_wo_version.setter
+    def api_key_wo_version(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "api_key_wo_version", value)
+
+
+class MetricStreamDestinationDatadogConfigurationArgsDict(TypedDict):
+    site: pulumi.Input[_builtins.str]
+    """
+    The Datadog site, for example `datadoghq.com`.
+    """
+    api_key: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The API key of the destination. Set either `api_key` or `api_key_wo`. A key is required when the metric stream is created or the destination changes. The API never returns this value, so an imported stream has none. Changing it, or setting it on an imported stream, replaces the metric stream. **Note:** For better security, consider using `api_key_wo` instead to prevent storing the key in Terraform state.
+    """
+    api_key_wo: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+    The API key of the destination (write-only). Set either `api_key` or `api_key_wo`, and set `api_key_wo_version` with it. This value is only available during resource creation, and is **not** stored in Terraform state. To use a new key, update the `api_key_wo_version` attribute, which replaces the metric stream.
+    """
+    api_key_wo_version: NotRequired[pulumi.Input[Optional[_builtins.int]]]
+    """
+    Version number for the key. Required when `api_key_wo` is set. Update this value to use a new `api_key_wo`. Changing it, or setting it on an imported stream, replaces the metric stream.
+    """
+
+@pulumi.input_type
+class MetricStreamDestinationDatadogConfigurationArgs:
+    def __init__(__self__, *,
+                 site: pulumi.Input[_builtins.str],
+                 api_key: pulumi.Input[Optional[_builtins.str]] = None,
+                 api_key_wo: pulumi.Input[Optional[_builtins.str]] = None,
+                 api_key_wo_version: pulumi.Input[Optional[_builtins.int]] = None):
+        """
+        :param pulumi.Input[_builtins.str] site: The Datadog site, for example `datadoghq.com`.
+        :param pulumi.Input[_builtins.str] api_key: The API key of the destination. Set either `api_key` or `api_key_wo`. A key is required when the metric stream is created or the destination changes. The API never returns this value, so an imported stream has none. Changing it, or setting it on an imported stream, replaces the metric stream. **Note:** For better security, consider using `api_key_wo` instead to prevent storing the key in Terraform state.
+        :param pulumi.Input[_builtins.str] api_key_wo: **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+               The API key of the destination (write-only). Set either `api_key` or `api_key_wo`, and set `api_key_wo_version` with it. This value is only available during resource creation, and is **not** stored in Terraform state. To use a new key, update the `api_key_wo_version` attribute, which replaces the metric stream.
+        :param pulumi.Input[_builtins.int] api_key_wo_version: Version number for the key. Required when `api_key_wo` is set. Update this value to use a new `api_key_wo`. Changing it, or setting it on an imported stream, replaces the metric stream.
+        """
+        pulumi.set(__self__, "site", site)
+        if api_key is not None:
+            pulumi.set(__self__, "api_key", api_key)
+        if api_key_wo is not None:
+            pulumi.set(__self__, "api_key_wo", api_key_wo)
+        if api_key_wo_version is not None:
+            pulumi.set(__self__, "api_key_wo_version", api_key_wo_version)
+
+    @_builtins.property
+    @pulumi.getter
+    def site(self) -> pulumi.Input[_builtins.str]:
+        """
+        The Datadog site, for example `datadoghq.com`.
+        """
+        return pulumi.get(self, "site")
+
+    @site.setter
+    def site(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "site", value)
+
+    @_builtins.property
+    @pulumi.getter(name="apiKey")
+    def api_key(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The API key of the destination. Set either `api_key` or `api_key_wo`. A key is required when the metric stream is created or the destination changes. The API never returns this value, so an imported stream has none. Changing it, or setting it on an imported stream, replaces the metric stream. **Note:** For better security, consider using `api_key_wo` instead to prevent storing the key in Terraform state.
+        """
+        return pulumi.get(self, "api_key")
+
+    @api_key.setter
+    def api_key(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "api_key", value)
+
+    @_builtins.property
+    @pulumi.getter(name="apiKeyWo")
+    def api_key_wo(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+        The API key of the destination (write-only). Set either `api_key` or `api_key_wo`, and set `api_key_wo_version` with it. This value is only available during resource creation, and is **not** stored in Terraform state. To use a new key, update the `api_key_wo_version` attribute, which replaces the metric stream.
+        """
+        return pulumi.get(self, "api_key_wo")
+
+    @api_key_wo.setter
+    def api_key_wo(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "api_key_wo", value)
+
+    @_builtins.property
+    @pulumi.getter(name="apiKeyWoVersion")
+    def api_key_wo_version(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        Version number for the key. Required when `api_key_wo` is set. Update this value to use a new `api_key_wo`. Changing it, or setting it on an imported stream, replaces the metric stream.
+        """
+        return pulumi.get(self, "api_key_wo_version")
+
+    @api_key_wo_version.setter
+    def api_key_wo_version(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "api_key_wo_version", value)
+
+
+class MetricStreamDestinationOtlpConfigurationArgsDict(TypedDict):
+    endpoint: pulumi.Input[_builtins.str]
+    """
+    The URL of the OTLP endpoint.
+    """
+    api_key: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The API key of the destination. Set either `api_key` or `api_key_wo`. A key is required when the metric stream is created or the destination changes. The API never returns this value, so an imported stream has none. Changing it, or setting it on an imported stream, replaces the metric stream. **Note:** For better security, consider using `api_key_wo` instead to prevent storing the key in Terraform state.
+    """
+    api_key_wo: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+    The API key of the destination (write-only). Set either `api_key` or `api_key_wo`, and set `api_key_wo_version` with it. This value is only available during resource creation, and is **not** stored in Terraform state. To use a new key, update the `api_key_wo_version` attribute, which replaces the metric stream.
+    """
+    api_key_wo_version: NotRequired[pulumi.Input[Optional[_builtins.int]]]
+    """
+    Version number for the key. Required when `api_key_wo` is set. Update this value to use a new `api_key_wo`. Changing it, or setting it on an imported stream, replaces the metric stream.
+    """
+    auth_header_name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The name of the HTTP header that carries the key. Use it with `auth_type` set to `api_key`, for example `api-key` for New Relic.
+    """
+    auth_type: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    How `api_key` is sent to the endpoint. One of bearer, api_key, basic. For `basic`, set the key in the `username:password` format.
+    """
+    protocol: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The protocol used to send metrics. One of http, grpc.
+    """
+    provider: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The vendor of the OTLP endpoint. One of grafana_cloud, new_relic, splunk, prometheus_otlp, custom.
+    """
+
+@pulumi.input_type
+class MetricStreamDestinationOtlpConfigurationArgs:
+    def __init__(__self__, *,
+                 endpoint: pulumi.Input[_builtins.str],
+                 api_key: pulumi.Input[Optional[_builtins.str]] = None,
+                 api_key_wo: pulumi.Input[Optional[_builtins.str]] = None,
+                 api_key_wo_version: pulumi.Input[Optional[_builtins.int]] = None,
+                 auth_header_name: pulumi.Input[Optional[_builtins.str]] = None,
+                 auth_type: pulumi.Input[Optional[_builtins.str]] = None,
+                 protocol: pulumi.Input[Optional[_builtins.str]] = None,
+                 provider: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.str] endpoint: The URL of the OTLP endpoint.
+        :param pulumi.Input[_builtins.str] api_key: The API key of the destination. Set either `api_key` or `api_key_wo`. A key is required when the metric stream is created or the destination changes. The API never returns this value, so an imported stream has none. Changing it, or setting it on an imported stream, replaces the metric stream. **Note:** For better security, consider using `api_key_wo` instead to prevent storing the key in Terraform state.
+        :param pulumi.Input[_builtins.str] api_key_wo: **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+               The API key of the destination (write-only). Set either `api_key` or `api_key_wo`, and set `api_key_wo_version` with it. This value is only available during resource creation, and is **not** stored in Terraform state. To use a new key, update the `api_key_wo_version` attribute, which replaces the metric stream.
+        :param pulumi.Input[_builtins.int] api_key_wo_version: Version number for the key. Required when `api_key_wo` is set. Update this value to use a new `api_key_wo`. Changing it, or setting it on an imported stream, replaces the metric stream.
+        :param pulumi.Input[_builtins.str] auth_header_name: The name of the HTTP header that carries the key. Use it with `auth_type` set to `api_key`, for example `api-key` for New Relic.
+        :param pulumi.Input[_builtins.str] auth_type: How `api_key` is sent to the endpoint. One of bearer, api_key, basic. For `basic`, set the key in the `username:password` format.
+        :param pulumi.Input[_builtins.str] protocol: The protocol used to send metrics. One of http, grpc.
+        :param pulumi.Input[_builtins.str] provider: The vendor of the OTLP endpoint. One of grafana_cloud, new_relic, splunk, prometheus_otlp, custom.
+        """
+        pulumi.set(__self__, "endpoint", endpoint)
+        if api_key is not None:
+            pulumi.set(__self__, "api_key", api_key)
+        if api_key_wo is not None:
+            pulumi.set(__self__, "api_key_wo", api_key_wo)
+        if api_key_wo_version is not None:
+            pulumi.set(__self__, "api_key_wo_version", api_key_wo_version)
+        if auth_header_name is not None:
+            pulumi.set(__self__, "auth_header_name", auth_header_name)
+        if auth_type is not None:
+            pulumi.set(__self__, "auth_type", auth_type)
+        if protocol is not None:
+            pulumi.set(__self__, "protocol", protocol)
+        if provider is not None:
+            pulumi.set(__self__, "provider", provider)
+
+    @_builtins.property
+    @pulumi.getter
+    def endpoint(self) -> pulumi.Input[_builtins.str]:
+        """
+        The URL of the OTLP endpoint.
+        """
+        return pulumi.get(self, "endpoint")
+
+    @endpoint.setter
+    def endpoint(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "endpoint", value)
+
+    @_builtins.property
+    @pulumi.getter(name="apiKey")
+    def api_key(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The API key of the destination. Set either `api_key` or `api_key_wo`. A key is required when the metric stream is created or the destination changes. The API never returns this value, so an imported stream has none. Changing it, or setting it on an imported stream, replaces the metric stream. **Note:** For better security, consider using `api_key_wo` instead to prevent storing the key in Terraform state.
+        """
+        return pulumi.get(self, "api_key")
+
+    @api_key.setter
+    def api_key(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "api_key", value)
+
+    @_builtins.property
+    @pulumi.getter(name="apiKeyWo")
+    def api_key_wo(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+        The API key of the destination (write-only). Set either `api_key` or `api_key_wo`, and set `api_key_wo_version` with it. This value is only available during resource creation, and is **not** stored in Terraform state. To use a new key, update the `api_key_wo_version` attribute, which replaces the metric stream.
+        """
+        return pulumi.get(self, "api_key_wo")
+
+    @api_key_wo.setter
+    def api_key_wo(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "api_key_wo", value)
+
+    @_builtins.property
+    @pulumi.getter(name="apiKeyWoVersion")
+    def api_key_wo_version(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        Version number for the key. Required when `api_key_wo` is set. Update this value to use a new `api_key_wo`. Changing it, or setting it on an imported stream, replaces the metric stream.
+        """
+        return pulumi.get(self, "api_key_wo_version")
+
+    @api_key_wo_version.setter
+    def api_key_wo_version(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "api_key_wo_version", value)
+
+    @_builtins.property
+    @pulumi.getter(name="authHeaderName")
+    def auth_header_name(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The name of the HTTP header that carries the key. Use it with `auth_type` set to `api_key`, for example `api-key` for New Relic.
+        """
+        return pulumi.get(self, "auth_header_name")
+
+    @auth_header_name.setter
+    def auth_header_name(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "auth_header_name", value)
+
+    @_builtins.property
+    @pulumi.getter(name="authType")
+    def auth_type(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        How `api_key` is sent to the endpoint. One of bearer, api_key, basic. For `basic`, set the key in the `username:password` format.
+        """
+        return pulumi.get(self, "auth_type")
+
+    @auth_type.setter
+    def auth_type(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "auth_type", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def protocol(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The protocol used to send metrics. One of http, grpc.
+        """
+        return pulumi.get(self, "protocol")
+
+    @protocol.setter
+    def protocol(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "protocol", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def provider(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The vendor of the OTLP endpoint. One of grafana_cloud, new_relic, splunk, prometheus_otlp, custom.
+        """
+        return pulumi.get(self, "provider")
+
+    @provider.setter
+    def provider(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "provider", value)
+
+
+class MetricStreamSubscriptionArgsDict(TypedDict):
+    metric_type: pulumi.Input[_builtins.str]
+    """
+    The metric type. One of auth0.api_request.count.
+    """
+
+@pulumi.input_type
+class MetricStreamSubscriptionArgs:
+    def __init__(__self__, *,
+                 metric_type: pulumi.Input[_builtins.str]):
+        """
+        :param pulumi.Input[_builtins.str] metric_type: The metric type. One of auth0.api_request.count.
+        """
+        pulumi.set(__self__, "metric_type", metric_type)
+
+    @_builtins.property
+    @pulumi.getter(name="metricType")
+    def metric_type(self) -> pulumi.Input[_builtins.str]:
+        """
+        The metric type. One of auth0.api_request.count.
+        """
+        return pulumi.get(self, "metric_type")
+
+    @metric_type.setter
+    def metric_type(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "metric_type", value)
+
+
 class NetworkAclRuleArgsDict(TypedDict):
     action: pulumi.Input['NetworkAclRuleActionArgsDict']
     """
@@ -24801,6 +27103,100 @@ class OrganizationDiscoveryDomainsDiscoveryDomainArgs:
     @verification_txt.setter
     def verification_txt(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "verification_txt", value)
+
+
+class OrganizationTemplateThirdPartyClientAccessArgsDict(TypedDict):
+    allowed_values: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]
+    """
+    The values that can be chosen. Possible values: `allow`, `block`.
+    """
+    default_value: pulumi.Input[_builtins.str]
+    """
+    The default value. Possible values: `block`.
+    """
+
+@pulumi.input_type
+class OrganizationTemplateThirdPartyClientAccessArgs:
+    def __init__(__self__, *,
+                 allowed_values: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]],
+                 default_value: pulumi.Input[_builtins.str]):
+        """
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] allowed_values: The values that can be chosen. Possible values: `allow`, `block`.
+        :param pulumi.Input[_builtins.str] default_value: The default value. Possible values: `block`.
+        """
+        pulumi.set(__self__, "allowed_values", allowed_values)
+        pulumi.set(__self__, "default_value", default_value)
+
+    @_builtins.property
+    @pulumi.getter(name="allowedValues")
+    def allowed_values(self) -> pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]:
+        """
+        The values that can be chosen. Possible values: `allow`, `block`.
+        """
+        return pulumi.get(self, "allowed_values")
+
+    @allowed_values.setter
+    def allowed_values(self, value: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
+        pulumi.set(self, "allowed_values", value)
+
+    @_builtins.property
+    @pulumi.getter(name="defaultValue")
+    def default_value(self) -> pulumi.Input[_builtins.str]:
+        """
+        The default value. Possible values: `block`.
+        """
+        return pulumi.get(self, "default_value")
+
+    @default_value.setter
+    def default_value(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "default_value", value)
+
+
+class OrganizationTemplateUseForOrganizationDiscoveryArgsDict(TypedDict):
+    allowed_values: pulumi.Input[Sequence[pulumi.Input[_builtins.bool]]]
+    """
+    The values that can be chosen. Possible values: `true`, `false`.
+    """
+    default_value: pulumi.Input[_builtins.bool]
+    """
+    The default value.
+    """
+
+@pulumi.input_type
+class OrganizationTemplateUseForOrganizationDiscoveryArgs:
+    def __init__(__self__, *,
+                 allowed_values: pulumi.Input[Sequence[pulumi.Input[_builtins.bool]]],
+                 default_value: pulumi.Input[_builtins.bool]):
+        """
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.bool]]] allowed_values: The values that can be chosen. Possible values: `true`, `false`.
+        :param pulumi.Input[_builtins.bool] default_value: The default value.
+        """
+        pulumi.set(__self__, "allowed_values", allowed_values)
+        pulumi.set(__self__, "default_value", default_value)
+
+    @_builtins.property
+    @pulumi.getter(name="allowedValues")
+    def allowed_values(self) -> pulumi.Input[Sequence[pulumi.Input[_builtins.bool]]]:
+        """
+        The values that can be chosen. Possible values: `true`, `false`.
+        """
+        return pulumi.get(self, "allowed_values")
+
+    @allowed_values.setter
+    def allowed_values(self, value: pulumi.Input[Sequence[pulumi.Input[_builtins.bool]]]):
+        pulumi.set(self, "allowed_values", value)
+
+    @_builtins.property
+    @pulumi.getter(name="defaultValue")
+    def default_value(self) -> pulumi.Input[_builtins.bool]:
+        """
+        The default value.
+        """
+        return pulumi.get(self, "default_value")
+
+    @default_value.setter
+    def default_value(self, value: pulumi.Input[_builtins.bool]):
+        pulumi.set(self, "default_value", value)
 
 
 class OrganizationTokenQuotaArgsDict(TypedDict):

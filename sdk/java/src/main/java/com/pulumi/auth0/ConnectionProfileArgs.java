@@ -5,7 +5,9 @@ package com.pulumi.auth0;
 
 import com.pulumi.auth0.inputs.ConnectionProfileConnectionConfigArgs;
 import com.pulumi.auth0.inputs.ConnectionProfileCrossAppAccessResourceAppArgs;
+import com.pulumi.auth0.inputs.ConnectionProfileDomainAliasesConfigArgs;
 import com.pulumi.auth0.inputs.ConnectionProfileOrganizationArgs;
+import com.pulumi.auth0.inputs.ConnectionProfileProvisioningArgs;
 import com.pulumi.auth0.inputs.ConnectionProfileStrategyOverridesArgs;
 import com.pulumi.core.Output;
 import com.pulumi.core.annotations.Import;
@@ -66,14 +68,29 @@ public final class ConnectionProfileArgs extends com.pulumi.resources.ResourceAr
     }
 
     /**
-     * List of enabled features for the connection profile.
+     * The domain aliases settings of the connection profile. (EA only)
+     * 
+     */
+    @Import(name="domainAliasesConfig")
+    private @Nullable Output<ConnectionProfileDomainAliasesConfigArgs> domainAliasesConfig;
+
+    /**
+     * @return The domain aliases settings of the connection profile. (EA only)
+     * 
+     */
+    public Optional<Output<ConnectionProfileDomainAliasesConfigArgs>> domainAliasesConfig() {
+        return Optional.ofNullable(this.domainAliasesConfig);
+    }
+
+    /**
+     * List of enabled features for the connection profile. Possible values: `scim`, `universalLogout`, `directorySync`.
      * 
      */
     @Import(name="enabledFeatures")
     private @Nullable Output<List<String>> enabledFeatures;
 
     /**
-     * @return List of enabled features for the connection profile.
+     * @return List of enabled features for the connection profile. Possible values: `scim`, `universalLogout`, `directorySync`.
      * 
      */
     public Optional<Output<List<String>>> enabledFeatures() {
@@ -111,6 +128,21 @@ public final class ConnectionProfileArgs extends com.pulumi.resources.ResourceAr
     }
 
     /**
+     * The provisioning settings of the connection profile. Removing it from the configuration keeps the current value. An empty block is sent as an empty object.
+     * 
+     */
+    @Import(name="provisioning")
+    private @Nullable Output<ConnectionProfileProvisioningArgs> provisioning;
+
+    /**
+     * @return The provisioning settings of the connection profile. Removing it from the configuration keeps the current value. An empty block is sent as an empty object.
+     * 
+     */
+    public Optional<Output<ConnectionProfileProvisioningArgs>> provisioning() {
+        return Optional.ofNullable(this.provisioning);
+    }
+
+    /**
      * Strategy overrides for the connection profile.
      * 
      */
@@ -131,9 +163,11 @@ public final class ConnectionProfileArgs extends com.pulumi.resources.ResourceAr
         this.connectionConfig = $.connectionConfig;
         this.connectionNamePrefixTemplate = $.connectionNamePrefixTemplate;
         this.crossAppAccessResourceApp = $.crossAppAccessResourceApp;
+        this.domainAliasesConfig = $.domainAliasesConfig;
         this.enabledFeatures = $.enabledFeatures;
         this.name = $.name;
         this.organization = $.organization;
+        this.provisioning = $.provisioning;
         this.strategyOverrides = $.strategyOverrides;
     }
 
@@ -219,7 +253,28 @@ public final class ConnectionProfileArgs extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param enabledFeatures List of enabled features for the connection profile.
+         * @param domainAliasesConfig The domain aliases settings of the connection profile. (EA only)
+         * 
+         * @return builder
+         * 
+         */
+        public Builder domainAliasesConfig(@Nullable Output<ConnectionProfileDomainAliasesConfigArgs> domainAliasesConfig) {
+            $.domainAliasesConfig = domainAliasesConfig;
+            return this;
+        }
+
+        /**
+         * @param domainAliasesConfig The domain aliases settings of the connection profile. (EA only)
+         * 
+         * @return builder
+         * 
+         */
+        public Builder domainAliasesConfig(ConnectionProfileDomainAliasesConfigArgs domainAliasesConfig) {
+            return domainAliasesConfig(Output.of(domainAliasesConfig));
+        }
+
+        /**
+         * @param enabledFeatures List of enabled features for the connection profile. Possible values: `scim`, `universalLogout`, `directorySync`.
          * 
          * @return builder
          * 
@@ -230,7 +285,7 @@ public final class ConnectionProfileArgs extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param enabledFeatures List of enabled features for the connection profile.
+         * @param enabledFeatures List of enabled features for the connection profile. Possible values: `scim`, `universalLogout`, `directorySync`.
          * 
          * @return builder
          * 
@@ -240,7 +295,7 @@ public final class ConnectionProfileArgs extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param enabledFeatures List of enabled features for the connection profile.
+         * @param enabledFeatures List of enabled features for the connection profile. Possible values: `scim`, `universalLogout`, `directorySync`.
          * 
          * @return builder
          * 
@@ -289,6 +344,27 @@ public final class ConnectionProfileArgs extends com.pulumi.resources.ResourceAr
          */
         public Builder organization(ConnectionProfileOrganizationArgs organization) {
             return organization(Output.of(organization));
+        }
+
+        /**
+         * @param provisioning The provisioning settings of the connection profile. Removing it from the configuration keeps the current value. An empty block is sent as an empty object.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder provisioning(@Nullable Output<ConnectionProfileProvisioningArgs> provisioning) {
+            $.provisioning = provisioning;
+            return this;
+        }
+
+        /**
+         * @param provisioning The provisioning settings of the connection profile. Removing it from the configuration keeps the current value. An empty block is sent as an empty object.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder provisioning(ConnectionProfileProvisioningArgs provisioning) {
+            return provisioning(Output.of(provisioning));
         }
 
         /**

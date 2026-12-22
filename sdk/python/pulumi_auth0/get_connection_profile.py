@@ -27,7 +27,7 @@ class GetConnectionProfileResult:
     """
     A collection of values returned by getConnectionProfile.
     """
-    def __init__(__self__, connection_configs=None, connection_name_prefix_template=None, cross_app_access_resource_apps=None, enabled_features=None, id=None, name=None, organizations=None, strategy_overrides=None):
+    def __init__(__self__, connection_configs=None, connection_name_prefix_template=None, cross_app_access_resource_apps=None, domain_aliases_configs=None, enabled_features=None, id=None, name=None, organizations=None, provisionings=None, strategy_overrides=None):
         if connection_configs and not isinstance(connection_configs, list):
             raise TypeError("Expected argument 'connection_configs' to be a list")
         pulumi.set(__self__, "connection_configs", connection_configs)
@@ -37,6 +37,9 @@ class GetConnectionProfileResult:
         if cross_app_access_resource_apps and not isinstance(cross_app_access_resource_apps, list):
             raise TypeError("Expected argument 'cross_app_access_resource_apps' to be a list")
         pulumi.set(__self__, "cross_app_access_resource_apps", cross_app_access_resource_apps)
+        if domain_aliases_configs and not isinstance(domain_aliases_configs, list):
+            raise TypeError("Expected argument 'domain_aliases_configs' to be a list")
+        pulumi.set(__self__, "domain_aliases_configs", domain_aliases_configs)
         if enabled_features and not isinstance(enabled_features, list):
             raise TypeError("Expected argument 'enabled_features' to be a list")
         pulumi.set(__self__, "enabled_features", enabled_features)
@@ -49,6 +52,9 @@ class GetConnectionProfileResult:
         if organizations and not isinstance(organizations, list):
             raise TypeError("Expected argument 'organizations' to be a list")
         pulumi.set(__self__, "organizations", organizations)
+        if provisionings and not isinstance(provisionings, list):
+            raise TypeError("Expected argument 'provisionings' to be a list")
+        pulumi.set(__self__, "provisionings", provisionings)
         if strategy_overrides and not isinstance(strategy_overrides, list):
             raise TypeError("Expected argument 'strategy_overrides' to be a list")
         pulumi.set(__self__, "strategy_overrides", strategy_overrides)
@@ -56,41 +62,81 @@ class GetConnectionProfileResult:
     @_builtins.property
     @pulumi.getter(name="connectionConfigs")
     def connection_configs(self) -> Sequence['outputs.GetConnectionProfileConnectionConfigResult']:
+        """
+        Connection configuration for the profile.
+        """
         return pulumi.get(self, "connection_configs")
 
     @_builtins.property
     @pulumi.getter(name="connectionNamePrefixTemplate")
     def connection_name_prefix_template(self) -> _builtins.str:
+        """
+        Template for generating connection names from the profile.
+        """
         return pulumi.get(self, "connection_name_prefix_template")
 
     @_builtins.property
     @pulumi.getter(name="crossAppAccessResourceApps")
     def cross_app_access_resource_apps(self) -> Sequence['outputs.GetConnectionProfileCrossAppAccessResourceAppResult']:
+        """
+        Configures the connection profile as a Cross-App Access (XAA) resource application. Note: this is distinct from, and unrelated to, `cross_app_access_resource_app` on `Connection`, which uses a flat `status` string rather than this nested `status` block.
+        """
         return pulumi.get(self, "cross_app_access_resource_apps")
+
+    @_builtins.property
+    @pulumi.getter(name="domainAliasesConfigs")
+    def domain_aliases_configs(self) -> Sequence['outputs.GetConnectionProfileDomainAliasesConfigResult']:
+        """
+        The domain aliases settings of the connection profile. (EA only)
+        """
+        return pulumi.get(self, "domain_aliases_configs")
 
     @_builtins.property
     @pulumi.getter(name="enabledFeatures")
     def enabled_features(self) -> Sequence[_builtins.str]:
+        """
+        List of enabled features for the connection profile.
+        """
         return pulumi.get(self, "enabled_features")
 
     @_builtins.property
     @pulumi.getter
     def id(self) -> _builtins.str:
+        """
+        ID of the connection profile.
+        """
         return pulumi.get(self, "id")
 
     @_builtins.property
     @pulumi.getter
     def name(self) -> _builtins.str:
+        """
+        Name of the connection profile.
+        """
         return pulumi.get(self, "name")
 
     @_builtins.property
     @pulumi.getter
     def organizations(self) -> Sequence['outputs.GetConnectionProfileOrganizationResult']:
+        """
+        Organization associated with the connection profile.
+        """
         return pulumi.get(self, "organizations")
+
+    @_builtins.property
+    @pulumi.getter
+    def provisionings(self) -> Sequence['outputs.GetConnectionProfileProvisioningResult']:
+        """
+        The provisioning settings of the connection profile.
+        """
+        return pulumi.get(self, "provisionings")
 
     @_builtins.property
     @pulumi.getter(name="strategyOverrides")
     def strategy_overrides(self) -> Sequence['outputs.GetConnectionProfileStrategyOverrideResult']:
+        """
+        Strategy overrides for the connection profile.
+        """
         return pulumi.get(self, "strategy_overrides")
 
 
@@ -103,10 +149,12 @@ class AwaitableGetConnectionProfileResult(GetConnectionProfileResult):
             connection_configs=self.connection_configs,
             connection_name_prefix_template=self.connection_name_prefix_template,
             cross_app_access_resource_apps=self.cross_app_access_resource_apps,
+            domain_aliases_configs=self.domain_aliases_configs,
             enabled_features=self.enabled_features,
             id=self.id,
             name=self.name,
             organizations=self.organizations,
+            provisionings=self.provisionings,
             strategy_overrides=self.strategy_overrides)
 
 
@@ -126,6 +174,22 @@ def get_connection_profile(id: Optional[_builtins.str] = None,
             "show_as_button": "optional",
             "assign_membership_on_login": "required",
         },
+        provisioning={
+            "scim": {
+                "tokens": {
+                    "scopes": [
+                        "get:users",
+                        "post:users",
+                    ],
+                },
+            },
+            "google_workspace": {
+                "sync_users": True,
+            },
+        },
+        domain_aliases_config={
+            "domain_verification": "optional",
+        },
         cross_app_access_resource_app={
             "status": {
                 "default_value": "enabled",
@@ -140,9 +204,13 @@ def get_connection_profile(id: Optional[_builtins.str] = None,
         enabled_features=[
             "scim",
             "universal_logout",
+            "directory_sync",
         ])
     my_profile_ds = auth0.get_connection_profile_output(id=my_profile.id)
     ```
+
+
+    :param _builtins.str id: ID of the connection profile.
     """
     __args__ = dict()
     __args__['id'] = id
@@ -153,10 +221,12 @@ def get_connection_profile(id: Optional[_builtins.str] = None,
         connection_configs=pulumi.get(__ret__, 'connection_configs'),
         connection_name_prefix_template=pulumi.get(__ret__, 'connection_name_prefix_template'),
         cross_app_access_resource_apps=pulumi.get(__ret__, 'cross_app_access_resource_apps'),
+        domain_aliases_configs=pulumi.get(__ret__, 'domain_aliases_configs'),
         enabled_features=pulumi.get(__ret__, 'enabled_features'),
         id=pulumi.get(__ret__, 'id'),
         name=pulumi.get(__ret__, 'name'),
         organizations=pulumi.get(__ret__, 'organizations'),
+        provisionings=pulumi.get(__ret__, 'provisionings'),
         strategy_overrides=pulumi.get(__ret__, 'strategy_overrides'))
 def get_connection_profile_output(id: pulumi.Input[Optional[_builtins.str]] = None,
                                   opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetConnectionProfileResult]:
@@ -174,6 +244,22 @@ def get_connection_profile_output(id: pulumi.Input[Optional[_builtins.str]] = No
             "show_as_button": "optional",
             "assign_membership_on_login": "required",
         },
+        provisioning={
+            "scim": {
+                "tokens": {
+                    "scopes": [
+                        "get:users",
+                        "post:users",
+                    ],
+                },
+            },
+            "google_workspace": {
+                "sync_users": True,
+            },
+        },
+        domain_aliases_config={
+            "domain_verification": "optional",
+        },
         cross_app_access_resource_app={
             "status": {
                 "default_value": "enabled",
@@ -188,9 +274,13 @@ def get_connection_profile_output(id: pulumi.Input[Optional[_builtins.str]] = No
         enabled_features=[
             "scim",
             "universal_logout",
+            "directory_sync",
         ])
     my_profile_ds = auth0.get_connection_profile_output(id=my_profile.id)
     ```
+
+
+    :param _builtins.str id: ID of the connection profile.
     """
     __args__ = dict()
     __args__['id'] = id
@@ -200,8 +290,10 @@ def get_connection_profile_output(id: pulumi.Input[Optional[_builtins.str]] = No
         connection_configs=pulumi.get(__response__, 'connection_configs'),
         connection_name_prefix_template=pulumi.get(__response__, 'connection_name_prefix_template'),
         cross_app_access_resource_apps=pulumi.get(__response__, 'cross_app_access_resource_apps'),
+        domain_aliases_configs=pulumi.get(__response__, 'domain_aliases_configs'),
         enabled_features=pulumi.get(__response__, 'enabled_features'),
         id=pulumi.get(__response__, 'id'),
         name=pulumi.get(__response__, 'name'),
         organizations=pulumi.get(__response__, 'organizations'),
+        provisionings=pulumi.get(__response__, 'provisionings'),
         strategy_overrides=pulumi.get(__response__, 'strategy_overrides')))

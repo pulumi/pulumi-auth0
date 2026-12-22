@@ -13,9 +13,17 @@ public final class GetConnectionProfilePlainArgs extends com.pulumi.resources.In
 
     public static final GetConnectionProfilePlainArgs Empty = new GetConnectionProfilePlainArgs();
 
+    /**
+     * ID of the connection profile.
+     * 
+     */
     @Import(name="id", required=true)
     private String id;
 
+    /**
+     * @return ID of the connection profile.
+     * 
+     */
     public String id() {
         return this.id;
     }
@@ -44,6 +52,12 @@ public final class GetConnectionProfilePlainArgs extends com.pulumi.resources.In
             $ = new GetConnectionProfilePlainArgs(Objects.requireNonNull(defaults));
         }
 
+        /**
+         * @param id ID of the connection profile.
+         * 
+         * @return builder
+         * 
+         */
         public Builder id(String id) {
             $.id = id;
             return this;

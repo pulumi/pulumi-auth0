@@ -87,7 +87,7 @@ class GetRoleResult:
     @pulumi.getter(name="ownerId")
     def owner_id(self) -> Optional[_builtins.str]:
         """
-        The ID of the organization owning the role. Only used to narrow down the search when looking the role up by `name`, alongside a `type` of `organization`. (EA only)
+        The ID of the organization owning the role. Only used to narrow down the search when looking the role up by `name`, alongside a `type` of `organization`. Set it to `auth0` to find a System Role, which Auth0 manages. (EA only)
         """
         return pulumi.get(self, "owner_id")
 
@@ -184,11 +184,18 @@ def get_role(name: Optional[_builtins.str] = None,
     some_organization_role_by_name = auth0.get_role(name="my-organization-role",
         type="organization",
         owner_id="org_abcdefghkijklmn")
+    # An Auth0 System Role loaded using its ID. Auth0 creates the role together with
+    # the My Organization API, so it is read after the resource server. (EA only)
+    system_role_by_id = auth0.get_role(role_id="rol_sys_org_super_admin")
+    # An Auth0 System Role loaded using its name. The owner is `auth0`. (EA only)
+    system_role_by_name = auth0.get_role(name="Organization Super Admin",
+        type="organization",
+        owner_id="auth0")
     ```
 
 
     :param _builtins.str name: The name of the role. If not provided, `role_id` must be set.
-    :param _builtins.str owner_id: The ID of the organization owning the role. Only used to narrow down the search when looking the role up by `name`, alongside a `type` of `organization`. (EA only)
+    :param _builtins.str owner_id: The ID of the organization owning the role. Only used to narrow down the search when looking the role up by `name`, alongside a `type` of `organization`. Set it to `auth0` to find a System Role, which Auth0 manages. (EA only)
     :param _builtins.str role_id: The ID of the role. If not provided, `name` must be set.
     :param _builtins.bool skip_permissions: Whether to skip role permissions. Setting this to `true` will skip paginated API calls to /api/v2/roles/{id}/permissions.
     :param _builtins.bool skip_users: Whether to skip users assigned to this role (max 1000). Setting this to `true` will skip paginated API calls to /api/v2/roles/{id}/users.
@@ -241,11 +248,18 @@ def get_role_output(name: pulumi.Input[Optional[Optional[_builtins.str]]] = None
     some_organization_role_by_name = auth0.get_role(name="my-organization-role",
         type="organization",
         owner_id="org_abcdefghkijklmn")
+    # An Auth0 System Role loaded using its ID. Auth0 creates the role together with
+    # the My Organization API, so it is read after the resource server. (EA only)
+    system_role_by_id = auth0.get_role(role_id="rol_sys_org_super_admin")
+    # An Auth0 System Role loaded using its name. The owner is `auth0`. (EA only)
+    system_role_by_name = auth0.get_role(name="Organization Super Admin",
+        type="organization",
+        owner_id="auth0")
     ```
 
 
     :param _builtins.str name: The name of the role. If not provided, `role_id` must be set.
-    :param _builtins.str owner_id: The ID of the organization owning the role. Only used to narrow down the search when looking the role up by `name`, alongside a `type` of `organization`. (EA only)
+    :param _builtins.str owner_id: The ID of the organization owning the role. Only used to narrow down the search when looking the role up by `name`, alongside a `type` of `organization`. Set it to `auth0` to find a System Role, which Auth0 manages. (EA only)
     :param _builtins.str role_id: The ID of the role. If not provided, `name` must be set.
     :param _builtins.bool skip_permissions: Whether to skip role permissions. Setting this to `true` will skip paginated API calls to /api/v2/roles/{id}/permissions.
     :param _builtins.bool skip_users: Whether to skip users assigned to this role (max 1000). Setting this to `true` will skip paginated API calls to /api/v2/roles/{id}/users.

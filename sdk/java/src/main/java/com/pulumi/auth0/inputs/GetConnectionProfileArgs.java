@@ -14,9 +14,17 @@ public final class GetConnectionProfileArgs extends com.pulumi.resources.InvokeA
 
     public static final GetConnectionProfileArgs Empty = new GetConnectionProfileArgs();
 
+    /**
+     * ID of the connection profile.
+     * 
+     */
     @Import(name="id", required=true)
     private Output<String> id;
 
+    /**
+     * @return ID of the connection profile.
+     * 
+     */
     public Output<String> id() {
         return this.id;
     }
@@ -45,11 +53,23 @@ public final class GetConnectionProfileArgs extends com.pulumi.resources.InvokeA
             $ = new GetConnectionProfileArgs(Objects.requireNonNull(defaults));
         }
 
+        /**
+         * @param id ID of the connection profile.
+         * 
+         * @return builder
+         * 
+         */
         public Builder id(Output<String> id) {
             $.id = id;
             return this;
         }
 
+        /**
+         * @param id ID of the connection profile.
+         * 
+         * @return builder
+         * 
+         */
         public Builder id(String id) {
             return id(Output.of(id));
         }

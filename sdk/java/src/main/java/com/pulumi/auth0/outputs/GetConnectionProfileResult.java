@@ -5,7 +5,9 @@ package com.pulumi.auth0.outputs;
 
 import com.pulumi.auth0.outputs.GetConnectionProfileConnectionConfig;
 import com.pulumi.auth0.outputs.GetConnectionProfileCrossAppAccessResourceApp;
+import com.pulumi.auth0.outputs.GetConnectionProfileDomainAliasesConfig;
 import com.pulumi.auth0.outputs.GetConnectionProfileOrganization;
+import com.pulumi.auth0.outputs.GetConnectionProfileProvisioning;
 import com.pulumi.auth0.outputs.GetConnectionProfileStrategyOverride;
 import com.pulumi.core.annotations.CustomType;
 import com.pulumi.exceptions.MissingRequiredPropertyException;
@@ -15,37 +17,125 @@ import java.util.Objects;
 
 @CustomType
 public final class GetConnectionProfileResult {
+    /**
+     * @return Connection configuration for the profile.
+     * 
+     */
     private List<GetConnectionProfileConnectionConfig> connectionConfigs;
+    /**
+     * @return Template for generating connection names from the profile.
+     * 
+     */
     private String connectionNamePrefixTemplate;
+    /**
+     * @return Configures the connection profile as a Cross-App Access (XAA) resource application. Note: this is distinct from, and unrelated to, `crossAppAccessResourceApp` on `auth0.Connection`, which uses a flat `status` string rather than this nested `status` block.
+     * 
+     */
     private List<GetConnectionProfileCrossAppAccessResourceApp> crossAppAccessResourceApps;
+    /**
+     * @return The domain aliases settings of the connection profile. (EA only)
+     * 
+     */
+    private List<GetConnectionProfileDomainAliasesConfig> domainAliasesConfigs;
+    /**
+     * @return List of enabled features for the connection profile.
+     * 
+     */
     private List<String> enabledFeatures;
+    /**
+     * @return ID of the connection profile.
+     * 
+     */
     private String id;
+    /**
+     * @return Name of the connection profile.
+     * 
+     */
     private String name;
+    /**
+     * @return Organization associated with the connection profile.
+     * 
+     */
     private List<GetConnectionProfileOrganization> organizations;
+    /**
+     * @return The provisioning settings of the connection profile.
+     * 
+     */
+    private List<GetConnectionProfileProvisioning> provisionings;
+    /**
+     * @return Strategy overrides for the connection profile.
+     * 
+     */
     private List<GetConnectionProfileStrategyOverride> strategyOverrides;
 
     private GetConnectionProfileResult() {}
+    /**
+     * @return Connection configuration for the profile.
+     * 
+     */
     public List<GetConnectionProfileConnectionConfig> connectionConfigs() {
         return this.connectionConfigs;
     }
+    /**
+     * @return Template for generating connection names from the profile.
+     * 
+     */
     public String connectionNamePrefixTemplate() {
         return this.connectionNamePrefixTemplate;
     }
+    /**
+     * @return Configures the connection profile as a Cross-App Access (XAA) resource application. Note: this is distinct from, and unrelated to, `crossAppAccessResourceApp` on `auth0.Connection`, which uses a flat `status` string rather than this nested `status` block.
+     * 
+     */
     public List<GetConnectionProfileCrossAppAccessResourceApp> crossAppAccessResourceApps() {
         return this.crossAppAccessResourceApps;
     }
+    /**
+     * @return The domain aliases settings of the connection profile. (EA only)
+     * 
+     */
+    public List<GetConnectionProfileDomainAliasesConfig> domainAliasesConfigs() {
+        return this.domainAliasesConfigs;
+    }
+    /**
+     * @return List of enabled features for the connection profile.
+     * 
+     */
     public List<String> enabledFeatures() {
         return this.enabledFeatures;
     }
+    /**
+     * @return ID of the connection profile.
+     * 
+     */
     public String id() {
         return this.id;
     }
+    /**
+     * @return Name of the connection profile.
+     * 
+     */
     public String name() {
         return this.name;
     }
+    /**
+     * @return Organization associated with the connection profile.
+     * 
+     */
     public List<GetConnectionProfileOrganization> organizations() {
         return this.organizations;
     }
+    /**
+     * @return The provisioning settings of the connection profile.
+     * 
+     */
+    public List<GetConnectionProfileProvisioning> provisionings() {
+        return this.provisionings;
+    }
+    /**
+     * @return Strategy overrides for the connection profile.
+     * 
+     */
     public List<GetConnectionProfileStrategyOverride> strategyOverrides() {
         return this.strategyOverrides;
     }
@@ -62,10 +152,12 @@ public final class GetConnectionProfileResult {
         private List<GetConnectionProfileConnectionConfig> connectionConfigs;
         private String connectionNamePrefixTemplate;
         private List<GetConnectionProfileCrossAppAccessResourceApp> crossAppAccessResourceApps;
+        private List<GetConnectionProfileDomainAliasesConfig> domainAliasesConfigs;
         private List<String> enabledFeatures;
         private String id;
         private String name;
         private List<GetConnectionProfileOrganization> organizations;
+        private List<GetConnectionProfileProvisioning> provisionings;
         private List<GetConnectionProfileStrategyOverride> strategyOverrides;
         public Builder() {}
         public Builder(GetConnectionProfileResult defaults) {
@@ -73,10 +165,12 @@ public final class GetConnectionProfileResult {
     	      this.connectionConfigs = defaults.connectionConfigs;
     	      this.connectionNamePrefixTemplate = defaults.connectionNamePrefixTemplate;
     	      this.crossAppAccessResourceApps = defaults.crossAppAccessResourceApps;
+    	      this.domainAliasesConfigs = defaults.domainAliasesConfigs;
     	      this.enabledFeatures = defaults.enabledFeatures;
     	      this.id = defaults.id;
     	      this.name = defaults.name;
     	      this.organizations = defaults.organizations;
+    	      this.provisionings = defaults.provisionings;
     	      this.strategyOverrides = defaults.strategyOverrides;
         }
 
@@ -109,6 +203,17 @@ public final class GetConnectionProfileResult {
         }
         public Builder crossAppAccessResourceApps(GetConnectionProfileCrossAppAccessResourceApp... crossAppAccessResourceApps) {
             return crossAppAccessResourceApps(List.of(crossAppAccessResourceApps));
+        }
+        @CustomType.Setter
+        public Builder domainAliasesConfigs(List<GetConnectionProfileDomainAliasesConfig> domainAliasesConfigs) {
+            if (domainAliasesConfigs == null) {
+              throw new MissingRequiredPropertyException("GetConnectionProfileResult", "domainAliasesConfigs");
+            }
+            this.domainAliasesConfigs = domainAliasesConfigs;
+            return this;
+        }
+        public Builder domainAliasesConfigs(GetConnectionProfileDomainAliasesConfig... domainAliasesConfigs) {
+            return domainAliasesConfigs(List.of(domainAliasesConfigs));
         }
         @CustomType.Setter
         public Builder enabledFeatures(List<String> enabledFeatures) {
@@ -149,6 +254,17 @@ public final class GetConnectionProfileResult {
             return organizations(List.of(organizations));
         }
         @CustomType.Setter
+        public Builder provisionings(List<GetConnectionProfileProvisioning> provisionings) {
+            if (provisionings == null) {
+              throw new MissingRequiredPropertyException("GetConnectionProfileResult", "provisionings");
+            }
+            this.provisionings = provisionings;
+            return this;
+        }
+        public Builder provisionings(GetConnectionProfileProvisioning... provisionings) {
+            return provisionings(List.of(provisionings));
+        }
+        @CustomType.Setter
         public Builder strategyOverrides(List<GetConnectionProfileStrategyOverride> strategyOverrides) {
             if (strategyOverrides == null) {
               throw new MissingRequiredPropertyException("GetConnectionProfileResult", "strategyOverrides");
@@ -164,10 +280,12 @@ public final class GetConnectionProfileResult {
             _resultValue.connectionConfigs = connectionConfigs;
             _resultValue.connectionNamePrefixTemplate = connectionNamePrefixTemplate;
             _resultValue.crossAppAccessResourceApps = crossAppAccessResourceApps;
+            _resultValue.domainAliasesConfigs = domainAliasesConfigs;
             _resultValue.enabledFeatures = enabledFeatures;
             _resultValue.id = id;
             _resultValue.name = name;
             _resultValue.organizations = organizations;
+            _resultValue.provisionings = provisionings;
             _resultValue.strategyOverrides = strategyOverrides;
             return _resultValue;
         }

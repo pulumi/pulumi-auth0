@@ -3302,6 +3302,13 @@ export interface ConnectionProfileCrossAppAccessResourceAppStatus {
     defaultValue: string;
 }
 
+export interface ConnectionProfileDomainAliasesConfig {
+    /**
+     * How the domains of the aliases are verified. Possible values: `none`, `optional`, `required`.
+     */
+    domainVerification: string;
+}
+
 export interface ConnectionProfileOrganization {
     /**
      * Whether to assign membership on login.
@@ -3311,6 +3318,46 @@ export interface ConnectionProfileOrganization {
      * Whether to show organization as a button.
      */
     showAsButton: string;
+}
+
+export interface ConnectionProfileProvisioning {
+    /**
+     * The Google Workspace provisioning settings.
+     */
+    googleWorkspace?: outputs.ConnectionProfileProvisioningGoogleWorkspace;
+    /**
+     * The SCIM provisioning settings.
+     */
+    scim?: outputs.ConnectionProfileProvisioningScim;
+}
+
+export interface ConnectionProfileProvisioningGoogleWorkspace {
+    /**
+     * Whether to sync the users of Google Workspace.
+     */
+    syncUsers: boolean;
+}
+
+export interface ConnectionProfileProvisioningScim {
+    /**
+     * The settings of the SCIM tokens.
+     */
+    tokens: outputs.ConnectionProfileProvisioningScimTokens;
+}
+
+export interface ConnectionProfileProvisioningScimTokens {
+    /**
+     * The default expiry of the SCIM tokens, in seconds. The minimum is 900.
+     */
+    defaultExpiry?: number;
+    /**
+     * The maximum expiry of the SCIM tokens, in seconds. The minimum is 900.
+     */
+    maxAllowedExpiry?: number;
+    /**
+     * The scopes that the SCIM tokens get. Possible values: `get:users`, `post:users`, `patch:users`, `delete:users`, `put:users`.
+     */
+    scopes: string[];
 }
 
 export interface ConnectionProfileStrategyOverrides {
@@ -3354,12 +3401,56 @@ export interface ConnectionProfileStrategyOverridesAd {
      */
     connectionConfig: outputs.ConnectionProfileStrategyOverridesAdConnectionConfig;
     /**
-     * Enabled features for the strategy override.
+     * Enabled features for the strategy override. Possible values: `scim`, `universalLogout`, `directorySync`.
      */
     enabledFeatures: string[];
+    /**
+     * The provisioning settings for the strategy override. An empty block is sent as an empty object.
+     */
+    provisioning?: outputs.ConnectionProfileStrategyOverridesAdProvisioning;
 }
 
 export interface ConnectionProfileStrategyOverridesAdConnectionConfig {
+}
+
+export interface ConnectionProfileStrategyOverridesAdProvisioning {
+    /**
+     * The Google Workspace provisioning settings.
+     */
+    googleWorkspace?: outputs.ConnectionProfileStrategyOverridesAdProvisioningGoogleWorkspace;
+    /**
+     * The SCIM provisioning settings.
+     */
+    scim?: outputs.ConnectionProfileStrategyOverridesAdProvisioningScim;
+}
+
+export interface ConnectionProfileStrategyOverridesAdProvisioningGoogleWorkspace {
+    /**
+     * Whether to sync the users of Google Workspace.
+     */
+    syncUsers: boolean;
+}
+
+export interface ConnectionProfileStrategyOverridesAdProvisioningScim {
+    /**
+     * The settings of the SCIM tokens.
+     */
+    tokens: outputs.ConnectionProfileStrategyOverridesAdProvisioningScimTokens;
+}
+
+export interface ConnectionProfileStrategyOverridesAdProvisioningScimTokens {
+    /**
+     * The default expiry of the SCIM tokens, in seconds. The minimum is 900.
+     */
+    defaultExpiry?: number;
+    /**
+     * The maximum expiry of the SCIM tokens, in seconds. The minimum is 900.
+     */
+    maxAllowedExpiry?: number;
+    /**
+     * The scopes that the SCIM tokens get. Possible values: `get:users`, `post:users`, `patch:users`, `delete:users`, `put:users`.
+     */
+    scopes: string[];
 }
 
 export interface ConnectionProfileStrategyOverridesAdfs {
@@ -3368,12 +3459,56 @@ export interface ConnectionProfileStrategyOverridesAdfs {
      */
     connectionConfig: outputs.ConnectionProfileStrategyOverridesAdfsConnectionConfig;
     /**
-     * Enabled features for the strategy override.
+     * Enabled features for the strategy override. Possible values: `scim`, `universalLogout`, `directorySync`.
      */
     enabledFeatures: string[];
+    /**
+     * The provisioning settings for the strategy override. An empty block is sent as an empty object.
+     */
+    provisioning?: outputs.ConnectionProfileStrategyOverridesAdfsProvisioning;
 }
 
 export interface ConnectionProfileStrategyOverridesAdfsConnectionConfig {
+}
+
+export interface ConnectionProfileStrategyOverridesAdfsProvisioning {
+    /**
+     * The Google Workspace provisioning settings.
+     */
+    googleWorkspace?: outputs.ConnectionProfileStrategyOverridesAdfsProvisioningGoogleWorkspace;
+    /**
+     * The SCIM provisioning settings.
+     */
+    scim?: outputs.ConnectionProfileStrategyOverridesAdfsProvisioningScim;
+}
+
+export interface ConnectionProfileStrategyOverridesAdfsProvisioningGoogleWorkspace {
+    /**
+     * Whether to sync the users of Google Workspace.
+     */
+    syncUsers: boolean;
+}
+
+export interface ConnectionProfileStrategyOverridesAdfsProvisioningScim {
+    /**
+     * The settings of the SCIM tokens.
+     */
+    tokens: outputs.ConnectionProfileStrategyOverridesAdfsProvisioningScimTokens;
+}
+
+export interface ConnectionProfileStrategyOverridesAdfsProvisioningScimTokens {
+    /**
+     * The default expiry of the SCIM tokens, in seconds. The minimum is 900.
+     */
+    defaultExpiry?: number;
+    /**
+     * The maximum expiry of the SCIM tokens, in seconds. The minimum is 900.
+     */
+    maxAllowedExpiry?: number;
+    /**
+     * The scopes that the SCIM tokens get. Possible values: `get:users`, `post:users`, `patch:users`, `delete:users`, `put:users`.
+     */
+    scopes: string[];
 }
 
 export interface ConnectionProfileStrategyOverridesGoogleApps {
@@ -3382,12 +3517,56 @@ export interface ConnectionProfileStrategyOverridesGoogleApps {
      */
     connectionConfig: outputs.ConnectionProfileStrategyOverridesGoogleAppsConnectionConfig;
     /**
-     * Enabled features for the strategy override.
+     * Enabled features for the strategy override. Possible values: `scim`, `universalLogout`, `directorySync`.
      */
     enabledFeatures: string[];
+    /**
+     * The provisioning settings for the strategy override. An empty block is sent as an empty object.
+     */
+    provisioning?: outputs.ConnectionProfileStrategyOverridesGoogleAppsProvisioning;
 }
 
 export interface ConnectionProfileStrategyOverridesGoogleAppsConnectionConfig {
+}
+
+export interface ConnectionProfileStrategyOverridesGoogleAppsProvisioning {
+    /**
+     * The Google Workspace provisioning settings.
+     */
+    googleWorkspace?: outputs.ConnectionProfileStrategyOverridesGoogleAppsProvisioningGoogleWorkspace;
+    /**
+     * The SCIM provisioning settings.
+     */
+    scim?: outputs.ConnectionProfileStrategyOverridesGoogleAppsProvisioningScim;
+}
+
+export interface ConnectionProfileStrategyOverridesGoogleAppsProvisioningGoogleWorkspace {
+    /**
+     * Whether to sync the users of Google Workspace.
+     */
+    syncUsers: boolean;
+}
+
+export interface ConnectionProfileStrategyOverridesGoogleAppsProvisioningScim {
+    /**
+     * The settings of the SCIM tokens.
+     */
+    tokens: outputs.ConnectionProfileStrategyOverridesGoogleAppsProvisioningScimTokens;
+}
+
+export interface ConnectionProfileStrategyOverridesGoogleAppsProvisioningScimTokens {
+    /**
+     * The default expiry of the SCIM tokens, in seconds. The minimum is 900.
+     */
+    defaultExpiry?: number;
+    /**
+     * The maximum expiry of the SCIM tokens, in seconds. The minimum is 900.
+     */
+    maxAllowedExpiry?: number;
+    /**
+     * The scopes that the SCIM tokens get. Possible values: `get:users`, `post:users`, `patch:users`, `delete:users`, `put:users`.
+     */
+    scopes: string[];
 }
 
 export interface ConnectionProfileStrategyOverridesOidc {
@@ -3396,12 +3575,56 @@ export interface ConnectionProfileStrategyOverridesOidc {
      */
     connectionConfig: outputs.ConnectionProfileStrategyOverridesOidcConnectionConfig;
     /**
-     * Enabled features for the strategy override.
+     * Enabled features for the strategy override. Possible values: `scim`, `universalLogout`, `directorySync`.
      */
     enabledFeatures: string[];
+    /**
+     * The provisioning settings for the strategy override. An empty block is sent as an empty object.
+     */
+    provisioning?: outputs.ConnectionProfileStrategyOverridesOidcProvisioning;
 }
 
 export interface ConnectionProfileStrategyOverridesOidcConnectionConfig {
+}
+
+export interface ConnectionProfileStrategyOverridesOidcProvisioning {
+    /**
+     * The Google Workspace provisioning settings.
+     */
+    googleWorkspace?: outputs.ConnectionProfileStrategyOverridesOidcProvisioningGoogleWorkspace;
+    /**
+     * The SCIM provisioning settings.
+     */
+    scim?: outputs.ConnectionProfileStrategyOverridesOidcProvisioningScim;
+}
+
+export interface ConnectionProfileStrategyOverridesOidcProvisioningGoogleWorkspace {
+    /**
+     * Whether to sync the users of Google Workspace.
+     */
+    syncUsers: boolean;
+}
+
+export interface ConnectionProfileStrategyOverridesOidcProvisioningScim {
+    /**
+     * The settings of the SCIM tokens.
+     */
+    tokens: outputs.ConnectionProfileStrategyOverridesOidcProvisioningScimTokens;
+}
+
+export interface ConnectionProfileStrategyOverridesOidcProvisioningScimTokens {
+    /**
+     * The default expiry of the SCIM tokens, in seconds. The minimum is 900.
+     */
+    defaultExpiry?: number;
+    /**
+     * The maximum expiry of the SCIM tokens, in seconds. The minimum is 900.
+     */
+    maxAllowedExpiry?: number;
+    /**
+     * The scopes that the SCIM tokens get. Possible values: `get:users`, `post:users`, `patch:users`, `delete:users`, `put:users`.
+     */
+    scopes: string[];
 }
 
 export interface ConnectionProfileStrategyOverridesOkta {
@@ -3410,12 +3633,56 @@ export interface ConnectionProfileStrategyOverridesOkta {
      */
     connectionConfig: outputs.ConnectionProfileStrategyOverridesOktaConnectionConfig;
     /**
-     * Enabled features for the strategy override.
+     * Enabled features for the strategy override. Possible values: `scim`, `universalLogout`, `directorySync`.
      */
     enabledFeatures: string[];
+    /**
+     * The provisioning settings for the strategy override. An empty block is sent as an empty object.
+     */
+    provisioning?: outputs.ConnectionProfileStrategyOverridesOktaProvisioning;
 }
 
 export interface ConnectionProfileStrategyOverridesOktaConnectionConfig {
+}
+
+export interface ConnectionProfileStrategyOverridesOktaProvisioning {
+    /**
+     * The Google Workspace provisioning settings.
+     */
+    googleWorkspace?: outputs.ConnectionProfileStrategyOverridesOktaProvisioningGoogleWorkspace;
+    /**
+     * The SCIM provisioning settings.
+     */
+    scim?: outputs.ConnectionProfileStrategyOverridesOktaProvisioningScim;
+}
+
+export interface ConnectionProfileStrategyOverridesOktaProvisioningGoogleWorkspace {
+    /**
+     * Whether to sync the users of Google Workspace.
+     */
+    syncUsers: boolean;
+}
+
+export interface ConnectionProfileStrategyOverridesOktaProvisioningScim {
+    /**
+     * The settings of the SCIM tokens.
+     */
+    tokens: outputs.ConnectionProfileStrategyOverridesOktaProvisioningScimTokens;
+}
+
+export interface ConnectionProfileStrategyOverridesOktaProvisioningScimTokens {
+    /**
+     * The default expiry of the SCIM tokens, in seconds. The minimum is 900.
+     */
+    defaultExpiry?: number;
+    /**
+     * The maximum expiry of the SCIM tokens, in seconds. The minimum is 900.
+     */
+    maxAllowedExpiry?: number;
+    /**
+     * The scopes that the SCIM tokens get. Possible values: `get:users`, `post:users`, `patch:users`, `delete:users`, `put:users`.
+     */
+    scopes: string[];
 }
 
 export interface ConnectionProfileStrategyOverridesPingfederate {
@@ -3424,12 +3691,56 @@ export interface ConnectionProfileStrategyOverridesPingfederate {
      */
     connectionConfig: outputs.ConnectionProfileStrategyOverridesPingfederateConnectionConfig;
     /**
-     * Enabled features for the strategy override.
+     * Enabled features for the strategy override. Possible values: `scim`, `universalLogout`, `directorySync`.
      */
     enabledFeatures: string[];
+    /**
+     * The provisioning settings for the strategy override. An empty block is sent as an empty object.
+     */
+    provisioning?: outputs.ConnectionProfileStrategyOverridesPingfederateProvisioning;
 }
 
 export interface ConnectionProfileStrategyOverridesPingfederateConnectionConfig {
+}
+
+export interface ConnectionProfileStrategyOverridesPingfederateProvisioning {
+    /**
+     * The Google Workspace provisioning settings.
+     */
+    googleWorkspace?: outputs.ConnectionProfileStrategyOverridesPingfederateProvisioningGoogleWorkspace;
+    /**
+     * The SCIM provisioning settings.
+     */
+    scim?: outputs.ConnectionProfileStrategyOverridesPingfederateProvisioningScim;
+}
+
+export interface ConnectionProfileStrategyOverridesPingfederateProvisioningGoogleWorkspace {
+    /**
+     * Whether to sync the users of Google Workspace.
+     */
+    syncUsers: boolean;
+}
+
+export interface ConnectionProfileStrategyOverridesPingfederateProvisioningScim {
+    /**
+     * The settings of the SCIM tokens.
+     */
+    tokens: outputs.ConnectionProfileStrategyOverridesPingfederateProvisioningScimTokens;
+}
+
+export interface ConnectionProfileStrategyOverridesPingfederateProvisioningScimTokens {
+    /**
+     * The default expiry of the SCIM tokens, in seconds. The minimum is 900.
+     */
+    defaultExpiry?: number;
+    /**
+     * The maximum expiry of the SCIM tokens, in seconds. The minimum is 900.
+     */
+    maxAllowedExpiry?: number;
+    /**
+     * The scopes that the SCIM tokens get. Possible values: `get:users`, `post:users`, `patch:users`, `delete:users`, `put:users`.
+     */
+    scopes: string[];
 }
 
 export interface ConnectionProfileStrategyOverridesSamlp {
@@ -3438,12 +3749,56 @@ export interface ConnectionProfileStrategyOverridesSamlp {
      */
     connectionConfig: outputs.ConnectionProfileStrategyOverridesSamlpConnectionConfig;
     /**
-     * Enabled features for the strategy override.
+     * Enabled features for the strategy override. Possible values: `scim`, `universalLogout`, `directorySync`.
      */
     enabledFeatures: string[];
+    /**
+     * The provisioning settings for the strategy override. An empty block is sent as an empty object.
+     */
+    provisioning?: outputs.ConnectionProfileStrategyOverridesSamlpProvisioning;
 }
 
 export interface ConnectionProfileStrategyOverridesSamlpConnectionConfig {
+}
+
+export interface ConnectionProfileStrategyOverridesSamlpProvisioning {
+    /**
+     * The Google Workspace provisioning settings.
+     */
+    googleWorkspace?: outputs.ConnectionProfileStrategyOverridesSamlpProvisioningGoogleWorkspace;
+    /**
+     * The SCIM provisioning settings.
+     */
+    scim?: outputs.ConnectionProfileStrategyOverridesSamlpProvisioningScim;
+}
+
+export interface ConnectionProfileStrategyOverridesSamlpProvisioningGoogleWorkspace {
+    /**
+     * Whether to sync the users of Google Workspace.
+     */
+    syncUsers: boolean;
+}
+
+export interface ConnectionProfileStrategyOverridesSamlpProvisioningScim {
+    /**
+     * The settings of the SCIM tokens.
+     */
+    tokens: outputs.ConnectionProfileStrategyOverridesSamlpProvisioningScimTokens;
+}
+
+export interface ConnectionProfileStrategyOverridesSamlpProvisioningScimTokens {
+    /**
+     * The default expiry of the SCIM tokens, in seconds. The minimum is 900.
+     */
+    defaultExpiry?: number;
+    /**
+     * The maximum expiry of the SCIM tokens, in seconds. The minimum is 900.
+     */
+    maxAllowedExpiry?: number;
+    /**
+     * The scopes that the SCIM tokens get. Possible values: `get:users`, `post:users`, `patch:users`, `delete:users`, `put:users`.
+     */
+    scopes: string[];
 }
 
 export interface ConnectionProfileStrategyOverridesWaad {
@@ -3452,12 +3807,56 @@ export interface ConnectionProfileStrategyOverridesWaad {
      */
     connectionConfig: outputs.ConnectionProfileStrategyOverridesWaadConnectionConfig;
     /**
-     * Enabled features for the strategy override.
+     * Enabled features for the strategy override. Possible values: `scim`, `universalLogout`, `directorySync`.
      */
     enabledFeatures: string[];
+    /**
+     * The provisioning settings for the strategy override. An empty block is sent as an empty object.
+     */
+    provisioning?: outputs.ConnectionProfileStrategyOverridesWaadProvisioning;
 }
 
 export interface ConnectionProfileStrategyOverridesWaadConnectionConfig {
+}
+
+export interface ConnectionProfileStrategyOverridesWaadProvisioning {
+    /**
+     * The Google Workspace provisioning settings.
+     */
+    googleWorkspace?: outputs.ConnectionProfileStrategyOverridesWaadProvisioningGoogleWorkspace;
+    /**
+     * The SCIM provisioning settings.
+     */
+    scim?: outputs.ConnectionProfileStrategyOverridesWaadProvisioningScim;
+}
+
+export interface ConnectionProfileStrategyOverridesWaadProvisioningGoogleWorkspace {
+    /**
+     * Whether to sync the users of Google Workspace.
+     */
+    syncUsers: boolean;
+}
+
+export interface ConnectionProfileStrategyOverridesWaadProvisioningScim {
+    /**
+     * The settings of the SCIM tokens.
+     */
+    tokens: outputs.ConnectionProfileStrategyOverridesWaadProvisioningScimTokens;
+}
+
+export interface ConnectionProfileStrategyOverridesWaadProvisioningScimTokens {
+    /**
+     * The default expiry of the SCIM tokens, in seconds. The minimum is 900.
+     */
+    defaultExpiry?: number;
+    /**
+     * The maximum expiry of the SCIM tokens, in seconds. The minimum is 900.
+     */
+    maxAllowedExpiry?: number;
+    /**
+     * The scopes that the SCIM tokens get. Possible values: `get:users`, `post:users`, `patch:users`, `delete:users`, `put:users`.
+     */
+    scopes: string[];
 }
 
 export interface ConnectionScimConfigurationMapping {
@@ -8290,6 +8689,13 @@ export interface GetConnectionProfileCrossAppAccessResourceAppStatus {
     defaultValue: string;
 }
 
+export interface GetConnectionProfileDomainAliasesConfig {
+    /**
+     * How the domains of the aliases are verified. Possible values: `none`, `optional`, `required`.
+     */
+    domainVerification: string;
+}
+
 export interface GetConnectionProfileOrganization {
     /**
      * Whether to assign membership on login.
@@ -8299,6 +8705,46 @@ export interface GetConnectionProfileOrganization {
      * Whether to show organization as a button.
      */
     showAsButton: string;
+}
+
+export interface GetConnectionProfileProvisioning {
+    /**
+     * The Google Workspace provisioning settings.
+     */
+    googleWorkspaces: outputs.GetConnectionProfileProvisioningGoogleWorkspace[];
+    /**
+     * The SCIM provisioning settings.
+     */
+    scims: outputs.GetConnectionProfileProvisioningScim[];
+}
+
+export interface GetConnectionProfileProvisioningGoogleWorkspace {
+    /**
+     * Whether to sync the users of Google Workspace.
+     */
+    syncUsers: boolean;
+}
+
+export interface GetConnectionProfileProvisioningScim {
+    /**
+     * The settings of the SCIM tokens.
+     */
+    tokens: outputs.GetConnectionProfileProvisioningScimToken[];
+}
+
+export interface GetConnectionProfileProvisioningScimToken {
+    /**
+     * The default expiry of the SCIM tokens, in seconds. The minimum is 900.
+     */
+    defaultExpiry: number;
+    /**
+     * The maximum expiry of the SCIM tokens, in seconds. The minimum is 900.
+     */
+    maxAllowedExpiry: number;
+    /**
+     * The scopes that the SCIM tokens get. Possible values: `get:users`, `post:users`, `patch:users`, `delete:users`, `put:users`.
+     */
+    scopes: string[];
 }
 
 export interface GetConnectionProfileStrategyOverride {
@@ -8342,12 +8788,56 @@ export interface GetConnectionProfileStrategyOverrideAd {
      */
     connectionConfig: outputs.GetConnectionProfileStrategyOverrideAdConnectionConfig;
     /**
-     * Enabled features for the strategy override.
+     * Enabled features for the strategy override. Possible values: `scim`, `universalLogout`, `directorySync`.
      */
     enabledFeatures: string[];
+    /**
+     * The provisioning settings for the strategy override. An empty block is sent as an empty object.
+     */
+    provisionings: outputs.GetConnectionProfileStrategyOverrideAdProvisioning[];
 }
 
 export interface GetConnectionProfileStrategyOverrideAdConnectionConfig {
+}
+
+export interface GetConnectionProfileStrategyOverrideAdProvisioning {
+    /**
+     * The Google Workspace provisioning settings.
+     */
+    googleWorkspaces: outputs.GetConnectionProfileStrategyOverrideAdProvisioningGoogleWorkspace[];
+    /**
+     * The SCIM provisioning settings.
+     */
+    scims: outputs.GetConnectionProfileStrategyOverrideAdProvisioningScim[];
+}
+
+export interface GetConnectionProfileStrategyOverrideAdProvisioningGoogleWorkspace {
+    /**
+     * Whether to sync the users of Google Workspace.
+     */
+    syncUsers: boolean;
+}
+
+export interface GetConnectionProfileStrategyOverrideAdProvisioningScim {
+    /**
+     * The settings of the SCIM tokens.
+     */
+    tokens: outputs.GetConnectionProfileStrategyOverrideAdProvisioningScimToken[];
+}
+
+export interface GetConnectionProfileStrategyOverrideAdProvisioningScimToken {
+    /**
+     * The default expiry of the SCIM tokens, in seconds. The minimum is 900.
+     */
+    defaultExpiry: number;
+    /**
+     * The maximum expiry of the SCIM tokens, in seconds. The minimum is 900.
+     */
+    maxAllowedExpiry: number;
+    /**
+     * The scopes that the SCIM tokens get. Possible values: `get:users`, `post:users`, `patch:users`, `delete:users`, `put:users`.
+     */
+    scopes: string[];
 }
 
 export interface GetConnectionProfileStrategyOverrideAdfs {
@@ -8356,12 +8846,56 @@ export interface GetConnectionProfileStrategyOverrideAdfs {
      */
     connectionConfig: outputs.GetConnectionProfileStrategyOverrideAdfsConnectionConfig;
     /**
-     * Enabled features for the strategy override.
+     * Enabled features for the strategy override. Possible values: `scim`, `universalLogout`, `directorySync`.
      */
     enabledFeatures: string[];
+    /**
+     * The provisioning settings for the strategy override. An empty block is sent as an empty object.
+     */
+    provisionings: outputs.GetConnectionProfileStrategyOverrideAdfsProvisioning[];
 }
 
 export interface GetConnectionProfileStrategyOverrideAdfsConnectionConfig {
+}
+
+export interface GetConnectionProfileStrategyOverrideAdfsProvisioning {
+    /**
+     * The Google Workspace provisioning settings.
+     */
+    googleWorkspaces: outputs.GetConnectionProfileStrategyOverrideAdfsProvisioningGoogleWorkspace[];
+    /**
+     * The SCIM provisioning settings.
+     */
+    scims: outputs.GetConnectionProfileStrategyOverrideAdfsProvisioningScim[];
+}
+
+export interface GetConnectionProfileStrategyOverrideAdfsProvisioningGoogleWorkspace {
+    /**
+     * Whether to sync the users of Google Workspace.
+     */
+    syncUsers: boolean;
+}
+
+export interface GetConnectionProfileStrategyOverrideAdfsProvisioningScim {
+    /**
+     * The settings of the SCIM tokens.
+     */
+    tokens: outputs.GetConnectionProfileStrategyOverrideAdfsProvisioningScimToken[];
+}
+
+export interface GetConnectionProfileStrategyOverrideAdfsProvisioningScimToken {
+    /**
+     * The default expiry of the SCIM tokens, in seconds. The minimum is 900.
+     */
+    defaultExpiry: number;
+    /**
+     * The maximum expiry of the SCIM tokens, in seconds. The minimum is 900.
+     */
+    maxAllowedExpiry: number;
+    /**
+     * The scopes that the SCIM tokens get. Possible values: `get:users`, `post:users`, `patch:users`, `delete:users`, `put:users`.
+     */
+    scopes: string[];
 }
 
 export interface GetConnectionProfileStrategyOverrideGoogleApps {
@@ -8370,12 +8904,56 @@ export interface GetConnectionProfileStrategyOverrideGoogleApps {
      */
     connectionConfig: outputs.GetConnectionProfileStrategyOverrideGoogleAppsConnectionConfig;
     /**
-     * Enabled features for the strategy override.
+     * Enabled features for the strategy override. Possible values: `scim`, `universalLogout`, `directorySync`.
      */
     enabledFeatures: string[];
+    /**
+     * The provisioning settings for the strategy override. An empty block is sent as an empty object.
+     */
+    provisionings: outputs.GetConnectionProfileStrategyOverrideGoogleAppsProvisioning[];
 }
 
 export interface GetConnectionProfileStrategyOverrideGoogleAppsConnectionConfig {
+}
+
+export interface GetConnectionProfileStrategyOverrideGoogleAppsProvisioning {
+    /**
+     * The Google Workspace provisioning settings.
+     */
+    googleWorkspaces: outputs.GetConnectionProfileStrategyOverrideGoogleAppsProvisioningGoogleWorkspace[];
+    /**
+     * The SCIM provisioning settings.
+     */
+    scims: outputs.GetConnectionProfileStrategyOverrideGoogleAppsProvisioningScim[];
+}
+
+export interface GetConnectionProfileStrategyOverrideGoogleAppsProvisioningGoogleWorkspace {
+    /**
+     * Whether to sync the users of Google Workspace.
+     */
+    syncUsers: boolean;
+}
+
+export interface GetConnectionProfileStrategyOverrideGoogleAppsProvisioningScim {
+    /**
+     * The settings of the SCIM tokens.
+     */
+    tokens: outputs.GetConnectionProfileStrategyOverrideGoogleAppsProvisioningScimToken[];
+}
+
+export interface GetConnectionProfileStrategyOverrideGoogleAppsProvisioningScimToken {
+    /**
+     * The default expiry of the SCIM tokens, in seconds. The minimum is 900.
+     */
+    defaultExpiry: number;
+    /**
+     * The maximum expiry of the SCIM tokens, in seconds. The minimum is 900.
+     */
+    maxAllowedExpiry: number;
+    /**
+     * The scopes that the SCIM tokens get. Possible values: `get:users`, `post:users`, `patch:users`, `delete:users`, `put:users`.
+     */
+    scopes: string[];
 }
 
 export interface GetConnectionProfileStrategyOverrideOidc {
@@ -8384,12 +8962,56 @@ export interface GetConnectionProfileStrategyOverrideOidc {
      */
     connectionConfig: outputs.GetConnectionProfileStrategyOverrideOidcConnectionConfig;
     /**
-     * Enabled features for the strategy override.
+     * Enabled features for the strategy override. Possible values: `scim`, `universalLogout`, `directorySync`.
      */
     enabledFeatures: string[];
+    /**
+     * The provisioning settings for the strategy override. An empty block is sent as an empty object.
+     */
+    provisionings: outputs.GetConnectionProfileStrategyOverrideOidcProvisioning[];
 }
 
 export interface GetConnectionProfileStrategyOverrideOidcConnectionConfig {
+}
+
+export interface GetConnectionProfileStrategyOverrideOidcProvisioning {
+    /**
+     * The Google Workspace provisioning settings.
+     */
+    googleWorkspaces: outputs.GetConnectionProfileStrategyOverrideOidcProvisioningGoogleWorkspace[];
+    /**
+     * The SCIM provisioning settings.
+     */
+    scims: outputs.GetConnectionProfileStrategyOverrideOidcProvisioningScim[];
+}
+
+export interface GetConnectionProfileStrategyOverrideOidcProvisioningGoogleWorkspace {
+    /**
+     * Whether to sync the users of Google Workspace.
+     */
+    syncUsers: boolean;
+}
+
+export interface GetConnectionProfileStrategyOverrideOidcProvisioningScim {
+    /**
+     * The settings of the SCIM tokens.
+     */
+    tokens: outputs.GetConnectionProfileStrategyOverrideOidcProvisioningScimToken[];
+}
+
+export interface GetConnectionProfileStrategyOverrideOidcProvisioningScimToken {
+    /**
+     * The default expiry of the SCIM tokens, in seconds. The minimum is 900.
+     */
+    defaultExpiry: number;
+    /**
+     * The maximum expiry of the SCIM tokens, in seconds. The minimum is 900.
+     */
+    maxAllowedExpiry: number;
+    /**
+     * The scopes that the SCIM tokens get. Possible values: `get:users`, `post:users`, `patch:users`, `delete:users`, `put:users`.
+     */
+    scopes: string[];
 }
 
 export interface GetConnectionProfileStrategyOverrideOkta {
@@ -8398,12 +9020,56 @@ export interface GetConnectionProfileStrategyOverrideOkta {
      */
     connectionConfig: outputs.GetConnectionProfileStrategyOverrideOktaConnectionConfig;
     /**
-     * Enabled features for the strategy override.
+     * Enabled features for the strategy override. Possible values: `scim`, `universalLogout`, `directorySync`.
      */
     enabledFeatures: string[];
+    /**
+     * The provisioning settings for the strategy override. An empty block is sent as an empty object.
+     */
+    provisionings: outputs.GetConnectionProfileStrategyOverrideOktaProvisioning[];
 }
 
 export interface GetConnectionProfileStrategyOverrideOktaConnectionConfig {
+}
+
+export interface GetConnectionProfileStrategyOverrideOktaProvisioning {
+    /**
+     * The Google Workspace provisioning settings.
+     */
+    googleWorkspaces: outputs.GetConnectionProfileStrategyOverrideOktaProvisioningGoogleWorkspace[];
+    /**
+     * The SCIM provisioning settings.
+     */
+    scims: outputs.GetConnectionProfileStrategyOverrideOktaProvisioningScim[];
+}
+
+export interface GetConnectionProfileStrategyOverrideOktaProvisioningGoogleWorkspace {
+    /**
+     * Whether to sync the users of Google Workspace.
+     */
+    syncUsers: boolean;
+}
+
+export interface GetConnectionProfileStrategyOverrideOktaProvisioningScim {
+    /**
+     * The settings of the SCIM tokens.
+     */
+    tokens: outputs.GetConnectionProfileStrategyOverrideOktaProvisioningScimToken[];
+}
+
+export interface GetConnectionProfileStrategyOverrideOktaProvisioningScimToken {
+    /**
+     * The default expiry of the SCIM tokens, in seconds. The minimum is 900.
+     */
+    defaultExpiry: number;
+    /**
+     * The maximum expiry of the SCIM tokens, in seconds. The minimum is 900.
+     */
+    maxAllowedExpiry: number;
+    /**
+     * The scopes that the SCIM tokens get. Possible values: `get:users`, `post:users`, `patch:users`, `delete:users`, `put:users`.
+     */
+    scopes: string[];
 }
 
 export interface GetConnectionProfileStrategyOverridePingfederate {
@@ -8412,12 +9078,56 @@ export interface GetConnectionProfileStrategyOverridePingfederate {
      */
     connectionConfig: outputs.GetConnectionProfileStrategyOverridePingfederateConnectionConfig;
     /**
-     * Enabled features for the strategy override.
+     * Enabled features for the strategy override. Possible values: `scim`, `universalLogout`, `directorySync`.
      */
     enabledFeatures: string[];
+    /**
+     * The provisioning settings for the strategy override. An empty block is sent as an empty object.
+     */
+    provisionings: outputs.GetConnectionProfileStrategyOverridePingfederateProvisioning[];
 }
 
 export interface GetConnectionProfileStrategyOverridePingfederateConnectionConfig {
+}
+
+export interface GetConnectionProfileStrategyOverridePingfederateProvisioning {
+    /**
+     * The Google Workspace provisioning settings.
+     */
+    googleWorkspaces: outputs.GetConnectionProfileStrategyOverridePingfederateProvisioningGoogleWorkspace[];
+    /**
+     * The SCIM provisioning settings.
+     */
+    scims: outputs.GetConnectionProfileStrategyOverridePingfederateProvisioningScim[];
+}
+
+export interface GetConnectionProfileStrategyOverridePingfederateProvisioningGoogleWorkspace {
+    /**
+     * Whether to sync the users of Google Workspace.
+     */
+    syncUsers: boolean;
+}
+
+export interface GetConnectionProfileStrategyOverridePingfederateProvisioningScim {
+    /**
+     * The settings of the SCIM tokens.
+     */
+    tokens: outputs.GetConnectionProfileStrategyOverridePingfederateProvisioningScimToken[];
+}
+
+export interface GetConnectionProfileStrategyOverridePingfederateProvisioningScimToken {
+    /**
+     * The default expiry of the SCIM tokens, in seconds. The minimum is 900.
+     */
+    defaultExpiry: number;
+    /**
+     * The maximum expiry of the SCIM tokens, in seconds. The minimum is 900.
+     */
+    maxAllowedExpiry: number;
+    /**
+     * The scopes that the SCIM tokens get. Possible values: `get:users`, `post:users`, `patch:users`, `delete:users`, `put:users`.
+     */
+    scopes: string[];
 }
 
 export interface GetConnectionProfileStrategyOverrideSamlp {
@@ -8426,12 +9136,56 @@ export interface GetConnectionProfileStrategyOverrideSamlp {
      */
     connectionConfig: outputs.GetConnectionProfileStrategyOverrideSamlpConnectionConfig;
     /**
-     * Enabled features for the strategy override.
+     * Enabled features for the strategy override. Possible values: `scim`, `universalLogout`, `directorySync`.
      */
     enabledFeatures: string[];
+    /**
+     * The provisioning settings for the strategy override. An empty block is sent as an empty object.
+     */
+    provisionings: outputs.GetConnectionProfileStrategyOverrideSamlpProvisioning[];
 }
 
 export interface GetConnectionProfileStrategyOverrideSamlpConnectionConfig {
+}
+
+export interface GetConnectionProfileStrategyOverrideSamlpProvisioning {
+    /**
+     * The Google Workspace provisioning settings.
+     */
+    googleWorkspaces: outputs.GetConnectionProfileStrategyOverrideSamlpProvisioningGoogleWorkspace[];
+    /**
+     * The SCIM provisioning settings.
+     */
+    scims: outputs.GetConnectionProfileStrategyOverrideSamlpProvisioningScim[];
+}
+
+export interface GetConnectionProfileStrategyOverrideSamlpProvisioningGoogleWorkspace {
+    /**
+     * Whether to sync the users of Google Workspace.
+     */
+    syncUsers: boolean;
+}
+
+export interface GetConnectionProfileStrategyOverrideSamlpProvisioningScim {
+    /**
+     * The settings of the SCIM tokens.
+     */
+    tokens: outputs.GetConnectionProfileStrategyOverrideSamlpProvisioningScimToken[];
+}
+
+export interface GetConnectionProfileStrategyOverrideSamlpProvisioningScimToken {
+    /**
+     * The default expiry of the SCIM tokens, in seconds. The minimum is 900.
+     */
+    defaultExpiry: number;
+    /**
+     * The maximum expiry of the SCIM tokens, in seconds. The minimum is 900.
+     */
+    maxAllowedExpiry: number;
+    /**
+     * The scopes that the SCIM tokens get. Possible values: `get:users`, `post:users`, `patch:users`, `delete:users`, `put:users`.
+     */
+    scopes: string[];
 }
 
 export interface GetConnectionProfileStrategyOverrideWaad {
@@ -8440,12 +9194,56 @@ export interface GetConnectionProfileStrategyOverrideWaad {
      */
     connectionConfig: outputs.GetConnectionProfileStrategyOverrideWaadConnectionConfig;
     /**
-     * Enabled features for the strategy override.
+     * Enabled features for the strategy override. Possible values: `scim`, `universalLogout`, `directorySync`.
      */
     enabledFeatures: string[];
+    /**
+     * The provisioning settings for the strategy override. An empty block is sent as an empty object.
+     */
+    provisionings: outputs.GetConnectionProfileStrategyOverrideWaadProvisioning[];
 }
 
 export interface GetConnectionProfileStrategyOverrideWaadConnectionConfig {
+}
+
+export interface GetConnectionProfileStrategyOverrideWaadProvisioning {
+    /**
+     * The Google Workspace provisioning settings.
+     */
+    googleWorkspaces: outputs.GetConnectionProfileStrategyOverrideWaadProvisioningGoogleWorkspace[];
+    /**
+     * The SCIM provisioning settings.
+     */
+    scims: outputs.GetConnectionProfileStrategyOverrideWaadProvisioningScim[];
+}
+
+export interface GetConnectionProfileStrategyOverrideWaadProvisioningGoogleWorkspace {
+    /**
+     * Whether to sync the users of Google Workspace.
+     */
+    syncUsers: boolean;
+}
+
+export interface GetConnectionProfileStrategyOverrideWaadProvisioningScim {
+    /**
+     * The settings of the SCIM tokens.
+     */
+    tokens: outputs.GetConnectionProfileStrategyOverrideWaadProvisioningScimToken[];
+}
+
+export interface GetConnectionProfileStrategyOverrideWaadProvisioningScimToken {
+    /**
+     * The default expiry of the SCIM tokens, in seconds. The minimum is 900.
+     */
+    defaultExpiry: number;
+    /**
+     * The maximum expiry of the SCIM tokens, in seconds. The minimum is 900.
+     */
+    maxAllowedExpiry: number;
+    /**
+     * The scopes that the SCIM tokens get. Possible values: `get:users`, `post:users`, `patch:users`, `delete:users`, `put:users`.
+     */
+    scopes: string[];
 }
 
 export interface GetConnectionScimConfigurationDefaultMapping {
@@ -9459,6 +10257,69 @@ export interface GetFormMessage {
     errors: string;
 }
 
+export interface GetMetricStreamDestination {
+    /**
+     * Configuration for the CloudWatch destination. Required when `type` is `cloudwatch`, and must not be set otherwise. Any change to this block replaces the metric stream.
+     */
+    cloudwatchConfigurations: outputs.GetMetricStreamDestinationCloudwatchConfiguration[];
+    /**
+     * Configuration for the Datadog destination. Required when `type` is `datadog`, and must not be set otherwise. Any change to this block replaces the metric stream.
+     */
+    datadogConfigurations: outputs.GetMetricStreamDestinationDatadogConfiguration[];
+    /**
+     * Configuration for the OTLP destination. Required when `type` is `otlp`, and must not be set otherwise. Any change to this block replaces the metric stream.
+     */
+    otlpConfigurations: outputs.GetMetricStreamDestinationOtlpConfiguration[];
+    /**
+     * The type of the destination. One of datadog, otlp, cloudwatch. Changing it replaces the metric stream.
+     */
+    type: string;
+}
+
+export interface GetMetricStreamDestinationCloudwatchConfiguration {
+    /**
+     * The AWS commercial region of the CloudWatch endpoint, for example `us-east-1`.
+     */
+    region: string;
+}
+
+export interface GetMetricStreamDestinationDatadogConfiguration {
+    /**
+     * The Datadog site, for example `datadoghq.com`.
+     */
+    site: string;
+}
+
+export interface GetMetricStreamDestinationOtlpConfiguration {
+    /**
+     * The name of the HTTP header that carries the key. Use it with `authType` set to `apiKey`, for example `api-key` for New Relic.
+     */
+    authHeaderName: string;
+    /**
+     * How `apiKey` is sent to the endpoint. One of bearer, api_key, basic. For `basic`, set the key in the `username:password` format.
+     */
+    authType: string;
+    /**
+     * The URL of the OTLP endpoint.
+     */
+    endpoint: string;
+    /**
+     * The protocol used to send metrics. One of http, grpc.
+     */
+    protocol: string;
+    /**
+     * The vendor of the OTLP endpoint. One of grafana_cloud, new_relic, splunk, prometheus_otlp, custom.
+     */
+    provider: string;
+}
+
+export interface GetMetricStreamSubscription {
+    /**
+     * The metric type. One of auth0.api_request.count.
+     */
+    metricType: string;
+}
+
 export interface GetNetworkAclRule {
     /**
      * The action configuration for the Network ACL Rule. Only one action type (block, allow, log, or redirect) should be specified.
@@ -9772,6 +10633,28 @@ export interface GetOrganizationRoleMembersMember {
      * The ID of the user.
      */
     userId: string;
+}
+
+export interface GetOrganizationTemplateThirdPartyClientAccess {
+    /**
+     * The values that can be chosen. Possible values: `allow`, `block`.
+     */
+    allowedValues: string[];
+    /**
+     * The default value. Possible values: `block`.
+     */
+    defaultValue: string;
+}
+
+export interface GetOrganizationTemplateUseForOrganizationDiscovery {
+    /**
+     * The values that can be chosen. Possible values: `true`, `false`.
+     */
+    allowedValues: boolean[];
+    /**
+     * The default value.
+     */
+    defaultValue: boolean;
 }
 
 export interface GetOrganizationTokenQuota {
@@ -11550,6 +12433,108 @@ export interface LogStreamSink {
     sumoSourceAddress?: string;
 }
 
+export interface MetricStreamDestination {
+    /**
+     * Configuration for the CloudWatch destination. Required when `type` is `cloudwatch`, and must not be set otherwise. Any change to this block replaces the metric stream.
+     */
+    cloudwatchConfiguration?: outputs.MetricStreamDestinationCloudwatchConfiguration;
+    /**
+     * Configuration for the Datadog destination. Required when `type` is `datadog`, and must not be set otherwise. Any change to this block replaces the metric stream.
+     */
+    datadogConfiguration?: outputs.MetricStreamDestinationDatadogConfiguration;
+    /**
+     * Configuration for the OTLP destination. Required when `type` is `otlp`, and must not be set otherwise. Any change to this block replaces the metric stream.
+     */
+    otlpConfiguration?: outputs.MetricStreamDestinationOtlpConfiguration;
+    /**
+     * The type of the destination. One of datadog, otlp, cloudwatch. Changing it replaces the metric stream.
+     */
+    type: string;
+}
+
+export interface MetricStreamDestinationCloudwatchConfiguration {
+    /**
+     * The API key of the destination. Set either `apiKey` or `apiKeyWo`. A key is required when the metric stream is created or the destination changes. The API never returns this value, so an imported stream has none. Changing it, or setting it on an imported stream, replaces the metric stream. **Note:** For better security, consider using `apiKeyWo` instead to prevent storing the key in Terraform state.
+     */
+    apiKey?: string;
+    /**
+     * **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+     * The API key of the destination (write-only). Set either `apiKey` or `apiKeyWo`, and set `apiKeyWoVersion` with it. This value is only available during resource creation, and is **not** stored in Terraform state. To use a new key, update the `apiKeyWoVersion` attribute, which replaces the metric stream.
+     */
+    apiKeyWo?: string;
+    /**
+     * Version number for the key. Required when `apiKeyWo` is set. Update this value to use a new `apiKeyWo`. Changing it, or setting it on an imported stream, replaces the metric stream.
+     */
+    apiKeyWoVersion?: number;
+    /**
+     * The AWS commercial region of the CloudWatch endpoint, for example `us-east-1`.
+     */
+    region: string;
+}
+
+export interface MetricStreamDestinationDatadogConfiguration {
+    /**
+     * The API key of the destination. Set either `apiKey` or `apiKeyWo`. A key is required when the metric stream is created or the destination changes. The API never returns this value, so an imported stream has none. Changing it, or setting it on an imported stream, replaces the metric stream. **Note:** For better security, consider using `apiKeyWo` instead to prevent storing the key in Terraform state.
+     */
+    apiKey?: string;
+    /**
+     * **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+     * The API key of the destination (write-only). Set either `apiKey` or `apiKeyWo`, and set `apiKeyWoVersion` with it. This value is only available during resource creation, and is **not** stored in Terraform state. To use a new key, update the `apiKeyWoVersion` attribute, which replaces the metric stream.
+     */
+    apiKeyWo?: string;
+    /**
+     * Version number for the key. Required when `apiKeyWo` is set. Update this value to use a new `apiKeyWo`. Changing it, or setting it on an imported stream, replaces the metric stream.
+     */
+    apiKeyWoVersion?: number;
+    /**
+     * The Datadog site, for example `datadoghq.com`.
+     */
+    site: string;
+}
+
+export interface MetricStreamDestinationOtlpConfiguration {
+    /**
+     * The API key of the destination. Set either `apiKey` or `apiKeyWo`. A key is required when the metric stream is created or the destination changes. The API never returns this value, so an imported stream has none. Changing it, or setting it on an imported stream, replaces the metric stream. **Note:** For better security, consider using `apiKeyWo` instead to prevent storing the key in Terraform state.
+     */
+    apiKey?: string;
+    /**
+     * **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+     * The API key of the destination (write-only). Set either `apiKey` or `apiKeyWo`, and set `apiKeyWoVersion` with it. This value is only available during resource creation, and is **not** stored in Terraform state. To use a new key, update the `apiKeyWoVersion` attribute, which replaces the metric stream.
+     */
+    apiKeyWo?: string;
+    /**
+     * Version number for the key. Required when `apiKeyWo` is set. Update this value to use a new `apiKeyWo`. Changing it, or setting it on an imported stream, replaces the metric stream.
+     */
+    apiKeyWoVersion?: number;
+    /**
+     * The name of the HTTP header that carries the key. Use it with `authType` set to `apiKey`, for example `api-key` for New Relic.
+     */
+    authHeaderName?: string;
+    /**
+     * How `apiKey` is sent to the endpoint. One of bearer, api_key, basic. For `basic`, set the key in the `username:password` format.
+     */
+    authType?: string;
+    /**
+     * The URL of the OTLP endpoint.
+     */
+    endpoint: string;
+    /**
+     * The protocol used to send metrics. One of http, grpc.
+     */
+    protocol: string;
+    /**
+     * The vendor of the OTLP endpoint. One of grafana_cloud, new_relic, splunk, prometheus_otlp, custom.
+     */
+    provider?: string;
+}
+
+export interface MetricStreamSubscription {
+    /**
+     * The metric type. One of auth0.api_request.count.
+     */
+    metricType: string;
+}
+
 export interface NetworkAclRule {
     /**
      * The action configuration for the Network ACL Rule. Only one action type (block, allow, log, or redirect) should be specified.
@@ -11812,6 +12797,28 @@ export interface OrganizationDiscoveryDomainsDiscoveryDomain {
      * TXT record value for domain verification.
      */
     verificationTxt: string;
+}
+
+export interface OrganizationTemplateThirdPartyClientAccess {
+    /**
+     * The values that can be chosen. Possible values: `allow`, `block`.
+     */
+    allowedValues: string[];
+    /**
+     * The default value. Possible values: `block`.
+     */
+    defaultValue: string;
+}
+
+export interface OrganizationTemplateUseForOrganizationDiscovery {
+    /**
+     * The values that can be chosen. Possible values: `true`, `false`.
+     */
+    allowedValues: boolean[];
+    /**
+     * The default value.
+     */
+    defaultValue: boolean;
 }
 
 export interface OrganizationTokenQuota {

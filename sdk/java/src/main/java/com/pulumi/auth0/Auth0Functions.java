@@ -60,6 +60,8 @@ import com.pulumi.auth0.inputs.GetFlowVaultConnectionArgs;
 import com.pulumi.auth0.inputs.GetFlowVaultConnectionPlainArgs;
 import com.pulumi.auth0.inputs.GetFormArgs;
 import com.pulumi.auth0.inputs.GetFormPlainArgs;
+import com.pulumi.auth0.inputs.GetMetricStreamArgs;
+import com.pulumi.auth0.inputs.GetMetricStreamPlainArgs;
 import com.pulumi.auth0.inputs.GetNetworkAclArgs;
 import com.pulumi.auth0.inputs.GetNetworkAclKeyArgs;
 import com.pulumi.auth0.inputs.GetNetworkAclKeyPlainArgs;
@@ -74,6 +76,10 @@ import com.pulumi.auth0.inputs.GetOrganizationRoleGroupsArgs;
 import com.pulumi.auth0.inputs.GetOrganizationRoleGroupsPlainArgs;
 import com.pulumi.auth0.inputs.GetOrganizationRoleMembersArgs;
 import com.pulumi.auth0.inputs.GetOrganizationRoleMembersPlainArgs;
+import com.pulumi.auth0.inputs.GetOrganizationTemplateArgs;
+import com.pulumi.auth0.inputs.GetOrganizationTemplateOrganizationsArgs;
+import com.pulumi.auth0.inputs.GetOrganizationTemplateOrganizationsPlainArgs;
+import com.pulumi.auth0.inputs.GetOrganizationTemplatePlainArgs;
 import com.pulumi.auth0.inputs.GetOrganizationsArgs;
 import com.pulumi.auth0.inputs.GetOrganizationsPlainArgs;
 import com.pulumi.auth0.inputs.GetPhoneNotificationTemplateArgs;
@@ -139,6 +145,7 @@ import com.pulumi.auth0.outputs.GetExperimentSegmentResult;
 import com.pulumi.auth0.outputs.GetFlowResult;
 import com.pulumi.auth0.outputs.GetFlowVaultConnectionResult;
 import com.pulumi.auth0.outputs.GetFormResult;
+import com.pulumi.auth0.outputs.GetMetricStreamResult;
 import com.pulumi.auth0.outputs.GetNetworkAclKeyResult;
 import com.pulumi.auth0.outputs.GetNetworkAclResult;
 import com.pulumi.auth0.outputs.GetOrganizationClientResult;
@@ -146,6 +153,8 @@ import com.pulumi.auth0.outputs.GetOrganizationClientsResult;
 import com.pulumi.auth0.outputs.GetOrganizationResult;
 import com.pulumi.auth0.outputs.GetOrganizationRoleGroupsResult;
 import com.pulumi.auth0.outputs.GetOrganizationRoleMembersResult;
+import com.pulumi.auth0.outputs.GetOrganizationTemplateOrganizationsResult;
+import com.pulumi.auth0.outputs.GetOrganizationTemplateResult;
 import com.pulumi.auth0.outputs.GetOrganizationsResult;
 import com.pulumi.auth0.outputs.GetOutboundIpsResult;
 import com.pulumi.auth0.outputs.GetPagesResult;
@@ -4969,6 +4978,11 @@ public final class Auth0Functions {
      * import com.pulumi.auth0.ConnectionProfile;
      * import com.pulumi.auth0.ConnectionProfileArgs;
      * import com.pulumi.auth0.inputs.ConnectionProfileOrganizationArgs;
+     * import com.pulumi.auth0.inputs.ConnectionProfileProvisioningArgs;
+     * import com.pulumi.auth0.inputs.ConnectionProfileProvisioningScimArgs;
+     * import com.pulumi.auth0.inputs.ConnectionProfileProvisioningScimTokensArgs;
+     * import com.pulumi.auth0.inputs.ConnectionProfileProvisioningGoogleWorkspaceArgs;
+     * import com.pulumi.auth0.inputs.ConnectionProfileDomainAliasesConfigArgs;
      * import com.pulumi.auth0.inputs.ConnectionProfileCrossAppAccessResourceAppArgs;
      * import com.pulumi.auth0.inputs.ConnectionProfileCrossAppAccessResourceAppStatusArgs;
      * import com.pulumi.auth0.Auth0Functions;
@@ -4991,6 +5005,21 @@ public final class Auth0Functions {
      *                 .showAsButton("optional")
      *                 .assignMembershipOnLogin("required")
      *                 .build())
+     *             .provisioning(ConnectionProfileProvisioningArgs.builder()
+     *                 .scim(ConnectionProfileProvisioningScimArgs.builder()
+     *                     .tokens(ConnectionProfileProvisioningScimTokensArgs.builder()
+     *                         .scopes(                        
+     *                             "get:users",
+     *                             "post:users")
+     *                         .build())
+     *                     .build())
+     *                 .googleWorkspace(ConnectionProfileProvisioningGoogleWorkspaceArgs.builder()
+     *                     .syncUsers(true)
+     *                     .build())
+     *                 .build())
+     *             .domainAliasesConfig(ConnectionProfileDomainAliasesConfigArgs.builder()
+     *                 .domainVerification("optional")
+     *                 .build())
      *             .crossAppAccessResourceApp(ConnectionProfileCrossAppAccessResourceAppArgs.builder()
      *                 .status(ConnectionProfileCrossAppAccessResourceAppStatusArgs.builder()
      *                     .defaultValue("enabled")
@@ -5003,7 +5032,8 @@ public final class Auth0Functions {
      *             .connectionNamePrefixTemplate("template1")
      *             .enabledFeatures(            
      *                 "scim",
-     *                 "universal_logout")
+     *                 "universal_logout",
+     *                 "directory_sync")
      *             .build());
      * 
      *         final var myProfileDs = Auth0Functions.getConnectionProfile(GetConnectionProfileArgs.builder()
@@ -5034,6 +5064,11 @@ public final class Auth0Functions {
      * import com.pulumi.auth0.ConnectionProfile;
      * import com.pulumi.auth0.ConnectionProfileArgs;
      * import com.pulumi.auth0.inputs.ConnectionProfileOrganizationArgs;
+     * import com.pulumi.auth0.inputs.ConnectionProfileProvisioningArgs;
+     * import com.pulumi.auth0.inputs.ConnectionProfileProvisioningScimArgs;
+     * import com.pulumi.auth0.inputs.ConnectionProfileProvisioningScimTokensArgs;
+     * import com.pulumi.auth0.inputs.ConnectionProfileProvisioningGoogleWorkspaceArgs;
+     * import com.pulumi.auth0.inputs.ConnectionProfileDomainAliasesConfigArgs;
      * import com.pulumi.auth0.inputs.ConnectionProfileCrossAppAccessResourceAppArgs;
      * import com.pulumi.auth0.inputs.ConnectionProfileCrossAppAccessResourceAppStatusArgs;
      * import com.pulumi.auth0.Auth0Functions;
@@ -5056,6 +5091,21 @@ public final class Auth0Functions {
      *                 .showAsButton("optional")
      *                 .assignMembershipOnLogin("required")
      *                 .build())
+     *             .provisioning(ConnectionProfileProvisioningArgs.builder()
+     *                 .scim(ConnectionProfileProvisioningScimArgs.builder()
+     *                     .tokens(ConnectionProfileProvisioningScimTokensArgs.builder()
+     *                         .scopes(                        
+     *                             "get:users",
+     *                             "post:users")
+     *                         .build())
+     *                     .build())
+     *                 .googleWorkspace(ConnectionProfileProvisioningGoogleWorkspaceArgs.builder()
+     *                     .syncUsers(true)
+     *                     .build())
+     *                 .build())
+     *             .domainAliasesConfig(ConnectionProfileDomainAliasesConfigArgs.builder()
+     *                 .domainVerification("optional")
+     *                 .build())
      *             .crossAppAccessResourceApp(ConnectionProfileCrossAppAccessResourceAppArgs.builder()
      *                 .status(ConnectionProfileCrossAppAccessResourceAppStatusArgs.builder()
      *                     .defaultValue("enabled")
@@ -5068,7 +5118,8 @@ public final class Auth0Functions {
      *             .connectionNamePrefixTemplate("template1")
      *             .enabledFeatures(            
      *                 "scim",
-     *                 "universal_logout")
+     *                 "universal_logout",
+     *                 "directory_sync")
      *             .build());
      * 
      *         final var myProfileDs = Auth0Functions.getConnectionProfile(GetConnectionProfileArgs.builder()
@@ -5099,6 +5150,11 @@ public final class Auth0Functions {
      * import com.pulumi.auth0.ConnectionProfile;
      * import com.pulumi.auth0.ConnectionProfileArgs;
      * import com.pulumi.auth0.inputs.ConnectionProfileOrganizationArgs;
+     * import com.pulumi.auth0.inputs.ConnectionProfileProvisioningArgs;
+     * import com.pulumi.auth0.inputs.ConnectionProfileProvisioningScimArgs;
+     * import com.pulumi.auth0.inputs.ConnectionProfileProvisioningScimTokensArgs;
+     * import com.pulumi.auth0.inputs.ConnectionProfileProvisioningGoogleWorkspaceArgs;
+     * import com.pulumi.auth0.inputs.ConnectionProfileDomainAliasesConfigArgs;
      * import com.pulumi.auth0.inputs.ConnectionProfileCrossAppAccessResourceAppArgs;
      * import com.pulumi.auth0.inputs.ConnectionProfileCrossAppAccessResourceAppStatusArgs;
      * import com.pulumi.auth0.Auth0Functions;
@@ -5121,6 +5177,21 @@ public final class Auth0Functions {
      *                 .showAsButton("optional")
      *                 .assignMembershipOnLogin("required")
      *                 .build())
+     *             .provisioning(ConnectionProfileProvisioningArgs.builder()
+     *                 .scim(ConnectionProfileProvisioningScimArgs.builder()
+     *                     .tokens(ConnectionProfileProvisioningScimTokensArgs.builder()
+     *                         .scopes(                        
+     *                             "get:users",
+     *                             "post:users")
+     *                         .build())
+     *                     .build())
+     *                 .googleWorkspace(ConnectionProfileProvisioningGoogleWorkspaceArgs.builder()
+     *                     .syncUsers(true)
+     *                     .build())
+     *                 .build())
+     *             .domainAliasesConfig(ConnectionProfileDomainAliasesConfigArgs.builder()
+     *                 .domainVerification("optional")
+     *                 .build())
      *             .crossAppAccessResourceApp(ConnectionProfileCrossAppAccessResourceAppArgs.builder()
      *                 .status(ConnectionProfileCrossAppAccessResourceAppStatusArgs.builder()
      *                     .defaultValue("enabled")
@@ -5133,7 +5204,8 @@ public final class Auth0Functions {
      *             .connectionNamePrefixTemplate("template1")
      *             .enabledFeatures(            
      *                 "scim",
-     *                 "universal_logout")
+     *                 "universal_logout",
+     *                 "directory_sync")
      *             .build());
      * 
      *         final var myProfileDs = Auth0Functions.getConnectionProfile(GetConnectionProfileArgs.builder()
@@ -5164,6 +5236,11 @@ public final class Auth0Functions {
      * import com.pulumi.auth0.ConnectionProfile;
      * import com.pulumi.auth0.ConnectionProfileArgs;
      * import com.pulumi.auth0.inputs.ConnectionProfileOrganizationArgs;
+     * import com.pulumi.auth0.inputs.ConnectionProfileProvisioningArgs;
+     * import com.pulumi.auth0.inputs.ConnectionProfileProvisioningScimArgs;
+     * import com.pulumi.auth0.inputs.ConnectionProfileProvisioningScimTokensArgs;
+     * import com.pulumi.auth0.inputs.ConnectionProfileProvisioningGoogleWorkspaceArgs;
+     * import com.pulumi.auth0.inputs.ConnectionProfileDomainAliasesConfigArgs;
      * import com.pulumi.auth0.inputs.ConnectionProfileCrossAppAccessResourceAppArgs;
      * import com.pulumi.auth0.inputs.ConnectionProfileCrossAppAccessResourceAppStatusArgs;
      * import com.pulumi.auth0.Auth0Functions;
@@ -5186,6 +5263,21 @@ public final class Auth0Functions {
      *                 .showAsButton("optional")
      *                 .assignMembershipOnLogin("required")
      *                 .build())
+     *             .provisioning(ConnectionProfileProvisioningArgs.builder()
+     *                 .scim(ConnectionProfileProvisioningScimArgs.builder()
+     *                     .tokens(ConnectionProfileProvisioningScimTokensArgs.builder()
+     *                         .scopes(                        
+     *                             "get:users",
+     *                             "post:users")
+     *                         .build())
+     *                     .build())
+     *                 .googleWorkspace(ConnectionProfileProvisioningGoogleWorkspaceArgs.builder()
+     *                     .syncUsers(true)
+     *                     .build())
+     *                 .build())
+     *             .domainAliasesConfig(ConnectionProfileDomainAliasesConfigArgs.builder()
+     *                 .domainVerification("optional")
+     *                 .build())
      *             .crossAppAccessResourceApp(ConnectionProfileCrossAppAccessResourceAppArgs.builder()
      *                 .status(ConnectionProfileCrossAppAccessResourceAppStatusArgs.builder()
      *                     .defaultValue("enabled")
@@ -5198,7 +5290,8 @@ public final class Auth0Functions {
      *             .connectionNamePrefixTemplate("template1")
      *             .enabledFeatures(            
      *                 "scim",
-     *                 "universal_logout")
+     *                 "universal_logout",
+     *                 "directory_sync")
      *             .build());
      * 
      *         final var myProfileDs = Auth0Functions.getConnectionProfile(GetConnectionProfileArgs.builder()
@@ -5229,6 +5322,11 @@ public final class Auth0Functions {
      * import com.pulumi.auth0.ConnectionProfile;
      * import com.pulumi.auth0.ConnectionProfileArgs;
      * import com.pulumi.auth0.inputs.ConnectionProfileOrganizationArgs;
+     * import com.pulumi.auth0.inputs.ConnectionProfileProvisioningArgs;
+     * import com.pulumi.auth0.inputs.ConnectionProfileProvisioningScimArgs;
+     * import com.pulumi.auth0.inputs.ConnectionProfileProvisioningScimTokensArgs;
+     * import com.pulumi.auth0.inputs.ConnectionProfileProvisioningGoogleWorkspaceArgs;
+     * import com.pulumi.auth0.inputs.ConnectionProfileDomainAliasesConfigArgs;
      * import com.pulumi.auth0.inputs.ConnectionProfileCrossAppAccessResourceAppArgs;
      * import com.pulumi.auth0.inputs.ConnectionProfileCrossAppAccessResourceAppStatusArgs;
      * import com.pulumi.auth0.Auth0Functions;
@@ -5251,6 +5349,21 @@ public final class Auth0Functions {
      *                 .showAsButton("optional")
      *                 .assignMembershipOnLogin("required")
      *                 .build())
+     *             .provisioning(ConnectionProfileProvisioningArgs.builder()
+     *                 .scim(ConnectionProfileProvisioningScimArgs.builder()
+     *                     .tokens(ConnectionProfileProvisioningScimTokensArgs.builder()
+     *                         .scopes(                        
+     *                             "get:users",
+     *                             "post:users")
+     *                         .build())
+     *                     .build())
+     *                 .googleWorkspace(ConnectionProfileProvisioningGoogleWorkspaceArgs.builder()
+     *                     .syncUsers(true)
+     *                     .build())
+     *                 .build())
+     *             .domainAliasesConfig(ConnectionProfileDomainAliasesConfigArgs.builder()
+     *                 .domainVerification("optional")
+     *                 .build())
      *             .crossAppAccessResourceApp(ConnectionProfileCrossAppAccessResourceAppArgs.builder()
      *                 .status(ConnectionProfileCrossAppAccessResourceAppStatusArgs.builder()
      *                     .defaultValue("enabled")
@@ -5263,7 +5376,8 @@ public final class Auth0Functions {
      *             .connectionNamePrefixTemplate("template1")
      *             .enabledFeatures(            
      *                 "scim",
-     *                 "universal_logout")
+     *                 "universal_logout",
+     *                 "directory_sync")
      *             .build());
      * 
      *         final var myProfileDs = Auth0Functions.getConnectionProfile(GetConnectionProfileArgs.builder()
@@ -7838,6 +7952,211 @@ public final class Auth0Functions {
         return Deployment.getInstance().invokeAsync("auth0:index/getForm:getForm", TypeShape.of(GetFormResult.class), args, Utilities.withVersion(options));
     }
     /**
+     * Data source to retrieve a specific Auth0 Metric Stream by `id`. Metric Streams are in Early Access.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.auth0.Auth0Functions;
+     * import com.pulumi.auth0.inputs.GetMetricStreamArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         // An Auth0 Metric Stream loaded using its ID.
+     *         final var myMetricStream = Auth0Functions.getMetricStream(GetMetricStreamArgs.builder()
+     *             .id("est_XXXXXXXXXXXXXXXXXXXXXX")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetMetricStreamResult> getMetricStream(GetMetricStreamArgs args) {
+        return getMetricStream(args, InvokeOptions.Empty);
+    }
+    /**
+     * Data source to retrieve a specific Auth0 Metric Stream by `id`. Metric Streams are in Early Access.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.auth0.Auth0Functions;
+     * import com.pulumi.auth0.inputs.GetMetricStreamArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         // An Auth0 Metric Stream loaded using its ID.
+     *         final var myMetricStream = Auth0Functions.getMetricStream(GetMetricStreamArgs.builder()
+     *             .id("est_XXXXXXXXXXXXXXXXXXXXXX")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetMetricStreamResult> getMetricStreamPlain(GetMetricStreamPlainArgs args) {
+        return getMetricStreamPlain(args, InvokeOptions.Empty);
+    }
+    /**
+     * Data source to retrieve a specific Auth0 Metric Stream by `id`. Metric Streams are in Early Access.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.auth0.Auth0Functions;
+     * import com.pulumi.auth0.inputs.GetMetricStreamArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         // An Auth0 Metric Stream loaded using its ID.
+     *         final var myMetricStream = Auth0Functions.getMetricStream(GetMetricStreamArgs.builder()
+     *             .id("est_XXXXXXXXXXXXXXXXXXXXXX")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetMetricStreamResult> getMetricStream(GetMetricStreamArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("auth0:index/getMetricStream:getMetricStream", TypeShape.of(GetMetricStreamResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Data source to retrieve a specific Auth0 Metric Stream by `id`. Metric Streams are in Early Access.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.auth0.Auth0Functions;
+     * import com.pulumi.auth0.inputs.GetMetricStreamArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         // An Auth0 Metric Stream loaded using its ID.
+     *         final var myMetricStream = Auth0Functions.getMetricStream(GetMetricStreamArgs.builder()
+     *             .id("est_XXXXXXXXXXXXXXXXXXXXXX")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetMetricStreamResult> getMetricStream(GetMetricStreamArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("auth0:index/getMetricStream:getMetricStream", TypeShape.of(GetMetricStreamResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Data source to retrieve a specific Auth0 Metric Stream by `id`. Metric Streams are in Early Access.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.auth0.Auth0Functions;
+     * import com.pulumi.auth0.inputs.GetMetricStreamArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         // An Auth0 Metric Stream loaded using its ID.
+     *         final var myMetricStream = Auth0Functions.getMetricStream(GetMetricStreamArgs.builder()
+     *             .id("est_XXXXXXXXXXXXXXXXXXXXXX")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetMetricStreamResult> getMetricStreamPlain(GetMetricStreamPlainArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("auth0:index/getMetricStream:getMetricStream", TypeShape.of(GetMetricStreamResult.class), args, Utilities.withVersion(options));
+    }
+    /**
      * Data source to retrieve a specific Auth0 Network ACL by ID.
      * 
      * ## Example Usage
@@ -9388,6 +9707,533 @@ public final class Auth0Functions {
      */
     public static CompletableFuture<GetOrganizationRoleMembersResult> getOrganizationRoleMembersPlain(GetOrganizationRoleMembersPlainArgs args, InvokeOptions options) {
         return Deployment.getInstance().invokeAsync("auth0:index/getOrganizationRoleMembers:getOrganizationRoleMembers", TypeShape.of(GetOrganizationRoleMembersResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Data source to retrieve an Auth0 organization template, by its `templateId` or by the `organizationId` of the organization that uses it. (EA only)
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.auth0.Auth0Functions;
+     * import com.pulumi.auth0.inputs.GetOrganizationTemplateArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         // An organization template can be read by its ID.
+     *         final var myTemplate = Auth0Functions.getOrganizationTemplate(GetOrganizationTemplateArgs.builder()
+     *             .templateId("ort_xxxxxxxxxxxxxxxxxxxxxx")
+     *             .build());
+     * 
+     *         // The template that is assigned to an organization can be read by the ID of the organization.
+     *         final var byOrganization = Auth0Functions.getOrganizationTemplate(GetOrganizationTemplateArgs.builder()
+     *             .organizationId("org_xxxxxxxxxxxxxxxx")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetOrganizationTemplateResult> getOrganizationTemplate() {
+        return getOrganizationTemplate(GetOrganizationTemplateArgs.Empty, InvokeOptions.Empty);
+    }
+    /**
+     * Data source to retrieve an Auth0 organization template, by its `templateId` or by the `organizationId` of the organization that uses it. (EA only)
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.auth0.Auth0Functions;
+     * import com.pulumi.auth0.inputs.GetOrganizationTemplateArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         // An organization template can be read by its ID.
+     *         final var myTemplate = Auth0Functions.getOrganizationTemplate(GetOrganizationTemplateArgs.builder()
+     *             .templateId("ort_xxxxxxxxxxxxxxxxxxxxxx")
+     *             .build());
+     * 
+     *         // The template that is assigned to an organization can be read by the ID of the organization.
+     *         final var byOrganization = Auth0Functions.getOrganizationTemplate(GetOrganizationTemplateArgs.builder()
+     *             .organizationId("org_xxxxxxxxxxxxxxxx")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetOrganizationTemplateResult> getOrganizationTemplatePlain() {
+        return getOrganizationTemplatePlain(GetOrganizationTemplatePlainArgs.Empty, InvokeOptions.Empty);
+    }
+    /**
+     * Data source to retrieve an Auth0 organization template, by its `templateId` or by the `organizationId` of the organization that uses it. (EA only)
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.auth0.Auth0Functions;
+     * import com.pulumi.auth0.inputs.GetOrganizationTemplateArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         // An organization template can be read by its ID.
+     *         final var myTemplate = Auth0Functions.getOrganizationTemplate(GetOrganizationTemplateArgs.builder()
+     *             .templateId("ort_xxxxxxxxxxxxxxxxxxxxxx")
+     *             .build());
+     * 
+     *         // The template that is assigned to an organization can be read by the ID of the organization.
+     *         final var byOrganization = Auth0Functions.getOrganizationTemplate(GetOrganizationTemplateArgs.builder()
+     *             .organizationId("org_xxxxxxxxxxxxxxxx")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetOrganizationTemplateResult> getOrganizationTemplate(GetOrganizationTemplateArgs args) {
+        return getOrganizationTemplate(args, InvokeOptions.Empty);
+    }
+    /**
+     * Data source to retrieve an Auth0 organization template, by its `templateId` or by the `organizationId` of the organization that uses it. (EA only)
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.auth0.Auth0Functions;
+     * import com.pulumi.auth0.inputs.GetOrganizationTemplateArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         // An organization template can be read by its ID.
+     *         final var myTemplate = Auth0Functions.getOrganizationTemplate(GetOrganizationTemplateArgs.builder()
+     *             .templateId("ort_xxxxxxxxxxxxxxxxxxxxxx")
+     *             .build());
+     * 
+     *         // The template that is assigned to an organization can be read by the ID of the organization.
+     *         final var byOrganization = Auth0Functions.getOrganizationTemplate(GetOrganizationTemplateArgs.builder()
+     *             .organizationId("org_xxxxxxxxxxxxxxxx")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetOrganizationTemplateResult> getOrganizationTemplatePlain(GetOrganizationTemplatePlainArgs args) {
+        return getOrganizationTemplatePlain(args, InvokeOptions.Empty);
+    }
+    /**
+     * Data source to retrieve an Auth0 organization template, by its `templateId` or by the `organizationId` of the organization that uses it. (EA only)
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.auth0.Auth0Functions;
+     * import com.pulumi.auth0.inputs.GetOrganizationTemplateArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         // An organization template can be read by its ID.
+     *         final var myTemplate = Auth0Functions.getOrganizationTemplate(GetOrganizationTemplateArgs.builder()
+     *             .templateId("ort_xxxxxxxxxxxxxxxxxxxxxx")
+     *             .build());
+     * 
+     *         // The template that is assigned to an organization can be read by the ID of the organization.
+     *         final var byOrganization = Auth0Functions.getOrganizationTemplate(GetOrganizationTemplateArgs.builder()
+     *             .organizationId("org_xxxxxxxxxxxxxxxx")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetOrganizationTemplateResult> getOrganizationTemplate(GetOrganizationTemplateArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("auth0:index/getOrganizationTemplate:getOrganizationTemplate", TypeShape.of(GetOrganizationTemplateResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Data source to retrieve an Auth0 organization template, by its `templateId` or by the `organizationId` of the organization that uses it. (EA only)
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.auth0.Auth0Functions;
+     * import com.pulumi.auth0.inputs.GetOrganizationTemplateArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         // An organization template can be read by its ID.
+     *         final var myTemplate = Auth0Functions.getOrganizationTemplate(GetOrganizationTemplateArgs.builder()
+     *             .templateId("ort_xxxxxxxxxxxxxxxxxxxxxx")
+     *             .build());
+     * 
+     *         // The template that is assigned to an organization can be read by the ID of the organization.
+     *         final var byOrganization = Auth0Functions.getOrganizationTemplate(GetOrganizationTemplateArgs.builder()
+     *             .organizationId("org_xxxxxxxxxxxxxxxx")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetOrganizationTemplateResult> getOrganizationTemplate(GetOrganizationTemplateArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("auth0:index/getOrganizationTemplate:getOrganizationTemplate", TypeShape.of(GetOrganizationTemplateResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Data source to retrieve an Auth0 organization template, by its `templateId` or by the `organizationId` of the organization that uses it. (EA only)
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.auth0.Auth0Functions;
+     * import com.pulumi.auth0.inputs.GetOrganizationTemplateArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         // An organization template can be read by its ID.
+     *         final var myTemplate = Auth0Functions.getOrganizationTemplate(GetOrganizationTemplateArgs.builder()
+     *             .templateId("ort_xxxxxxxxxxxxxxxxxxxxxx")
+     *             .build());
+     * 
+     *         // The template that is assigned to an organization can be read by the ID of the organization.
+     *         final var byOrganization = Auth0Functions.getOrganizationTemplate(GetOrganizationTemplateArgs.builder()
+     *             .organizationId("org_xxxxxxxxxxxxxxxx")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetOrganizationTemplateResult> getOrganizationTemplatePlain(GetOrganizationTemplatePlainArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("auth0:index/getOrganizationTemplate:getOrganizationTemplate", TypeShape.of(GetOrganizationTemplateResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Data source to retrieve the IDs of the organizations that use an organization template. It returns the organizations that are assigned the template. (EA only)
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.auth0.Auth0Functions;
+     * import com.pulumi.auth0.inputs.GetOrganizationTemplateOrganizationsArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         // The IDs of the organizations that are assigned an organization template.
+     *         final var myTemplate = Auth0Functions.getOrganizationTemplateOrganizations(GetOrganizationTemplateOrganizationsArgs.builder()
+     *             .templateId("ort_xxxxxxxxxxxxxxxxxxxxxx")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetOrganizationTemplateOrganizationsResult> getOrganizationTemplateOrganizations(GetOrganizationTemplateOrganizationsArgs args) {
+        return getOrganizationTemplateOrganizations(args, InvokeOptions.Empty);
+    }
+    /**
+     * Data source to retrieve the IDs of the organizations that use an organization template. It returns the organizations that are assigned the template. (EA only)
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.auth0.Auth0Functions;
+     * import com.pulumi.auth0.inputs.GetOrganizationTemplateOrganizationsArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         // The IDs of the organizations that are assigned an organization template.
+     *         final var myTemplate = Auth0Functions.getOrganizationTemplateOrganizations(GetOrganizationTemplateOrganizationsArgs.builder()
+     *             .templateId("ort_xxxxxxxxxxxxxxxxxxxxxx")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetOrganizationTemplateOrganizationsResult> getOrganizationTemplateOrganizationsPlain(GetOrganizationTemplateOrganizationsPlainArgs args) {
+        return getOrganizationTemplateOrganizationsPlain(args, InvokeOptions.Empty);
+    }
+    /**
+     * Data source to retrieve the IDs of the organizations that use an organization template. It returns the organizations that are assigned the template. (EA only)
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.auth0.Auth0Functions;
+     * import com.pulumi.auth0.inputs.GetOrganizationTemplateOrganizationsArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         // The IDs of the organizations that are assigned an organization template.
+     *         final var myTemplate = Auth0Functions.getOrganizationTemplateOrganizations(GetOrganizationTemplateOrganizationsArgs.builder()
+     *             .templateId("ort_xxxxxxxxxxxxxxxxxxxxxx")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetOrganizationTemplateOrganizationsResult> getOrganizationTemplateOrganizations(GetOrganizationTemplateOrganizationsArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("auth0:index/getOrganizationTemplateOrganizations:getOrganizationTemplateOrganizations", TypeShape.of(GetOrganizationTemplateOrganizationsResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Data source to retrieve the IDs of the organizations that use an organization template. It returns the organizations that are assigned the template. (EA only)
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.auth0.Auth0Functions;
+     * import com.pulumi.auth0.inputs.GetOrganizationTemplateOrganizationsArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         // The IDs of the organizations that are assigned an organization template.
+     *         final var myTemplate = Auth0Functions.getOrganizationTemplateOrganizations(GetOrganizationTemplateOrganizationsArgs.builder()
+     *             .templateId("ort_xxxxxxxxxxxxxxxxxxxxxx")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetOrganizationTemplateOrganizationsResult> getOrganizationTemplateOrganizations(GetOrganizationTemplateOrganizationsArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("auth0:index/getOrganizationTemplateOrganizations:getOrganizationTemplateOrganizations", TypeShape.of(GetOrganizationTemplateOrganizationsResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Data source to retrieve the IDs of the organizations that use an organization template. It returns the organizations that are assigned the template. (EA only)
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.auth0.Auth0Functions;
+     * import com.pulumi.auth0.inputs.GetOrganizationTemplateOrganizationsArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         // The IDs of the organizations that are assigned an organization template.
+     *         final var myTemplate = Auth0Functions.getOrganizationTemplateOrganizations(GetOrganizationTemplateOrganizationsArgs.builder()
+     *             .templateId("ort_xxxxxxxxxxxxxxxxxxxxxx")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetOrganizationTemplateOrganizationsResult> getOrganizationTemplateOrganizationsPlain(GetOrganizationTemplateOrganizationsPlainArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("auth0:index/getOrganizationTemplateOrganizations:getOrganizationTemplateOrganizations", TypeShape.of(GetOrganizationTemplateOrganizationsResult.class), args, Utilities.withVersion(options));
     }
     /**
      * Data source to retrieve all organizations of the tenant. Optionally set `includeClientAssociationFor` to also return each organization&#39;s entitlement to a given client (application).
@@ -11391,6 +12237,19 @@ public final class Auth0Functions {
      *             .ownerId("org_abcdefghkijklmn")
      *             .build());
      * 
+     *         // An Auth0 System Role loaded using its ID. Auth0 creates the role together with
+     *         // the My Organization API, so it is read after the resource server. (EA only)
+     *         final var system-role-by-id = Auth0Functions.getRole(GetRoleArgs.builder()
+     *             .roleId("rol_sys_org_super_admin")
+     *             .build());
+     * 
+     *         // An Auth0 System Role loaded using its name. The owner is `auth0`. (EA only)
+     *         final var system-role-by-name = Auth0Functions.getRole(GetRoleArgs.builder()
+     *             .name("Organization Super Admin")
+     *             .type("organization")
+     *             .ownerId("auth0")
+     *             .build());
+     * 
      *     }
      * }
      * }
@@ -11444,6 +12303,19 @@ public final class Auth0Functions {
      *             .name("my-organization-role")
      *             .type("organization")
      *             .ownerId("org_abcdefghkijklmn")
+     *             .build());
+     * 
+     *         // An Auth0 System Role loaded using its ID. Auth0 creates the role together with
+     *         // the My Organization API, so it is read after the resource server. (EA only)
+     *         final var system-role-by-id = Auth0Functions.getRole(GetRoleArgs.builder()
+     *             .roleId("rol_sys_org_super_admin")
+     *             .build());
+     * 
+     *         // An Auth0 System Role loaded using its name. The owner is `auth0`. (EA only)
+     *         final var system-role-by-name = Auth0Functions.getRole(GetRoleArgs.builder()
+     *             .name("Organization Super Admin")
+     *             .type("organization")
+     *             .ownerId("auth0")
      *             .build());
      * 
      *     }
@@ -11501,6 +12373,19 @@ public final class Auth0Functions {
      *             .ownerId("org_abcdefghkijklmn")
      *             .build());
      * 
+     *         // An Auth0 System Role loaded using its ID. Auth0 creates the role together with
+     *         // the My Organization API, so it is read after the resource server. (EA only)
+     *         final var system-role-by-id = Auth0Functions.getRole(GetRoleArgs.builder()
+     *             .roleId("rol_sys_org_super_admin")
+     *             .build());
+     * 
+     *         // An Auth0 System Role loaded using its name. The owner is `auth0`. (EA only)
+     *         final var system-role-by-name = Auth0Functions.getRole(GetRoleArgs.builder()
+     *             .name("Organization Super Admin")
+     *             .type("organization")
+     *             .ownerId("auth0")
+     *             .build());
+     * 
      *     }
      * }
      * }
@@ -11554,6 +12439,19 @@ public final class Auth0Functions {
      *             .name("my-organization-role")
      *             .type("organization")
      *             .ownerId("org_abcdefghkijklmn")
+     *             .build());
+     * 
+     *         // An Auth0 System Role loaded using its ID. Auth0 creates the role together with
+     *         // the My Organization API, so it is read after the resource server. (EA only)
+     *         final var system-role-by-id = Auth0Functions.getRole(GetRoleArgs.builder()
+     *             .roleId("rol_sys_org_super_admin")
+     *             .build());
+     * 
+     *         // An Auth0 System Role loaded using its name. The owner is `auth0`. (EA only)
+     *         final var system-role-by-name = Auth0Functions.getRole(GetRoleArgs.builder()
+     *             .name("Organization Super Admin")
+     *             .type("organization")
+     *             .ownerId("auth0")
      *             .build());
      * 
      *     }
@@ -11611,6 +12509,19 @@ public final class Auth0Functions {
      *             .ownerId("org_abcdefghkijklmn")
      *             .build());
      * 
+     *         // An Auth0 System Role loaded using its ID. Auth0 creates the role together with
+     *         // the My Organization API, so it is read after the resource server. (EA only)
+     *         final var system-role-by-id = Auth0Functions.getRole(GetRoleArgs.builder()
+     *             .roleId("rol_sys_org_super_admin")
+     *             .build());
+     * 
+     *         // An Auth0 System Role loaded using its name. The owner is `auth0`. (EA only)
+     *         final var system-role-by-name = Auth0Functions.getRole(GetRoleArgs.builder()
+     *             .name("Organization Super Admin")
+     *             .type("organization")
+     *             .ownerId("auth0")
+     *             .build());
+     * 
      *     }
      * }
      * }
@@ -11666,6 +12577,19 @@ public final class Auth0Functions {
      *             .ownerId("org_abcdefghkijklmn")
      *             .build());
      * 
+     *         // An Auth0 System Role loaded using its ID. Auth0 creates the role together with
+     *         // the My Organization API, so it is read after the resource server. (EA only)
+     *         final var system-role-by-id = Auth0Functions.getRole(GetRoleArgs.builder()
+     *             .roleId("rol_sys_org_super_admin")
+     *             .build());
+     * 
+     *         // An Auth0 System Role loaded using its name. The owner is `auth0`. (EA only)
+     *         final var system-role-by-name = Auth0Functions.getRole(GetRoleArgs.builder()
+     *             .name("Organization Super Admin")
+     *             .type("organization")
+     *             .ownerId("auth0")
+     *             .build());
+     * 
      *     }
      * }
      * }
@@ -11719,6 +12643,19 @@ public final class Auth0Functions {
      *             .name("my-organization-role")
      *             .type("organization")
      *             .ownerId("org_abcdefghkijklmn")
+     *             .build());
+     * 
+     *         // An Auth0 System Role loaded using its ID. Auth0 creates the role together with
+     *         // the My Organization API, so it is read after the resource server. (EA only)
+     *         final var system-role-by-id = Auth0Functions.getRole(GetRoleArgs.builder()
+     *             .roleId("rol_sys_org_super_admin")
+     *             .build());
+     * 
+     *         // An Auth0 System Role loaded using its name. The owner is `auth0`. (EA only)
+     *         final var system-role-by-name = Auth0Functions.getRole(GetRoleArgs.builder()
+     *             .name("Organization Super Admin")
+     *             .type("organization")
+     *             .ownerId("auth0")
      *             .build());
      * 
      *     }
