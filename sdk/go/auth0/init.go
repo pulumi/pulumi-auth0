@@ -95,6 +95,8 @@ func (m *module) Construct(ctx *pulumi.Context, name, typ, urn string) (r pulumi
 		r = &Hook{}
 	case "auth0:index/logStream:LogStream":
 		r = &LogStream{}
+	case "auth0:index/metricStream:MetricStream":
+		r = &MetricStream{}
 	case "auth0:index/networkAcl:NetworkAcl":
 		r = &NetworkAcl{}
 	case "auth0:index/networkAclKey:NetworkAclKey":
@@ -123,6 +125,10 @@ func (m *module) Construct(ctx *pulumi.Context, name, typ, urn string) (r pulumi
 		r = &OrganizationMemberRoles{}
 	case "auth0:index/organizationMembers:OrganizationMembers":
 		r = &OrganizationMembers{}
+	case "auth0:index/organizationTemplate:OrganizationTemplate":
+		r = &OrganizationTemplate{}
+	case "auth0:index/organizationTemplateAssignment:OrganizationTemplateAssignment":
+		r = &OrganizationTemplateAssignment{}
 	case "auth0:index/pages:Pages":
 		r = &Pages{}
 	case "auth0:index/phoneNotificationTemplate:PhoneNotificationTemplate":
@@ -411,6 +417,11 @@ func init() {
 	)
 	pulumi.RegisterResourceModule(
 		"auth0",
+		"index/metricStream",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"auth0",
 		"index/networkAcl",
 		&module{version},
 	)
@@ -477,6 +488,16 @@ func init() {
 	pulumi.RegisterResourceModule(
 		"auth0",
 		"index/organizationMembers",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"auth0",
+		"index/organizationTemplate",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"auth0",
+		"index/organizationTemplateAssignment",
 		&module{version},
 	)
 	pulumi.RegisterResourceModule(

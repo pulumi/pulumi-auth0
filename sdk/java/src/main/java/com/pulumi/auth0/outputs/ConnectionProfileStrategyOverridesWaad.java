@@ -4,6 +4,7 @@
 package com.pulumi.auth0.outputs;
 
 import com.pulumi.auth0.outputs.ConnectionProfileStrategyOverridesWaadConnectionConfig;
+import com.pulumi.auth0.outputs.ConnectionProfileStrategyOverridesWaadProvisioning;
 import com.pulumi.core.annotations.CustomType;
 import java.lang.String;
 import java.util.List;
@@ -19,10 +20,15 @@ public final class ConnectionProfileStrategyOverridesWaad {
      */
     private @Nullable ConnectionProfileStrategyOverridesWaadConnectionConfig connectionConfig;
     /**
-     * @return Enabled features for the strategy override.
+     * @return Enabled features for the strategy override. Possible values: `scim`, `universalLogout`, `directorySync`.
      * 
      */
     private @Nullable List<String> enabledFeatures;
+    /**
+     * @return The provisioning settings for the strategy override. An empty block is sent as an empty object.
+     * 
+     */
+    private @Nullable ConnectionProfileStrategyOverridesWaadProvisioning provisioning;
 
     private ConnectionProfileStrategyOverridesWaad() {}
     /**
@@ -33,11 +39,18 @@ public final class ConnectionProfileStrategyOverridesWaad {
         return Optional.ofNullable(this.connectionConfig);
     }
     /**
-     * @return Enabled features for the strategy override.
+     * @return Enabled features for the strategy override. Possible values: `scim`, `universalLogout`, `directorySync`.
      * 
      */
     public List<String> enabledFeatures() {
         return this.enabledFeatures == null ? List.of() : this.enabledFeatures;
+    }
+    /**
+     * @return The provisioning settings for the strategy override. An empty block is sent as an empty object.
+     * 
+     */
+    public Optional<ConnectionProfileStrategyOverridesWaadProvisioning> provisioning() {
+        return Optional.ofNullable(this.provisioning);
     }
 
     public static Builder builder() {
@@ -51,11 +64,13 @@ public final class ConnectionProfileStrategyOverridesWaad {
     public static final class Builder {
         private @Nullable ConnectionProfileStrategyOverridesWaadConnectionConfig connectionConfig;
         private @Nullable List<String> enabledFeatures;
+        private @Nullable ConnectionProfileStrategyOverridesWaadProvisioning provisioning;
         public Builder() {}
         public Builder(ConnectionProfileStrategyOverridesWaad defaults) {
     	      Objects.requireNonNull(defaults);
     	      this.connectionConfig = defaults.connectionConfig;
     	      this.enabledFeatures = defaults.enabledFeatures;
+    	      this.provisioning = defaults.provisioning;
         }
 
         @CustomType.Setter
@@ -73,10 +88,17 @@ public final class ConnectionProfileStrategyOverridesWaad {
         public Builder enabledFeatures(String... enabledFeatures) {
             return enabledFeatures(List.of(enabledFeatures));
         }
+        @CustomType.Setter
+        public Builder provisioning(@Nullable ConnectionProfileStrategyOverridesWaadProvisioning provisioning) {
+
+            this.provisioning = provisioning;
+            return this;
+        }
         public ConnectionProfileStrategyOverridesWaad build() {
             final var _resultValue = new ConnectionProfileStrategyOverridesWaad();
             _resultValue.connectionConfig = connectionConfig;
             _resultValue.enabledFeatures = enabledFeatures;
+            _resultValue.provisioning = provisioning;
             return _resultValue;
         }
     }

@@ -22,13 +22,19 @@ namespace Pulumi.Auth0.Inputs
         private InputList<string>? _enabledFeatures;
 
         /// <summary>
-        /// Enabled features for the strategy override.
+        /// Enabled features for the strategy override. Possible values: `Scim`, `UniversalLogout`, `DirectorySync`.
         /// </summary>
         public InputList<string> EnabledFeatures
         {
             get => _enabledFeatures ?? (_enabledFeatures = new InputList<string>());
             set => _enabledFeatures = value;
         }
+
+        /// <summary>
+        /// The provisioning settings for the strategy override. An empty block is sent as an empty object.
+        /// </summary>
+        [Input("provisioning")]
+        public Input<Inputs.ConnectionProfileStrategyOverridesAdProvisioningGetArgs>? Provisioning { get; set; }
 
         public ConnectionProfileStrategyOverridesAdGetArgs()
         {

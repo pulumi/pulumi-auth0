@@ -41,7 +41,7 @@ require (
 	github.com/apparentlymart/go-textseg/v17 v17.0.1 // indirect
 	github.com/armon/go-radix v1.0.0 // indirect
 	github.com/auth0/go-auth0 v1.56.0 // indirect
-	github.com/auth0/go-auth0/v3 v3.14.0 // indirect
+	github.com/auth0/go-auth0/v3 v3.15.0 // indirect
 	github.com/aws/aws-sdk-go-v2 v1.43.0 // indirect
 	github.com/aws/aws-sdk-go-v2/aws/protocol/eventstream v1.7.14 // indirect
 	github.com/aws/aws-sdk-go-v2/config v1.32.31 // indirect

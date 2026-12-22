@@ -926,6 +926,31 @@ class ResourceServer(pulumi.CustomResource):
             default_for="third_party_clients",
             audience=my_resource_server.identifier,
             scopes=["read:foo"])
+        # Universal Commerce Protocol (UCP) resource server (EA only).
+        # Only one typed resource server is allowed per tenant. To clear `type`, first remove the `dev.ucp` scopes,
+        # then remove the `type` attribute.
+        #
+        # resource "auth0_resource_server" "ucp" {
+        #   name       = "UCP Server"
+        #   identifier = "https://ucp.example.com/api"
+        #   type       = "universal_commerce_protocol_server"
+        # }
+        #
+        # resource "auth0_resource_server_scopes" "ucp_scopes" {
+        #   resource_server_identifier = auth0_resource_server.ucp.identifier
+        #
+        #   scopes {
+        #     name        = "dev.ucp.shopping.checkout"
+        #     description = "UCP checkout"
+        #   }
+        # }
+        # The My Organization API. Its name is fixed, and only the arguments that the API accepts for it can be set.
+        # Creating it also creates the Auth0-managed System Role `rol_sys_org_super_admin`. The role is not deleted
+        # with the resource server. (EA only)
+        current = auth0.get_tenant()
+        my_org = auth0.ResourceServer("my_org", identifier=f"https://{current.domain}/my-org/")
+        # Read the System Role after the resource server exists.
+        org_super_admin = auth0.get_role(role_id="rol_sys_org_super_admin")
         ```
 
         ## Import
@@ -1064,6 +1089,31 @@ class ResourceServer(pulumi.CustomResource):
             default_for="third_party_clients",
             audience=my_resource_server.identifier,
             scopes=["read:foo"])
+        # Universal Commerce Protocol (UCP) resource server (EA only).
+        # Only one typed resource server is allowed per tenant. To clear `type`, first remove the `dev.ucp` scopes,
+        # then remove the `type` attribute.
+        #
+        # resource "auth0_resource_server" "ucp" {
+        #   name       = "UCP Server"
+        #   identifier = "https://ucp.example.com/api"
+        #   type       = "universal_commerce_protocol_server"
+        # }
+        #
+        # resource "auth0_resource_server_scopes" "ucp_scopes" {
+        #   resource_server_identifier = auth0_resource_server.ucp.identifier
+        #
+        #   scopes {
+        #     name        = "dev.ucp.shopping.checkout"
+        #     description = "UCP checkout"
+        #   }
+        # }
+        # The My Organization API. Its name is fixed, and only the arguments that the API accepts for it can be set.
+        # Creating it also creates the Auth0-managed System Role `rol_sys_org_super_admin`. The role is not deleted
+        # with the resource server. (EA only)
+        current = auth0.get_tenant()
+        my_org = auth0.ResourceServer("my_org", identifier=f"https://{current.domain}/my-org/")
+        # Read the System Role after the resource server exists.
+        org_super_admin = auth0.get_role(role_id="rol_sys_org_super_admin")
         ```
 
         ## Import

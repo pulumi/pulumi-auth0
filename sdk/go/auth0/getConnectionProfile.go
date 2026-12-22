@@ -32,6 +32,22 @@ import (
 //					ShowAsButton:            pulumi.String("optional"),
 //					AssignMembershipOnLogin: pulumi.String("required"),
 //				},
+//				Provisioning: &auth0.ConnectionProfileProvisioningArgs{
+//					Scim: &auth0.ConnectionProfileProvisioningScimArgs{
+//						Tokens: &auth0.ConnectionProfileProvisioningScimTokensArgs{
+//							Scopes: pulumi.StringArray{
+//								pulumi.String("get:users"),
+//								pulumi.String("post:users"),
+//							},
+//						},
+//					},
+//					GoogleWorkspace: &auth0.ConnectionProfileProvisioningGoogleWorkspaceArgs{
+//						SyncUsers: pulumi.Bool(true),
+//					},
+//				},
+//				DomainAliasesConfig: &auth0.ConnectionProfileDomainAliasesConfigArgs{
+//					DomainVerification: pulumi.String("optional"),
+//				},
 //				CrossAppAccessResourceApp: &auth0.ConnectionProfileCrossAppAccessResourceAppArgs{
 //					Status: &auth0.ConnectionProfileCrossAppAccessResourceAppStatusArgs{
 //						DefaultValue: pulumi.String("enabled"),
@@ -46,6 +62,7 @@ import (
 //				EnabledFeatures: pulumi.StringArray{
 //					pulumi.String("scim"),
 //					pulumi.String("universal_logout"),
+//					pulumi.String("directory_sync"),
 //				},
 //			})
 //			if err != nil {
@@ -71,19 +88,32 @@ func LookupConnectionProfile(ctx *pulumi.Context, args *LookupConnectionProfileA
 
 // A collection of arguments for invoking getConnectionProfile.
 type LookupConnectionProfileArgs struct {
+	// ID of the connection profile.
 	Id string `pulumi:"id"`
 }
 
 // A collection of values returned by getConnectionProfile.
 type LookupConnectionProfileResult struct {
-	ConnectionConfigs            []GetConnectionProfileConnectionConfig          `pulumi:"connectionConfigs"`
-	ConnectionNamePrefixTemplate string                                          `pulumi:"connectionNamePrefixTemplate"`
-	CrossAppAccessResourceApps   []GetConnectionProfileCrossAppAccessResourceApp `pulumi:"crossAppAccessResourceApps"`
-	EnabledFeatures              []string                                        `pulumi:"enabledFeatures"`
-	Id                           string                                          `pulumi:"id"`
-	Name                         string                                          `pulumi:"name"`
-	Organizations                []GetConnectionProfileOrganization              `pulumi:"organizations"`
-	StrategyOverrides            []GetConnectionProfileStrategyOverride          `pulumi:"strategyOverrides"`
+	// Connection configuration for the profile.
+	ConnectionConfigs []GetConnectionProfileConnectionConfig `pulumi:"connectionConfigs"`
+	// Template for generating connection names from the profile.
+	ConnectionNamePrefixTemplate string `pulumi:"connectionNamePrefixTemplate"`
+	// Configures the connection profile as a Cross-App Access (XAA) resource application. Note: this is distinct from, and unrelated to, `crossAppAccessResourceApp` on `Connection`, which uses a flat `status` string rather than this nested `status` block.
+	CrossAppAccessResourceApps []GetConnectionProfileCrossAppAccessResourceApp `pulumi:"crossAppAccessResourceApps"`
+	// The domain aliases settings of the connection profile. (EA only)
+	DomainAliasesConfigs []GetConnectionProfileDomainAliasesConfig `pulumi:"domainAliasesConfigs"`
+	// List of enabled features for the connection profile.
+	EnabledFeatures []string `pulumi:"enabledFeatures"`
+	// ID of the connection profile.
+	Id string `pulumi:"id"`
+	// Name of the connection profile.
+	Name string `pulumi:"name"`
+	// Organization associated with the connection profile.
+	Organizations []GetConnectionProfileOrganization `pulumi:"organizations"`
+	// The provisioning settings of the connection profile.
+	Provisionings []GetConnectionProfileProvisioning `pulumi:"provisionings"`
+	// Strategy overrides for the connection profile.
+	StrategyOverrides []GetConnectionProfileStrategyOverride `pulumi:"strategyOverrides"`
 }
 
 func LookupConnectionProfileOutput(ctx *pulumi.Context, args LookupConnectionProfileOutputArgs, opts ...pulumi.InvokeOption) LookupConnectionProfileResultOutput {
@@ -93,6 +123,7 @@ func LookupConnectionProfileOutput(ctx *pulumi.Context, args LookupConnectionPro
 
 // A collection of arguments for invoking getConnectionProfile.
 type LookupConnectionProfileOutputArgs struct {
+	// ID of the connection profile.
 	Id pulumi.StringInput `pulumi:"id"`
 }
 
@@ -115,38 +146,58 @@ func (o LookupConnectionProfileResultOutput) ToLookupConnectionProfileResultOutp
 	return o
 }
 
+// Connection configuration for the profile.
 func (o LookupConnectionProfileResultOutput) ConnectionConfigs() GetConnectionProfileConnectionConfigArrayOutput {
 	return o.ApplyT(func(v LookupConnectionProfileResult) []GetConnectionProfileConnectionConfig {
 		return v.ConnectionConfigs
 	}).(GetConnectionProfileConnectionConfigArrayOutput)
 }
 
+// Template for generating connection names from the profile.
 func (o LookupConnectionProfileResultOutput) ConnectionNamePrefixTemplate() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupConnectionProfileResult) string { return v.ConnectionNamePrefixTemplate }).(pulumi.StringOutput)
 }
 
+// Configures the connection profile as a Cross-App Access (XAA) resource application. Note: this is distinct from, and unrelated to, `crossAppAccessResourceApp` on `Connection`, which uses a flat `status` string rather than this nested `status` block.
 func (o LookupConnectionProfileResultOutput) CrossAppAccessResourceApps() GetConnectionProfileCrossAppAccessResourceAppArrayOutput {
 	return o.ApplyT(func(v LookupConnectionProfileResult) []GetConnectionProfileCrossAppAccessResourceApp {
 		return v.CrossAppAccessResourceApps
 	}).(GetConnectionProfileCrossAppAccessResourceAppArrayOutput)
 }
 
+// The domain aliases settings of the connection profile. (EA only)
+func (o LookupConnectionProfileResultOutput) DomainAliasesConfigs() GetConnectionProfileDomainAliasesConfigArrayOutput {
+	return o.ApplyT(func(v LookupConnectionProfileResult) []GetConnectionProfileDomainAliasesConfig {
+		return v.DomainAliasesConfigs
+	}).(GetConnectionProfileDomainAliasesConfigArrayOutput)
+}
+
+// List of enabled features for the connection profile.
 func (o LookupConnectionProfileResultOutput) EnabledFeatures() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v LookupConnectionProfileResult) []string { return v.EnabledFeatures }).(pulumi.StringArrayOutput)
 }
 
+// ID of the connection profile.
 func (o LookupConnectionProfileResultOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupConnectionProfileResult) string { return v.Id }).(pulumi.StringOutput)
 }
 
+// Name of the connection profile.
 func (o LookupConnectionProfileResultOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupConnectionProfileResult) string { return v.Name }).(pulumi.StringOutput)
 }
 
+// Organization associated with the connection profile.
 func (o LookupConnectionProfileResultOutput) Organizations() GetConnectionProfileOrganizationArrayOutput {
 	return o.ApplyT(func(v LookupConnectionProfileResult) []GetConnectionProfileOrganization { return v.Organizations }).(GetConnectionProfileOrganizationArrayOutput)
 }
 
+// The provisioning settings of the connection profile.
+func (o LookupConnectionProfileResultOutput) Provisionings() GetConnectionProfileProvisioningArrayOutput {
+	return o.ApplyT(func(v LookupConnectionProfileResult) []GetConnectionProfileProvisioning { return v.Provisionings }).(GetConnectionProfileProvisioningArrayOutput)
+}
+
+// Strategy overrides for the connection profile.
 func (o LookupConnectionProfileResultOutput) StrategyOverrides() GetConnectionProfileStrategyOverrideArrayOutput {
 	return o.ApplyT(func(v LookupConnectionProfileResult) []GetConnectionProfileStrategyOverride {
 		return v.StrategyOverrides

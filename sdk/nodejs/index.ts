@@ -330,6 +330,11 @@ export const getForm: typeof import("./getForm").getForm = null as any;
 export const getFormOutput: typeof import("./getForm").getFormOutput = null as any;
 utilities.lazyLoad(exports, ["getForm","getFormOutput"], () => require("./getForm"));
 
+export { GetMetricStreamArgs, GetMetricStreamResult, GetMetricStreamOutputArgs } from "./getMetricStream";
+export const getMetricStream: typeof import("./getMetricStream").getMetricStream = null as any;
+export const getMetricStreamOutput: typeof import("./getMetricStream").getMetricStreamOutput = null as any;
+utilities.lazyLoad(exports, ["getMetricStream","getMetricStreamOutput"], () => require("./getMetricStream"));
+
 export { GetNetworkAclArgs, GetNetworkAclResult, GetNetworkAclOutputArgs } from "./getNetworkAcl";
 export const getNetworkAcl: typeof import("./getNetworkAcl").getNetworkAcl = null as any;
 export const getNetworkAclOutput: typeof import("./getNetworkAcl").getNetworkAclOutput = null as any;
@@ -364,6 +369,16 @@ export { GetOrganizationRoleMembersArgs, GetOrganizationRoleMembersResult, GetOr
 export const getOrganizationRoleMembers: typeof import("./getOrganizationRoleMembers").getOrganizationRoleMembers = null as any;
 export const getOrganizationRoleMembersOutput: typeof import("./getOrganizationRoleMembers").getOrganizationRoleMembersOutput = null as any;
 utilities.lazyLoad(exports, ["getOrganizationRoleMembers","getOrganizationRoleMembersOutput"], () => require("./getOrganizationRoleMembers"));
+
+export { GetOrganizationTemplateArgs, GetOrganizationTemplateResult, GetOrganizationTemplateOutputArgs } from "./getOrganizationTemplate";
+export const getOrganizationTemplate: typeof import("./getOrganizationTemplate").getOrganizationTemplate = null as any;
+export const getOrganizationTemplateOutput: typeof import("./getOrganizationTemplate").getOrganizationTemplateOutput = null as any;
+utilities.lazyLoad(exports, ["getOrganizationTemplate","getOrganizationTemplateOutput"], () => require("./getOrganizationTemplate"));
+
+export { GetOrganizationTemplateOrganizationsArgs, GetOrganizationTemplateOrganizationsResult, GetOrganizationTemplateOrganizationsOutputArgs } from "./getOrganizationTemplateOrganizations";
+export const getOrganizationTemplateOrganizations: typeof import("./getOrganizationTemplateOrganizations").getOrganizationTemplateOrganizations = null as any;
+export const getOrganizationTemplateOrganizationsOutput: typeof import("./getOrganizationTemplateOrganizations").getOrganizationTemplateOrganizationsOutput = null as any;
+utilities.lazyLoad(exports, ["getOrganizationTemplateOrganizations","getOrganizationTemplateOrganizationsOutput"], () => require("./getOrganizationTemplateOrganizations"));
 
 export { GetOrganizationsArgs, GetOrganizationsResult, GetOrganizationsOutputArgs } from "./getOrganizations";
 export const getOrganizations: typeof import("./getOrganizations").getOrganizations = null as any;
@@ -485,6 +500,11 @@ export type LogStream = import("./logStream").LogStream;
 export const LogStream: typeof import("./logStream").LogStream = null as any;
 utilities.lazyLoad(exports, ["LogStream"], () => require("./logStream"));
 
+export { MetricStreamArgs, MetricStreamState } from "./metricStream";
+export type MetricStream = import("./metricStream").MetricStream;
+export const MetricStream: typeof import("./metricStream").MetricStream = null as any;
+utilities.lazyLoad(exports, ["MetricStream"], () => require("./metricStream"));
+
 export { NetworkAclArgs, NetworkAclState } from "./networkAcl";
 export type NetworkAcl = import("./networkAcl").NetworkAcl;
 export const NetworkAcl: typeof import("./networkAcl").NetworkAcl = null as any;
@@ -554,6 +574,16 @@ export { OrganizationMembersArgs, OrganizationMembersState } from "./organizatio
 export type OrganizationMembers = import("./organizationMembers").OrganizationMembers;
 export const OrganizationMembers: typeof import("./organizationMembers").OrganizationMembers = null as any;
 utilities.lazyLoad(exports, ["OrganizationMembers"], () => require("./organizationMembers"));
+
+export { OrganizationTemplateArgs, OrganizationTemplateState } from "./organizationTemplate";
+export type OrganizationTemplate = import("./organizationTemplate").OrganizationTemplate;
+export const OrganizationTemplate: typeof import("./organizationTemplate").OrganizationTemplate = null as any;
+utilities.lazyLoad(exports, ["OrganizationTemplate"], () => require("./organizationTemplate"));
+
+export { OrganizationTemplateAssignmentArgs, OrganizationTemplateAssignmentState } from "./organizationTemplateAssignment";
+export type OrganizationTemplateAssignment = import("./organizationTemplateAssignment").OrganizationTemplateAssignment;
+export const OrganizationTemplateAssignment: typeof import("./organizationTemplateAssignment").OrganizationTemplateAssignment = null as any;
+utilities.lazyLoad(exports, ["OrganizationTemplateAssignment"], () => require("./organizationTemplateAssignment"));
 
 export { PagesArgs, PagesState } from "./pages";
 export type Pages = import("./pages").Pages;
@@ -821,6 +851,8 @@ const _module = {
                 return new Hook(name, <any>undefined, { urn })
             case "auth0:index/logStream:LogStream":
                 return new LogStream(name, <any>undefined, { urn })
+            case "auth0:index/metricStream:MetricStream":
+                return new MetricStream(name, <any>undefined, { urn })
             case "auth0:index/networkAcl:NetworkAcl":
                 return new NetworkAcl(name, <any>undefined, { urn })
             case "auth0:index/networkAclKey:NetworkAclKey":
@@ -849,6 +881,10 @@ const _module = {
                 return new OrganizationMemberRoles(name, <any>undefined, { urn })
             case "auth0:index/organizationMembers:OrganizationMembers":
                 return new OrganizationMembers(name, <any>undefined, { urn })
+            case "auth0:index/organizationTemplate:OrganizationTemplate":
+                return new OrganizationTemplate(name, <any>undefined, { urn })
+            case "auth0:index/organizationTemplateAssignment:OrganizationTemplateAssignment":
+                return new OrganizationTemplateAssignment(name, <any>undefined, { urn })
             case "auth0:index/pages:Pages":
                 return new Pages(name, <any>undefined, { urn })
             case "auth0:index/phoneNotificationTemplate:PhoneNotificationTemplate":
@@ -961,6 +997,7 @@ pulumi.runtime.registerResourceModule("auth0", "index/form", _module)
 pulumi.runtime.registerResourceModule("auth0", "index/guardian", _module)
 pulumi.runtime.registerResourceModule("auth0", "index/hook", _module)
 pulumi.runtime.registerResourceModule("auth0", "index/logStream", _module)
+pulumi.runtime.registerResourceModule("auth0", "index/metricStream", _module)
 pulumi.runtime.registerResourceModule("auth0", "index/networkAcl", _module)
 pulumi.runtime.registerResourceModule("auth0", "index/networkAclKey", _module)
 pulumi.runtime.registerResourceModule("auth0", "index/organization", _module)
@@ -975,6 +1012,8 @@ pulumi.runtime.registerResourceModule("auth0", "index/organizationMember", _modu
 pulumi.runtime.registerResourceModule("auth0", "index/organizationMemberRole", _module)
 pulumi.runtime.registerResourceModule("auth0", "index/organizationMemberRoles", _module)
 pulumi.runtime.registerResourceModule("auth0", "index/organizationMembers", _module)
+pulumi.runtime.registerResourceModule("auth0", "index/organizationTemplate", _module)
+pulumi.runtime.registerResourceModule("auth0", "index/organizationTemplateAssignment", _module)
 pulumi.runtime.registerResourceModule("auth0", "index/pages", _module)
 pulumi.runtime.registerResourceModule("auth0", "index/phoneNotificationTemplate", _module)
 pulumi.runtime.registerResourceModule("auth0", "index/phoneProvider", _module)

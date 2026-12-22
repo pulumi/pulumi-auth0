@@ -20,6 +20,22 @@ import * as utilities from "./utilities";
  *         showAsButton: "optional",
  *         assignMembershipOnLogin: "required",
  *     },
+ *     provisioning: {
+ *         scim: {
+ *             tokens: {
+ *                 scopes: [
+ *                     "get:users",
+ *                     "post:users",
+ *                 ],
+ *             },
+ *         },
+ *         googleWorkspace: {
+ *             syncUsers: true,
+ *         },
+ *     },
+ *     domainAliasesConfig: {
+ *         domainVerification: "optional",
+ *     },
  *     crossAppAccessResourceApp: {
  *         status: {
  *             defaultValue: "enabled",
@@ -34,6 +50,7 @@ import * as utilities from "./utilities";
  *     enabledFeatures: [
  *         "scim",
  *         "universal_logout",
+ *         "directory_sync",
  *     ],
  * });
  * const myProfileDs = auth0.getConnectionProfileOutput({
@@ -52,6 +69,9 @@ export function getConnectionProfile(args: GetConnectionProfileArgs, opts?: pulu
  * A collection of arguments for invoking getConnectionProfile.
  */
 export interface GetConnectionProfileArgs {
+    /**
+     * ID of the connection profile.
+     */
     id: string;
 }
 
@@ -59,13 +79,45 @@ export interface GetConnectionProfileArgs {
  * A collection of values returned by getConnectionProfile.
  */
 export interface GetConnectionProfileResult {
+    /**
+     * Connection configuration for the profile.
+     */
     readonly connectionConfigs: outputs.GetConnectionProfileConnectionConfig[];
+    /**
+     * Template for generating connection names from the profile.
+     */
     readonly connectionNamePrefixTemplate: string;
+    /**
+     * Configures the connection profile as a Cross-App Access (XAA) resource application. Note: this is distinct from, and unrelated to, `crossAppAccessResourceApp` on `auth0.Connection`, which uses a flat `status` string rather than this nested `status` block.
+     */
     readonly crossAppAccessResourceApps: outputs.GetConnectionProfileCrossAppAccessResourceApp[];
+    /**
+     * The domain aliases settings of the connection profile. (EA only)
+     */
+    readonly domainAliasesConfigs: outputs.GetConnectionProfileDomainAliasesConfig[];
+    /**
+     * List of enabled features for the connection profile.
+     */
     readonly enabledFeatures: string[];
+    /**
+     * ID of the connection profile.
+     */
     readonly id: string;
+    /**
+     * Name of the connection profile.
+     */
     readonly name: string;
+    /**
+     * Organization associated with the connection profile.
+     */
     readonly organizations: outputs.GetConnectionProfileOrganization[];
+    /**
+     * The provisioning settings of the connection profile.
+     */
+    readonly provisionings: outputs.GetConnectionProfileProvisioning[];
+    /**
+     * Strategy overrides for the connection profile.
+     */
     readonly strategyOverrides: outputs.GetConnectionProfileStrategyOverride[];
 }
 /**
@@ -82,6 +134,22 @@ export interface GetConnectionProfileResult {
  *         showAsButton: "optional",
  *         assignMembershipOnLogin: "required",
  *     },
+ *     provisioning: {
+ *         scim: {
+ *             tokens: {
+ *                 scopes: [
+ *                     "get:users",
+ *                     "post:users",
+ *                 ],
+ *             },
+ *         },
+ *         googleWorkspace: {
+ *             syncUsers: true,
+ *         },
+ *     },
+ *     domainAliasesConfig: {
+ *         domainVerification: "optional",
+ *     },
  *     crossAppAccessResourceApp: {
  *         status: {
  *             defaultValue: "enabled",
@@ -96,6 +164,7 @@ export interface GetConnectionProfileResult {
  *     enabledFeatures: [
  *         "scim",
  *         "universal_logout",
+ *         "directory_sync",
  *     ],
  * });
  * const myProfileDs = auth0.getConnectionProfileOutput({
@@ -114,5 +183,8 @@ export function getConnectionProfileOutput(args: GetConnectionProfileOutputArgs,
  * A collection of arguments for invoking getConnectionProfile.
  */
 export interface GetConnectionProfileOutputArgs {
+    /**
+     * ID of the connection profile.
+     */
     id: pulumi.Input<string>;
 }

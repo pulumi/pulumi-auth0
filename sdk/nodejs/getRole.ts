@@ -31,6 +31,17 @@ import * as utilities from "./utilities";
  *     type: "organization",
  *     ownerId: "org_abcdefghkijklmn",
  * });
+ * // An Auth0 System Role loaded using its ID. Auth0 creates the role together with
+ * // the My Organization API, so it is read after the resource server. (EA only)
+ * const system_role_by_id = auth0.getRole({
+ *     roleId: "rol_sys_org_super_admin",
+ * });
+ * // An Auth0 System Role loaded using its name. The owner is `auth0`. (EA only)
+ * const system_role_by_name = auth0.getRole({
+ *     name: "Organization Super Admin",
+ *     type: "organization",
+ *     ownerId: "auth0",
+ * });
  * ```
  */
 export function getRole(args?: GetRoleArgs, opts?: pulumi.InvokeOptions): Promise<GetRoleResult> {
@@ -55,7 +66,7 @@ export interface GetRoleArgs {
      */
     name?: string;
     /**
-     * The ID of the organization owning the role. Only used to narrow down the search when looking the role up by `name`, alongside a `type` of `organization`. (EA only)
+     * The ID of the organization owning the role. Only used to narrow down the search when looking the role up by `name`, alongside a `type` of `organization`. Set it to `auth0` to find a System Role, which Auth0 manages. (EA only)
      */
     ownerId?: string;
     /**
@@ -93,7 +104,7 @@ export interface GetRoleResult {
      */
     readonly name?: string;
     /**
-     * The ID of the organization owning the role. Only used to narrow down the search when looking the role up by `name`, alongside a `type` of `organization`. (EA only)
+     * The ID of the organization owning the role. Only used to narrow down the search when looking the role up by `name`, alongside a `type` of `organization`. Set it to `auth0` to find a System Role, which Auth0 manages. (EA only)
      */
     readonly ownerId?: string;
     /**
@@ -146,6 +157,17 @@ export interface GetRoleResult {
  *     type: "organization",
  *     ownerId: "org_abcdefghkijklmn",
  * });
+ * // An Auth0 System Role loaded using its ID. Auth0 creates the role together with
+ * // the My Organization API, so it is read after the resource server. (EA only)
+ * const system_role_by_id = auth0.getRole({
+ *     roleId: "rol_sys_org_super_admin",
+ * });
+ * // An Auth0 System Role loaded using its name. The owner is `auth0`. (EA only)
+ * const system_role_by_name = auth0.getRole({
+ *     name: "Organization Super Admin",
+ *     type: "organization",
+ *     ownerId: "auth0",
+ * });
  * ```
  */
 export function getRoleOutput(args?: GetRoleOutputArgs, opts?: pulumi.InvokeOutputOptions): pulumi.Output<GetRoleResult> {
@@ -170,7 +192,7 @@ export interface GetRoleOutputArgs {
      */
     name?: pulumi.Input<string | undefined>;
     /**
-     * The ID of the organization owning the role. Only used to narrow down the search when looking the role up by `name`, alongside a `type` of `organization`. (EA only)
+     * The ID of the organization owning the role. Only used to narrow down the search when looking the role up by `name`, alongside a `type` of `organization`. Set it to `auth0` to find a System Role, which Auth0 manages. (EA only)
      */
     ownerId?: pulumi.Input<string | undefined>;
     /**

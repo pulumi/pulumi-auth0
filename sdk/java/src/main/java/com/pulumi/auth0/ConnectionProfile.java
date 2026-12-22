@@ -8,7 +8,9 @@ import com.pulumi.auth0.Utilities;
 import com.pulumi.auth0.inputs.ConnectionProfileState;
 import com.pulumi.auth0.outputs.ConnectionProfileConnectionConfig;
 import com.pulumi.auth0.outputs.ConnectionProfileCrossAppAccessResourceApp;
+import com.pulumi.auth0.outputs.ConnectionProfileDomainAliasesConfig;
 import com.pulumi.auth0.outputs.ConnectionProfileOrganization;
+import com.pulumi.auth0.outputs.ConnectionProfileProvisioning;
 import com.pulumi.auth0.outputs.ConnectionProfileStrategyOverrides;
 import com.pulumi.core.Output;
 import com.pulumi.core.annotations.Export;
@@ -34,6 +36,16 @@ import javax.annotation.Nullable;
  * import com.pulumi.auth0.ConnectionProfile;
  * import com.pulumi.auth0.ConnectionProfileArgs;
  * import com.pulumi.auth0.inputs.ConnectionProfileOrganizationArgs;
+ * import com.pulumi.auth0.inputs.ConnectionProfileProvisioningArgs;
+ * import com.pulumi.auth0.inputs.ConnectionProfileProvisioningScimArgs;
+ * import com.pulumi.auth0.inputs.ConnectionProfileProvisioningScimTokensArgs;
+ * import com.pulumi.auth0.inputs.ConnectionProfileProvisioningGoogleWorkspaceArgs;
+ * import com.pulumi.auth0.inputs.ConnectionProfileDomainAliasesConfigArgs;
+ * import com.pulumi.auth0.inputs.ConnectionProfileStrategyOverridesArgs;
+ * import com.pulumi.auth0.inputs.ConnectionProfileStrategyOverridesOktaArgs;
+ * import com.pulumi.auth0.inputs.ConnectionProfileStrategyOverridesOktaProvisioningArgs;
+ * import com.pulumi.auth0.inputs.ConnectionProfileStrategyOverridesOktaProvisioningScimArgs;
+ * import com.pulumi.auth0.inputs.ConnectionProfileStrategyOverridesOktaProvisioningScimTokensArgs;
  * import com.pulumi.auth0.inputs.ConnectionProfileCrossAppAccessResourceAppArgs;
  * import com.pulumi.auth0.inputs.ConnectionProfileCrossAppAccessResourceAppStatusArgs;
  * import java.util.ArrayList;
@@ -54,6 +66,39 @@ import javax.annotation.Nullable;
  *                 .showAsButton("optional")
  *                 .assignMembershipOnLogin("required")
  *                 .build())
+ *             .provisioning(ConnectionProfileProvisioningArgs.builder()
+ *                 .scim(ConnectionProfileProvisioningScimArgs.builder()
+ *                     .tokens(ConnectionProfileProvisioningScimTokensArgs.builder()
+ *                         .scopes(                        
+ *                             "get:users",
+ *                             "post:users",
+ *                             "patch:users",
+ *                             "delete:users",
+ *                             "put:users")
+ *                         .defaultExpiry(3600)
+ *                         .maxAllowedExpiry(86400)
+ *                         .build())
+ *                     .build())
+ *                 .googleWorkspace(ConnectionProfileProvisioningGoogleWorkspaceArgs.builder()
+ *                     .syncUsers(true)
+ *                     .build())
+ *                 .build())
+ *             .domainAliasesConfig(ConnectionProfileDomainAliasesConfigArgs.builder()
+ *                 .domainVerification("optional")
+ *                 .build())
+ *             .strategyOverrides(ConnectionProfileStrategyOverridesArgs.builder()
+ *                 .okta(ConnectionProfileStrategyOverridesOktaArgs.builder()
+ *                     .provisioning(ConnectionProfileStrategyOverridesOktaProvisioningArgs.builder()
+ *                         .scim(ConnectionProfileStrategyOverridesOktaProvisioningScimArgs.builder()
+ *                             .tokens(ConnectionProfileStrategyOverridesOktaProvisioningScimTokensArgs.builder()
+ *                                 .scopes(                                
+ *                                     "get:users",
+ *                                     "post:users")
+ *                                 .build())
+ *                             .build())
+ *                         .build())
+ *                     .build())
+ *                 .build())
  *             .crossAppAccessResourceApp(ConnectionProfileCrossAppAccessResourceAppArgs.builder()
  *                 .status(ConnectionProfileCrossAppAccessResourceAppStatusArgs.builder()
  *                     .defaultValue("enabled")
@@ -66,7 +111,8 @@ import javax.annotation.Nullable;
  *             .connectionNamePrefixTemplate("template1")
  *             .enabledFeatures(            
  *                 "scim",
- *                 "universal_logout")
+ *                 "universal_logout",
+ *                 "directory_sync")
  *             .build());
  * 
  *     }
@@ -130,14 +176,28 @@ public class ConnectionProfile extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.crossAppAccessResourceApp);
     }
     /**
-     * List of enabled features for the connection profile.
+     * The domain aliases settings of the connection profile. (EA only)
+     * 
+     */
+    @Export(name="domainAliasesConfig", refs={ConnectionProfileDomainAliasesConfig.class}, tree="[0]")
+    private Output</* @Nullable */ ConnectionProfileDomainAliasesConfig> domainAliasesConfig;
+
+    /**
+     * @return The domain aliases settings of the connection profile. (EA only)
+     * 
+     */
+    public Output<Optional<ConnectionProfileDomainAliasesConfig>> domainAliasesConfig() {
+        return Codegen.optional(this.domainAliasesConfig);
+    }
+    /**
+     * List of enabled features for the connection profile. Possible values: `scim`, `universalLogout`, `directorySync`.
      * 
      */
     @Export(name="enabledFeatures", refs={List.class,String.class}, tree="[0,1]")
     private Output<List<String>> enabledFeatures;
 
     /**
-     * @return List of enabled features for the connection profile.
+     * @return List of enabled features for the connection profile. Possible values: `scim`, `universalLogout`, `directorySync`.
      * 
      */
     public Output<List<String>> enabledFeatures() {
@@ -170,6 +230,20 @@ public class ConnectionProfile extends com.pulumi.resources.CustomResource {
      */
     public Output<ConnectionProfileOrganization> organization() {
         return this.organization;
+    }
+    /**
+     * The provisioning settings of the connection profile. Removing it from the configuration keeps the current value. An empty block is sent as an empty object.
+     * 
+     */
+    @Export(name="provisioning", refs={ConnectionProfileProvisioning.class}, tree="[0]")
+    private Output<ConnectionProfileProvisioning> provisioning;
+
+    /**
+     * @return The provisioning settings of the connection profile. Removing it from the configuration keeps the current value. An empty block is sent as an empty object.
+     * 
+     */
+    public Output<ConnectionProfileProvisioning> provisioning() {
+        return this.provisioning;
     }
     /**
      * Strategy overrides for the connection profile.

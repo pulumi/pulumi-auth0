@@ -31,7 +31,7 @@ public final class GetRoleResult {
      */
     private @Nullable String name;
     /**
-     * @return The ID of the organization owning the role. Only used to narrow down the search when looking the role up by `name`, alongside a `type` of `organization`. (EA only)
+     * @return The ID of the organization owning the role. Only used to narrow down the search when looking the role up by `name`, alongside a `type` of `organization`. Set it to `auth0` to find a System Role, which Auth0 manages. (EA only)
      * 
      */
     private @Nullable String ownerId;
@@ -89,7 +89,7 @@ public final class GetRoleResult {
         return Optional.ofNullable(this.name);
     }
     /**
-     * @return The ID of the organization owning the role. Only used to narrow down the search when looking the role up by `name`, alongside a `type` of `organization`. (EA only)
+     * @return The ID of the organization owning the role. Only used to narrow down the search when looking the role up by `name`, alongside a `type` of `organization`. Set it to `auth0` to find a System Role, which Auth0 manages. (EA only)
      * 
      */
     public Optional<String> ownerId() {

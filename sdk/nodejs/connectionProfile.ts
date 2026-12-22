@@ -20,6 +20,41 @@ import * as utilities from "./utilities";
  *         showAsButton: "optional",
  *         assignMembershipOnLogin: "required",
  *     },
+ *     provisioning: {
+ *         scim: {
+ *             tokens: {
+ *                 scopes: [
+ *                     "get:users",
+ *                     "post:users",
+ *                     "patch:users",
+ *                     "delete:users",
+ *                     "put:users",
+ *                 ],
+ *                 defaultExpiry: 3600,
+ *                 maxAllowedExpiry: 86400,
+ *             },
+ *         },
+ *         googleWorkspace: {
+ *             syncUsers: true,
+ *         },
+ *     },
+ *     domainAliasesConfig: {
+ *         domainVerification: "optional",
+ *     },
+ *     strategyOverrides: {
+ *         okta: {
+ *             provisioning: {
+ *                 scim: {
+ *                     tokens: {
+ *                         scopes: [
+ *                             "get:users",
+ *                             "post:users",
+ *                         ],
+ *                     },
+ *                 },
+ *             },
+ *         },
+ *     },
  *     crossAppAccessResourceApp: {
  *         status: {
  *             defaultValue: "enabled",
@@ -34,6 +69,7 @@ import * as utilities from "./utilities";
  *     enabledFeatures: [
  *         "scim",
  *         "universal_logout",
+ *         "directory_sync",
  *     ],
  * });
  * ```
@@ -100,7 +136,11 @@ export class ConnectionProfile extends pulumi.CustomResource {
      */
     declare public readonly crossAppAccessResourceApp: pulumi.Output<outputs.ConnectionProfileCrossAppAccessResourceApp | undefined>;
     /**
-     * List of enabled features for the connection profile.
+     * The domain aliases settings of the connection profile. (EA only)
+     */
+    declare public readonly domainAliasesConfig: pulumi.Output<outputs.ConnectionProfileDomainAliasesConfig | undefined>;
+    /**
+     * List of enabled features for the connection profile. Possible values: `scim`, `universalLogout`, `directorySync`.
      */
     declare public readonly enabledFeatures: pulumi.Output<string[]>;
     /**
@@ -111,6 +151,10 @@ export class ConnectionProfile extends pulumi.CustomResource {
      * Organization associated with the connection profile.
      */
     declare public readonly organization: pulumi.Output<outputs.ConnectionProfileOrganization>;
+    /**
+     * The provisioning settings of the connection profile. Removing it from the configuration keeps the current value. An empty block is sent as an empty object.
+     */
+    declare public readonly provisioning: pulumi.Output<outputs.ConnectionProfileProvisioning>;
     /**
      * Strategy overrides for the connection profile.
      */
@@ -132,18 +176,22 @@ export class ConnectionProfile extends pulumi.CustomResource {
             resourceInputs["connectionConfig"] = state?.connectionConfig;
             resourceInputs["connectionNamePrefixTemplate"] = state?.connectionNamePrefixTemplate;
             resourceInputs["crossAppAccessResourceApp"] = state?.crossAppAccessResourceApp;
+            resourceInputs["domainAliasesConfig"] = state?.domainAliasesConfig;
             resourceInputs["enabledFeatures"] = state?.enabledFeatures;
             resourceInputs["name"] = state?.name;
             resourceInputs["organization"] = state?.organization;
+            resourceInputs["provisioning"] = state?.provisioning;
             resourceInputs["strategyOverrides"] = state?.strategyOverrides;
         } else {
             const args = argsOrState as ConnectionProfileArgs | undefined;
             resourceInputs["connectionConfig"] = args?.connectionConfig;
             resourceInputs["connectionNamePrefixTemplate"] = args?.connectionNamePrefixTemplate;
             resourceInputs["crossAppAccessResourceApp"] = args?.crossAppAccessResourceApp;
+            resourceInputs["domainAliasesConfig"] = args?.domainAliasesConfig;
             resourceInputs["enabledFeatures"] = args?.enabledFeatures;
             resourceInputs["name"] = args?.name;
             resourceInputs["organization"] = args?.organization;
+            resourceInputs["provisioning"] = args?.provisioning;
             resourceInputs["strategyOverrides"] = args?.strategyOverrides;
         }
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);
@@ -168,7 +216,11 @@ export interface ConnectionProfileState {
      */
     crossAppAccessResourceApp?: pulumi.Input<inputs.ConnectionProfileCrossAppAccessResourceApp | undefined>;
     /**
-     * List of enabled features for the connection profile.
+     * The domain aliases settings of the connection profile. (EA only)
+     */
+    domainAliasesConfig?: pulumi.Input<inputs.ConnectionProfileDomainAliasesConfig | undefined>;
+    /**
+     * List of enabled features for the connection profile. Possible values: `scim`, `universalLogout`, `directorySync`.
      */
     enabledFeatures?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
@@ -179,6 +231,10 @@ export interface ConnectionProfileState {
      * Organization associated with the connection profile.
      */
     organization?: pulumi.Input<inputs.ConnectionProfileOrganization | undefined>;
+    /**
+     * The provisioning settings of the connection profile. Removing it from the configuration keeps the current value. An empty block is sent as an empty object.
+     */
+    provisioning?: pulumi.Input<inputs.ConnectionProfileProvisioning | undefined>;
     /**
      * Strategy overrides for the connection profile.
      */
@@ -202,7 +258,11 @@ export interface ConnectionProfileArgs {
      */
     crossAppAccessResourceApp?: pulumi.Input<inputs.ConnectionProfileCrossAppAccessResourceApp | undefined>;
     /**
-     * List of enabled features for the connection profile.
+     * The domain aliases settings of the connection profile. (EA only)
+     */
+    domainAliasesConfig?: pulumi.Input<inputs.ConnectionProfileDomainAliasesConfig | undefined>;
+    /**
+     * List of enabled features for the connection profile. Possible values: `scim`, `universalLogout`, `directorySync`.
      */
     enabledFeatures?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
@@ -213,6 +273,10 @@ export interface ConnectionProfileArgs {
      * Organization associated with the connection profile.
      */
     organization?: pulumi.Input<inputs.ConnectionProfileOrganization | undefined>;
+    /**
+     * The provisioning settings of the connection profile. Removing it from the configuration keeps the current value. An empty block is sent as an empty object.
+     */
+    provisioning?: pulumi.Input<inputs.ConnectionProfileProvisioning | undefined>;
     /**
      * Strategy overrides for the connection profile.
      */

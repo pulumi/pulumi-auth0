@@ -32,14 +32,14 @@ public final class GetRoleArgs extends com.pulumi.resources.InvokeArgs {
     }
 
     /**
-     * The ID of the organization owning the role. Only used to narrow down the search when looking the role up by `name`, alongside a `type` of `organization`. (EA only)
+     * The ID of the organization owning the role. Only used to narrow down the search when looking the role up by `name`, alongside a `type` of `organization`. Set it to `auth0` to find a System Role, which Auth0 manages. (EA only)
      * 
      */
     @Import(name="ownerId")
     private @Nullable Output<String> ownerId;
 
     /**
-     * @return The ID of the organization owning the role. Only used to narrow down the search when looking the role up by `name`, alongside a `type` of `organization`. (EA only)
+     * @return The ID of the organization owning the role. Only used to narrow down the search when looking the role up by `name`, alongside a `type` of `organization`. Set it to `auth0` to find a System Role, which Auth0 manages. (EA only)
      * 
      */
     public Optional<Output<String>> ownerId() {
@@ -157,7 +157,7 @@ public final class GetRoleArgs extends com.pulumi.resources.InvokeArgs {
         }
 
         /**
-         * @param ownerId The ID of the organization owning the role. Only used to narrow down the search when looking the role up by `name`, alongside a `type` of `organization`. (EA only)
+         * @param ownerId The ID of the organization owning the role. Only used to narrow down the search when looking the role up by `name`, alongside a `type` of `organization`. Set it to `auth0` to find a System Role, which Auth0 manages. (EA only)
          * 
          * @return builder
          * 
@@ -168,7 +168,7 @@ public final class GetRoleArgs extends com.pulumi.resources.InvokeArgs {
         }
 
         /**
-         * @param ownerId The ID of the organization owning the role. Only used to narrow down the search when looking the role up by `name`, alongside a `type` of `organization`. (EA only)
+         * @param ownerId The ID of the organization owning the role. Only used to narrow down the search when looking the role up by `name`, alongside a `type` of `organization`. Set it to `auth0` to find a System Role, which Auth0 manages. (EA only)
          * 
          * @return builder
          * 

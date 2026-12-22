@@ -24,9 +24,11 @@ class ConnectionProfileArgs:
                  connection_config: pulumi.Input[Optional['ConnectionProfileConnectionConfigArgs']] = None,
                  connection_name_prefix_template: pulumi.Input[Optional[_builtins.str]] = None,
                  cross_app_access_resource_app: pulumi.Input[Optional['ConnectionProfileCrossAppAccessResourceAppArgs']] = None,
+                 domain_aliases_config: pulumi.Input[Optional['ConnectionProfileDomainAliasesConfigArgs']] = None,
                  enabled_features: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  organization: pulumi.Input[Optional['ConnectionProfileOrganizationArgs']] = None,
+                 provisioning: pulumi.Input[Optional['ConnectionProfileProvisioningArgs']] = None,
                  strategy_overrides: pulumi.Input[Optional['ConnectionProfileStrategyOverridesArgs']] = None):
         """
         The set of arguments for constructing a ConnectionProfile resource.
@@ -34,9 +36,11 @@ class ConnectionProfileArgs:
         :param pulumi.Input['ConnectionProfileConnectionConfigArgs'] connection_config: Connection configuration for the profile.
         :param pulumi.Input[_builtins.str] connection_name_prefix_template: Template for generating connection names from the profile.
         :param pulumi.Input['ConnectionProfileCrossAppAccessResourceAppArgs'] cross_app_access_resource_app: Configures the connection profile as a Cross-App Access (XAA) resource application, controlling whether organization admins may enable XAA on their identity providers. Requires the `my_orgs_cross_app_access_resource_app` tenant flag to be enabled (EA only). Note: this is distinct from, and unrelated to, `cross_app_access_resource_app` on `Connection`, which uses a flat `status` string rather than this nested `status` block.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] enabled_features: List of enabled features for the connection profile.
+        :param pulumi.Input['ConnectionProfileDomainAliasesConfigArgs'] domain_aliases_config: The domain aliases settings of the connection profile. (EA only)
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] enabled_features: List of enabled features for the connection profile. Possible values: `scim`, `universal_logout`, `directory_sync`.
         :param pulumi.Input[_builtins.str] name: Name of the connection profile.
         :param pulumi.Input['ConnectionProfileOrganizationArgs'] organization: Organization associated with the connection profile.
+        :param pulumi.Input['ConnectionProfileProvisioningArgs'] provisioning: The provisioning settings of the connection profile. Removing it from the configuration keeps the current value. An empty block is sent as an empty object.
         :param pulumi.Input['ConnectionProfileStrategyOverridesArgs'] strategy_overrides: Strategy overrides for the connection profile.
         """
         if connection_config is not None:
@@ -45,12 +49,16 @@ class ConnectionProfileArgs:
             pulumi.set(__self__, "connection_name_prefix_template", connection_name_prefix_template)
         if cross_app_access_resource_app is not None:
             pulumi.set(__self__, "cross_app_access_resource_app", cross_app_access_resource_app)
+        if domain_aliases_config is not None:
+            pulumi.set(__self__, "domain_aliases_config", domain_aliases_config)
         if enabled_features is not None:
             pulumi.set(__self__, "enabled_features", enabled_features)
         if name is not None:
             pulumi.set(__self__, "name", name)
         if organization is not None:
             pulumi.set(__self__, "organization", organization)
+        if provisioning is not None:
+            pulumi.set(__self__, "provisioning", provisioning)
         if strategy_overrides is not None:
             pulumi.set(__self__, "strategy_overrides", strategy_overrides)
 
@@ -91,10 +99,22 @@ class ConnectionProfileArgs:
         pulumi.set(self, "cross_app_access_resource_app", value)
 
     @_builtins.property
+    @pulumi.getter(name="domainAliasesConfig")
+    def domain_aliases_config(self) -> pulumi.Input[Optional['ConnectionProfileDomainAliasesConfigArgs']]:
+        """
+        The domain aliases settings of the connection profile. (EA only)
+        """
+        return pulumi.get(self, "domain_aliases_config")
+
+    @domain_aliases_config.setter
+    def domain_aliases_config(self, value: pulumi.Input[Optional['ConnectionProfileDomainAliasesConfigArgs']]):
+        pulumi.set(self, "domain_aliases_config", value)
+
+    @_builtins.property
     @pulumi.getter(name="enabledFeatures")
     def enabled_features(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
-        List of enabled features for the connection profile.
+        List of enabled features for the connection profile. Possible values: `scim`, `universal_logout`, `directory_sync`.
         """
         return pulumi.get(self, "enabled_features")
 
@@ -125,6 +145,18 @@ class ConnectionProfileArgs:
     @organization.setter
     def organization(self, value: pulumi.Input[Optional['ConnectionProfileOrganizationArgs']]):
         pulumi.set(self, "organization", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def provisioning(self) -> pulumi.Input[Optional['ConnectionProfileProvisioningArgs']]:
+        """
+        The provisioning settings of the connection profile. Removing it from the configuration keeps the current value. An empty block is sent as an empty object.
+        """
+        return pulumi.get(self, "provisioning")
+
+    @provisioning.setter
+    def provisioning(self, value: pulumi.Input[Optional['ConnectionProfileProvisioningArgs']]):
+        pulumi.set(self, "provisioning", value)
 
     @_builtins.property
     @pulumi.getter(name="strategyOverrides")
@@ -145,9 +177,11 @@ class _ConnectionProfileState:
                  connection_config: pulumi.Input[Optional['ConnectionProfileConnectionConfigArgs']] = None,
                  connection_name_prefix_template: pulumi.Input[Optional[_builtins.str]] = None,
                  cross_app_access_resource_app: pulumi.Input[Optional['ConnectionProfileCrossAppAccessResourceAppArgs']] = None,
+                 domain_aliases_config: pulumi.Input[Optional['ConnectionProfileDomainAliasesConfigArgs']] = None,
                  enabled_features: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  organization: pulumi.Input[Optional['ConnectionProfileOrganizationArgs']] = None,
+                 provisioning: pulumi.Input[Optional['ConnectionProfileProvisioningArgs']] = None,
                  strategy_overrides: pulumi.Input[Optional['ConnectionProfileStrategyOverridesArgs']] = None):
         """
         Input properties used for looking up and filtering ConnectionProfile resources.
@@ -155,9 +189,11 @@ class _ConnectionProfileState:
         :param pulumi.Input['ConnectionProfileConnectionConfigArgs'] connection_config: Connection configuration for the profile.
         :param pulumi.Input[_builtins.str] connection_name_prefix_template: Template for generating connection names from the profile.
         :param pulumi.Input['ConnectionProfileCrossAppAccessResourceAppArgs'] cross_app_access_resource_app: Configures the connection profile as a Cross-App Access (XAA) resource application, controlling whether organization admins may enable XAA on their identity providers. Requires the `my_orgs_cross_app_access_resource_app` tenant flag to be enabled (EA only). Note: this is distinct from, and unrelated to, `cross_app_access_resource_app` on `Connection`, which uses a flat `status` string rather than this nested `status` block.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] enabled_features: List of enabled features for the connection profile.
+        :param pulumi.Input['ConnectionProfileDomainAliasesConfigArgs'] domain_aliases_config: The domain aliases settings of the connection profile. (EA only)
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] enabled_features: List of enabled features for the connection profile. Possible values: `scim`, `universal_logout`, `directory_sync`.
         :param pulumi.Input[_builtins.str] name: Name of the connection profile.
         :param pulumi.Input['ConnectionProfileOrganizationArgs'] organization: Organization associated with the connection profile.
+        :param pulumi.Input['ConnectionProfileProvisioningArgs'] provisioning: The provisioning settings of the connection profile. Removing it from the configuration keeps the current value. An empty block is sent as an empty object.
         :param pulumi.Input['ConnectionProfileStrategyOverridesArgs'] strategy_overrides: Strategy overrides for the connection profile.
         """
         if connection_config is not None:
@@ -166,12 +202,16 @@ class _ConnectionProfileState:
             pulumi.set(__self__, "connection_name_prefix_template", connection_name_prefix_template)
         if cross_app_access_resource_app is not None:
             pulumi.set(__self__, "cross_app_access_resource_app", cross_app_access_resource_app)
+        if domain_aliases_config is not None:
+            pulumi.set(__self__, "domain_aliases_config", domain_aliases_config)
         if enabled_features is not None:
             pulumi.set(__self__, "enabled_features", enabled_features)
         if name is not None:
             pulumi.set(__self__, "name", name)
         if organization is not None:
             pulumi.set(__self__, "organization", organization)
+        if provisioning is not None:
+            pulumi.set(__self__, "provisioning", provisioning)
         if strategy_overrides is not None:
             pulumi.set(__self__, "strategy_overrides", strategy_overrides)
 
@@ -212,10 +252,22 @@ class _ConnectionProfileState:
         pulumi.set(self, "cross_app_access_resource_app", value)
 
     @_builtins.property
+    @pulumi.getter(name="domainAliasesConfig")
+    def domain_aliases_config(self) -> pulumi.Input[Optional['ConnectionProfileDomainAliasesConfigArgs']]:
+        """
+        The domain aliases settings of the connection profile. (EA only)
+        """
+        return pulumi.get(self, "domain_aliases_config")
+
+    @domain_aliases_config.setter
+    def domain_aliases_config(self, value: pulumi.Input[Optional['ConnectionProfileDomainAliasesConfigArgs']]):
+        pulumi.set(self, "domain_aliases_config", value)
+
+    @_builtins.property
     @pulumi.getter(name="enabledFeatures")
     def enabled_features(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
-        List of enabled features for the connection profile.
+        List of enabled features for the connection profile. Possible values: `scim`, `universal_logout`, `directory_sync`.
         """
         return pulumi.get(self, "enabled_features")
 
@@ -246,6 +298,18 @@ class _ConnectionProfileState:
     @organization.setter
     def organization(self, value: pulumi.Input[Optional['ConnectionProfileOrganizationArgs']]):
         pulumi.set(self, "organization", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def provisioning(self) -> pulumi.Input[Optional['ConnectionProfileProvisioningArgs']]:
+        """
+        The provisioning settings of the connection profile. Removing it from the configuration keeps the current value. An empty block is sent as an empty object.
+        """
+        return pulumi.get(self, "provisioning")
+
+    @provisioning.setter
+    def provisioning(self, value: pulumi.Input[Optional['ConnectionProfileProvisioningArgs']]):
+        pulumi.set(self, "provisioning", value)
 
     @_builtins.property
     @pulumi.getter(name="strategyOverrides")
@@ -269,9 +333,11 @@ class ConnectionProfile(pulumi.CustomResource):
                  connection_config: pulumi.Input[Optional[Union['ConnectionProfileConnectionConfigArgs', 'ConnectionProfileConnectionConfigArgsDict', 'outputs.ConnectionProfileConnectionConfig']]] = None,
                  connection_name_prefix_template: pulumi.Input[Optional[_builtins.str]] = None,
                  cross_app_access_resource_app: pulumi.Input[Optional[Union['ConnectionProfileCrossAppAccessResourceAppArgs', 'ConnectionProfileCrossAppAccessResourceAppArgsDict', 'outputs.ConnectionProfileCrossAppAccessResourceApp']]] = None,
+                 domain_aliases_config: pulumi.Input[Optional[Union['ConnectionProfileDomainAliasesConfigArgs', 'ConnectionProfileDomainAliasesConfigArgsDict', 'outputs.ConnectionProfileDomainAliasesConfig']]] = None,
                  enabled_features: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  organization: pulumi.Input[Optional[Union['ConnectionProfileOrganizationArgs', 'ConnectionProfileOrganizationArgsDict', 'outputs.ConnectionProfileOrganization']]] = None,
+                 provisioning: pulumi.Input[Optional[Union['ConnectionProfileProvisioningArgs', 'ConnectionProfileProvisioningArgsDict', 'outputs.ConnectionProfileProvisioning']]] = None,
                  strategy_overrides: pulumi.Input[Optional[Union['ConnectionProfileStrategyOverridesArgs', 'ConnectionProfileStrategyOverridesArgsDict', 'outputs.ConnectionProfileStrategyOverrides']]] = None,
                  __props__=None):
         """
@@ -288,6 +354,41 @@ class ConnectionProfile(pulumi.CustomResource):
                 "show_as_button": "optional",
                 "assign_membership_on_login": "required",
             },
+            provisioning={
+                "scim": {
+                    "tokens": {
+                        "scopes": [
+                            "get:users",
+                            "post:users",
+                            "patch:users",
+                            "delete:users",
+                            "put:users",
+                        ],
+                        "default_expiry": 3600,
+                        "max_allowed_expiry": 86400,
+                    },
+                },
+                "google_workspace": {
+                    "sync_users": True,
+                },
+            },
+            domain_aliases_config={
+                "domain_verification": "optional",
+            },
+            strategy_overrides={
+                "okta": {
+                    "provisioning": {
+                        "scim": {
+                            "tokens": {
+                                "scopes": [
+                                    "get:users",
+                                    "post:users",
+                                ],
+                            },
+                        },
+                    },
+                },
+            },
             cross_app_access_resource_app={
                 "status": {
                     "default_value": "enabled",
@@ -302,6 +403,7 @@ class ConnectionProfile(pulumi.CustomResource):
             enabled_features=[
                 "scim",
                 "universal_logout",
+                "directory_sync",
             ])
         ```
 
@@ -321,9 +423,11 @@ class ConnectionProfile(pulumi.CustomResource):
         :param pulumi.Input[Union['ConnectionProfileConnectionConfigArgs', 'ConnectionProfileConnectionConfigArgsDict', 'outputs.ConnectionProfileConnectionConfig']] connection_config: Connection configuration for the profile.
         :param pulumi.Input[_builtins.str] connection_name_prefix_template: Template for generating connection names from the profile.
         :param pulumi.Input[Union['ConnectionProfileCrossAppAccessResourceAppArgs', 'ConnectionProfileCrossAppAccessResourceAppArgsDict', 'outputs.ConnectionProfileCrossAppAccessResourceApp']] cross_app_access_resource_app: Configures the connection profile as a Cross-App Access (XAA) resource application, controlling whether organization admins may enable XAA on their identity providers. Requires the `my_orgs_cross_app_access_resource_app` tenant flag to be enabled (EA only). Note: this is distinct from, and unrelated to, `cross_app_access_resource_app` on `Connection`, which uses a flat `status` string rather than this nested `status` block.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] enabled_features: List of enabled features for the connection profile.
+        :param pulumi.Input[Union['ConnectionProfileDomainAliasesConfigArgs', 'ConnectionProfileDomainAliasesConfigArgsDict', 'outputs.ConnectionProfileDomainAliasesConfig']] domain_aliases_config: The domain aliases settings of the connection profile. (EA only)
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] enabled_features: List of enabled features for the connection profile. Possible values: `scim`, `universal_logout`, `directory_sync`.
         :param pulumi.Input[_builtins.str] name: Name of the connection profile.
         :param pulumi.Input[Union['ConnectionProfileOrganizationArgs', 'ConnectionProfileOrganizationArgsDict', 'outputs.ConnectionProfileOrganization']] organization: Organization associated with the connection profile.
+        :param pulumi.Input[Union['ConnectionProfileProvisioningArgs', 'ConnectionProfileProvisioningArgsDict', 'outputs.ConnectionProfileProvisioning']] provisioning: The provisioning settings of the connection profile. Removing it from the configuration keeps the current value. An empty block is sent as an empty object.
         :param pulumi.Input[Union['ConnectionProfileStrategyOverridesArgs', 'ConnectionProfileStrategyOverridesArgsDict', 'outputs.ConnectionProfileStrategyOverrides']] strategy_overrides: Strategy overrides for the connection profile.
         """
         ...
@@ -346,6 +450,41 @@ class ConnectionProfile(pulumi.CustomResource):
                 "show_as_button": "optional",
                 "assign_membership_on_login": "required",
             },
+            provisioning={
+                "scim": {
+                    "tokens": {
+                        "scopes": [
+                            "get:users",
+                            "post:users",
+                            "patch:users",
+                            "delete:users",
+                            "put:users",
+                        ],
+                        "default_expiry": 3600,
+                        "max_allowed_expiry": 86400,
+                    },
+                },
+                "google_workspace": {
+                    "sync_users": True,
+                },
+            },
+            domain_aliases_config={
+                "domain_verification": "optional",
+            },
+            strategy_overrides={
+                "okta": {
+                    "provisioning": {
+                        "scim": {
+                            "tokens": {
+                                "scopes": [
+                                    "get:users",
+                                    "post:users",
+                                ],
+                            },
+                        },
+                    },
+                },
+            },
             cross_app_access_resource_app={
                 "status": {
                     "default_value": "enabled",
@@ -360,6 +499,7 @@ class ConnectionProfile(pulumi.CustomResource):
             enabled_features=[
                 "scim",
                 "universal_logout",
+                "directory_sync",
             ])
         ```
 
@@ -392,9 +532,11 @@ class ConnectionProfile(pulumi.CustomResource):
                  connection_config: pulumi.Input[Optional[Union['ConnectionProfileConnectionConfigArgs', 'ConnectionProfileConnectionConfigArgsDict', 'outputs.ConnectionProfileConnectionConfig']]] = None,
                  connection_name_prefix_template: pulumi.Input[Optional[_builtins.str]] = None,
                  cross_app_access_resource_app: pulumi.Input[Optional[Union['ConnectionProfileCrossAppAccessResourceAppArgs', 'ConnectionProfileCrossAppAccessResourceAppArgsDict', 'outputs.ConnectionProfileCrossAppAccessResourceApp']]] = None,
+                 domain_aliases_config: pulumi.Input[Optional[Union['ConnectionProfileDomainAliasesConfigArgs', 'ConnectionProfileDomainAliasesConfigArgsDict', 'outputs.ConnectionProfileDomainAliasesConfig']]] = None,
                  enabled_features: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  organization: pulumi.Input[Optional[Union['ConnectionProfileOrganizationArgs', 'ConnectionProfileOrganizationArgsDict', 'outputs.ConnectionProfileOrganization']]] = None,
+                 provisioning: pulumi.Input[Optional[Union['ConnectionProfileProvisioningArgs', 'ConnectionProfileProvisioningArgsDict', 'outputs.ConnectionProfileProvisioning']]] = None,
                  strategy_overrides: pulumi.Input[Optional[Union['ConnectionProfileStrategyOverridesArgs', 'ConnectionProfileStrategyOverridesArgsDict', 'outputs.ConnectionProfileStrategyOverrides']]] = None,
                  __props__=None):
         opts = pulumi.ResourceOptions.merge(_utilities.get_resource_opts_defaults(), opts)
@@ -408,9 +550,11 @@ class ConnectionProfile(pulumi.CustomResource):
             __props__.__dict__["connection_config"] = connection_config
             __props__.__dict__["connection_name_prefix_template"] = connection_name_prefix_template
             __props__.__dict__["cross_app_access_resource_app"] = cross_app_access_resource_app
+            __props__.__dict__["domain_aliases_config"] = domain_aliases_config
             __props__.__dict__["enabled_features"] = enabled_features
             __props__.__dict__["name"] = name
             __props__.__dict__["organization"] = organization
+            __props__.__dict__["provisioning"] = provisioning
             __props__.__dict__["strategy_overrides"] = strategy_overrides
         super(ConnectionProfile, __self__).__init__(
             'auth0:index/connectionProfile:ConnectionProfile',
@@ -425,9 +569,11 @@ class ConnectionProfile(pulumi.CustomResource):
             connection_config: pulumi.Input[Optional[Union['ConnectionProfileConnectionConfigArgs', 'ConnectionProfileConnectionConfigArgsDict', 'outputs.ConnectionProfileConnectionConfig']]] = None,
             connection_name_prefix_template: pulumi.Input[Optional[_builtins.str]] = None,
             cross_app_access_resource_app: pulumi.Input[Optional[Union['ConnectionProfileCrossAppAccessResourceAppArgs', 'ConnectionProfileCrossAppAccessResourceAppArgsDict', 'outputs.ConnectionProfileCrossAppAccessResourceApp']]] = None,
+            domain_aliases_config: pulumi.Input[Optional[Union['ConnectionProfileDomainAliasesConfigArgs', 'ConnectionProfileDomainAliasesConfigArgsDict', 'outputs.ConnectionProfileDomainAliasesConfig']]] = None,
             enabled_features: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
             name: pulumi.Input[Optional[_builtins.str]] = None,
             organization: pulumi.Input[Optional[Union['ConnectionProfileOrganizationArgs', 'ConnectionProfileOrganizationArgsDict', 'outputs.ConnectionProfileOrganization']]] = None,
+            provisioning: pulumi.Input[Optional[Union['ConnectionProfileProvisioningArgs', 'ConnectionProfileProvisioningArgsDict', 'outputs.ConnectionProfileProvisioning']]] = None,
             strategy_overrides: pulumi.Input[Optional[Union['ConnectionProfileStrategyOverridesArgs', 'ConnectionProfileStrategyOverridesArgsDict', 'outputs.ConnectionProfileStrategyOverrides']]] = None) -> 'ConnectionProfile':
         """
         Get an existing ConnectionProfile resource's state with the given name, id, and optional extra
@@ -439,9 +585,11 @@ class ConnectionProfile(pulumi.CustomResource):
         :param pulumi.Input[Union['ConnectionProfileConnectionConfigArgs', 'ConnectionProfileConnectionConfigArgsDict', 'outputs.ConnectionProfileConnectionConfig']] connection_config: Connection configuration for the profile.
         :param pulumi.Input[_builtins.str] connection_name_prefix_template: Template for generating connection names from the profile.
         :param pulumi.Input[Union['ConnectionProfileCrossAppAccessResourceAppArgs', 'ConnectionProfileCrossAppAccessResourceAppArgsDict', 'outputs.ConnectionProfileCrossAppAccessResourceApp']] cross_app_access_resource_app: Configures the connection profile as a Cross-App Access (XAA) resource application, controlling whether organization admins may enable XAA on their identity providers. Requires the `my_orgs_cross_app_access_resource_app` tenant flag to be enabled (EA only). Note: this is distinct from, and unrelated to, `cross_app_access_resource_app` on `Connection`, which uses a flat `status` string rather than this nested `status` block.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] enabled_features: List of enabled features for the connection profile.
+        :param pulumi.Input[Union['ConnectionProfileDomainAliasesConfigArgs', 'ConnectionProfileDomainAliasesConfigArgsDict', 'outputs.ConnectionProfileDomainAliasesConfig']] domain_aliases_config: The domain aliases settings of the connection profile. (EA only)
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] enabled_features: List of enabled features for the connection profile. Possible values: `scim`, `universal_logout`, `directory_sync`.
         :param pulumi.Input[_builtins.str] name: Name of the connection profile.
         :param pulumi.Input[Union['ConnectionProfileOrganizationArgs', 'ConnectionProfileOrganizationArgsDict', 'outputs.ConnectionProfileOrganization']] organization: Organization associated with the connection profile.
+        :param pulumi.Input[Union['ConnectionProfileProvisioningArgs', 'ConnectionProfileProvisioningArgsDict', 'outputs.ConnectionProfileProvisioning']] provisioning: The provisioning settings of the connection profile. Removing it from the configuration keeps the current value. An empty block is sent as an empty object.
         :param pulumi.Input[Union['ConnectionProfileStrategyOverridesArgs', 'ConnectionProfileStrategyOverridesArgsDict', 'outputs.ConnectionProfileStrategyOverrides']] strategy_overrides: Strategy overrides for the connection profile.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
@@ -451,9 +599,11 @@ class ConnectionProfile(pulumi.CustomResource):
         __props__.__dict__["connection_config"] = connection_config
         __props__.__dict__["connection_name_prefix_template"] = connection_name_prefix_template
         __props__.__dict__["cross_app_access_resource_app"] = cross_app_access_resource_app
+        __props__.__dict__["domain_aliases_config"] = domain_aliases_config
         __props__.__dict__["enabled_features"] = enabled_features
         __props__.__dict__["name"] = name
         __props__.__dict__["organization"] = organization
+        __props__.__dict__["provisioning"] = provisioning
         __props__.__dict__["strategy_overrides"] = strategy_overrides
         return ConnectionProfile(resource_name, opts=opts, __props__=__props__)
 
@@ -463,17 +613,21 @@ class ConnectionProfile(pulumi.CustomResource):
             connection_config: pulumi.Input[Optional[Union['ConnectionProfileConnectionConfigArgs', 'ConnectionProfileConnectionConfigArgsDict', 'outputs.ConnectionProfileConnectionConfig']]] = None,
             connection_name_prefix_template: pulumi.Input[Optional[_builtins.str]] = None,
             cross_app_access_resource_app: pulumi.Input[Optional[Union['ConnectionProfileCrossAppAccessResourceAppArgs', 'ConnectionProfileCrossAppAccessResourceAppArgsDict', 'outputs.ConnectionProfileCrossAppAccessResourceApp']]] = None,
+            domain_aliases_config: pulumi.Input[Optional[Union['ConnectionProfileDomainAliasesConfigArgs', 'ConnectionProfileDomainAliasesConfigArgsDict', 'outputs.ConnectionProfileDomainAliasesConfig']]] = None,
             enabled_features: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
             name: pulumi.Input[Optional[_builtins.str]] = None,
             organization: pulumi.Input[Optional[Union['ConnectionProfileOrganizationArgs', 'ConnectionProfileOrganizationArgsDict', 'outputs.ConnectionProfileOrganization']]] = None,
+            provisioning: pulumi.Input[Optional[Union['ConnectionProfileProvisioningArgs', 'ConnectionProfileProvisioningArgsDict', 'outputs.ConnectionProfileProvisioning']]] = None,
             strategy_overrides: pulumi.Input[Optional[Union['ConnectionProfileStrategyOverridesArgs', 'ConnectionProfileStrategyOverridesArgsDict', 'outputs.ConnectionProfileStrategyOverrides']]] = None) -> pulumi.Output[bool]:
         __props__: dict = {}
         __props__["connectionConfig"] = connection_config
         __props__["connectionNamePrefixTemplate"] = connection_name_prefix_template
         __props__["crossAppAccessResourceApp"] = cross_app_access_resource_app
+        __props__["domainAliasesConfig"] = domain_aliases_config
         __props__["enabledFeatures"] = enabled_features
         __props__["name"] = name
         __props__["organization"] = organization
+        __props__["provisioning"] = provisioning
         __props__["strategyOverrides"] = strategy_overrides
         return pulumi.runtime.exists_resource(None, 'auth0:index/connectionProfile:ConnectionProfile', id, __props__, opts or pulumi.ResourceOptions())
 
@@ -502,10 +656,18 @@ class ConnectionProfile(pulumi.CustomResource):
         return pulumi.get(self, "cross_app_access_resource_app")
 
     @_builtins.property
+    @pulumi.getter(name="domainAliasesConfig")
+    def domain_aliases_config(self) -> pulumi.Output[Optional['outputs.ConnectionProfileDomainAliasesConfig']]:
+        """
+        The domain aliases settings of the connection profile. (EA only)
+        """
+        return pulumi.get(self, "domain_aliases_config")
+
+    @_builtins.property
     @pulumi.getter(name="enabledFeatures")
     def enabled_features(self) -> pulumi.Output[Sequence[_builtins.str]]:
         """
-        List of enabled features for the connection profile.
+        List of enabled features for the connection profile. Possible values: `scim`, `universal_logout`, `directory_sync`.
         """
         return pulumi.get(self, "enabled_features")
 
@@ -524,6 +686,14 @@ class ConnectionProfile(pulumi.CustomResource):
         Organization associated with the connection profile.
         """
         return pulumi.get(self, "organization")
+
+    @_builtins.property
+    @pulumi.getter
+    def provisioning(self) -> pulumi.Output['outputs.ConnectionProfileProvisioning']:
+        """
+        The provisioning settings of the connection profile. Removing it from the configuration keeps the current value. An empty block is sent as an empty object.
+        """
+        return pulumi.get(self, "provisioning")
 
     @_builtins.property
     @pulumi.getter(name="strategyOverrides")

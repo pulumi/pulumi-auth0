@@ -3302,6 +3302,13 @@ export interface ConnectionProfileCrossAppAccessResourceAppStatus {
     defaultValue: pulumi.Input<string>;
 }
 
+export interface ConnectionProfileDomainAliasesConfig {
+    /**
+     * How the domains of the aliases are verified. Possible values: `none`, `optional`, `required`.
+     */
+    domainVerification: pulumi.Input<string>;
+}
+
 export interface ConnectionProfileOrganization {
     /**
      * Whether to assign membership on login.
@@ -3311,6 +3318,46 @@ export interface ConnectionProfileOrganization {
      * Whether to show organization as a button.
      */
     showAsButton?: pulumi.Input<string | undefined>;
+}
+
+export interface ConnectionProfileProvisioning {
+    /**
+     * The Google Workspace provisioning settings.
+     */
+    googleWorkspace?: pulumi.Input<inputs.ConnectionProfileProvisioningGoogleWorkspace | undefined>;
+    /**
+     * The SCIM provisioning settings.
+     */
+    scim?: pulumi.Input<inputs.ConnectionProfileProvisioningScim | undefined>;
+}
+
+export interface ConnectionProfileProvisioningGoogleWorkspace {
+    /**
+     * Whether to sync the users of Google Workspace.
+     */
+    syncUsers: pulumi.Input<boolean>;
+}
+
+export interface ConnectionProfileProvisioningScim {
+    /**
+     * The settings of the SCIM tokens.
+     */
+    tokens: pulumi.Input<inputs.ConnectionProfileProvisioningScimTokens>;
+}
+
+export interface ConnectionProfileProvisioningScimTokens {
+    /**
+     * The default expiry of the SCIM tokens, in seconds. The minimum is 900.
+     */
+    defaultExpiry?: pulumi.Input<number | undefined>;
+    /**
+     * The maximum expiry of the SCIM tokens, in seconds. The minimum is 900.
+     */
+    maxAllowedExpiry?: pulumi.Input<number | undefined>;
+    /**
+     * The scopes that the SCIM tokens get. Possible values: `get:users`, `post:users`, `patch:users`, `delete:users`, `put:users`.
+     */
+    scopes: pulumi.Input<pulumi.Input<string>[]>;
 }
 
 export interface ConnectionProfileStrategyOverrides {
@@ -3354,12 +3401,56 @@ export interface ConnectionProfileStrategyOverridesAd {
      */
     connectionConfig?: pulumi.Input<inputs.ConnectionProfileStrategyOverridesAdConnectionConfig | undefined>;
     /**
-     * Enabled features for the strategy override.
+     * Enabled features for the strategy override. Possible values: `scim`, `universalLogout`, `directorySync`.
      */
     enabledFeatures?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+    /**
+     * The provisioning settings for the strategy override. An empty block is sent as an empty object.
+     */
+    provisioning?: pulumi.Input<inputs.ConnectionProfileStrategyOverridesAdProvisioning | undefined>;
 }
 
 export interface ConnectionProfileStrategyOverridesAdConnectionConfig {
+}
+
+export interface ConnectionProfileStrategyOverridesAdProvisioning {
+    /**
+     * The Google Workspace provisioning settings.
+     */
+    googleWorkspace?: pulumi.Input<inputs.ConnectionProfileStrategyOverridesAdProvisioningGoogleWorkspace | undefined>;
+    /**
+     * The SCIM provisioning settings.
+     */
+    scim?: pulumi.Input<inputs.ConnectionProfileStrategyOverridesAdProvisioningScim | undefined>;
+}
+
+export interface ConnectionProfileStrategyOverridesAdProvisioningGoogleWorkspace {
+    /**
+     * Whether to sync the users of Google Workspace.
+     */
+    syncUsers: pulumi.Input<boolean>;
+}
+
+export interface ConnectionProfileStrategyOverridesAdProvisioningScim {
+    /**
+     * The settings of the SCIM tokens.
+     */
+    tokens: pulumi.Input<inputs.ConnectionProfileStrategyOverridesAdProvisioningScimTokens>;
+}
+
+export interface ConnectionProfileStrategyOverridesAdProvisioningScimTokens {
+    /**
+     * The default expiry of the SCIM tokens, in seconds. The minimum is 900.
+     */
+    defaultExpiry?: pulumi.Input<number | undefined>;
+    /**
+     * The maximum expiry of the SCIM tokens, in seconds. The minimum is 900.
+     */
+    maxAllowedExpiry?: pulumi.Input<number | undefined>;
+    /**
+     * The scopes that the SCIM tokens get. Possible values: `get:users`, `post:users`, `patch:users`, `delete:users`, `put:users`.
+     */
+    scopes: pulumi.Input<pulumi.Input<string>[]>;
 }
 
 export interface ConnectionProfileStrategyOverridesAdfs {
@@ -3368,12 +3459,56 @@ export interface ConnectionProfileStrategyOverridesAdfs {
      */
     connectionConfig?: pulumi.Input<inputs.ConnectionProfileStrategyOverridesAdfsConnectionConfig | undefined>;
     /**
-     * Enabled features for the strategy override.
+     * Enabled features for the strategy override. Possible values: `scim`, `universalLogout`, `directorySync`.
      */
     enabledFeatures?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+    /**
+     * The provisioning settings for the strategy override. An empty block is sent as an empty object.
+     */
+    provisioning?: pulumi.Input<inputs.ConnectionProfileStrategyOverridesAdfsProvisioning | undefined>;
 }
 
 export interface ConnectionProfileStrategyOverridesAdfsConnectionConfig {
+}
+
+export interface ConnectionProfileStrategyOverridesAdfsProvisioning {
+    /**
+     * The Google Workspace provisioning settings.
+     */
+    googleWorkspace?: pulumi.Input<inputs.ConnectionProfileStrategyOverridesAdfsProvisioningGoogleWorkspace | undefined>;
+    /**
+     * The SCIM provisioning settings.
+     */
+    scim?: pulumi.Input<inputs.ConnectionProfileStrategyOverridesAdfsProvisioningScim | undefined>;
+}
+
+export interface ConnectionProfileStrategyOverridesAdfsProvisioningGoogleWorkspace {
+    /**
+     * Whether to sync the users of Google Workspace.
+     */
+    syncUsers: pulumi.Input<boolean>;
+}
+
+export interface ConnectionProfileStrategyOverridesAdfsProvisioningScim {
+    /**
+     * The settings of the SCIM tokens.
+     */
+    tokens: pulumi.Input<inputs.ConnectionProfileStrategyOverridesAdfsProvisioningScimTokens>;
+}
+
+export interface ConnectionProfileStrategyOverridesAdfsProvisioningScimTokens {
+    /**
+     * The default expiry of the SCIM tokens, in seconds. The minimum is 900.
+     */
+    defaultExpiry?: pulumi.Input<number | undefined>;
+    /**
+     * The maximum expiry of the SCIM tokens, in seconds. The minimum is 900.
+     */
+    maxAllowedExpiry?: pulumi.Input<number | undefined>;
+    /**
+     * The scopes that the SCIM tokens get. Possible values: `get:users`, `post:users`, `patch:users`, `delete:users`, `put:users`.
+     */
+    scopes: pulumi.Input<pulumi.Input<string>[]>;
 }
 
 export interface ConnectionProfileStrategyOverridesGoogleApps {
@@ -3382,12 +3517,56 @@ export interface ConnectionProfileStrategyOverridesGoogleApps {
      */
     connectionConfig?: pulumi.Input<inputs.ConnectionProfileStrategyOverridesGoogleAppsConnectionConfig | undefined>;
     /**
-     * Enabled features for the strategy override.
+     * Enabled features for the strategy override. Possible values: `scim`, `universalLogout`, `directorySync`.
      */
     enabledFeatures?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+    /**
+     * The provisioning settings for the strategy override. An empty block is sent as an empty object.
+     */
+    provisioning?: pulumi.Input<inputs.ConnectionProfileStrategyOverridesGoogleAppsProvisioning | undefined>;
 }
 
 export interface ConnectionProfileStrategyOverridesGoogleAppsConnectionConfig {
+}
+
+export interface ConnectionProfileStrategyOverridesGoogleAppsProvisioning {
+    /**
+     * The Google Workspace provisioning settings.
+     */
+    googleWorkspace?: pulumi.Input<inputs.ConnectionProfileStrategyOverridesGoogleAppsProvisioningGoogleWorkspace | undefined>;
+    /**
+     * The SCIM provisioning settings.
+     */
+    scim?: pulumi.Input<inputs.ConnectionProfileStrategyOverridesGoogleAppsProvisioningScim | undefined>;
+}
+
+export interface ConnectionProfileStrategyOverridesGoogleAppsProvisioningGoogleWorkspace {
+    /**
+     * Whether to sync the users of Google Workspace.
+     */
+    syncUsers: pulumi.Input<boolean>;
+}
+
+export interface ConnectionProfileStrategyOverridesGoogleAppsProvisioningScim {
+    /**
+     * The settings of the SCIM tokens.
+     */
+    tokens: pulumi.Input<inputs.ConnectionProfileStrategyOverridesGoogleAppsProvisioningScimTokens>;
+}
+
+export interface ConnectionProfileStrategyOverridesGoogleAppsProvisioningScimTokens {
+    /**
+     * The default expiry of the SCIM tokens, in seconds. The minimum is 900.
+     */
+    defaultExpiry?: pulumi.Input<number | undefined>;
+    /**
+     * The maximum expiry of the SCIM tokens, in seconds. The minimum is 900.
+     */
+    maxAllowedExpiry?: pulumi.Input<number | undefined>;
+    /**
+     * The scopes that the SCIM tokens get. Possible values: `get:users`, `post:users`, `patch:users`, `delete:users`, `put:users`.
+     */
+    scopes: pulumi.Input<pulumi.Input<string>[]>;
 }
 
 export interface ConnectionProfileStrategyOverridesOidc {
@@ -3396,12 +3575,56 @@ export interface ConnectionProfileStrategyOverridesOidc {
      */
     connectionConfig?: pulumi.Input<inputs.ConnectionProfileStrategyOverridesOidcConnectionConfig | undefined>;
     /**
-     * Enabled features for the strategy override.
+     * Enabled features for the strategy override. Possible values: `scim`, `universalLogout`, `directorySync`.
      */
     enabledFeatures?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+    /**
+     * The provisioning settings for the strategy override. An empty block is sent as an empty object.
+     */
+    provisioning?: pulumi.Input<inputs.ConnectionProfileStrategyOverridesOidcProvisioning | undefined>;
 }
 
 export interface ConnectionProfileStrategyOverridesOidcConnectionConfig {
+}
+
+export interface ConnectionProfileStrategyOverridesOidcProvisioning {
+    /**
+     * The Google Workspace provisioning settings.
+     */
+    googleWorkspace?: pulumi.Input<inputs.ConnectionProfileStrategyOverridesOidcProvisioningGoogleWorkspace | undefined>;
+    /**
+     * The SCIM provisioning settings.
+     */
+    scim?: pulumi.Input<inputs.ConnectionProfileStrategyOverridesOidcProvisioningScim | undefined>;
+}
+
+export interface ConnectionProfileStrategyOverridesOidcProvisioningGoogleWorkspace {
+    /**
+     * Whether to sync the users of Google Workspace.
+     */
+    syncUsers: pulumi.Input<boolean>;
+}
+
+export interface ConnectionProfileStrategyOverridesOidcProvisioningScim {
+    /**
+     * The settings of the SCIM tokens.
+     */
+    tokens: pulumi.Input<inputs.ConnectionProfileStrategyOverridesOidcProvisioningScimTokens>;
+}
+
+export interface ConnectionProfileStrategyOverridesOidcProvisioningScimTokens {
+    /**
+     * The default expiry of the SCIM tokens, in seconds. The minimum is 900.
+     */
+    defaultExpiry?: pulumi.Input<number | undefined>;
+    /**
+     * The maximum expiry of the SCIM tokens, in seconds. The minimum is 900.
+     */
+    maxAllowedExpiry?: pulumi.Input<number | undefined>;
+    /**
+     * The scopes that the SCIM tokens get. Possible values: `get:users`, `post:users`, `patch:users`, `delete:users`, `put:users`.
+     */
+    scopes: pulumi.Input<pulumi.Input<string>[]>;
 }
 
 export interface ConnectionProfileStrategyOverridesOkta {
@@ -3410,12 +3633,56 @@ export interface ConnectionProfileStrategyOverridesOkta {
      */
     connectionConfig?: pulumi.Input<inputs.ConnectionProfileStrategyOverridesOktaConnectionConfig | undefined>;
     /**
-     * Enabled features for the strategy override.
+     * Enabled features for the strategy override. Possible values: `scim`, `universalLogout`, `directorySync`.
      */
     enabledFeatures?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+    /**
+     * The provisioning settings for the strategy override. An empty block is sent as an empty object.
+     */
+    provisioning?: pulumi.Input<inputs.ConnectionProfileStrategyOverridesOktaProvisioning | undefined>;
 }
 
 export interface ConnectionProfileStrategyOverridesOktaConnectionConfig {
+}
+
+export interface ConnectionProfileStrategyOverridesOktaProvisioning {
+    /**
+     * The Google Workspace provisioning settings.
+     */
+    googleWorkspace?: pulumi.Input<inputs.ConnectionProfileStrategyOverridesOktaProvisioningGoogleWorkspace | undefined>;
+    /**
+     * The SCIM provisioning settings.
+     */
+    scim?: pulumi.Input<inputs.ConnectionProfileStrategyOverridesOktaProvisioningScim | undefined>;
+}
+
+export interface ConnectionProfileStrategyOverridesOktaProvisioningGoogleWorkspace {
+    /**
+     * Whether to sync the users of Google Workspace.
+     */
+    syncUsers: pulumi.Input<boolean>;
+}
+
+export interface ConnectionProfileStrategyOverridesOktaProvisioningScim {
+    /**
+     * The settings of the SCIM tokens.
+     */
+    tokens: pulumi.Input<inputs.ConnectionProfileStrategyOverridesOktaProvisioningScimTokens>;
+}
+
+export interface ConnectionProfileStrategyOverridesOktaProvisioningScimTokens {
+    /**
+     * The default expiry of the SCIM tokens, in seconds. The minimum is 900.
+     */
+    defaultExpiry?: pulumi.Input<number | undefined>;
+    /**
+     * The maximum expiry of the SCIM tokens, in seconds. The minimum is 900.
+     */
+    maxAllowedExpiry?: pulumi.Input<number | undefined>;
+    /**
+     * The scopes that the SCIM tokens get. Possible values: `get:users`, `post:users`, `patch:users`, `delete:users`, `put:users`.
+     */
+    scopes: pulumi.Input<pulumi.Input<string>[]>;
 }
 
 export interface ConnectionProfileStrategyOverridesPingfederate {
@@ -3424,12 +3691,56 @@ export interface ConnectionProfileStrategyOverridesPingfederate {
      */
     connectionConfig?: pulumi.Input<inputs.ConnectionProfileStrategyOverridesPingfederateConnectionConfig | undefined>;
     /**
-     * Enabled features for the strategy override.
+     * Enabled features for the strategy override. Possible values: `scim`, `universalLogout`, `directorySync`.
      */
     enabledFeatures?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+    /**
+     * The provisioning settings for the strategy override. An empty block is sent as an empty object.
+     */
+    provisioning?: pulumi.Input<inputs.ConnectionProfileStrategyOverridesPingfederateProvisioning | undefined>;
 }
 
 export interface ConnectionProfileStrategyOverridesPingfederateConnectionConfig {
+}
+
+export interface ConnectionProfileStrategyOverridesPingfederateProvisioning {
+    /**
+     * The Google Workspace provisioning settings.
+     */
+    googleWorkspace?: pulumi.Input<inputs.ConnectionProfileStrategyOverridesPingfederateProvisioningGoogleWorkspace | undefined>;
+    /**
+     * The SCIM provisioning settings.
+     */
+    scim?: pulumi.Input<inputs.ConnectionProfileStrategyOverridesPingfederateProvisioningScim | undefined>;
+}
+
+export interface ConnectionProfileStrategyOverridesPingfederateProvisioningGoogleWorkspace {
+    /**
+     * Whether to sync the users of Google Workspace.
+     */
+    syncUsers: pulumi.Input<boolean>;
+}
+
+export interface ConnectionProfileStrategyOverridesPingfederateProvisioningScim {
+    /**
+     * The settings of the SCIM tokens.
+     */
+    tokens: pulumi.Input<inputs.ConnectionProfileStrategyOverridesPingfederateProvisioningScimTokens>;
+}
+
+export interface ConnectionProfileStrategyOverridesPingfederateProvisioningScimTokens {
+    /**
+     * The default expiry of the SCIM tokens, in seconds. The minimum is 900.
+     */
+    defaultExpiry?: pulumi.Input<number | undefined>;
+    /**
+     * The maximum expiry of the SCIM tokens, in seconds. The minimum is 900.
+     */
+    maxAllowedExpiry?: pulumi.Input<number | undefined>;
+    /**
+     * The scopes that the SCIM tokens get. Possible values: `get:users`, `post:users`, `patch:users`, `delete:users`, `put:users`.
+     */
+    scopes: pulumi.Input<pulumi.Input<string>[]>;
 }
 
 export interface ConnectionProfileStrategyOverridesSamlp {
@@ -3438,12 +3749,56 @@ export interface ConnectionProfileStrategyOverridesSamlp {
      */
     connectionConfig?: pulumi.Input<inputs.ConnectionProfileStrategyOverridesSamlpConnectionConfig | undefined>;
     /**
-     * Enabled features for the strategy override.
+     * Enabled features for the strategy override. Possible values: `scim`, `universalLogout`, `directorySync`.
      */
     enabledFeatures?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+    /**
+     * The provisioning settings for the strategy override. An empty block is sent as an empty object.
+     */
+    provisioning?: pulumi.Input<inputs.ConnectionProfileStrategyOverridesSamlpProvisioning | undefined>;
 }
 
 export interface ConnectionProfileStrategyOverridesSamlpConnectionConfig {
+}
+
+export interface ConnectionProfileStrategyOverridesSamlpProvisioning {
+    /**
+     * The Google Workspace provisioning settings.
+     */
+    googleWorkspace?: pulumi.Input<inputs.ConnectionProfileStrategyOverridesSamlpProvisioningGoogleWorkspace | undefined>;
+    /**
+     * The SCIM provisioning settings.
+     */
+    scim?: pulumi.Input<inputs.ConnectionProfileStrategyOverridesSamlpProvisioningScim | undefined>;
+}
+
+export interface ConnectionProfileStrategyOverridesSamlpProvisioningGoogleWorkspace {
+    /**
+     * Whether to sync the users of Google Workspace.
+     */
+    syncUsers: pulumi.Input<boolean>;
+}
+
+export interface ConnectionProfileStrategyOverridesSamlpProvisioningScim {
+    /**
+     * The settings of the SCIM tokens.
+     */
+    tokens: pulumi.Input<inputs.ConnectionProfileStrategyOverridesSamlpProvisioningScimTokens>;
+}
+
+export interface ConnectionProfileStrategyOverridesSamlpProvisioningScimTokens {
+    /**
+     * The default expiry of the SCIM tokens, in seconds. The minimum is 900.
+     */
+    defaultExpiry?: pulumi.Input<number | undefined>;
+    /**
+     * The maximum expiry of the SCIM tokens, in seconds. The minimum is 900.
+     */
+    maxAllowedExpiry?: pulumi.Input<number | undefined>;
+    /**
+     * The scopes that the SCIM tokens get. Possible values: `get:users`, `post:users`, `patch:users`, `delete:users`, `put:users`.
+     */
+    scopes: pulumi.Input<pulumi.Input<string>[]>;
 }
 
 export interface ConnectionProfileStrategyOverridesWaad {
@@ -3452,12 +3807,56 @@ export interface ConnectionProfileStrategyOverridesWaad {
      */
     connectionConfig?: pulumi.Input<inputs.ConnectionProfileStrategyOverridesWaadConnectionConfig | undefined>;
     /**
-     * Enabled features for the strategy override.
+     * Enabled features for the strategy override. Possible values: `scim`, `universalLogout`, `directorySync`.
      */
     enabledFeatures?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+    /**
+     * The provisioning settings for the strategy override. An empty block is sent as an empty object.
+     */
+    provisioning?: pulumi.Input<inputs.ConnectionProfileStrategyOverridesWaadProvisioning | undefined>;
 }
 
 export interface ConnectionProfileStrategyOverridesWaadConnectionConfig {
+}
+
+export interface ConnectionProfileStrategyOverridesWaadProvisioning {
+    /**
+     * The Google Workspace provisioning settings.
+     */
+    googleWorkspace?: pulumi.Input<inputs.ConnectionProfileStrategyOverridesWaadProvisioningGoogleWorkspace | undefined>;
+    /**
+     * The SCIM provisioning settings.
+     */
+    scim?: pulumi.Input<inputs.ConnectionProfileStrategyOverridesWaadProvisioningScim | undefined>;
+}
+
+export interface ConnectionProfileStrategyOverridesWaadProvisioningGoogleWorkspace {
+    /**
+     * Whether to sync the users of Google Workspace.
+     */
+    syncUsers: pulumi.Input<boolean>;
+}
+
+export interface ConnectionProfileStrategyOverridesWaadProvisioningScim {
+    /**
+     * The settings of the SCIM tokens.
+     */
+    tokens: pulumi.Input<inputs.ConnectionProfileStrategyOverridesWaadProvisioningScimTokens>;
+}
+
+export interface ConnectionProfileStrategyOverridesWaadProvisioningScimTokens {
+    /**
+     * The default expiry of the SCIM tokens, in seconds. The minimum is 900.
+     */
+    defaultExpiry?: pulumi.Input<number | undefined>;
+    /**
+     * The maximum expiry of the SCIM tokens, in seconds. The minimum is 900.
+     */
+    maxAllowedExpiry?: pulumi.Input<number | undefined>;
+    /**
+     * The scopes that the SCIM tokens get. Possible values: `get:users`, `post:users`, `patch:users`, `delete:users`, `put:users`.
+     */
+    scopes: pulumi.Input<pulumi.Input<string>[]>;
 }
 
 export interface ConnectionScimConfigurationMapping {
@@ -5005,6 +5404,108 @@ export interface LogStreamSink {
     sumoSourceAddress?: pulumi.Input<string | undefined>;
 }
 
+export interface MetricStreamDestination {
+    /**
+     * Configuration for the CloudWatch destination. Required when `type` is `cloudwatch`, and must not be set otherwise. Any change to this block replaces the metric stream.
+     */
+    cloudwatchConfiguration?: pulumi.Input<inputs.MetricStreamDestinationCloudwatchConfiguration | undefined>;
+    /**
+     * Configuration for the Datadog destination. Required when `type` is `datadog`, and must not be set otherwise. Any change to this block replaces the metric stream.
+     */
+    datadogConfiguration?: pulumi.Input<inputs.MetricStreamDestinationDatadogConfiguration | undefined>;
+    /**
+     * Configuration for the OTLP destination. Required when `type` is `otlp`, and must not be set otherwise. Any change to this block replaces the metric stream.
+     */
+    otlpConfiguration?: pulumi.Input<inputs.MetricStreamDestinationOtlpConfiguration | undefined>;
+    /**
+     * The type of the destination. One of datadog, otlp, cloudwatch. Changing it replaces the metric stream.
+     */
+    type: pulumi.Input<string>;
+}
+
+export interface MetricStreamDestinationCloudwatchConfiguration {
+    /**
+     * The API key of the destination. Set either `apiKey` or `apiKeyWo`. A key is required when the metric stream is created or the destination changes. The API never returns this value, so an imported stream has none. Changing it, or setting it on an imported stream, replaces the metric stream. **Note:** For better security, consider using `apiKeyWo` instead to prevent storing the key in Terraform state.
+     */
+    apiKey?: pulumi.Input<string | undefined>;
+    /**
+     * **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+     * The API key of the destination (write-only). Set either `apiKey` or `apiKeyWo`, and set `apiKeyWoVersion` with it. This value is only available during resource creation, and is **not** stored in Terraform state. To use a new key, update the `apiKeyWoVersion` attribute, which replaces the metric stream.
+     */
+    apiKeyWo?: pulumi.Input<string | undefined>;
+    /**
+     * Version number for the key. Required when `apiKeyWo` is set. Update this value to use a new `apiKeyWo`. Changing it, or setting it on an imported stream, replaces the metric stream.
+     */
+    apiKeyWoVersion?: pulumi.Input<number | undefined>;
+    /**
+     * The AWS commercial region of the CloudWatch endpoint, for example `us-east-1`.
+     */
+    region: pulumi.Input<string>;
+}
+
+export interface MetricStreamDestinationDatadogConfiguration {
+    /**
+     * The API key of the destination. Set either `apiKey` or `apiKeyWo`. A key is required when the metric stream is created or the destination changes. The API never returns this value, so an imported stream has none. Changing it, or setting it on an imported stream, replaces the metric stream. **Note:** For better security, consider using `apiKeyWo` instead to prevent storing the key in Terraform state.
+     */
+    apiKey?: pulumi.Input<string | undefined>;
+    /**
+     * **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+     * The API key of the destination (write-only). Set either `apiKey` or `apiKeyWo`, and set `apiKeyWoVersion` with it. This value is only available during resource creation, and is **not** stored in Terraform state. To use a new key, update the `apiKeyWoVersion` attribute, which replaces the metric stream.
+     */
+    apiKeyWo?: pulumi.Input<string | undefined>;
+    /**
+     * Version number for the key. Required when `apiKeyWo` is set. Update this value to use a new `apiKeyWo`. Changing it, or setting it on an imported stream, replaces the metric stream.
+     */
+    apiKeyWoVersion?: pulumi.Input<number | undefined>;
+    /**
+     * The Datadog site, for example `datadoghq.com`.
+     */
+    site: pulumi.Input<string>;
+}
+
+export interface MetricStreamDestinationOtlpConfiguration {
+    /**
+     * The API key of the destination. Set either `apiKey` or `apiKeyWo`. A key is required when the metric stream is created or the destination changes. The API never returns this value, so an imported stream has none. Changing it, or setting it on an imported stream, replaces the metric stream. **Note:** For better security, consider using `apiKeyWo` instead to prevent storing the key in Terraform state.
+     */
+    apiKey?: pulumi.Input<string | undefined>;
+    /**
+     * **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+     * The API key of the destination (write-only). Set either `apiKey` or `apiKeyWo`, and set `apiKeyWoVersion` with it. This value is only available during resource creation, and is **not** stored in Terraform state. To use a new key, update the `apiKeyWoVersion` attribute, which replaces the metric stream.
+     */
+    apiKeyWo?: pulumi.Input<string | undefined>;
+    /**
+     * Version number for the key. Required when `apiKeyWo` is set. Update this value to use a new `apiKeyWo`. Changing it, or setting it on an imported stream, replaces the metric stream.
+     */
+    apiKeyWoVersion?: pulumi.Input<number | undefined>;
+    /**
+     * The name of the HTTP header that carries the key. Use it with `authType` set to `apiKey`, for example `api-key` for New Relic.
+     */
+    authHeaderName?: pulumi.Input<string | undefined>;
+    /**
+     * How `apiKey` is sent to the endpoint. One of bearer, api_key, basic. For `basic`, set the key in the `username:password` format.
+     */
+    authType?: pulumi.Input<string | undefined>;
+    /**
+     * The URL of the OTLP endpoint.
+     */
+    endpoint: pulumi.Input<string>;
+    /**
+     * The protocol used to send metrics. One of http, grpc.
+     */
+    protocol?: pulumi.Input<string | undefined>;
+    /**
+     * The vendor of the OTLP endpoint. One of grafana_cloud, new_relic, splunk, prometheus_otlp, custom.
+     */
+    provider?: pulumi.Input<string | undefined>;
+}
+
+export interface MetricStreamSubscription {
+    /**
+     * The metric type. One of auth0.api_request.count.
+     */
+    metricType: pulumi.Input<string>;
+}
+
 export interface NetworkAclRule {
     /**
      * The action configuration for the Network ACL Rule. Only one action type (block, allow, log, or redirect) should be specified.
@@ -5267,6 +5768,28 @@ export interface OrganizationDiscoveryDomainsDiscoveryDomain {
      * TXT record value for domain verification.
      */
     verificationTxt?: pulumi.Input<string | undefined>;
+}
+
+export interface OrganizationTemplateThirdPartyClientAccess {
+    /**
+     * The values that can be chosen. Possible values: `allow`, `block`.
+     */
+    allowedValues: pulumi.Input<pulumi.Input<string>[]>;
+    /**
+     * The default value. Possible values: `block`.
+     */
+    defaultValue: pulumi.Input<string>;
+}
+
+export interface OrganizationTemplateUseForOrganizationDiscovery {
+    /**
+     * The values that can be chosen. Possible values: `true`, `false`.
+     */
+    allowedValues: pulumi.Input<pulumi.Input<boolean>[]>;
+    /**
+     * The default value.
+     */
+    defaultValue: pulumi.Input<boolean>;
 }
 
 export interface OrganizationTokenQuota {

@@ -4,6 +4,7 @@
 package com.pulumi.auth0.outputs;
 
 import com.pulumi.auth0.outputs.ConnectionProfileStrategyOverridesSamlpConnectionConfig;
+import com.pulumi.auth0.outputs.ConnectionProfileStrategyOverridesSamlpProvisioning;
 import com.pulumi.core.annotations.CustomType;
 import java.lang.String;
 import java.util.List;
@@ -19,10 +20,15 @@ public final class ConnectionProfileStrategyOverridesSamlp {
      */
     private @Nullable ConnectionProfileStrategyOverridesSamlpConnectionConfig connectionConfig;
     /**
-     * @return Enabled features for the strategy override.
+     * @return Enabled features for the strategy override. Possible values: `scim`, `universalLogout`, `directorySync`.
      * 
      */
     private @Nullable List<String> enabledFeatures;
+    /**
+     * @return The provisioning settings for the strategy override. An empty block is sent as an empty object.
+     * 
+     */
+    private @Nullable ConnectionProfileStrategyOverridesSamlpProvisioning provisioning;
 
     private ConnectionProfileStrategyOverridesSamlp() {}
     /**
@@ -33,11 +39,18 @@ public final class ConnectionProfileStrategyOverridesSamlp {
         return Optional.ofNullable(this.connectionConfig);
     }
     /**
-     * @return Enabled features for the strategy override.
+     * @return Enabled features for the strategy override. Possible values: `scim`, `universalLogout`, `directorySync`.
      * 
      */
     public List<String> enabledFeatures() {
         return this.enabledFeatures == null ? List.of() : this.enabledFeatures;
+    }
+    /**
+     * @return The provisioning settings for the strategy override. An empty block is sent as an empty object.
+     * 
+     */
+    public Optional<ConnectionProfileStrategyOverridesSamlpProvisioning> provisioning() {
+        return Optional.ofNullable(this.provisioning);
     }
 
     public static Builder builder() {
@@ -51,11 +64,13 @@ public final class ConnectionProfileStrategyOverridesSamlp {
     public static final class Builder {
         private @Nullable ConnectionProfileStrategyOverridesSamlpConnectionConfig connectionConfig;
         private @Nullable List<String> enabledFeatures;
+        private @Nullable ConnectionProfileStrategyOverridesSamlpProvisioning provisioning;
         public Builder() {}
         public Builder(ConnectionProfileStrategyOverridesSamlp defaults) {
     	      Objects.requireNonNull(defaults);
     	      this.connectionConfig = defaults.connectionConfig;
     	      this.enabledFeatures = defaults.enabledFeatures;
+    	      this.provisioning = defaults.provisioning;
         }
 
         @CustomType.Setter
@@ -73,10 +88,17 @@ public final class ConnectionProfileStrategyOverridesSamlp {
         public Builder enabledFeatures(String... enabledFeatures) {
             return enabledFeatures(List.of(enabledFeatures));
         }
+        @CustomType.Setter
+        public Builder provisioning(@Nullable ConnectionProfileStrategyOverridesSamlpProvisioning provisioning) {
+
+            this.provisioning = provisioning;
+            return this;
+        }
         public ConnectionProfileStrategyOverridesSamlp build() {
             final var _resultValue = new ConnectionProfileStrategyOverridesSamlp();
             _resultValue.connectionConfig = connectionConfig;
             _resultValue.enabledFeatures = enabledFeatures;
+            _resultValue.provisioning = provisioning;
             return _resultValue;
         }
     }

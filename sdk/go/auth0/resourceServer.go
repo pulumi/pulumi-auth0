@@ -123,6 +123,26 @@ import (
 //			if err != nil {
 //				return err
 //			}
+//			// The My Organization API. Its name is fixed, and only the arguments that the API accepts for it can be set.
+//			// Creating it also creates the Auth0-managed System Role `rol_sys_org_super_admin`. The role is not deleted
+//			// with the resource server. (EA only)
+//			current, err := auth0.GetTenant(ctx, map[string]interface{}{}, nil)
+//			if err != nil {
+//				return err
+//			}
+//			_, err = auth0.NewResourceServer(ctx, "my_org", &auth0.ResourceServerArgs{
+//				Identifier: pulumi.Sprintf("https://%v/my-org/", current.Domain),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			// Read the System Role after the resource server exists.
+//			_, err = auth0.GetRole(ctx, &auth0.LookupRoleArgs{
+//				RoleId: pulumi.StringRef("rol_sys_org_super_admin"),
+//			}, nil)
+//			if err != nil {
+//				return err
+//			}
 //			return nil
 //		})
 //	}

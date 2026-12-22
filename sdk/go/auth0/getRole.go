@@ -52,6 +52,23 @@ import (
 //			if err != nil {
 //				return err
 //			}
+//			// An Auth0 System Role loaded using its ID. Auth0 creates the role together with
+//			// the My Organization API, so it is read after the resource server. (EA only)
+//			_, err = auth0.GetRole(ctx, &auth0.LookupRoleArgs{
+//				RoleId: pulumi.StringRef("rol_sys_org_super_admin"),
+//			}, nil)
+//			if err != nil {
+//				return err
+//			}
+//			// An Auth0 System Role loaded using its name. The owner is `auth0`. (EA only)
+//			_, err = auth0.GetRole(ctx, &auth0.LookupRoleArgs{
+//				Name:    pulumi.StringRef("Organization Super Admin"),
+//				Type:    pulumi.StringRef("organization"),
+//				OwnerId: pulumi.StringRef("auth0"),
+//			}, nil)
+//			if err != nil {
+//				return err
+//			}
 //			return nil
 //		})
 //	}
@@ -71,7 +88,7 @@ func LookupRole(ctx *pulumi.Context, args *LookupRoleArgs, opts ...pulumi.Invoke
 type LookupRoleArgs struct {
 	// The name of the role. If not provided, `roleId` must be set.
 	Name *string `pulumi:"name"`
-	// The ID of the organization owning the role. Only used to narrow down the search when looking the role up by `name`, alongside a `type` of `organization`. (EA only)
+	// The ID of the organization owning the role. Only used to narrow down the search when looking the role up by `name`, alongside a `type` of `organization`. Set it to `auth0` to find a System Role, which Auth0 manages. (EA only)
 	OwnerId *string `pulumi:"ownerId"`
 	// The ID of the role. If not provided, `name` must be set.
 	RoleId *string `pulumi:"roleId"`
@@ -91,7 +108,7 @@ type LookupRoleResult struct {
 	Id string `pulumi:"id"`
 	// The name of the role. If not provided, `roleId` must be set.
 	Name *string `pulumi:"name"`
-	// The ID of the organization owning the role. Only used to narrow down the search when looking the role up by `name`, alongside a `type` of `organization`. (EA only)
+	// The ID of the organization owning the role. Only used to narrow down the search when looking the role up by `name`, alongside a `type` of `organization`. Set it to `auth0` to find a System Role, which Auth0 manages. (EA only)
 	OwnerId *string `pulumi:"ownerId"`
 	// Configuration settings for permissions (scopes) attached to the role. Skips populating if `skipPermissions` is `true`.
 	Permissions []GetRolePermissionType `pulumi:"permissions"`
@@ -116,7 +133,7 @@ func LookupRoleOutput(ctx *pulumi.Context, args LookupRoleOutputArgs, opts ...pu
 type LookupRoleOutputArgs struct {
 	// The name of the role. If not provided, `roleId` must be set.
 	Name pulumi.StringPtrInput `pulumi:"name"`
-	// The ID of the organization owning the role. Only used to narrow down the search when looking the role up by `name`, alongside a `type` of `organization`. (EA only)
+	// The ID of the organization owning the role. Only used to narrow down the search when looking the role up by `name`, alongside a `type` of `organization`. Set it to `auth0` to find a System Role, which Auth0 manages. (EA only)
 	OwnerId pulumi.StringPtrInput `pulumi:"ownerId"`
 	// The ID of the role. If not provided, `name` must be set.
 	RoleId pulumi.StringPtrInput `pulumi:"roleId"`
@@ -162,7 +179,7 @@ func (o LookupRoleResultOutput) Name() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v LookupRoleResult) *string { return v.Name }).(pulumi.StringPtrOutput)
 }
 
-// The ID of the organization owning the role. Only used to narrow down the search when looking the role up by `name`, alongside a `type` of `organization`. (EA only)
+// The ID of the organization owning the role. Only used to narrow down the search when looking the role up by `name`, alongside a `type` of `organization`. Set it to `auth0` to find a System Role, which Auth0 manages. (EA only)
 func (o LookupRoleResultOutput) OwnerId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v LookupRoleResult) *string { return v.OwnerId }).(pulumi.StringPtrOutput)
 }

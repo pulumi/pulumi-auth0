@@ -18,18 +18,25 @@ namespace Pulumi.Auth0.Outputs
         /// </summary>
         public readonly Outputs.ConnectionProfileStrategyOverridesOktaConnectionConfig? ConnectionConfig;
         /// <summary>
-        /// Enabled features for the strategy override.
+        /// Enabled features for the strategy override. Possible values: `Scim`, `UniversalLogout`, `DirectorySync`.
         /// </summary>
         public readonly ImmutableArray<string> EnabledFeatures;
+        /// <summary>
+        /// The provisioning settings for the strategy override. An empty block is sent as an empty object.
+        /// </summary>
+        public readonly Outputs.ConnectionProfileStrategyOverridesOktaProvisioning? Provisioning;
 
         [OutputConstructor]
         private ConnectionProfileStrategyOverridesOkta(
             Outputs.ConnectionProfileStrategyOverridesOktaConnectionConfig? connectionConfig,
 
-            ImmutableArray<string> enabledFeatures)
+            ImmutableArray<string> enabledFeatures,
+
+            Outputs.ConnectionProfileStrategyOverridesOktaProvisioning? provisioning)
         {
             ConnectionConfig = connectionConfig;
             EnabledFeatures = enabledFeatures;
+            Provisioning = provisioning;
         }
     }
 }
