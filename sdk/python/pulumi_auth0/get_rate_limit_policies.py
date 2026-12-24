@@ -134,9 +134,9 @@ def get_rate_limit_policies(consumer: Optional[_builtins.str] = None,
         id=pulumi.get(__ret__, 'id'),
         rate_limit_policies=pulumi.get(__ret__, 'rate_limit_policies'),
         resource=pulumi.get(__ret__, 'resource'))
-def get_rate_limit_policies_output(consumer: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                   consumer_selector: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                   resource: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_rate_limit_policies_output(consumer: pulumi.Input[Optional[_builtins.str]] = None,
+                                   consumer_selector: pulumi.Input[Optional[_builtins.str]] = None,
+                                   resource: pulumi.Input[Optional[_builtins.str]] = None,
                                    opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetRateLimitPoliciesResult]:
     """
     Data source to retrieve Rate Limit Policies, optionally filtered by resource, consumer, or consumer selector. (EA only)

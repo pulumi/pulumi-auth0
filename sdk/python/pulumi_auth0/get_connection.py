@@ -294,10 +294,10 @@ def get_connection(connection_id: Optional[_builtins.str] = None,
         show_as_button=pulumi.get(__ret__, 'show_as_button'),
         skip_enabled_clients=pulumi.get(__ret__, 'skip_enabled_clients'),
         strategy=pulumi.get(__ret__, 'strategy'))
-def get_connection_output(connection_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                          hide_client_secret: pulumi.Input[Optional[Optional[_builtins.bool]]] = None,
-                          name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                          skip_enabled_clients: pulumi.Input[Optional[Optional[_builtins.bool]]] = None,
+def get_connection_output(connection_id: pulumi.Input[Optional[_builtins.str]] = None,
+                          hide_client_secret: pulumi.Input[Optional[_builtins.bool]] = None,
+                          name: pulumi.Input[Optional[_builtins.str]] = None,
+                          skip_enabled_clients: pulumi.Input[Optional[_builtins.bool]] = None,
                           opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetConnectionResult]:
     """
     Data source to retrieve a specific Auth0 connection by `connection_id` or `name`.

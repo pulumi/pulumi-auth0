@@ -951,9 +951,9 @@ def get_client(client_id: Optional[_builtins.str] = None,
         token_exchanges=pulumi.get(__ret__, 'token_exchanges'),
         token_quotas=pulumi.get(__ret__, 'token_quotas'),
         web_origins=pulumi.get(__ret__, 'web_origins'))
-def get_client_output(client_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                      hide_client_secret: pulumi.Input[Optional[Optional[_builtins.bool]]] = None,
-                      name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_client_output(client_id: pulumi.Input[Optional[_builtins.str]] = None,
+                      hide_client_secret: pulumi.Input[Optional[_builtins.bool]] = None,
+                      name: pulumi.Input[Optional[_builtins.str]] = None,
                       opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetClientResult]:
     """
     Data source to retrieve a specific Auth0 application client by `client_id` or `name`.

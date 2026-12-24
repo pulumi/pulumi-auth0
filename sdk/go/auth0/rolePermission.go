@@ -72,7 +72,7 @@ import (
 //			for _, scope := range scopes {
 //				forResult0 = append(forResult0, scope.Name)
 //			}
-//			scopesList := resourceServerScopes.Scopes.ApplyT(func(scopes []auth0.ResourceServerScopesScope) ([]*string, error) {
+//			scopesList := resourceServerScopes.Scopes.ApplyT(func(scopes []auth0.ResourceServerScopesScope) ([]interface{}, error) {
 //				return forResult0, nil
 //			}).(pulumi.ArrayOutput)
 //			forResult1 := map[string]*string{}
