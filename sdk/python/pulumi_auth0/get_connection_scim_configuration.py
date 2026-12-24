@@ -187,8 +187,8 @@ def get_connection_scim_configuration(connection_id: Optional[_builtins.str] = N
         tenant_name=pulumi.get(__ret__, 'tenant_name'),
         user_id_attribute=pulumi.get(__ret__, 'user_id_attribute'))
 def get_connection_scim_configuration_output(connection_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                             default_mappings: pulumi.Input[Optional[Optional[Sequence[Union['GetConnectionScimConfigurationDefaultMappingArgs', 'GetConnectionScimConfigurationDefaultMappingArgsDict', 'outputs.GetConnectionScimConfigurationDefaultMappingResult']]]]] = None,
-                                             mappings: pulumi.Input[Optional[Optional[Sequence[Union['GetConnectionScimConfigurationMappingArgs', 'GetConnectionScimConfigurationMappingArgsDict', 'outputs.GetConnectionScimConfigurationMappingResult']]]]] = None,
+                                             default_mappings: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetConnectionScimConfigurationDefaultMappingArgs', 'GetConnectionScimConfigurationDefaultMappingArgsDict', 'outputs.GetConnectionScimConfigurationDefaultMappingResult']]]]] = None,
+                                             mappings: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetConnectionScimConfigurationMappingArgs', 'GetConnectionScimConfigurationMappingArgsDict', 'outputs.GetConnectionScimConfigurationMappingResult']]]]] = None,
                                              opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetConnectionScimConfigurationResult]:
     """
     Data source to retrieve a SCIM configuration for an Auth0 connection by `connection_id`.

@@ -222,12 +222,12 @@ def get_role(name: Optional[_builtins.str] = None,
         skip_users=pulumi.get(__ret__, 'skip_users'),
         type=pulumi.get(__ret__, 'type'),
         users=pulumi.get(__ret__, 'users'))
-def get_role_output(name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                    owner_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                    role_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                    skip_permissions: pulumi.Input[Optional[Optional[_builtins.bool]]] = None,
-                    skip_users: pulumi.Input[Optional[Optional[_builtins.bool]]] = None,
-                    type: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_role_output(name: pulumi.Input[Optional[_builtins.str]] = None,
+                    owner_id: pulumi.Input[Optional[_builtins.str]] = None,
+                    role_id: pulumi.Input[Optional[_builtins.str]] = None,
+                    skip_permissions: pulumi.Input[Optional[_builtins.bool]] = None,
+                    skip_users: pulumi.Input[Optional[_builtins.bool]] = None,
+                    type: pulumi.Input[Optional[_builtins.str]] = None,
                     opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetRoleResult]:
     """
     Data source to retrieve a specific Auth0 role by `role_id` or `name`.

@@ -271,11 +271,11 @@ def get_organization(name: Optional[_builtins.str] = None,
         skip_members=pulumi.get(__ret__, 'skip_members'),
         third_party_client_access=pulumi.get(__ret__, 'third_party_client_access'),
         token_quotas=pulumi.get(__ret__, 'token_quotas'))
-def get_organization_output(name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                            organization_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                            skip_client_grants: pulumi.Input[Optional[Optional[_builtins.bool]]] = None,
-                            skip_connections: pulumi.Input[Optional[Optional[_builtins.bool]]] = None,
-                            skip_members: pulumi.Input[Optional[Optional[_builtins.bool]]] = None,
+def get_organization_output(name: pulumi.Input[Optional[_builtins.str]] = None,
+                            organization_id: pulumi.Input[Optional[_builtins.str]] = None,
+                            skip_client_grants: pulumi.Input[Optional[_builtins.bool]] = None,
+                            skip_connections: pulumi.Input[Optional[_builtins.bool]] = None,
+                            skip_members: pulumi.Input[Optional[_builtins.bool]] = None,
                             opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetOrganizationResult]:
     """
     Data source to retrieve a specific Auth0 organization by `organization_id` or `name`.

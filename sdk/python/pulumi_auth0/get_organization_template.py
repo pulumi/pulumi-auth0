@@ -301,8 +301,8 @@ def get_organization_template(organization_id: Optional[_builtins.str] = None,
         updated_at=pulumi.get(__ret__, 'updated_at'),
         use_for_organization_discoveries=pulumi.get(__ret__, 'use_for_organization_discoveries'),
         user_attribute_profile_id=pulumi.get(__ret__, 'user_attribute_profile_id'))
-def get_organization_template_output(organization_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                     template_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_organization_template_output(organization_id: pulumi.Input[Optional[_builtins.str]] = None,
+                                     template_id: pulumi.Input[Optional[_builtins.str]] = None,
                                      opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetOrganizationTemplateResult]:
     """
     Data source to retrieve an Auth0 organization template, by its `template_id` or by the `organization_id` of the organization that uses it. (EA only)

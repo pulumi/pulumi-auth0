@@ -171,8 +171,8 @@ def get_workload_identity_issuer(issuer: Optional[_builtins.str] = None,
         jwks_uri=pulumi.get(__ret__, 'jwks_uri'),
         mappings=pulumi.get(__ret__, 'mappings'),
         updated_at=pulumi.get(__ret__, 'updated_at'))
-def get_workload_identity_issuer_output(issuer: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                        issuer_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_workload_identity_issuer_output(issuer: pulumi.Input[Optional[_builtins.str]] = None,
+                                        issuer_id: pulumi.Input[Optional[_builtins.str]] = None,
                                         opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetWorkloadIdentityIssuerResult]:
     """
     Data source to retrieve a workload identity issuer by `issuer_id` or by `issuer`. (EA only)

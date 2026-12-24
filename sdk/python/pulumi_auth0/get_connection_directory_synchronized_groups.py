@@ -130,7 +130,7 @@ def get_connection_directory_synchronized_groups(connection_id: Optional[_builti
         id=pulumi.get(__ret__, 'id'),
         query=pulumi.get(__ret__, 'query'))
 def get_connection_directory_synchronized_groups_output(connection_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                                        query: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                                        query: pulumi.Input[Optional[_builtins.str]] = None,
                                                         opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetConnectionDirectorySynchronizedGroupsResult]:
     """
     Data source to retrieve the selected synchronized groups for a connection's directory provisioning configuration.

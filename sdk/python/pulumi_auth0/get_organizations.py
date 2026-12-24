@@ -104,7 +104,7 @@ def get_organizations(include_client_association_for: Optional[_builtins.str] = 
         id=pulumi.get(__ret__, 'id'),
         include_client_association_for=pulumi.get(__ret__, 'include_client_association_for'),
         organizations=pulumi.get(__ret__, 'organizations'))
-def get_organizations_output(include_client_association_for: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_organizations_output(include_client_association_for: pulumi.Input[Optional[_builtins.str]] = None,
                              opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetOrganizationsResult]:
     """
     Data source to retrieve all organizations of the tenant. Optionally set `include_client_association_for` to also return each organization's entitlement to a given client (application).

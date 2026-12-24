@@ -32500,11 +32500,11 @@ class WorkloadIdentityIssuerMappingArgs:
 
 
 class GetConnectionScimConfigurationDefaultMappingArgsDict(TypedDict):
-    auth0: _builtins.str
+    auth0: pulumi.Input[_builtins.str]
     """
     The field location in the Auth0 schema.
     """
-    scim: _builtins.str
+    scim: pulumi.Input[_builtins.str]
     """
     The field location in the SCIM schema.
     """
@@ -32512,46 +32512,46 @@ class GetConnectionScimConfigurationDefaultMappingArgsDict(TypedDict):
 @pulumi.input_type
 class GetConnectionScimConfigurationDefaultMappingArgs:
     def __init__(__self__, *,
-                 auth0: _builtins.str,
-                 scim: _builtins.str):
+                 auth0: pulumi.Input[_builtins.str],
+                 scim: pulumi.Input[_builtins.str]):
         """
-        :param _builtins.str auth0: The field location in the Auth0 schema.
-        :param _builtins.str scim: The field location in the SCIM schema.
+        :param pulumi.Input[_builtins.str] auth0: The field location in the Auth0 schema.
+        :param pulumi.Input[_builtins.str] scim: The field location in the SCIM schema.
         """
         pulumi.set(__self__, "auth0", auth0)
         pulumi.set(__self__, "scim", scim)
 
     @_builtins.property
     @pulumi.getter
-    def auth0(self) -> _builtins.str:
+    def auth0(self) -> pulumi.Input[_builtins.str]:
         """
         The field location in the Auth0 schema.
         """
         return pulumi.get(self, "auth0")
 
     @auth0.setter
-    def auth0(self, value: _builtins.str):
+    def auth0(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "auth0", value)
 
     @_builtins.property
     @pulumi.getter
-    def scim(self) -> _builtins.str:
+    def scim(self) -> pulumi.Input[_builtins.str]:
         """
         The field location in the SCIM schema.
         """
         return pulumi.get(self, "scim")
 
     @scim.setter
-    def scim(self, value: _builtins.str):
+    def scim(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "scim", value)
 
 
 class GetConnectionScimConfigurationMappingArgsDict(TypedDict):
-    auth0: _builtins.str
+    auth0: pulumi.Input[_builtins.str]
     """
     The field location in the Auth0 schema.
     """
-    scim: _builtins.str
+    scim: pulumi.Input[_builtins.str]
     """
     The field location in the SCIM schema.
     """
@@ -32559,43 +32559,43 @@ class GetConnectionScimConfigurationMappingArgsDict(TypedDict):
 @pulumi.input_type
 class GetConnectionScimConfigurationMappingArgs:
     def __init__(__self__, *,
-                 auth0: _builtins.str,
-                 scim: _builtins.str):
+                 auth0: pulumi.Input[_builtins.str],
+                 scim: pulumi.Input[_builtins.str]):
         """
-        :param _builtins.str auth0: The field location in the Auth0 schema.
-        :param _builtins.str scim: The field location in the SCIM schema.
+        :param pulumi.Input[_builtins.str] auth0: The field location in the Auth0 schema.
+        :param pulumi.Input[_builtins.str] scim: The field location in the SCIM schema.
         """
         pulumi.set(__self__, "auth0", auth0)
         pulumi.set(__self__, "scim", scim)
 
     @_builtins.property
     @pulumi.getter
-    def auth0(self) -> _builtins.str:
+    def auth0(self) -> pulumi.Input[_builtins.str]:
         """
         The field location in the Auth0 schema.
         """
         return pulumi.get(self, "auth0")
 
     @auth0.setter
-    def auth0(self, value: _builtins.str):
+    def auth0(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "auth0", value)
 
     @_builtins.property
     @pulumi.getter
-    def scim(self) -> _builtins.str:
+    def scim(self) -> pulumi.Input[_builtins.str]:
         """
         The field location in the SCIM schema.
         """
         return pulumi.get(self, "scim")
 
     @scim.setter
-    def scim(self, value: _builtins.str):
+    def scim(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "scim", value)
 
 
 class GetPromptScreenPartialsScreenPartialArgsDict(TypedDict):
-    insertion_points: Sequence['GetPromptScreenPartialsScreenPartialInsertionPointArgsDict']
-    screen_name: _builtins.str
+    insertion_points: pulumi.Input[Sequence[pulumi.Input['GetPromptScreenPartialsScreenPartialInsertionPointArgsDict']]]
+    screen_name: pulumi.Input[_builtins.str]
     """
     The name of the screen associated with the partials
     """
@@ -32603,62 +32603,62 @@ class GetPromptScreenPartialsScreenPartialArgsDict(TypedDict):
 @pulumi.input_type
 class GetPromptScreenPartialsScreenPartialArgs:
     def __init__(__self__, *,
-                 insertion_points: Sequence['GetPromptScreenPartialsScreenPartialInsertionPointArgs'],
-                 screen_name: _builtins.str):
+                 insertion_points: pulumi.Input[Sequence[pulumi.Input['GetPromptScreenPartialsScreenPartialInsertionPointArgs']]],
+                 screen_name: pulumi.Input[_builtins.str]):
         """
-        :param _builtins.str screen_name: The name of the screen associated with the partials
+        :param pulumi.Input[_builtins.str] screen_name: The name of the screen associated with the partials
         """
         pulumi.set(__self__, "insertion_points", insertion_points)
         pulumi.set(__self__, "screen_name", screen_name)
 
     @_builtins.property
     @pulumi.getter(name="insertionPoints")
-    def insertion_points(self) -> Sequence['GetPromptScreenPartialsScreenPartialInsertionPointArgs']:
+    def insertion_points(self) -> pulumi.Input[Sequence[pulumi.Input['GetPromptScreenPartialsScreenPartialInsertionPointArgs']]]:
         return pulumi.get(self, "insertion_points")
 
     @insertion_points.setter
-    def insertion_points(self, value: Sequence['GetPromptScreenPartialsScreenPartialInsertionPointArgs']):
+    def insertion_points(self, value: pulumi.Input[Sequence[pulumi.Input['GetPromptScreenPartialsScreenPartialInsertionPointArgs']]]):
         pulumi.set(self, "insertion_points", value)
 
     @_builtins.property
     @pulumi.getter(name="screenName")
-    def screen_name(self) -> _builtins.str:
+    def screen_name(self) -> pulumi.Input[_builtins.str]:
         """
         The name of the screen associated with the partials
         """
         return pulumi.get(self, "screen_name")
 
     @screen_name.setter
-    def screen_name(self, value: _builtins.str):
+    def screen_name(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "screen_name", value)
 
 
 class GetPromptScreenPartialsScreenPartialInsertionPointArgsDict(TypedDict):
-    form_content: _builtins.str
+    form_content: pulumi.Input[_builtins.str]
     """
     Content that goes inside the form
     """
-    form_content_end: _builtins.str
+    form_content_end: pulumi.Input[_builtins.str]
     """
     Content that goes at the end of the form.
     """
-    form_content_start: _builtins.str
+    form_content_start: pulumi.Input[_builtins.str]
     """
     Content that goes at the start of the form.
     """
-    form_footer_end: _builtins.str
+    form_footer_end: pulumi.Input[_builtins.str]
     """
     Footer content for the end of the footer.
     """
-    form_footer_start: _builtins.str
+    form_footer_start: pulumi.Input[_builtins.str]
     """
     Footer content for the start of the footer.
     """
-    secondary_actions_end: _builtins.str
+    secondary_actions_end: pulumi.Input[_builtins.str]
     """
     Actions that go at the end of secondary actions.
     """
-    secondary_actions_start: _builtins.str
+    secondary_actions_start: pulumi.Input[_builtins.str]
     """
     Actions that go at the start of secondary actions.
     """
@@ -32666,21 +32666,21 @@ class GetPromptScreenPartialsScreenPartialInsertionPointArgsDict(TypedDict):
 @pulumi.input_type
 class GetPromptScreenPartialsScreenPartialInsertionPointArgs:
     def __init__(__self__, *,
-                 form_content: _builtins.str,
-                 form_content_end: _builtins.str,
-                 form_content_start: _builtins.str,
-                 form_footer_end: _builtins.str,
-                 form_footer_start: _builtins.str,
-                 secondary_actions_end: _builtins.str,
-                 secondary_actions_start: _builtins.str):
+                 form_content: pulumi.Input[_builtins.str],
+                 form_content_end: pulumi.Input[_builtins.str],
+                 form_content_start: pulumi.Input[_builtins.str],
+                 form_footer_end: pulumi.Input[_builtins.str],
+                 form_footer_start: pulumi.Input[_builtins.str],
+                 secondary_actions_end: pulumi.Input[_builtins.str],
+                 secondary_actions_start: pulumi.Input[_builtins.str]):
         """
-        :param _builtins.str form_content: Content that goes inside the form
-        :param _builtins.str form_content_end: Content that goes at the end of the form.
-        :param _builtins.str form_content_start: Content that goes at the start of the form.
-        :param _builtins.str form_footer_end: Footer content for the end of the footer.
-        :param _builtins.str form_footer_start: Footer content for the start of the footer.
-        :param _builtins.str secondary_actions_end: Actions that go at the end of secondary actions.
-        :param _builtins.str secondary_actions_start: Actions that go at the start of secondary actions.
+        :param pulumi.Input[_builtins.str] form_content: Content that goes inside the form
+        :param pulumi.Input[_builtins.str] form_content_end: Content that goes at the end of the form.
+        :param pulumi.Input[_builtins.str] form_content_start: Content that goes at the start of the form.
+        :param pulumi.Input[_builtins.str] form_footer_end: Footer content for the end of the footer.
+        :param pulumi.Input[_builtins.str] form_footer_start: Footer content for the start of the footer.
+        :param pulumi.Input[_builtins.str] secondary_actions_end: Actions that go at the end of secondary actions.
+        :param pulumi.Input[_builtins.str] secondary_actions_start: Actions that go at the start of secondary actions.
         """
         pulumi.set(__self__, "form_content", form_content)
         pulumi.set(__self__, "form_content_end", form_content_end)
@@ -32692,86 +32692,86 @@ class GetPromptScreenPartialsScreenPartialInsertionPointArgs:
 
     @_builtins.property
     @pulumi.getter(name="formContent")
-    def form_content(self) -> _builtins.str:
+    def form_content(self) -> pulumi.Input[_builtins.str]:
         """
         Content that goes inside the form
         """
         return pulumi.get(self, "form_content")
 
     @form_content.setter
-    def form_content(self, value: _builtins.str):
+    def form_content(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "form_content", value)
 
     @_builtins.property
     @pulumi.getter(name="formContentEnd")
-    def form_content_end(self) -> _builtins.str:
+    def form_content_end(self) -> pulumi.Input[_builtins.str]:
         """
         Content that goes at the end of the form.
         """
         return pulumi.get(self, "form_content_end")
 
     @form_content_end.setter
-    def form_content_end(self, value: _builtins.str):
+    def form_content_end(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "form_content_end", value)
 
     @_builtins.property
     @pulumi.getter(name="formContentStart")
-    def form_content_start(self) -> _builtins.str:
+    def form_content_start(self) -> pulumi.Input[_builtins.str]:
         """
         Content that goes at the start of the form.
         """
         return pulumi.get(self, "form_content_start")
 
     @form_content_start.setter
-    def form_content_start(self, value: _builtins.str):
+    def form_content_start(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "form_content_start", value)
 
     @_builtins.property
     @pulumi.getter(name="formFooterEnd")
-    def form_footer_end(self) -> _builtins.str:
+    def form_footer_end(self) -> pulumi.Input[_builtins.str]:
         """
         Footer content for the end of the footer.
         """
         return pulumi.get(self, "form_footer_end")
 
     @form_footer_end.setter
-    def form_footer_end(self, value: _builtins.str):
+    def form_footer_end(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "form_footer_end", value)
 
     @_builtins.property
     @pulumi.getter(name="formFooterStart")
-    def form_footer_start(self) -> _builtins.str:
+    def form_footer_start(self) -> pulumi.Input[_builtins.str]:
         """
         Footer content for the start of the footer.
         """
         return pulumi.get(self, "form_footer_start")
 
     @form_footer_start.setter
-    def form_footer_start(self, value: _builtins.str):
+    def form_footer_start(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "form_footer_start", value)
 
     @_builtins.property
     @pulumi.getter(name="secondaryActionsEnd")
-    def secondary_actions_end(self) -> _builtins.str:
+    def secondary_actions_end(self) -> pulumi.Input[_builtins.str]:
         """
         Actions that go at the end of secondary actions.
         """
         return pulumi.get(self, "secondary_actions_end")
 
     @secondary_actions_end.setter
-    def secondary_actions_end(self, value: _builtins.str):
+    def secondary_actions_end(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "secondary_actions_end", value)
 
     @_builtins.property
     @pulumi.getter(name="secondaryActionsStart")
-    def secondary_actions_start(self) -> _builtins.str:
+    def secondary_actions_start(self) -> pulumi.Input[_builtins.str]:
         """
         Actions that go at the start of secondary actions.
         """
         return pulumi.get(self, "secondary_actions_start")
 
     @secondary_actions_start.setter
-    def secondary_actions_start(self, value: _builtins.str):
+    def secondary_actions_start(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "secondary_actions_start", value)
 
 
